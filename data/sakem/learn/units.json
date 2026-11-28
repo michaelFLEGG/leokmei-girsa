@@ -1,142 +1,142 @@
 {
- "t": 1795298588816,
+ "t": 1795904737725,
  "cards": {
-  "mixed": 6,
-  "accept": 2941,
-  "reject": 268,
-  "edit": 20
+  "mixed": 8,
+  "accept": 3777,
+  "reject": 308,
+  "edit": 26
  },
  "kinds": {
   "סגנון:ב": {
    "label": "הדגשה",
    "fine": {
-    "accept": 6,
+    "accept": 8,
     "reject": 0,
     "edit": 2
    },
    "card": {
-    "accept": 1229,
-    "reject": 90
+    "accept": 2256,
+    "reject": 98
    }
   },
   "איחוד שורות": {
    "label": "איחוד שורות",
    "fine": {
-    "accept": 8,
+    "accept": 12,
     "reject": 0,
     "edit": 0
    },
    "card": {
-    "accept": 532,
-    "reject": 60
+    "accept": 618,
+    "reject": 63
    }
   },
   "כותרת": {
    "label": "כותרת",
-   "fine": {
-    "accept": 9,
-    "reject": 0,
-    "edit": 0
-   },
-   "card": {
-    "accept": 1168,
-    "reject": 39
-   }
-  },
-  "סגנון:הס": {
-   "label": "הסבר",
-   "fine": {
-    "accept": 12,
-    "reject": 1,
-    "edit": 2
-   },
-   "card": {
-    "accept": 1707,
-    "reject": 165
-   }
-  },
-  "החלפה": {
-   "label": "החלפה",
-   "fine": {
-    "accept": 122,
-    "reject": 3,
-    "edit": 9
-   },
-   "card": {
-    "accept": 16514,
-    "reject": 581
-   }
-  },
-  "כותרת צד": {
-   "label": "כותרת צד",
-   "fine": {
-    "accept": 64,
-    "reject": 1,
-    "edit": 9
-   },
-   "card": {
-    "accept": 7668,
-    "reject": 437
-   }
-  },
-  "סגנון:אם": {
-   "label": "אמוראים",
-   "fine": {
-    "accept": 16,
-    "reject": 0,
-    "edit": 1
-   },
-   "card": {
-    "accept": 1605,
-    "reject": 85
-   }
-  },
-  "מחיקה": {
-   "label": "מחיקה",
    "fine": {
     "accept": 18,
     "reject": 0,
     "edit": 0
    },
    "card": {
-    "accept": 1626,
-    "reject": 121
+    "accept": 1899,
+    "reject": 54
+   }
+  },
+  "סגנון:הס": {
+   "label": "הסבר",
+   "fine": {
+    "accept": 15,
+    "reject": 1,
+    "edit": 2
+   },
+   "card": {
+    "accept": 2699,
+    "reject": 197
+   }
+  },
+  "החלפה": {
+   "label": "החלפה",
+   "fine": {
+    "accept": 271,
+    "reject": 4,
+    "edit": 10
+   },
+   "card": {
+    "accept": 28430,
+    "reject": 776
+   }
+  },
+  "כותרת צד": {
+   "label": "כותרת צד",
+   "fine": {
+    "accept": 101,
+    "reject": 2,
+    "edit": 12
+   },
+   "card": {
+    "accept": 12125,
+    "reject": 525
+   }
+  },
+  "סגנון:אם": {
+   "label": "אמוראים",
+   "fine": {
+    "accept": 31,
+    "reject": 0,
+    "edit": 3
+   },
+   "card": {
+    "accept": 2972,
+    "reject": 118
+   }
+  },
+  "מחיקה": {
+   "label": "מחיקה",
+   "fine": {
+    "accept": 31,
+    "reject": 0,
+    "edit": 0
+   },
+   "card": {
+    "accept": 2575,
+    "reject": 144
    }
   },
   "סגנון:רווח": {
    "label": "סגנון שורה: רווח לפני",
    "fine": {
-    "accept": 0,
+    "accept": 2,
     "reject": 0,
     "edit": 0
    },
    "card": {
-    "accept": 391,
-    "reject": 24
+    "accept": 484,
+    "reject": 31
    }
   },
   "סגנון:פס": {
    "label": "פסוק",
    "fine": {
-    "accept": 8,
+    "accept": 11,
     "reject": 0,
     "edit": 3
    },
    "card": {
-    "accept": 822,
-    "reject": 57
+    "accept": 1234,
+    "reject": 70
    }
   },
   "תוספת": {
    "label": "תוספת",
    "fine": {
-    "accept": 31,
+    "accept": 60,
     "reject": 2,
     "edit": 0
    },
    "card": {
-    "accept": 3363,
-    "reject": 109
+    "accept": 5631,
+    "reject": 142
    }
   },
   "סגנון:כב": {
@@ -147,7 +147,7 @@
     "edit": 1
    },
    "card": {
-    "accept": 283,
+    "accept": 285,
     "reject": 4
    }
   },
@@ -159,20 +159,20 @@
     "edit": 0
    },
    "card": {
-    "accept": 126,
+    "accept": 164,
     "reject": 25
    }
   },
   "נעול": {
    "label": "שינוי בסימון נעול",
    "fine": {
-    "accept": 1,
+    "accept": 4,
     "reject": 0,
     "edit": 0
    },
    "card": {
-    "accept": 410,
-    "reject": 15
+    "accept": 769,
+    "reject": 24
    }
   },
   "סגנון:תשובה": {
@@ -184,43 +184,43 @@
    },
    "card": {
     "accept": 90,
-    "reject": 2
+    "reject": 3
    }
   },
   "פיצול שורה": {
    "label": "פיצול שורה",
    "fine": {
-    "accept": 3,
+    "accept": 4,
     "reject": 0,
     "edit": 0
    },
    "card": {
-    "accept": 212,
-    "reject": 3
+    "accept": 273,
+    "reject": 4
    }
   },
   "סגנון:נושא": {
    "label": "סגנון שורה: כותרת נושא",
    "fine": {
-    "accept": 1,
+    "accept": 4,
     "reject": 0,
     "edit": 1
    },
    "card": {
-    "accept": 200,
-    "reject": 15
+    "accept": 254,
+    "reject": 16
    }
   },
   "השלמה": {
    "label": "השלמה מהגמרא",
    "fine": {
-    "accept": 0,
+    "accept": 6,
     "reject": 0,
     "edit": 1
    },
    "card": {
-    "accept": 609,
-    "reject": 25
+    "accept": 837,
+    "reject": 39
    }
   },
   "סגנון:דה": {
@@ -231,20 +231,20 @@
     "edit": 0
    },
    "card": {
-    "accept": 23,
-    "reject": 3
+    "accept": 28,
+    "reject": 4
    }
   },
   "עיטור": {
    "label": "עיטור",
    "fine": {
-    "accept": 0,
+    "accept": 2,
     "reject": 0,
     "edit": 0
    },
    "card": {
-    "accept": 166,
-    "reject": 18
+    "accept": 254,
+    "reject": 21
    }
   },
   "סגנון:מש": {
@@ -259,16 +259,16 @@
     "reject": 0
    }
   },
-  "סגנון:אות": {
-   "label": "אות פותחת",
+  "סגנון:רקע": {
+   "label": "סגנון שורה: רקע",
    "fine": {
-    "accept": 6,
+    "accept": 0,
     "reject": 0,
-    "edit": 1
+    "edit": 0
    },
    "card": {
-    "accept": 72,
-    "reject": 0
+    "accept": 47,
+    "reject": 1
    }
   },
   "סגנון:נש": {
@@ -279,7 +279,19 @@
     "edit": 0
    },
    "card": {
-    "accept": 34,
+    "accept": 42,
+    "reject": 5
+   }
+  },
+  "סגנון:אות": {
+   "label": "אות פותחת",
+   "fine": {
+    "accept": 6,
+    "reject": 0,
+    "edit": 1
+   },
+   "card": {
+    "accept": 72,
     "reject": 0
    }
   },
@@ -305,18 +317,6 @@
    "card": {
     "accept": 5,
     "reject": 8
-   }
-  },
-  "סגנון:רקע": {
-   "label": "סגנון שורה: רקע",
-   "fine": {
-    "accept": 0,
-    "reject": 0,
-    "edit": 0
-   },
-   "card": {
-    "accept": 15,
-    "reject": 0
    }
   },
   "רווח": {

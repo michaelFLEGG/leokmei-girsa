@@ -25,7 +25,7 @@
   }
  ],
  "total": 3,
- "done": 1,
+ "done": 3,
  "items": [
   {
    "iid": "s1",
@@ -66,7 +66,56 @@
    ],
    "read": [],
    "keep": []
+  },
+  {
+   "iid": "s2",
+   "kind": "seg",
+   "seg": 1,
+   "sugya": 2,
+   "ids": [
+    1795690917685,
+    1795690917667,
+    8647
+   ],
+   "nochange": true,
+   "keep": [],
+   "stat": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "hatz": 0,
+    "nose": 0,
+    "lenA": 244,
+    "lenB": 244
+   }
+  },
+  {
+   "iid": "s3",
+   "kind": "seg",
+   "seg": 2,
+   "sugya": 3,
+   "ids": [
+    8649,
+    8650,
+    8652,
+    1795690918242,
+    1795690918231,
+    8654
+   ],
+   "nochange": true,
+   "keep": [],
+   "stat": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 0,
+    "hatz": 0,
+    "nose": 0,
+    "lenA": 299,
+    "lenB": 299
+   }
   }
  ],
- "t": 1795971256877
+ "t": 1795971267159
 }

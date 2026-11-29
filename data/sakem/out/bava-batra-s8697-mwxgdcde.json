@@ -3,7 +3,7 @@
  "jid": "bava-batra-s8697-mwxgdcde",
  "slug": "bava-batra",
  "title": "בבא בתרא פרק עשירי - גט פשוט · סבב על הנוסח החי (s41)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 8697,
@@ -96,7 +96,15 @@
    "read": [],
    "keep": [
     "וקבלן, אע\"פ שיש - לשון המשנה שהגמרא שונה (חסורי מחסרא), ובציטוט משנה אין מחליפים מילים"
-   ]
+   ],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 4,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "m1-1",
@@ -141,6 +149,14 @@
     "nose": 0,
     "lenA": 335,
     "lenB": 335
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 6,
+    "nose": 3,
+    "widow": 0
    }
   },
   {
@@ -173,6 +189,14 @@
     "nose": 0,
     "lenA": 728,
     "lenB": 728
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 12,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -217,7 +241,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 10,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -240,6 +272,14 @@
     "nose": 0,
     "lenA": 237,
     "lenB": 237
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 3,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -269,6 +309,14 @@
     "nose": 0,
     "lenA": 465,
     "lenB": 465
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 6,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -290,8 +338,70 @@
     "nose": 0,
     "lenA": 122,
     "lenB": 122
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 1,
+    "nose": 0,
+    "widow": 0
    }
   }
  ],
- "t": 1795972514034
+ "t": 1795972521600,
+ "summary": "בפרק: 0 הדגשות במשנה, 2 רווחים, 5 מקפי תירוץ, 1 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 2,
+  "dash": 5,
+  "side": 1,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 7,
+  "perSeg": {
+   "bold": 0,
+   "space": 0.29,
+   "dash": 0.71,
+   "side": 6,
+   "nose": 0.86,
+   "widow": 0
+  },
+  "bold": 0,
+  "space": 2,
+  "dash": 5,
+  "side": 1,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 7,
+  "block": 0,
+  "lenPct": -0.1,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 10
+  }
+ },
+ "counts": {
+  "shown": 3,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 1
+ }
 }

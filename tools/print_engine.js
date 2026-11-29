@@ -690,7 +690,9 @@
           'font-size:calc('+P.measure+'mm / '+P.body.fsFromMeasure+');line-height:'+P.body.linePt+'pt}'+
         '#flow .row.pcont .main{font-size:'+P.continuationPt+'pt}'+
         /* ב (14.10.2026): אוויר קבוע (כחצי שורה, mishnaGapPt) אחרי סוף משנה ולפני תיבת המשנה; המחלקה gapm נקבעת לפי סדר היחידות, לא לפי אח בעץ */
-        '#flow .row.gapm>.main,.ptx .row.gapm>.main{margin-top:'+(P.mishnaGapPt||5.5)+'pt}'+
+        /* פרומפט 104 ב: כל רווח קבוע - חצי שורה בדיוק, כדי שהשורות בשני הטורים יישבו על אותה רשת (מרווח השורה נקבע בפרומפט 102,
+           ו-7.1 נק' כבר אינו חצי ממנו). mishnaGapPt בפרופיל גובר רק כשמוגדר mishnaGapFixed */
+        '#flow .row.gapm>.main,.ptx .row.gapm>.main{margin-top:'+(P.mishnaGapFixed?(P.mishnaGapPt||5.5):P.body.linePt*0.5)+'pt}'+
         /* ג (14.10.2026): גובה שורה מוגדר במפורש לתיבת המשנה ולד"ה/נושא, זהה במסך ובהדפסה. עד כאן קוד האתר נתן להם במסך
            1.2 מגודל הגוף (16.9px) ובהדפסה את רשת הגוף (18.9px): המדידה נעשתה במסך והקובץ הודפס בהדפסה, ותיבת המשנה
            (7 שורות) גדלה בשורה וחצי מעל מה שנמדד ודרסה את השורה שאחריה */

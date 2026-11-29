@@ -154,7 +154,24 @@
   /* כפתור גם בחלונית הסגנונות הצפה, כשיש בחירה */
   const skmSty0=styHtml;
   styHtml=function(el,sel){const h=skmSty0(el,sel);
-    return h&&sel&&skmOK()?h+'<button class="skmsb" onmousedown="event.preventDefault()" onclick="skmGo()" title="הידוק ותיקון הקטע המסומן"><span>סכם</span><kbd>Ctrl+Shift+ד</kbd></button>':h};
+    return h&&sel&&skmOK()?h+'<button class="skmsb" onmousedown="event.preventDefault()" onclick="skmGo()" title="הידוק ותיקון הקטע המסומן"><span>סכם</span><kbd>Ctrl+Shift+ד</kbd></button>'+'<button class="skmsb" onmousedown="event.preventDefault()" onclick="skmSikum()" title="סיכום קצר רצוף אחרי הסוגיה המסומנת (בלי API, בתור לענן)"><span>תוספת סיכום</span></button>':h};
+
+  /* ---- תוספת סיכום (פרומפט 99, 29.11.2026): הסוגיה המסומנת נכנסת לתור הענן בסימון sikum.
+     הענן כותב פסקה "לסיכום:" אחרי הסוגיה, והיא נסקרת כ"השלמה" רגילה (קבל / דחה / ערוך). בלי API. ---- */
+  window.skmSikum=async function(){
+    if(!skmOK()){flash('תוספת סיכום - למנהל בלבד');return}
+    if(!SKM.sel||!SKM.sel.ids||!SKM.sel.ids.length){flash('סמן את הסוגיה (גרור או Shift+לחיצה), ואז תוספת סיכום');return}
+    const ids=SKM.sel.ids.slice();
+    const os=skmUnits(ids);
+    if(!os.length){flash('אין מה לסכם');return}
+    try{
+      const packet=await skpPacket('seg',os);
+      packet.sikum=1;packet.after=ids[ids.length-1];
+      const title='סיכום - '+D.masechet+' דף '+(D.pages[os[0].pi].daf||'');
+      const j=await api('/sakem/job',{method:'POST',body:JSON.stringify({slug:SLUG,kind:'seg',perek:0,title,packet})});
+      toast(j.again?'כבר בתור: '+title:'נכנס לתור: '+title+'. הסיכום ייכתב במשימה המתוזמנת על המנוי',5000);
+      skmMark(null);getSelection().removeAllRanges();
+    }catch(err){flash('תוספת סיכום: '+(err.message||err))}};
 
   /* ---- הבקשה ---- */
   async function skmStat(force){

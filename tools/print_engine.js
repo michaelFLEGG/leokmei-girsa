@@ -653,8 +653,18 @@
     /* פרומפט 56 (17.11.2026, מיכאל): גודל אחד - המוגדל הוא היחיד. a4/b5 הישנים (a4.json, b5.json) עברו לארכיון, וכל בקשה
        בשמם מקבלת את המוגדל. a4ref = הפרופיל הישן מן הארכיון, למדידה בלבד ("שורה שהתארכה" משווה אליו את השורה שכיוון הכותב) */
     var PNAME=((QS.get('profile')||'a4lg').replace(/v[0-9a-z]+$/,'')||'a4lg');
+    /* פרומפט 103 (29.11.2026): חוברת כיס 9x13. שירות ההפקה מקבל שם פרופיל של עד 8 תווים, ולכן k9 = booklet-9x13,
+       ו-k9p<N> = אותה חוברת כשמספור העמודים מתחיל אחרי N עמודים (מסכת שלמה: כל פרק לבדו, ואיחוד לקובץ אחד).
+       pg0=N בכתובת עושה אותו דבר בהדפסה בדפדפן */
+    var PG0=Math.max(0,parseInt(QS.get('pg0')||'0',10)||0);
+    /* k9...t (או lp=10.1 בכתובת): פרק שזנבו קצר - מרווח השורות של הפרק הזה בלבד מצומצם ל-10.1 נק' (ה1). חלון ההדפסה מנסה זאת
+       לכל פרק ובוחר בו רק כשהוא חוסך עמוד שלם. בחוברת בלבד */
+    var K9=/^k9(?:p(\d{1,5}))?(t)?$/.exec(PNAME),K9T=0;if(K9){if(K9[1])PG0=+K9[1];if(K9[2])K9T=1;PNAME='booklet-9x13'}
     PNAME=({a4:'a4-large',a4lg:'a4-large',b5:'b5-large',b5lg:'b5-large',a4ref:'archive/a4'})[PNAME]||PNAME;
     var prof=await (await fetch('print-profiles/'+PNAME+'.json',{cache:'no-store'})).json();PROF=prof;
+    /* פרומפט 103: בחוברת הכיס - בלי תוס' ובלי עמודי שיננא, גם בלי פרמטר */
+    var BOOK=prof.id==='booklet-9x13',NOQR=QS.get('noqr')==='1'||BOOK;R.pg0=PG0;if(BOOK)R.booklet=1;
+    if(BOOK){var LP=K9T?10.1:+(QS.get('lp')||0);if(LP>=10.1&&LP<prof.body.linePt){prof.body.linePt=LP;R.tight=LP}}
     /* פרומפט 48 (16.11.2026 20:45, הכרעת בעל הפרויקט): B5 לעולם אינו מעומד מחדש. פרופיל B5 הוא רק "הקטנה" של פרופיל A4
        (שדה from): העימוד כולו נעשה בפרופיל ה-A4, ושבירת השורות זהה לו בדיוק. בסוף כל עמוד מוקטן כגוש אחד לדף B5 (ראה applyShrink) */
     var SHRINK=null;
@@ -715,7 +725,7 @@
         /* עטיפת הקישור של ציון הדף אינה אלמנט גריד: בלעדי זה ציון הדף נהיה inline ואיבד את מקומו ואת ההגבהה (dup) */
         '.pg a.dml{display:contents}'+
         '.pnum{font-family:Vilna,serif;font-weight:400;font-size:'+ft.pt+'pt}'+
-        '.psite{bottom:6mm;font-family:Vilna,serif;font-size:'+ft.sitePt+'pt}'+
+        '.psite{bottom:'+(ft.siteFromBottomMm!=null?ft.siteFromBottomMm:6)+'mm;font-family:Vilna,serif;font-size:'+ft.sitePt+'pt}'+
         '.psite .qr{width:'+ft.qrMm+'mm;height:'+ft.qrMm+'mm}';
       document.head.appendChild(c)})();
     /* פרומפט 41 (15.11.2026): keepAbsoluteFrom - פרופיל שהגוף בו מוגדל (A4 מוגדל) משאיר את משנה, ד"ה משנה, נושא, חציצה,
@@ -731,7 +741,7 @@
         'html.prn .main:not(.mishna) .am{font-size:'+((0.77*P.keepAbsoluteFrom+(P.amPlusPt||0))/bodyPt).toFixed(5)+'em}';
       document.head.appendChild(c);R.keepAbs=+K.toFixed(4)})();
     TM('profile');
-    var withTos=QS.get('tos')==='1'&&tosItems().length>0;
+    var withTos=QS.get('tos')==='1'&&tosItems().length>0&&!BOOK;
     var duplex=QS.get('duplex')==='1';
     var N=prof.notes, PG=prof.page, MG=prof.margins;
     function P_MEAS_PX(){return prof.measure*MM}
@@ -1831,7 +1841,7 @@
          בדפדוף. ד. שם הפרק המלא כששני פרקים מתחילים באותן מילים (D.chap, tools/perek_range.py). תוספת: טווח דפי הפרק בכתב קטן
          בסוגריים אחרי שם הפרק. א. ספר כרוך (דו-צדדי, או B5 לבית הדפוס): ציון הדפים ושורת האתר בצד החיצוני - בעמוד אי-זוגי
          בשמאל, ובעמוד זוגי בימין (לפי מספר העמוד המודפס). */
-        var CHP=(D.chap&&D.chap[pe])||{},pnm=CHP.full||pn,mir=(duplex||!!SHRINK)&&((pgi+1)%2===0);
+        var CHP=(D.chap&&D.chap[pe])||{},pnm=CHP.full||pn,mir=(duplex||!!SHRINK)&&((pgi+1+PG0)%2===0);
         var sPk='<span class="phk">'+ge(pe)+(pnm?' \u00B7 '+ge(pnm):'')+(CHP.range?' <span class="phr">'+ge(CHP.range)+'</span>':'')+'</span>',
             sMs='<span class="phm">'+ge(mname)+'</span>',sDf='<span class="phd2">'+ge(dafSpan(firstLine.daf,lastLine.daf))+'</span>';
         var hd='<div class="phd" style="left:'+(MG.left+dx)+'mm;right:'+(MG.right-dx+prof.rail)+'mm;top:'+prof.header.topMm+'mm">'+
@@ -1911,7 +1921,7 @@
         body+='<div class="pcol phadw" style="left:'+(MG.left+dx)+'mm;top:calc('+MG.top+'mm + '+(pgT+hadGap(cs2[0].tight)).toFixed(1)+'px);width:'+(PG.w-MG.left-MG.right-prof.rail)+'mm">'+
           '<div class="ptx flow" style="overflow:visible">'+hh+'</div></div>';
         R.hadranStrips=(R.hadranStrips||0)+1}
-      var foot='<div class="pnum" style="bottom:'+prof.footer.numberFromBottomMm+'mm">'+(pgi+1)+'</div>'+
+      var foot='<div class="pnum" style="bottom:'+prof.footer.numberFromBottomMm+'mm">'+(pgi+1+PG0)+'</div>'+
         '<div class="psite" style="'+(mir?'right:'+(MG.right-dx+prof.rail)+'mm':'left:'+(MG.left+dx)+'mm')+'">'+(prof.footer.pageQr?'<span class="qr"></span>':'')+'<span class="st" dir="rtl">'+siteLine()+'</span></div>';
       pgEl.innerHTML=hd+body+foot;
       pgEl.setAttribute('data-daf',firstLine.daf);
@@ -1950,6 +1960,7 @@
           var qn=+qpe.getAttribute('data-pk1');if(!qn||donePk[qn])continue;
           var qnx=ORIGPG[qi+1];if(qnx&&+qnx.getAttribute('data-pk0')===qn)continue;
           if(!pkDone(qn))continue;
+          if(NOQR)continue;   /* פרומפט 103: noqr=1, ובחוברת הכיס תמיד */
           donePk[qn]=1;
           var qd=qrData(qn),qb=qrBlocks(qd);if(!qb.length)continue;
           var qlab=qd.lab||{},CHQ=(D.chap&&D.chap[qlab.perek])||{},qttl='שיננא <span class="qrsub">(לחזרה מהירה)</span><small>'+ge(qlab.perek||'')+((CHQ.full||qlab.perekName)?' - '+ge(CHQ.full||qlab.perekName):'')+'</small>';
@@ -1973,7 +1984,7 @@
         hold.remove()}catch(e){W('חזרה מהירה: '+e.message)}
       /* מספור מחדש של העמודים (גוף + חזרה מהירה) */
       [].slice.call(out.querySelectorAll(':scope > .pg')).forEach(function(pe,k){pe.setAttribute('data-num',k+1);var pn=pe.querySelector('.pnum');
-        if(pn)pn.textContent=k+1;else if(pe.classList.contains('qrp')&&!pe.classList.contains('qrblank')){var d=document.createElement('div');d.className='pnum';d.style.bottom=prof.footer.numberFromBottomMm+'mm';d.textContent=k+1;pe.appendChild(d)}})}
+        if(pn)pn.textContent=k+1+PG0;else if(pe.classList.contains('qrp')&&!pe.classList.contains('qrblank')){var d=document.createElement('div');d.className='pnum';d.style.bottom=prof.footer.numberFromBottomMm+'mm';d.textContent=k+1+PG0;pe.appendChild(d)}})}
     /* ---- פרומפט 82 ב4: "מפתח עניינים" בסוף מסכת שלמה (all=1). כותרות הנושא של המסכת לפי האלף-בית, עם הדף, באותו מקור כמו
        מפתח המושגים באתר (כותרות שנוסחן זהה בשלד - מאוחדות). נבנה מן הנתונים שבדף בזמן ההדפסה. ?mfp=0 - בלי ---- */
     if(QS.get('all')==='1'&&QS.get('mfp')!=='0'){
@@ -2406,7 +2417,9 @@
           /* 6.11.2026: פריסה למנהל בלבד. כל עמוד A4 מוקטן באותו יחס (0.707) לחצי גיליון A4 לרוחב, כלומר A5; היחסים בדף נשמרים */
           /* 16.11.2026 (פרומפט 51 בצ'אט): גודל דף B5 בחלון ההדפסה עצמו, לצד A4. הפרופילים b5 ו-b5-large כבר קיימים */
           '<div class="pr" id="prn-paper"><span>גודל דף:</span><label><input type="radio" name="prpaper" value="a4" checked>A4</label>'+
-            '<label><input type="radio" name="prpaper" value="b5">B5</label></div>'+
+            '<label><input type="radio" name="prpaper" value="b5">B5</label>'+
+            /* פרומפט 103 (29.11.2026): חוברת כיס 9x13 - טור אחד, גמרא בלבד. בבחירתה התוס' כבויות ונעולות והפריסה מוסתרת */
+            '<label><input type="radio" name="prpaper" value="k9">חוברת כיס 9x13 (בלי תוס\')</label></div>'+
           /* פרומפט 56 (17.11.2026): גודל אחד. אין בורר גודל אות, לא לגולש ולא למנהל */
           (ADM?'<div class="pr" id="prn-lay"><span>פריסה:</span><label><input type="radio" name="prlay" value="a4" checked>A4 רגיל</label>'+
             '<label><input type="radio" name="prlay" value="2up">שניים בעמוד</label>'+
@@ -2552,17 +2565,22 @@
       var rpn=r.pk?perekNum(r.pk):0;
       var n=tosItems().filter(function(it){return rpn?+it.perek===rpn:inR[it.daf]}).length;
       var tosY=document.getElementById('prn-tos-y'),tosN=document.getElementById('prn-tos-n'),tl=document.getElementById('prn-tl'),tn=document.getElementById('prn-tn');
-      tosY.disabled=!n;tl.style.opacity=n?'':'.55';
-      if(!n){tosN.checked=true;tn.textContent="תוס' עדיין לא נכתבו לדפים אלה"}
+      var K9S=prnK9();
+      var layEl=document.getElementById('prn-lay');if(layEl)layEl.style.display=K9S?'none':'';
+      if(K9S&&lnEl)lnEl.hidden=true;
+      tosY.disabled=!n||K9S;tl.style.opacity=(n&&!K9S)?'':'.55';
+      if(K9S){tosN.checked=true;tn.textContent="חוברת כיס: גמרא בלבד, בלי תוס'"+(r.t==='all'?'. מסכת שלמה מופקת פרק אחר פרק ומאוחדת לקובץ אחד':'')}
+      else if(!n){tosN.checked=true;tn.textContent="תוס' עדיין לא נכתבו לדפים אלה"}
       else tn.textContent='בטווח הזה '+n+' תוספות';
       /* פרומפט 86: אין עימוד לפני "הדפס". עד כאן כל פתיחה ושינוי בחלון טענו במסגרת נסתרת את כל דף המסכת מחדש והריצו את
          כל המנוע (דקות בפרק עם תוס'), רק כדי לכתוב את מספר העמודים - והמסגרת המשיכה לעמד ברקע גם אחרי "הדפס". עכשיו:
          הערכה מיידית מן הנתונים (אורך הטקסט והתוס' בטווח) */
       clearTimeout(DRYT);
-      var est=prnEst(a,b,rpn,tosOn());
+      var est=prnEst(a,b,rpn,tosOn());if(K9S&&est)est=Math.round(est*3.3);   /* ברכות: פרק א 7 עמודי A4, 23 בחוברת */
       cnt.textContent=est?'בערך '+est+(est===1?' עמוד':' עמודים'):''}
     function tosOn(){var y=document.getElementById('prn-tos-y');return !!(y&&y.checked&&!y.disabled)}
-    function prnLay(){if(!isAdm())return 'a4';if(PRD&&PRD.querySelector('input[name=prpaper][value=b5]:checked'))return 'a4';var x=PRD&&PRD.querySelector('input[name=prlay]:checked');return x?x.value:'a4'}
+    function prnK9(){return !!(PRD&&PRD.querySelector('input[name=prpaper][value=k9]:checked'))}
+    function prnLay(){if(!isAdm())return 'a4';if(PRD&&PRD.querySelector('input[name=prpaper][value=b5]:checked'))return 'a4';if(prnK9())return 'a4';var x=PRD&&PRD.querySelector('input[name=prlay]:checked');return x?x.value:'a4'}
     /* ---- פריסה לחוברת / שניים בעמוד (6.11.2026, למנהל) ----
        נעשית בדפדפן על הקובץ שהופק, ב-pdf-lib: אין שינוי בעימוד עצמו, ולכן העמודים זהים לגמרי לקובץ ה-A4, רק מוקטנים.
        גיליון: A4 לרוחב; כל חצי = A5; העמוד מוקטן ביחס אחיד ומונח במרכז החצי. */
@@ -2597,10 +2615,13 @@
       var r=prnRange(),err=document.getElementById('prn-err');
       var a=pageIdxOf(r.from),b=pageIdxOf(r.to);
       if(r.t!=='all'&&(a<0||b<a)){err.textContent='הדף שנבחר אינו במסכת';err.hidden=false;return}
+      /* פרומפט 103: מסכת שלמה בחוברת כיס - בשירות ההפקה, פרק אחר פרק, לקובץ אחד (העימוד בגוש אחד אינו מסתיים בזמן סביר) */
+      if(prnK9()&&r.t==='all'){prnBookAll();return}
       var q=prnQuery(r);
       var big=prnBig();
       var b5=PRD&&PRD.querySelector('input[name=prpaper][value=b5]:checked');
-      q.set('profile',(b5?'b5':'a4')+(big?'lg':''));
+      q.set('profile',prnK9()?'k9':(b5?'b5':'a4')+(big?'lg':''));
+      if(prnK9())q.set('tos','0');
       q.set('autoprint','1');
       var lay=prnLay();if(lay!=='a4')q.set('lay',lay);
       /* 23.11.2026 (מיכאל: "מדפיס לא את המצב המעודכן", שבת פרק ה'): חלון ההדפסה טוען רק תיקונים שכבר פורסמו, ותיקונים
@@ -2623,8 +2644,75 @@
           var u2=location.pathname+'?'+q.toString();
           if(w2&&!w2.closed)w2.location.href=u2;else location.href=u2});
       prnClose()}
+    /* ---- פרומפט 103 (29.11.2026): מסכת שלמה כחוברת כיס 9x13 ----
+       כל פרק מופק לבדו בשירות ההפקה (כמה במקביל), ומאוחד בדפדפן לקובץ אחד ב-pdf-lib (העותק המקומי). מעבר ראשון: כל פרק
+       במרווח הרגיל ובמרווח המצומצם (ה1: 10.1 נק', נבחר רק כשהוא חוסך עמוד שלם) - למספר העמודים. מעבר שני: כל פרק חוץ מן
+       הראשון שוב, עם מספור העמודים שמתחיל אחרי הפרקים שלפניו (k9p<N>). בלי עמודי שיננא ובלי תוס'. נשמר במטמון השירות,
+       ולכן הפקה חוזרת בלי עריכה חדשה מהירה */
+    var HEBN=['','א','ב','ג','ד','ה','ו','ז','ח','ט','י','יא','יב','יג','יד','טו','טז','יז','יח','יט','כ','כא','כב','כג','כד','כה','כו','כז','כח','כט','ל'];
+    function prnBookAll(){
+      var go=document.getElementById('prn-go')||document.getElementById('prn-pr'),pr=document.getElementById('prn-pr'),bar=document.getElementById('prn-bar'),err=document.getElementById('prn-err');
+      var tp=textPages(),pks=[],seen={};
+      tp.forEach(function(i){var p=D.pages[i];if(!p.perek)return;var k=perekKey(p);if(!seen[k]){seen[k]={key:k,from:p.daf,to:p.daf};pks.push(seen[k])}else seen[k].to=p.daf});
+      if(!pks.length){err.textContent='לא נמצאו פרקים במסכת';err.hidden=false;return}
+      var NP=pks.length,dup=document.getElementById('prn-dup').checked?'1':'0',fname=(D.masechet+' - חוברת כיס 9x13.pdf');
+      [go,pr].forEach(function(b){if(b)b.disabled=true});bar.style.display='block';err.hidden=true;
+      var bi=bar.querySelector('i'),done=0,total=NP*3-1,t0=Date.now(),stage='';
+      var show=function(){var s=Math.round((Date.now()-t0)/1000);go.textContent=stage+' · '+s+' שניות';if(bi){bi.style.animation='none';bi.style.width=Math.round(100*done/total)+'%'}};
+      var iv=setInterval(show,1000);
+      var ctrl=new AbortController();PRSEL.xhr={abort:function(){ctrl.abort()}};
+      var lgB={id:'s'+prnRnd(13),slug:SLUG,from:pks[0].from,to:pks[NP-1].to,all:1,pk:'',tos:0,paper:'k9',kind:'server',dev:prnDev(),did:prnDid(),state:'start'};
+      prnPost('/prn/log',lgB,6000);
+      var lgEnd=function(st,e){lgB.state=st;lgB.secs=Math.round((Date.now()-t0)/100)/10;if(e)lgB.err=String(e).slice(0,150);prnPost('/prn/log',lgB,6000)};
+      var et='',PL=null;
+      var one=function(pk,prof){
+        var q=new URLSearchParams();q.set('m',SLUG);q.set('from',pk.from);q.set('to',pk.to);q.set('pk',pk.key);q.set('tos','0');q.set('duplex',dup);q.set('profile',prof);if(et)q.set('et',et);
+        var tryN=0;
+        var att=function(){return fetch(PRINT_API+'/pdf?'+q.toString(),{signal:ctrl.signal,headers:admHdr(),cache:'no-store'}).then(function(res){
+          if(res.ok)return res.arrayBuffer();
+          return res.text().then(function(t){var m='';try{m=JSON.parse(t).error||''}catch(e){}
+            if((res.status===429||res.status===503||res.status>=500)&&tryN++<4)return new Promise(function(ok){setTimeout(ok,4000*tryN)}).then(att);
+            throw new Error(m||('קוד '+res.status))})})};
+        return att().then(function(buf){return PL.PDFDocument.load(buf).then(function(d){done++;show();return {buf:buf,doc:d,n:d.getPageCount()}})})};
+      var pool=function(jobs,fn,par){var res=new Array(jobs.length),i=0;
+        var w=function(){if(i>=jobs.length)return Promise.resolve();var k=i++;return fn(jobs[k],k).then(function(x){res[k]=x;return w()})};
+        var ws=[];for(var j=0;j<Math.min(par,jobs.length);j++)ws.push(w());return Promise.all(ws).then(function(){return res})};
+      var needKey=!admHdr()['x-admin-key']&&typeof askAdminWord==='function';
+      stage='מכין';show();
+      Promise.resolve().then(function(){return needKey?askAdminWord():null}).catch(function(){})
+        .then(function(){return (typeof pubNow==='function'&&typeof pubPending==='function'&&pubPending())?pubNow(1):null}).catch(function(){})
+        .then(function(){return fetch(SUGGEST_API+'/live?slug='+encodeURIComponent(SLUG),{cache:'no-store'})}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})
+        .then(function(t){try{var e=JSON.parse(t).doc.t;if(e)et=String(e)}catch(e){}return prnLib()})
+        .then(function(L){PL=L;
+          /* מעבר ראשון: לכל פרק שתי גרסאות (רגיל ומצומצם), כדי לדעת כמה עמודים יש לו ואם הצמצום חוסך עמוד */
+          var jobs=[];pks.forEach(function(pk,k){jobs.push([k,'k9']);jobs.push([k,'k9t'])});
+          var started=0;
+          return pool(jobs,function(j){started++;var pk=pks[j[0]];stage='מעמד פרק '+HEBN[j[0]+1]+' מתוך '+HEBN[NP];show();return one(pk,j[1])},4)})
+        .then(function(r1){
+          var pick=pks.map(function(pk,k){var a=r1[2*k],b=r1[2*k+1];return b.n<a.n?{t:1,x:b}:{t:0,x:a}});
+          var acc=0,pg0=pick.map(function(p){var v=acc;acc+=p.x.n;return v});
+          total=done+(NP-1);
+          /* מעבר שני: מספור רציף. הפרק הראשון כבר מוכן */
+          var jobs2=[];for(var k=1;k<NP;k++)jobs2.push(k);
+          return pool(jobs2,function(k){stage='מספר עמודים: פרק '+HEBN[k+1]+' מתוך '+HEBN[NP];show();
+            return one(pks[k],'k9p'+pg0[k]+(pick[k].t?'t':''))},4).then(function(r2){
+            var parts=[pick[0].x].concat(r2);
+            stage='מאחד לקובץ אחד';show();
+            return PL.PDFDocument.create().then(function(out){
+              var chain=Promise.resolve();
+              parts.forEach(function(p){chain=chain.then(function(){return out.copyPages(p.doc,p.doc.getPageIndices()).then(function(ps){ps.forEach(function(x){out.addPage(x)})})})});
+              return chain.then(function(){try{out.setTitle(D.masechet+' - חוברת כיס 9x13 - לאוקמי גירסא')}catch(e){}return out.save()})})})})
+        .then(function(u8){
+          var blob=new Blob([u8],{type:'application/pdf'}),a=document.createElement('a'),u=URL.createObjectURL(blob);
+          a.href=u;a.download=fname;document.body.appendChild(a);a.click();lgEnd('done');
+          setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)})
+        .catch(function(e){if(e&&e.name==='AbortError'){lgEnd('cancel');return}lgEnd('error',e&&e.message);err.textContent='הפקת החוברת לא הצליחה: '+((e&&e.message)||'שירות ההפקה אינו זמין כרגע')+'. אפשר לנסות שוב בעוד רגע.';err.hidden=false})
+        .then(function(){clearInterval(iv);bar.style.display='none';if(bi){bi.style.width='';bi.style.animation=''}[go,pr].forEach(function(b){if(b)b.disabled=false});
+          if(document.getElementById('prn-go'))document.getElementById('prn-go').textContent='הפק קובץ PDF בשרת';if(pr)pr.textContent='הדפס'})}
+    window.prnBookAll=prnBookAll;
     function prnGo(){
       var r=prnRange(),go=document.getElementById('prn-go'),bar=document.getElementById('prn-bar'),err=document.getElementById('prn-err');
+      if(prnK9()&&r.t==='all'){prnBookAll();return}
       if(!isAdm()&&!r.pk){
         var a0=pageIdxOf(r.from),b0=pageIdxOf(r.to),bad=r.t==='all'||a0<0||b0<a0;
         for(var j0=a0+1;!bad&&j0<=b0;j0++)if(perekKey(D.pages[j0])!==perekKey(D.pages[a0]))bad=true;
@@ -2660,9 +2748,10 @@
         var big=prnBig();
         var b5=isAdm()&&PRD&&PRD.querySelector('input[name=prpaper][value=b5]:checked');
         /* שם הפרופיל לשירות: עד 8 תווים. a4 / a4lg / b5 / b5lg ואחריהם טביעת גרסת העריכות */
-        var base=(b5?'b5':'a4')+(big?'lg':''),room=8-base.length-1,hh=(h>>>0).toString(36);
+        var base=prnK9()?'k9':(b5?'b5':'a4')+(big?'lg':''),room=8-base.length-1,hh=(h>>>0).toString(36);
         q.set('profile',base+'v'+('000000'+hh).slice(-room));
-        if(b5)fname=fname.replace(/\.pdf$/,' - B5.pdf');
+        if(prnK9()){q.set('tos','0');fname=fname.replace(/\.pdf$/,' - חוברת כיס 9x13.pdf')}
+        else if(b5)fname=fname.replace(/\.pdf$/,' - B5.pdf');
         return fetch(PRINT_API+'/pdf?'+q.toString(),{signal:ctrl.signal,headers:admHdr(),cache:'no-store'})}).then(function(res){
         if(!res.ok){return res.text().then(function(t){var m='';try{m=JSON.parse(t).error||''}catch(e){}throw new Error(m||('קוד '+res.status))})}
         return res.blob()}).then(function(blob){

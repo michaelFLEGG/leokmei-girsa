@@ -122,7 +122,7 @@
       '<div id="pmbar">'+
         '<span class="pmt">מצב דפוס</span>'+
         '<select id="pm-pk" title="פרק">'+pks+'</select>'+
-        '<span class="pmg"><select id="pm-paper" title="גודל הדף"><option value="b5">B5</option><option value="a4">A4</option></select>'+
+        '<span class="pmg"><select id="pm-paper" title="גודל הדף"><option value="b5">B5</option><option value="a4">A4</option><option value="k9">חוברת כיס 9x13</option></select>'+
         '<button id="pm-tos" title="עם הערות התוס\' או בלעדיהן (T)">תוס\'</button></span>'+
         '<span class="pmsep"></span>'+
         '<span class="pmg"><button data-v="page" title="עמודים כפי שיודפסו">עמוד</button><button data-v="spread" class="pmwide" title="עמוד מול עמוד">כפולה</button><button data-v="col" title="הטורים בלבד, זה מתחת לזה">טור</button></span>'+
@@ -152,7 +152,7 @@
     var $p=function(id){return document.getElementById(id)};
     /* 24.11.2026: תוס' וגודל הדף - הכפתור מראה מיד את הבחירה, והעימוד נעשה באותה מסגרת בלי לטעון את הדף מחדש (pmReconf) */
     $p('pm-paper').value=P.paper;pmTosBtn();
-    $p('pm-paper').addEventListener('change',function(){P.paper=$p('pm-paper').value;pmLsSet('lg-pm-prefs',P);pmReconf()});
+    $p('pm-paper').addEventListener('change',function(){P.paper=$p('pm-paper').value;pmLsSet('lg-pm-prefs',P);pmTosBtn();pmReconf()});
     $p('pm-tos').addEventListener('click',pmTosToggle);
     $p('pm-pk').addEventListener('change',function(){S.pk=this.value;S.anchor=null;pmShowPerek(S.pk);pmLoad()});
     [].forEach.call(d.querySelectorAll('[data-v]'),function(b){b.addEventListener('click',function(){
@@ -184,10 +184,14 @@
     try{var roT=0;new ResizeObserver(function(){if(!S.open||roT)return;roT=requestAnimationFrame(function(){roT=0;pmFrameSize(S.fr);if(S.zoom==='fit')pmZoom('fit')})}).observe(document.getElementById('pmmain'))}catch(e){}}
 
   /* ---------- פתיחה, טעינה, עימוד ---------- */
-  function pmProfile(){return (P.paper==='a4'?'a4':'b5')+'lg'}   /* פרומפט 56: גודל אחד */
-  function pmTosBtn(){var b=document.getElementById('pm-tos');if(!b)return;b.classList.toggle('on',!!+P.tos);b.textContent=+P.tos?'✓ תוס\'':'תוס\'';b.setAttribute('aria-pressed',+P.tos?'true':'false')}
-  function pmTosToggle(){P.tos=+P.tos?0:1;pmLsSet('lg-pm-prefs',P);pmTosBtn();pmReconf()}
-  function pmWhat(){return (P.paper==='a4'?'A4':'B5')+(+P.tos?' עם תוס\'':' בלי תוס\'')}
+  function pmProfile(){return pmK9()?'k9':(P.paper==='a4'?'a4':'b5')+'lg'}   /* פרומפט 56: גודל אחד */
+  /* פרומפט 103 (29.11.2026): פריסת "חוברת כיס 9x13" - טור אחד ברוחב 60 מ"מ עם מסילה 20, גמרא בלבד. אותו מנוע ואותה עריכה;
+     העריכה היא עריכת הטקסט של האתר כולו, וצמצום המרווח של פרק (ה1) חל בפרופיל החוברת בלבד ואינו נוגע בעימוד ה-A4 */
+  function pmK9(){return P.paper==='k9'}
+  function pmTosBtn(){var b=document.getElementById('pm-tos');if(!b)return;b.disabled=pmK9();b.title=pmK9()?'בחוברת הכיס אין תוס\'':'עם הערות התוס\' או בלעדיהן (T)';b.classList.toggle('on',!!+P.tos);b.textContent=+P.tos?'✓ תוס\'':'תוס\'';b.setAttribute('aria-pressed',+P.tos?'true':'false')}
+  function pmTosToggle(){if(pmK9()){pmMsg('בחוברת הכיס אין תוס\'');return}P.tos=+P.tos?0:1;pmLsSet('lg-pm-prefs',P);pmTosBtn();pmReconf()}
+  function pmWhat(){return pmK9()?'חוברת כיס 9x13':(P.paper==='a4'?'A4':'B5')+(+P.tos?' עם תוס\'':' בלי תוס\'')}
+  function pmTos(){return pmK9()?'0':(+P.tos?'1':'0')}
   /* 24.11.2026: שינוי הגדרה (תוס', גודל דף): עימוד באותה מסגרת עם ההגדרה החדשה. עד כאן כל שינוי טען את כל הדף מחדש,
      ולחיצה בזמן עימוד הלכה לאיבוד או התחילה הכל מהתחלה. באמצע עימוד - נרשם, ויוחל מיד כשהעימוד הנוכחי מסתיים */
   function pmReconf(){
@@ -202,7 +206,7 @@
     S.completing={pages:oldPages,cols:[]};
     pmStat('מעמד '+pmWhat()+'...',1);
     setTimeout(function(){
-      w.__prnRerun({tos:+P.tos?'1':'0',profile:pmProfile()}).then(function(){pmDone(w.__PRN&&w.__PRN.report,keep,oldPages)},
+      w.__prnRerun({tos:pmTos(),profile:pmProfile()}).then(function(){pmDone(w.__PRN&&w.__PRN.report,keep,oldPages)},
         function(e){S.busy=false;pmStat('שגיאה: '+(e&&e.message||e),1)})},30)}
   function pmOpen(){
     if(!pmAdm()){pmMsg('מצב דפוס - למנהל בלבד');return}
@@ -241,7 +245,7 @@
     if(a<0){a=0;b=D.pages.length-1}
     S.pkPi=[Math.max(0,a-1),Math.min(D.pages.length-1,b+1)];
     q.set('from',D.pages[a].daf);q.set('to',D.pages[b].daf);q.set('pk',pk);
-    q.set('tos',+P.tos?'1':'0');q.set('duplex','0');q.set('profile',pmProfile());
+    q.set('tos',pmTos());q.set('duplex','0');q.set('profile',pmProfile());
     /* 24.11.2026: גרסת הקוד של הדף הזה. הדפדפן שומר את דף המסכת עד 10 דקות, ובלי זה המסגרת נטענה לפעמים מגרסה ישנה
        (מנוע ישן שאינו מקבל "תוס'" בלי טעינה מחדש - הכפתור סומן והתוס' לא הופיעו). עכשיו המסגרת תמיד מאותה גרסה כמו הדף */
     try{var mv=[].map.call(document.scripts,function(x){return x.src||''}).filter(function(x){return /\/mas\.js\?v=/.test(x)})[0];if(mv)q.set('b',mv.split('v=')[1])}catch(e){}

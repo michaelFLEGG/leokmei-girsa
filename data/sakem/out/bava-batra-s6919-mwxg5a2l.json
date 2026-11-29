@@ -3,7 +3,7 @@
  "jid": "bava-batra-s6919-mwxg5a2l",
  "slug": "bava-batra",
  "title": "בבא בתרא פרק תשיעי - מי שמת · סבב על הנוסח החי (s1, s2, s3)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 6919,
@@ -59,6 +59,14 @@
     "nose": 0,
     "lenA": 355,
     "lenB": 355
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 5,
+    "side": 8,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -102,7 +110,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 1,
+    "side": 5,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -126,6 +142,14 @@
     "nose": 0,
     "lenA": 205,
     "lenB": 205
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 3,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -172,8 +196,70 @@
     "שורה שאוחדה ארוכה מן השורה בהדפסה המוגדלת (93 תווים, עד 52): אלמנתו - מהו שתמעט בנכסים? שהרי יש לה מז"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 5,
+    "nose": 0,
+    "widow": 0
+   }
   }
  ],
- "t": 1795954554712
+ "t": 1795954557312,
+ "summary": "בפרק: 2 הדגשות במשנה, 1 רווחים, 6 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 2,
+  "space": 1,
+  "dash": 6,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 4,
+  "perSeg": {
+   "bold": 0.5,
+   "space": 0.25,
+   "dash": 1.5,
+   "side": 5.25,
+   "nose": 0.25,
+   "widow": 0
+  },
+  "bold": 2,
+  "space": 1,
+  "dash": 6,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 1,
+  "block": 0,
+  "lenPct": 1.1,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 7
+  }
+ },
+ "counts": {
+  "shown": 2,
+  "spatial": 0,
+  "adds": 1,
+  "missing": 0
+ }
 }

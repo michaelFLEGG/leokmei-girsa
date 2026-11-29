@@ -3,7 +3,7 @@
  "jid": "bava-batra-s5696-mwxgcrmk",
  "slug": "bava-batra",
  "title": "בבא בתרא פרק שמיני - יש נוחלין · סבב על הנוסח החי (s5)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 5696,
@@ -168,7 +168,15 @@
      "ok": true
     }
    ],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 12,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -204,7 +212,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 3,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -243,7 +259,15 @@
     "שורה אלמנה (מטות?) - להדק או לשבור מוקדם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 3,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -282,7 +306,15 @@
     "ציות: מלל מיותר? צירוף שחוזר בקטע: \"דיו לבא מן הדין\", \"לבא מן הדין להיות\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 3,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -323,7 +355,15 @@
     "שורה אלמנה (דבריו].) - להדק או לשבור מוקדם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 7,
+    "nose": 1,
+    "widow": 1
+   }
   },
   {
    "iid": "s6",
@@ -349,6 +389,14 @@
     "nose": 0,
     "lenA": 280,
     "lenB": 280
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 6,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -376,6 +424,14 @@
     "nose": 0,
     "lenA": 312,
     "lenB": 312
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 3,
+    "side": 7,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -400,6 +456,14 @@
     "nose": 0,
     "lenA": 157,
     "lenB": 157
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 3,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -427,6 +491,14 @@
     "nose": 0,
     "lenA": 475,
     "lenB": 475
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 7,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -473,7 +545,15 @@
     "ציות: מלל מיותר? צירוף שחוזר בקטע: \"ושמא תאמר לעבור עליו\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 5,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -497,6 +577,14 @@
     "nose": 0,
     "lenA": 234,
     "lenB": 234
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 4,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -522,6 +610,14 @@
     "nose": 0,
     "lenA": 314,
     "lenB": 314
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 5,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -547,6 +643,14 @@
     "nose": 0,
     "lenA": 352,
     "lenB": 352
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 5,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -570,6 +674,14 @@
     "nose": 0,
     "lenA": 365,
     "lenB": 365
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 3,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -594,6 +706,14 @@
     "nose": 0,
     "lenA": 180,
     "lenB": 180
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 3,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -620,6 +740,14 @@
     "nose": 0,
     "lenA": 364,
     "lenB": 364
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 6,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -646,6 +774,14 @@
     "nose": 0,
     "lenA": 268,
     "lenB": 268
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 3,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -669,6 +805,14 @@
     "nose": 0,
     "lenA": 161,
     "lenB": 161
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 2,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -695,8 +839,70 @@
     "nose": 0,
     "lenA": 362,
     "lenB": 362
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 6,
+    "nose": 0,
+    "widow": 0
    }
   }
  ],
- "t": 1795940395584
+ "t": 1795940398045,
+ "summary": "בפרק: 0 הדגשות במשנה, 4 רווחים, 14 מקפי תירוץ, 19 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 4,
+  "dash": 14,
+  "side": 19,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 19,
+  "perSeg": {
+   "bold": 0,
+   "space": 0.21,
+   "dash": 0.74,
+   "side": 4.89,
+   "nose": 0.42,
+   "widow": 0.05
+  },
+  "bold": 0,
+  "space": 4,
+  "dash": 14,
+  "side": 19,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 14,
+  "block": 0,
+  "lenPct": 1.3,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 14
+  }
+ },
+ "counts": {
+  "shown": 6,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

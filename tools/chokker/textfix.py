@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
 """החוקר - תיקוני טקסט מכניים ודאיים בשכבת העריכה (29.11.2026). בלי בינה מלאכותית, בלי וורד.
 
-שני סוגים בלבד, שאין בהם שיקול דעת:
+שלושה סוגים בלבד, שאין בהם שיקול דעת:
   T08  רווח לפני פסיק, נקודה או נקודתיים ("כ'הסכת' ," -> "כ'הסכת',")
   T11  אות סופית באמצע מילה = רווח שנשמט ("וסכיןולא" -> "וסכין ולא"),
        רק כששני החלקים בני שתי אותיות לפחות, בלי גרש/גרשיים במילה, ורק בשורה שאינה משובשת כולה
        (שורה שרוב רווחיה חסרים נרשמת לעיון ב-data/chokker/textfix.json ואינה נוגעת).
+
+  L25  "הדרן עלך" כפול בסוף פרק: לפני שורת ההדרן הרגילה עומדת שורה נוספת של אותו הדרן - מעוטרת
+       (סימני מתיחה + ואותיות קישוט לועזיות F/E שנראות באתר), ד"ה "א. הדרן עלך...", או שורת גוף "הדרן עלך...".
+       הנוספת נמחקת והרגילה נשארת (כלל השורה הכפולה: "ודאי טעות").
 
 כמו tools/dup_lines.py --apply: רשומה רגילה בשכבה data/edits/<מסכת>.json, מפתח קפוא, ושומרת הכל (was/wasH).
 לא נוגעים: מסכת נעולה ב-.locks, שורה או יחידה שנערכו בשרת ב-12 השעות האחרונות (hot_keys).
@@ -154,6 +158,30 @@ def main():
                 t0 += 1
                 eds.append({'k': '%s~%d' % (ek, t0), 't': t0, 'was': plain(it['h']), 'now': plain(nh), 'wasH': it['h'], 'nowH': nh,
                             'daf': r.get('daf') or '', 'wasP': '', 'chokker': {'why': '+'.join(kinds), 'by': 'החוקר'}})
+        # L25: הדרן כפול
+        def hkey(t):
+            return re.sub('[^א-ת]', '', re.sub('[%s]' % NIK, '', t.replace('+', '')).replace('הדרןעלך', '', 1) if False else
+                          re.sub('[^א-ת]', '', re.sub('[%s]' % NIK, '', t.replace('+', ''))))
+        hads = []
+        for r in rows:
+            for it in r['items']:
+                t = plain(it['h'])
+                if re.search('הדרן\\s*עלך', re.sub('[%s+]' % NIK, '', t)):
+                    hads.append((r, it, t))
+        for (r1, i1, t1), (r2, i2, t2) in zip(hads, hads[1:]):
+            k1, k2 = hkey(t1), hkey(t2)
+            k1 = k1[k1.find('הדרןעלך'):] if 'הדרןעלך' in k1 else k1
+            if r2.get('k') != 'hadran' or r1 is r2 or not k2 or k1 != k2:
+                continue
+            if '+' not in t1 and not re.search('[A-Za-z]', t1) and r1.get('k') == 'hadran':
+                continue
+            ek = i1['ek']
+            if ek in hot or ek.split('.')[0] in hot:
+                held.append({'daf': r1.get('daf'), 'ek': ek, 'why': 'הדרן כפול שנערך היום - לא נגעתי'})
+                continue
+            t0 += 1
+            eds.append({'k': '%s~%d' % (ek, t0), 't': t0, 'was': t1, 'now': '', 'wasH': i1['h'], 'nowH': '',
+                        'daf': r1.get('daf') or '', 'wasP': '', 'chokker': {'why': 'L25', 'by': 'החוקר', 'keep': i2['ek']}})
         rep['masechtot'][s] = {'fixed': [{'daf': e['daf'], 'k': e['k'], 'was': e['was'], 'now': e['now'], 'why': e['chokker']['why']} for e in eds],
                                'review': rev, 'held': held}
         print('%-14s תיקונים %3d  לעיון %3d  נשמרו (חמים) %d' % (s, len(eds), len(rev), len(held)))

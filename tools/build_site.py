@@ -8147,7 +8147,11 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     for(let i=0;i<units.length;i++){
       const u=units[i], nx=units[i+1];
       /* ד. פרק חדש פותח עמוד חדש, כמו sectPr בוורד */
-      if((u.k==='perek-num'||(u.k==='perek-start'&&u.u&&(u.u.op||u.u.mg)))&&cur.length)push();
+      /* החוקר 29.11.2026: אבל לא כשכל מה שבעמוד עד כאן הוא עצמו גוש פתיחת
+         הפרק (ציון הדפים בפרק ושורת "פרק ראשון"), אחרת ציון הדף נשאר לבדו
+         בעמוד ריק, וזה מה שנראה בעמוד הראשון של בבא בתרא וברכות. */
+      const opener=x=>x.k==='perek-num'||(x.k==='perek-start'&&x.u&&(x.u.op||x.u.mg));
+      if(opener(u)&&cur.length&&!cur.every(x=>opener(x)||x.k==='perek-name'||x.k==='perek-range'||x.k==='perek-start'||(!x.lines&&x.daf)))push();
       /* א+ג. כותרת, או ציון דף שאין תחתיו טקסט, אינם נשארים לבדם בתחתית
          העמוד: אם אין מקום להם ולשתי שורות מן הבא אחריהם - העמוד נסגר
          כאן, והם יורדים יחד עם התוכן שלהם. הבדיקה לפני החלוקה, ולכן

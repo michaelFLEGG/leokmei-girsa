@@ -8,6 +8,10 @@
 מסכתות שב-data/sakem/auto-accept.json נסגרות כך אוטומטית בכל סנכרון (sakem-sync.yml).
 
     python tools/sakem/close_slug.py --slug arakhin [--dry] --out report.json
+
+29.11.2026 (מיכאל: "ברגע שקיבלתי שינויים, זה צריך לצאת מהתור"): --reconcile - יישור בלבד, בלי להחיל שום הצעה.
+מה שכבר בנוסח נרשם accept, מה שערך אחריו - keep, מה שאינו מאותר - stale; עבודה שלא נשאר בה דבר פתוח יוצאת מן התור.
+--slug all - כל מסכת שיש בה עבודה "מוכנה" בתור. רץ בכל סנכרון (sakem-sync.yml) על כל המסכתות.
 """
 import argparse, json, os, sys, time
 from playwright.sync_api import sync_playwright
@@ -16,12 +20,26 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--slug', required=True)
 ap.add_argument('--dry', action='store_true', help='רק ספירה')
 ap.add_argument('--out', default='close-report.json')
+ap.add_argument('--reconcile', action='store_true', help='יישור בלבד: רק מה שכבר הגיע לנוסח יוצא מן התור, בלי להחיל הצעות')
 a = ap.parse_args()
 KEY = os.environ.get('LEOKMEI_ADMIN_KEY', '')
 if not KEY:
     sys.exit('עצירה: אין מפתח מנהל')
-rep = {'slug': a.slug, 'jobs': [], 'started': time.strftime('%Y-%m-%d %H:%M')}
-with sync_playwright() as p:
+API = 'https://leokmei-suggest.m7654301.workers.dev'
+if a.slug == 'all':
+    import urllib.request
+    rq = urllib.request.Request(API + '/sakem/jobs', headers={'x-admin-key': KEY, 'user-agent': 'leokmei-sakem'})
+    J = json.load(urllib.request.urlopen(rq, timeout=60))
+    SLUGS = sorted({x['slug'] for x in J.get('items', []) if x.get('st') == 'ready'})
+else:
+    SLUGS = [a.slug]
+print('מסכתות:', SLUGS, '(יישור בלבד)' if a.reconcile else '')
+ALL = {'slugs': {}, 'started': time.strftime('%Y-%m-%d %H:%M'), 'reconcile': a.reconcile}
+for SLUG_ in SLUGS:
+  a.slug = SLUG_
+  rep = {'slug': a.slug, 'jobs': [], 'started': time.strftime('%Y-%m-%d %H:%M')}
+  ALL['slugs'][a.slug] = rep
+  with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('PRINT_CHROMIUM') or None)
     c = b.new_context(viewport={'width': 1400, 'height': 900})
     c.add_init_script("localStorage.setItem('lg-admin','1');localStorage.setItem('lg-adm'," + json.dumps(KEY) + ");")
@@ -35,12 +53,19 @@ with sync_playwright() as p:
         if pg.evaluate("()=>!!window.__LGSYNC"):
             break
         pg.wait_for_timeout(2000)
+    # יישור בלבד דורש דף שבנוי עם closeAll(jid,opt). בדף ישן closeAll מתעלם מ-opt ומחיל הכל - לכן עצירה, לא החלה
+    if a.reconcile and pg.evaluate("()=>skpAuto.closeAll.length")  < 2:
+        print('דילוג: הדף החי עדיין בלי מצב יישור (יגיע בבנייה הבאה)')
+        rep['skipped'] = 'no-reconcile-in-page'
+        b.close()
+        continue
     jobs = pg.evaluate("""async()=>{const r=await fetch(SUGGEST_API+'/sakem/jobs?slug='+SLUG,{headers:{'x-admin-key':localStorage.getItem('lg-adm')}});
       const j=await r.json();return (j.items||[])}""")
     rep['all'] = [x['jid'] + ':' + x['st'] + ':' + str(x.get('dec', 0)) + '/' + str(x.get('shown', 0)) for x in jobs]
     print('עבודות:', rep['all'])
     # פרומפט 76 (22.11.2026): סבב כלל 30 (מילת המקף ו"והקשה") נועד לסקירה של מיכאל - אינו נסגר אוטומטית גם במסכת שב-auto-accept
-    jobs = [x for x in jobs if 'פרומפט 76' not in (x.get('title') or '')]
+    if not a.reconcile:
+        jobs = [x for x in jobs if 'פרומפט 76' not in (x.get('title') or '')]
     todo = [x['jid'] for x in jobs if x['st'] != 'wait' and (x['st'] == 'ready' or (x.get('dec') or 0) < (x.get('shown') or 0))]
     for jid in todo:
         r = {'jid': jid}
@@ -49,7 +74,7 @@ with sync_playwright() as p:
                 r['dry'] = pg.evaluate("""async j=>{const o=await (await fetch(SUGGEST_API+'/sakem/out?jid='+encodeURIComponent(j),{headers:{'x-admin-key':localStorage.getItem('lg-adm')}})).json();const d=o.dec||{};
                   return (o.out.items||[]).filter(x=>!x.nochange&&!d[x.iid]).length}""", jid)
             else:
-                r.update(pg.evaluate("j=>skpAuto.closeAll(j)", jid))
+                r.update(pg.evaluate("([j,n])=>skpAuto.closeAll(j,{noApply:n})", [jid, a.reconcile]))
                 # פרסום לשכבה החיה, והמתנה עד שהתור ריק (פרסום שכבר רץ ברקע - ממתינים לו; נמדד 18.11: 293 עריכות, כחצי דקה)
                 r['pending_after'] = pg.evaluate("""async()=>{if(typeof pubPending!=='function')return -1;
                   for(let k=0;k<40&&pubPending();k++){try{await pubNow(1)}catch(e){}if(pubPending())await new Promise(r=>setTimeout(r,3000))}
@@ -77,8 +102,14 @@ with sync_playwright() as p:
     print('אחרי:', rep['after'])
     rep['errors'] = errs[:20]
     b.close()
-json.dump(rep, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-bad = [j['jid'] for j in rep['jobs'] if j.get('error') or (j.get('after') or 0) != 0 or (j.get('pending_after') or 0) > 0]
+json.dump(ALL if len(SLUGS) > 1 or a.reconcile else rep, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+bad, left, n = [], [], 0
+for R_ in ALL['slugs'].values():
+    n += len(R_['jobs'])
+    left += R_.get('ready_after') or []
+    for j in R_['jobs']:
+        if j.get('error') or (not a.reconcile and ((j.get('after') or 0) != 0 or (j.get('pending_after') or 0) > 0)):
+            bad.append(j['jid'])
 if bad and not a.dry:
     sys.exit('עצירה: עבודות שלא נסגרו עד הסוף: ' + ', '.join(bad))
-print('נסגרו %d עבודות. מוכנות לסקירה שנשארו: %s' % (len(rep['jobs']), rep['ready_after'] or 'אין'))
+print('%s %d עבודות. מוכנות לסקירה שנשארו: %s' % ('יושרו' if a.reconcile else 'נסגרו', n, left or 'אין'))

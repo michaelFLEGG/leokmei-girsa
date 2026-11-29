@@ -216,7 +216,10 @@
        לכל קטע שטרם הוכרע בשרת: כבר בנוסח - accept; אינו מאותר עוד בדף - stale (הוכרע כלא רלוונטי); המנהל ערך
        אותו אחרי שההצעה נכתבה - keep (עריכתו היא ההכרעה); כל השאר - מוחל על הנוסח החי ונרשם accept. בסוף ההכרעות
        נשלחות אחת אחת, והספירה נבדקת מחדש מול השרת. */
-    closeAll:async(jid)=>{
+    /* 29.11.2026 (מיכאל: "אם קיבלתי כבר שינויים... ברגע שקיבלתי שינויים, זה צריך לצאת מהתור"): opt.noApply - יישור בלבד.
+       רק מה שכבר הגיע אליו נרשם (כבר בנוסח - accept, ערך אחריו - keep, אינו מאותר - stale); הצעה שעדיין לא בדף
+       אינה מוחלת ונשארת פתוחה לסקירה. רץ על כל המסכתות בכל סנכרון (close_slug.py --reconcile-all) */
+    closeAll:async(jid,opt)=>{const noApply=!!(opt&&opt.noApply);
       const j=await api('/sakem/out?jid='+encodeURIComponent(jid));
       const R={jid,job:j.job||{},out:j.out,items:(j.out.items||[]).filter(x=>!x.nochange),dec:j.dec||{},i:0,hist:[],cnt:{accept:0,reject:0,edit:0},bad:new Set(),stale:0};
       try{skpRelocate(R)}catch(e){}
@@ -231,7 +234,8 @@
           if(!skpLocated(x,pos)){skpDec(x,'stale',null,R);res.stale++;return}
           if(x.kind==='seg'&&!skmSame(x.ids,x.orig)){skpDec(x,'keep',null,R);res.keep++;return}
           apply.push(x)});
-        if(apply.length){const B=window.skmBatchStart?skmBatchStart():null;const done=[];
+        res.open=noApply?apply.length:0;
+        if(apply.length&&!noApply){const B=window.skmBatchStart?skmBatchStart():null;const done=[];
           try{apply.forEach(x=>{try{skpApplyOne(x,x.text);done.push(x)}catch(e){res.bad.push(x.iid+': '+String(e&&e.message||e).slice(0,120))}})}
           finally{if(B)skmBatchEnd(B)}
           done.forEach(x=>{skpDec(x,'accept',null,R);res.applied++});
@@ -249,7 +253,7 @@
           if(it){const b={slug:SLUG,jid,iid:it.iid,act:d2[it.iid].act,layers:d2[it.iid].layers||[],orig:it.orig||'',prop:it.text||'',gem:''};
             const r=await api('/sakem/dec',{method:'POST',body:JSON.stringify(b)});res.recount=1;res.st=r&&r.job?r.job.st:res.st}}}
       catch(e){res.after=-1}
-      skpEmptySet(jid,1);
+      if(!noApply||!res.after)skpEmptySet(jid,1);
       return res},
     /* פרומפט 65 (19.11.2026): החלה מחדש של קבלות שנרשמו "התקבל" ואינן בנוסח החי (tools/sakem/reapply.py).
        לכל פריט {jid,iid,act,t,kind,ids,orig,text}: כבר בנוסח (כל שורה שההצעה שינתה נמצאת בשורה בדף) - מדולג;

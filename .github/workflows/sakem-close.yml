@@ -6,6 +6,7 @@ on:
     inputs:
       slug: { description: 'מסכת', required: true, default: arakhin }
       dry: { description: '1 = רק ספירה', required: false, default: '' }
+      reconcile: { description: '1 = יישור בלבד (רק מה שכבר בנוסח יוצא מהתור; slug=all לכל המסכתות)', required: false, default: '' }
 permissions:
   contents: write
 concurrency:
@@ -26,6 +27,7 @@ jobs:
           LEOKMEI_ADMIN_KEY: ${{ secrets.LEOKMEI_ADMIN_KEY }}
         run: |
           D=""; if [ "${{ github.event.inputs.dry }}" = "1" ]; then D="--dry"; fi
+          if [ "${{ github.event.inputs.reconcile }}" = "1" ]; then D="$D --reconcile"; fi
           python tools/sakem/close_slug.py --slug "${{ github.event.inputs.slug }}" $D --out _close.json
       - name: הדוח בריפו
         if: always()

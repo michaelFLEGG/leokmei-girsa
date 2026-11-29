@@ -3,7 +3,7 @@
  "jid": "bava-batra-s7391-mwxgd2xo",
  "slug": "bava-batra",
  "title": "בבא בתרא פרק תשיעי - מי שמת · סבב על הנוסח החי (s29, s36, s37)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 7391,
@@ -84,7 +84,15 @@
     "ציות: מלל מיותר? צירוף שחוזר בקטע: \"טוב של עצרת ברור\", \"של עצרת ברור שאין\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -158,6 +166,14 @@
     "nose": 0,
     "lenA": 3120,
     "lenB": 3120
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 39,
+    "nose": 12,
+    "widow": 0
    }
   },
   {
@@ -208,7 +224,15 @@
     "ציות: הדגשה מן המקור שנוסחה מחדש בלי הדגשה: אמר מטלטלי לפלוני, כל מטלטלי לפלוני, כל דמטלטל, ובזמן שאמר"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 10,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -255,8 +279,70 @@
     "ציות: מלל מיותר? צירוף שחוזר בקטע: \"שייר קרקע כל שהוא\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 7,
+    "nose": 2,
+    "widow": 0
+   }
   }
  ],
- "t": 1795959594109
+ "t": 1795959600561,
+ "summary": "בפרק: 0 הדגשות במשנה, 1 רווחים, 7 מקפי תירוץ, 23 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 1,
+  "dash": 7,
+  "side": 23,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 4,
+  "perSeg": {
+   "bold": 0,
+   "space": 0.25,
+   "dash": 1.75,
+   "side": 16.25,
+   "nose": 4.25,
+   "widow": 0
+  },
+  "bold": 0,
+  "space": 1,
+  "dash": 7,
+  "side": 23,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 4,
+  "warnLeft": 8,
+  "block": 0,
+  "lenPct": 2.9,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 17
+  }
+ },
+ "counts": {
+  "shown": 3,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

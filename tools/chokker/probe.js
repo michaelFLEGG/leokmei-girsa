@@ -142,7 +142,12 @@
         if (a.scrollHeight > a.clientHeight + 3 || ar.height > parseFloat(getComputedStyle(row).lineHeight || 20) * 1.9) add('L15-side-two-lines', 'med', a, 'כותרת צד נשברת לשתי שורות: ' + at);
         var first = t.split(/\s+/).slice(0, words.length).join(' ').replace(/[.:]+$/, '');
         if (words.length && first && first === at) add('L16-side-repeat', 'med', a, 'הטקסט חוזר על כותרת הצד: ' + at);
-        if (/\*/.test(at)) add('L17-side-star', 'low', a, 'כוכבית בכותרת צד (להחליף במעוין)');
+        if (/\*/.test(at)) add('L17-side-star', 'low', a, 'כוכבית בכותרת צד (להחליף במעוין)');        /* פרומפט 102: כותרת צד משוכפלת - "איבעיא · איבעיא" (הנקודה בטקסט עצמו, לא הקישוט sksep), חזרה של כולה,
+           או אותו דובר בשורת הכותרת ומיד בשורה שאחריה */
+        var raw = (a.textContent || '').replace(/\s+/g, ' ').trim(), core = function (x) { return x.replace(/^\s*[א-ת]{1,2}\.\s*/, '').replace(/''|[\u05f4\u05f3'`]/g, '"').replace(/[\s:]+$/, '').trim(); };
+        if (raw.split(/\s*·\s*/).filter(function (x) { return /[א-ת]/.test(x); }).length >= 2) add('L19-side-dup', 'high', a, 'כותרת צד משוכפלת (נקודה בטקסט): ' + raw);
+        else { var ww = raw.split(/\s+/).map(function (x) { return x.replace(/:+$/, ''); }); if (ww.length >= 2 && ww.length % 2 === 0 && ww.slice(0, ww.length / 2).join(' ') === ww.slice(ww.length / 2).join(' ')) add('L19-side-dup', 'high', a, 'כותרת צד שחוזרת על עצמה: ' + raw); }
+        if (row.querySelector('.main.dh,.main.nose') && rows[i + 1]) { var na = rows[i + 1].querySelector('.rail .anchor'); if (na && core(raw) && core(raw) === core(na.textContent || '')) add('L19-side-dup', 'high', a, 'אותו דובר בשורת הכותרת ובשורה שאחריה: ' + raw); }
       });
       /* כותרת נושא בלי רווח לפני */
       /* החוקר 29.11.2026: אחרי מפריד (***) הרווח כבר קיים בעין - אינו ממצא */

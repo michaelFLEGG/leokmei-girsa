@@ -219,10 +219,15 @@ def view(docx, slug, masechet, doc, blocks=None):
     def ase(*a, **k):
         r = real_ase(*a, **k); cap['stat'] = dict(r or {}); return r
     B._side_tidy, B._apply_site_edits, B.EDITS_DIR = tidy, ase, T
+    # פרומפט 102: ניקוי כותרות הצד המשוכפלות (B._side_dup) חל במה שהמנהל רואה (A) ולא בספר לבדו, כדי שההבדל
+    # ייראה בעמוד ויסונכרן אל הספר. כך הספר עצמו מתנקה בקיפול, ואינו נשען על ניקוי בכל בנייה.
+    sd0 = getattr(B, 'SIDE_DUP', None)
+    B.SIDE_DUP = doc is not None
     try:
         B.build(bj, os.path.join(T, slug + '.html'), masechet, hagaha=False, sources=None, spacing={})
     finally:
         B._side_tidy, B._apply_site_edits, B.EDITS_DIR = real_tidy, real_ase, old_dir
+        if sd0 is not None: B.SIDE_DUP = sd0
     st = cap.get('stat') or {}
     # העריכות שהבנייה השאירה בקובץ: כל מה שלא נמצא כבר בוורד ("נקלט")
     st['keep'] = [e for e in ((C.rjson(os.path.join(T, slug + '.json'), {}) or {}).get('edits') or []) if not e.get('del')] if doc is not None else []

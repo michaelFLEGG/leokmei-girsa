@@ -59,8 +59,11 @@
   function itemsOf(pg){
     var out=[];
     function side(a){String(a||'').split(/<br\s*\/?>/i).forEach(function(p){if(plainOf(p))out.push({t:'S',h:p})})}
-    (pg.units||[]).forEach(function(u){
+    /* פרומפט 102 ג: ד"ה משנה ואחריו משנה - תווית "משנה X" לפני הד"ה (במקביל לתחילת המשנה), ולא לפני החלק השני שלה */
+    var UU=pg.units||[],DHM=function(a,b){return typeof dhmJoinable==='function'?dhmJoinable(a,b):(a&&b&&a.k==='dh'&&b.k==='m')};
+    UU.forEach(function(u,ui){
       var k=u.k;
+      if(k==='dh'&&DHM(u,UU[ui+1])&&UU[ui+1].mbw&&UU[ui+1].mbh==='word')out.push({t:'X',st:'משנה בצד',h:UU[ui+1].mbw});
       if(u.syn)return;                       /* ד"ה אוטומטי שהבנייה יוצרת (dhauto) - אינו בספר */
       var mkl=u.mkl||{},mka=u.mka?u.mka+' ':'';   /* מספר הקטע שהאתר מסתיר, חוזר לוורד */
       if(k==='u'){side(u.a);(u.l||[]).forEach(function(l,li){var cls=l[0]||'',h=(mkl[li]?mkl[li]+' ':'')+l[1];if(cls==='hatz')return;
@@ -71,7 +74,7 @@
           if(cl.indexOf('mu')>-1&&!(li===0&&plainOf(u.a)))out.push({t:'S',h:'\u25c6'});
           out.push({t:'L',h:h,ps:psOf(cls)})})}
       else if(k==='m'){
-        if(u.mbw&&u.mbh==='word')out.push({t:'X',st:'משנה בצד',h:u.mbw});
+        if(u.mbw&&u.mbh==='word'&&!(ui>0&&DHM(UU[ui-1],u)))out.push({t:'X',st:'משנה בצד',h:u.mbw});
         side(u.w);(u.l||[]).forEach(function(l,li){if(l[0]==='hatz')return;out.push({t:'L',h:(mkl[li]?mkl[li]+' ':'')+l[1],ps:'משניות',m:1})})}
       else if(k==='hatz'||k==='perek-range'||k==='perek-start'||k==='hadran'){
         out.push({t:'X',st:{'hatz':'חציצה','perek-range':'דפים בפרק ב','perek-start':'פתיחת פרק','hadran':'הדרן'}[k],h:u.a||''})}

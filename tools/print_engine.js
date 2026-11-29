@@ -471,7 +471,12 @@
     data:function(){return D},
     row:function(u,pi){var pg=D.pages[pi],first=false;
       if(pg){for(var k=0;k<pg.units.length;k++){var x=pg.units[k];if(x.k==='perek-range'||((x.k==='nose'||x.k==='dh')&&emptyHead(x)))continue;first=x===u;break}}
-      return prnFix(u.k,unitHTML(u,first?pg.daf:null,first?pi:null))},
+      var h=unitHTML(u,first?pg.daf:null,first?pi:null);
+      /* פרומפט 102 ג: ד"ה משנה ואחריו משנה - ראש תיבת המשנה, גם בשורה שנבנית מחדש אחרי עריכה */
+      if(pg&&typeof dhmJoinable==='function'){var ix=pg.units.indexOf(u);
+        if(dhmJoinable(u,pg.units[ix+1]))h=dhmHead(h,pg.units[ix+1]);
+        if(ix>0&&dhmJoinable(pg.units[ix-1],u))h=dhmBody(h)}
+      return prnFix(u.k,h)},
     /* 17.11.2026: אותו "ליטוש" שהעימוד המלא נותן לכל פסקה, על שורה אחת שנבנתה מחדש אחרי עריכה: הצרה עד 2.5%,
        מילה בודדת בשורה אחרונה (דחיסה עדינה או רווח קשיח) וכותרת של שתי שורות. בלעדיו שורה שנכנסה בעימוד המלא
        בזכות ההצרה נשברה מחדש אחרי כל עריכה (שורה נוספת, חפיפה עם השורה שמתחתיה). glue=false: בלי רווח קשיח
@@ -815,6 +820,9 @@
            בנפרד; החצי שורה שלפני הכותרת נשמר לפני השורה המאוחדת. ספירה: R.dhJoin */
         var uhtml=unitHTML(u,first?p.daf:null,first?pi:null),nxu=p.units[k+1],joined=null;
         if(typeof dhJoinable==='function'&&dhJoinable(u,nxu)&&!(PKS&&perekMap().upk[nxu.id]!==PKS.n)){uhtml=dhJoinHTML(uhtml,nxu);joined=nxu;k++}
+        /* פרומפט 102 ג: ד"ה משנה ואחריו משנה - ראש תיבת המשנה, ותגית "משנה X" בשורת הד"ה (dhmJoinable שבקוד האתר) */
+        else if(typeof dhmJoinable==='function'&&dhmJoinable(u,nxu))uhtml=dhmHead(uhtml,nxu);
+        if(typeof dhmJoinable==='function'&&k>0&&dhmJoinable(p.units[k-1],u))uhtml=dhmBody(uhtml);
         recs.push({u:u,pi:pi,daf:p.daf,perek:LB.perek,perekName:LB.perekName,kind:u.k,chapOpen:chapOpen,joined:joined,
           html:prnFix(u.k,uhtml)});
         first=false;chapOpen=false}

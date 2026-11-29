@@ -1022,6 +1022,126 @@ def _teq(a, b):
     return a == b or (bool(b) and _nolbl(a) == _nolbl(b))
 
 
+# ------------------------------------------------ פרומפט 102 (29.11.2026): כותרת צד משוכפלת
+# א. "איבעיא · איבעיא:" - שארית של פריסת ערימה לשורה אחת שנשמרה כטקסט (התיקון בתצוגה: sksep). החלקים
+#    הזהים מתאחדים לאחד (עם נקודתיים אם היו), וחלקים שונים חוזרים להיות ערימה (<br>).
+# ב. "איבעיא איבעיא:" - כותרת שכולה חזרה על עצמה - פעם אחת. ("הלל לבר הא הא" אינו חזרה של כולו, ונשאר.)
+# ג. כותרת צד שנשארה בשורת כותרת (נושא/ד"ה) ומיד ביחידה שאחריה אותו דובר ("בעי רבא:" ואז "א. רבא:";
+#    "רבא מר"נ:" פעמיים) - שם הדובר פעם אחת, בשורת התוכן, בנוסח המלא ("א. בעי רבא:").
+# SIDE_DUP כבוי בבנייה מן הספר לבדו בקיפול (fold.view), כדי שההבדל ייראה ויסונכרן אל הספר.
+SIDE_DUP = True
+SIDE_DUP_STAT = [0, 0, 0]
+_SDOT = re.compile(r'\s*·\s*')
+_SLBL = re.compile(r'^\s*(?:[א-ת]{1,2}\.)\s*')
+
+
+def _sd_core(t):
+    t = _SLBL.sub('', _wn(t or ''))
+    t = re.sub(r"''|[\u05f4\u05f3'`]", '"', t)            # מר'נ / מר''נ / מר"נ - אותו קיצור
+    return re.sub(r'[\s:]+$', '', t).strip()
+
+
+def _sd_lbl(t):
+    m = _SLBL.match(_wn(t or ''))
+    return m.group(0).strip() if m else ''
+
+
+def _sd_rep(t):
+    """מחזיר את הכותרת בלי חזרה של כולה, או None."""
+    w = _wn(t).split()
+    if len(w) < 2:
+        return None
+    ww = [x.rstrip(':') for x in w]
+    for k in range(1, len(ww) // 2 + 1):
+        if len(ww) % k:
+            continue
+        unit = ww[:k]
+        if unit * (len(ww) // k) == ww:
+            return ' '.join(unit) + (':' if any(x.endswith(':') for x in w) else '')
+    return None
+
+
+def side_fix_seg(h):
+    """תיקון חלק אחד של חלון (HTML). מחזיר רשימת חלקים (ריקה - נמחק)."""
+    t = _bare(h)
+    if '·' in t and sum(1 for x in _SDOT.split(t) if re.search('[א-ת]', x)) >= 2:
+        # רק נקודה בין שני חלקים של ממש. נקודה בודדת בראש הכותרת ("· רבא:") היא סימון, ולא נוגעים בה.
+        out, seen = [], {}
+        for part in _SDOT.split(h):
+            pt = _bare(part).strip()
+            if not re.search('[א-ת]', pt):
+                continue
+            c = _sd_core(pt)
+            if c in seen:
+                j = seen[c]
+                if pt.rstrip().endswith(':') and not _bare(out[j]).rstrip().endswith(':'):
+                    out[j] = part.strip()
+                continue
+            seen[c] = len(out)
+            out.append(part.strip())
+        return out
+    r = _sd_rep(t)
+    if r is not None:
+        return [r if '<' in h else r]
+    return [h]
+
+
+def _side_dup(pages):
+    if not SIDE_DUP:
+        return
+    st = SIDE_DUP_STAT
+    for p in pages:
+        for u in p['units']:
+            for k in ('a', 'w'):
+                if u.get('k') not in ('u', 'm') and k == 'a':
+                    continue
+                w = u.get(k) or ''
+                if not w or not ('·' in w or ' ' in _bare(w)):
+                    continue
+                segs = w.split('<br>')
+                new = []
+                for x in segs:
+                    fx = side_fix_seg(x)
+                    if fx != [x]:
+                        st[0 if '·' in _bare(x) else 1] += 1
+                    new.extend(fx)
+                if new != segs:
+                    u[k] = '<br>'.join(new)
+    # ג: כותרת צד בשורת כותרת, ואותו דובר ביחידה שאחריה
+    flat = [(p, u) for p in pages for u in p['units']]
+    for i, (p, u) in enumerate(flat[:-1]):
+        if u.get('k') in ('u', 'm') or not u.get('w'):
+            continue
+        nu = flat[i + 1][1]
+        if nu.get('k') not in ('u', 'm'):
+            continue
+        nk = _wkey(nu)
+        nw = nu.get(nk) or ''
+        if not nw:
+            continue
+        hs = u['w'].split('<br>')
+        ns = nw.split('<br>')
+        a, b = _sd_core(_bare(hs[-1])), _sd_core(_bare(ns[0]))
+        if not a or not b:
+            continue
+        aw, bw = a.split(), b.split()
+        if not (a == b or (len(aw) > len(bw) and aw[-len(bw):] == bw) or (len(bw) > len(aw) and bw[-len(aw):] == aw)):
+            continue
+        if len(aw) > len(bw):
+            keep = hs[-1]
+            lb = _sd_lbl(_bare(ns[0]))
+            if lb and not _sd_lbl(_bare(keep)):
+                keep = lb + ' ' + keep
+            ns[0] = keep
+        hs.pop()
+        u['w'] = '<br>'.join(hs)
+        if not u['w']:
+            u.pop('w')
+        nu[nk] = '<br>'.join(ns)
+        nu.pop('lv', None)
+        st[2] += 1
+
+
 def _side_tidy(pages, qa):
     """כותרות צד אחרי החלת התיקונים (6.11.2026, בעל הפרויקט):
     א. אותה כותרת שנערמה פעמיים באותה יחידה - נשארת פעם אחת.
@@ -2607,6 +2727,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   # ואם זז - התאמה אחת ויחידה של הנוסח שהיה, בטווח דף אחד לכל צד.
   # תיקון שאיבד את עוגנו אינו מוחל בשקט: הוא נשאר בקובץ ונאמר בבקרה.
   ed_stat=_apply_site_edits(pages,os.path.basename(out_path)[:-5],qa)
+  _side_dup(pages)
   _side_tidy(pages,qa)
   # פיסוק אחיד בכל האתר (6.11.2026, בעל הפרויקט): ; -> נקודה, מקף ארוך -> מקף רגיל, בלי רווח לפני נקודה.
   # אחרי תיקוני האתר (שמעוגנים בנוסח הוורד כפי שהוא) ולפני שכבת הניקוד (שנגזרת מן הטקסט הסופי).
@@ -3035,6 +3156,10 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
      המשנה, ושקיפות בקצוות. */
   .main.dh,.main p.dh{background:linear-gradient(to right,rgba(238,234,225,0) 0,#eeeae1 24%,#eeeae1 76%,rgba(238,234,225,0) 100%);
       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* פרומפט 102 ג: ד"ה משנה שמיד אחריו משנה - ראש תיבת המשנה (dhmJoinable) */
+  .row.dhm .main.dh{background:#eeeae1;border-right:.1em solid var(--gold);margin-bottom:0;padding-bottom:0}
+  .row.dhm{margin-bottom:0!important;padding-bottom:0!important}
+  .row.mdh,.row.mdh .main.mishna,.row.mdh .main.mishna>p:first-child{margin-top:0!important;padding-top:0!important}
   /* כותרת שקלוד ניסח (חום בוורד): חומה גם באתר, במצב מנהל בלבד, כדי להבחין ולהכריע */
   body.adm .main.prop,body.adm .main.prop *{color:#7B3F00!important}
   .main.nose{text-align:center;text-align-last:center;font-family:'Frank','Frank Ruhl Libre',serif;font-weight:700;
@@ -3089,6 +3214,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   /* ב2: חלונות שנערמו זה מעל זה במסילה אחת. line-height:0 של המסילה
      היה מניח אותם זה על זה, ולכן ערימה מקבלת את רשת הגוף. */
   .win.stk{line-height:var(--lhpx)}
+  .anchor br.skb{display:none}.sksep::before{content:'\00a0·\00a0'}
   /* ב1: ציון דף שהוא טווח ("יד:-טו.") - קטן יותר, כדי שלא ירחיב את נתיב
      הדף של כל המסכת. רוחבו נמדד ומוגדר לשורה שלו בלבד. */
   .dafmark.rng{font-size:.884em;letter-spacing:-.02em}
@@ -3884,7 +4010,12 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     const commit=()=>{for(const fn of ops)fn()};
     if(stk.length){
       commit();ops.length=0;                 /* הרחבת ערימה נמדדת מן הדף עצמו: נדירה */
-      for(const [o,an] of stk){an.innerHTML=an.innerHTML.replace(/<br\s*\/?>/g,' · ');o.a.classList.remove('stk')}
+      /* פרומפט 102 (29.11.2026): הפריסה לשורה אחת היא מראה בלבד. עד כאן הוחלף <br> בנקודה בתוך הטקסט, העורך קרא
+         את הנקודות ככותרת ושמר אותן, והקיפול הכניס לוורד "איבעיא · איבעיא" (כדור מתגלגל). עכשיו ה-<br> נשאר בנתונים
+         ומוסתר, והנקודה היא קישוט (sksep) שהעורך מסיר (edClone). */
+      for(const [o,an] of stk){an.querySelectorAll('br').forEach(b=>{if(b.classList.contains('skb'))return;b.classList.add('skb');
+        const sp=document.createElement('span');sp.className='sksep';sp.setAttribute('contenteditable','false');sp.setAttribute('aria-hidden','true');b.after(sp)});
+        o.a.classList.remove('stk')}
       for(const [o] of stk)o.aw=o.a.getBoundingClientRect().width
     }
     /* צמצום נתיב הדף ליחידה שצריכה זאת. הנתיב המצטמצם מרחיב
@@ -4246,6 +4377,23 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   function dhJoinHTML(uh,nx){const i=uh.lastIndexOf('</div></div>');if(i<0)return uh;
     const sep=DHQ.get('dhsep')==='dash'?'<span class="dhsp dsh"> – </span>':'<span class="dhsp"> </span>';
     return uh.slice(0,i)+sep+'<span class="nsi" id="u'+nx.id+'" data-nu="'+nx.id+'">'+LTX(nx.a)+'</span>'+uh.slice(i)}
+  /* פרומפט 102 ג (29.11.2026): ד"ה משנה הוא חלק מן המשנה. ד"ה שמיד אחריו יחידת משנה (כתובות מא.: "האומר פתיתי את בתו של
+     פלוני" ואחריו "משלם בושת ופגם...") נראה כראש תיבת המשנה - אותו רקע ואותו פס, ממורכז, בלי רווח ביניהם - ותגית "משנה ט"
+     עוברת לשורת הד"ה, כלומר תמיד במקביל לתחילת המשנה ולעולם לא לפני החלק השני שלה. תצוגה בלבד: היחידות, מפתחות העריכה
+     והנתונים נשארים כמות שהם. אותו קוד מזין את ההדפסה ואת מצב הדפוס (print_engine); במנוע הד"ה הוא כותרת (HEADS), ולכן
+     אינו נשאר לבד בתחתית טור. ?dhm=0 - בלי (להשוואה). */
+  function dhmJoinable(u,nx){
+    if(!u||!nx||u.k!=='dh'||nx.k!=='m'||DHQ.get('dhm')==='0')return false;
+    return !!String(u.a||'').replace(/<[^>]+>/g,'').replace(/&nbsp;| /g,' ').trim()}
+  function dhmHead(uh,nx){
+    uh=uh.replace('<div class="row dh','<div class="row dhm dh');
+    if(uh.indexOf('class="mlabel mbox"')>-1)return uh;
+    const i=uh.indexOf('</span></div>');if(i<0)return uh;
+    return uh.slice(0,i).replace('<div class="rail">','<div class="rail hw">')+mbBox(nx)+uh.slice(i)}
+  function dhmBody(uh){
+    uh=uh.replace(/<button type="button" class="mlabel mbox"[^>]*>[^<]*<\/button>/,'').replace('<div class="row"','<div class="row mdh"');
+    if(uh.indexOf('class="anchor"')<0)uh=uh.replace('<div class="rail hw">','<div class="rail">');
+    return uh}
   function avOk(u){if(!u.av)return false;const z=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/[\u0591-\u05C7]/g,'');return z(u.av)===z(u.a)}
   /* ALL: מצב רצף - כל המסכת בטור אחד, מן הדף הראשון עד האחרון בגלילה אחת. */
   let ALL=false;
@@ -4301,6 +4449,9 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       for(let ui=0;ui<p.units.length;ui++){const u=p.units[ui];let uh=unitHTML(u,first?p.daf:null,first?pi:null);first=false;
         /* פרומפט 80 ב: ד"ה משנה וכותרת הנושא שאחריו - בשורה אחת כשנכנס (dhJoin) */
         if(dhJoinable(u,p.units[ui+1])){uh=dhJoinHTML(uh,p.units[ui+1]);ui++}
+        /* פרומפט 102 ג: ד"ה משנה ואחריו משנה - ראש תיבת המשנה, והתגית בשורת הד"ה */
+        else if(dhmJoinable(u,p.units[ui+1]))uh=dhmHead(uh,p.units[ui+1]);
+        if(ui>0&&dhmJoinable(p.units[ui-1],u))uh=dhmBody(uh);
         if(lazy&&++nr>HEADN)uh=uh.replace('<div class="row','<div class="row lz');
         /* ב (8.10.2026): פרק חדש בתוך זרימה אחת מסומן chap1, וה-CSS פותח אותו
            בראש טור חדש (טורים) או ברווח ניכר (רצף). הפרק הראשון בזרימה אינו מסומן. */
@@ -4691,11 +4842,34 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
 
   /* ---- קריאה נקייה של אלמנט ניתן לעריכה ---- */
   function edClone(el){const d=el.cloneNode(true);
-    d.querySelectorAll('.srcb,.mlabel,.bkx').forEach(x=>x.remove());
+    d.querySelectorAll('.srcb,.mlabel,.bkx,.sksep').forEach(x=>x.remove());
+    d.querySelectorAll('br.skb').forEach(x=>x.removeAttribute('class'));
     d.querySelectorAll('mark').forEach(m=>m.replaceWith(...m.childNodes));
     d.querySelectorAll('span.ltab,span.altab').forEach(m=>m.replaceWith(...m.childNodes));   /* טאב-לשמאל ויישור הדעה השנייה: בנתונים נשאר רק התו */
     return d}
   function txtOf(el){return edClone(el).textContent}
+  /* פרומפט 102 (29.11.2026): כותרת צד משוכפלת. זהה ל-side_fix_seg שבבנייה. נקודה בין שני חלקים של ממש: חלקים זהים
+     מתאחדים (עם נקודתיים אם היו), ושונים נשארים זה אחר זה. כותרת שכולה חזרה ("איבעיא איבעיא:") - פעם אחת. */
+  function sideCore(t){return t.replace(/^\s*[א-ת]{1,2}\.\s*/,'').replace(/''|[״׳'`]/g,'"').replace(/[\s:]+$/,'').trim()}
+  function sideFix(t,h){
+    const parts=t.split(/\s*·\s*/).filter(x=>/[א-ת]/.test(x));
+    if(parts.length>=2){const out=[],seen={};
+      for(const x of parts){const c=sideCore(x);if(c in seen){if(/:\s*$/.test(x)&&!/:\s*$/.test(out[seen[c]]))out[seen[c]]=x.trim();continue}
+        seen[c]=out.length;out.push(x.trim())}
+      const nt=out.join(' ');
+      let nh=h;
+      if(h.indexOf('<')<0)nh=nt.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      else{const hp=h.split(/\s*·\s*/);const ho=[],hs={};
+        for(const x of hp){const xt=x.replace(/<[^>]+>/g,'');if(!/[א-ת]/.test(xt))continue;const c=sideCore(xt);if(c in hs)continue;hs[c]=1;ho.push(x.trim())}
+        nh=ho.join(' ')}
+      return [nt,nh]}
+    const w=t.trim().split(/\s+/);
+    if(w.length>=2){const ww=w.map(x=>x.replace(/:+$/,''));
+      for(let k=1;k<=ww.length/2;k++){if(ww.length%k)continue;const u=ww.slice(0,k);let ok=true;
+        for(let i=k;i<ww.length;i++)if(ww[i]!==u[i%k]){ok=false;break}
+        if(ok){const nt=u.join(' ')+(w.some(x=>/:$/.test(x))?':':'');
+          return [nt,h.indexOf('<')<0?nt.replace(/&/g,'&amp;').replace(/</g,'&lt;'):h]}}}
+    return [t,h]}
   /* השוואה בלי ניקוד. במשנה, הטקסט שעל המסך מגיע משכבת הניקוד ואילו
      התיקון נרשם על נוסח הוורד; בלי הנרמול הזה תיקון של משנה פשוט לא
      היה נראה אחרי היציאה ממצב עריכה - ובשקט. */
@@ -4968,7 +5142,9 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     edSan(el);
     if(hrepCapture(el))return;
     if(pinCapture(el))return;       /* פסקה חדשה מ-Enter: נרשמת ברשומת הוספה, לא כתיקון טקסט */
-    const now=txtOf(el), nowH=htmlOf(el), nowP=pcls(el);
+    let now=txtOf(el), nowH=htmlOf(el); const nowP=pcls(el);
+    /* פרומפט 102: שומר בשמירת כותרת צד - "איבעיא · איבעיא" או "איבעיא איבעיא:" אינם נשמרים ככותרת. */
+    if(el.classList.contains('anchor')){const fx=sideFix(now,nowH);now=fx[0];nowH=fx[1]}
     const was=el.__was, wasH=el.__wasH, wasP=el.__wasP;
     const same=(now===was&&nowH===wasH&&nowP===wasP);
     const k=el.dataset.ek;const row=el.closest('.row');

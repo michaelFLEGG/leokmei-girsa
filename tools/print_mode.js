@@ -698,6 +698,60 @@
         כמה שינויים ממתינים. "השלם עימוד" (F9) מעמד את הפרק כולו כמו קודם. */
   var LINESEL='#prnout .pg .ptx .main > p, #prnout .pg .ptx .main.dh, #prnout .pg .ptx .main.nose, #prnout .pg .ptx .rail .anchor';
   function pmWin(){try{return S.fr&&S.fr.contentWindow}catch(e){return null}}
+  /* ---- פרומפט 102 (29.11.2026): עיטור במצב דפוס ----
+     עד כאן לחיצה על עיטור אמרה "עיטור אינו נערך כאן", ומחיקתו לא היתה אפשרית. עכשיו הוא נבחר (מסגרת), ו-Delete,
+     Backspace או "מחק עיטור" מוחקים אותו בדיוק כמו בעורך (decoDo של m2_ui.js): אותה רשומת מבנה (hdel), שנשמרת
+     בשרת, נראית באתר מיד ונכנסת לספר בקיפול. העמוד מתעדכן במקום, כמו כל עריכה במצב דפוס. */
+  function pmDecoSite(hz){
+    var row=hz.closest('.row');if(!row||!row.getAttribute('data-u'))return null;
+    var uid=+row.getAttribute('data-u'),j=-1;
+    if(hz.tagName==='P')j=[].indexOf.call(row.querySelectorAll(':scope > .main > p'),hz);
+    var find=function(){var sr=document.getElementById('u'+uid);if(!sr||!sr.closest('#flow'))return null;
+      if(j<0)return sr.querySelector('.main.hatz')||(sr.classList.contains('hatz')?sr:null);
+      var q=sr.querySelectorAll('.main p')[j];return q&&q.classList.contains('hatz')?q:null};
+    var el=find();
+    if(!el){try{var upi=-1;for(var q=0;q<D.pages.length&&upi<0;q++)if(D.pages[q].units.some(function(x){return x.id===uid}))upi=q;
+      if(upi>-1&&typeof SEC!=='undefined'&&typeof render==='function')for(var si=0;si<SEC.length;si++){if(SEC[si].from<=upi&&upi<=SEC[si].to){if(si!==cur)render(si);break}}
+      if(typeof revealTail==='function')revealTail()}catch(e){}el=find()}
+    return el?{el:el,u:uid}:null}
+  function pmDecoUnsel(){var d=S.deco;S.deco=null;if(d&&d.hz)d.hz.classList.remove('pmdeco');var b=document.getElementById('pm-decobar');if(b)b.remove()}
+  function pmDecoSel(hz){
+    pmDecoUnsel();if(!hz)return;
+    S.deco={hz:hz};hz.classList.add('pmdeco');
+    try{var st=hz.ownerDocument.getElementById('pm-deco-css');if(!st){st=hz.ownerDocument.createElement('style');st.id='pm-deco-css';
+      st.textContent='.pmdeco{outline:2px solid #2f6fb3;outline-offset:1px;border-radius:2px}';hz.ownerDocument.head.appendChild(st)}}catch(e){}
+    var b=document.createElement('div');b.id='pm-decobar';
+    b.style.cssText='position:fixed;z-index:2147483000;display:flex;gap:4px;background:#2b2620;border-radius:10px;padding:5px;box-shadow:0 2px 10px rgba(0,0,0,.3)';
+    var bs='font:600 14px sans-serif;color:#fff;background:transparent;border:0;border-radius:7px;padding:5px 11px;cursor:pointer';
+    var inM=!!hz.closest('.main.mishna');
+    b.innerHTML='<button type="button" data-a="hdel" style="'+bs+'">מחק עיטור</button>'+
+      (inM?'':'<button type="button" data-a="nose" style="'+bs+'">החלף בכותרת נושא</button><button type="button" data-a="dh" style="'+bs+'">החלף בד"ה משנה</button>');
+    [].forEach.call(b.querySelectorAll('button'),function(x){x.onmousedown=function(ev){ev.preventDefault()};
+      x.onclick=function(){var a=x.getAttribute('data-a');if(a==='hdel')pmDecoDel();else pmDecoDel(a)}});
+    document.body.appendChild(b);
+    try{var fr=S.fr.getBoundingClientRect(),r=hz.getBoundingClientRect(),z=S.z||1;
+      b.style.top=Math.max(8,fr.top+r.top*1-40)+'px';b.style.left=Math.max(8,fr.left+r.left+r.width/2-b.offsetWidth/2)+'px'}catch(e){b.style.top='80px';b.style.left='40%'}
+    try{hz.ownerDocument.body.focus()}catch(e){}
+    pmStat('עיטור נבחר · Delete מוחק אותו · Esc ביטול',0)}
+  function pmDecoDel(head){
+    var d=S.deco;if(!d)return;
+    var m=pmDecoSite(d.hz);pmDecoUnsel();
+    if(!m){pmMsg('העיטור לא אותר בעורך. רענן את הדף ונסה שוב');return}
+    if(typeof decoDo!=='function'||typeof DECO==='undefined'){pmMsg('מחיקת עיטור אינה זמינה כאן');return}
+    var snap=pmSnap(m.u);
+    try{if(typeof setEdit==='function'&&typeof EDIT!=='undefined'&&!EDIT)setEdit(true)}catch(e){}
+    DECO.el=m.el;var t=head?decoDo('hrep',head):decoDo('hdel');
+    if(!t){pmMsg(head?'העיטור לא הוחלף':'העיטור לא נמחק');return}
+    S.decoUndo={u:m.u,t:t};
+    var ch=pmDiff(snap);if(ch.indexOf(m.u)<0)ch.push(m.u);if(head&&ch.indexOf(t)<0)ch.push(t);
+    pmRender(ch);
+    pmBar();pmAutoArm();
+    if(head){var nt=pmFrameEl(pmDoc(),t,'0');if(nt){pmEdit(nt,null,0);pmMsg('העיטור הוחלף בשורה ריקה: כתוב את הכותרת')}else pmMsg('העיטור הוחלף. השלם עימוד (F9) כדי לראות את השורה החדשה')}
+    else pmMsg('העיטור נמחק (Ctrl+ז מבטל)')}
+  /* ביטול מחיקת עיטור כשאין שורה בעריכה: אותו ביטול של העורך (undoLast), והעמוד מתעדכן */
+  function pmDecoUndo(){var x=S.decoUndo;if(!x||typeof undoLast!=='function')return false;
+    var snap=pmSnap(x.u);if(!undoLast())return false;S.decoUndo=null;
+    var ch=pmDiff(snap);if(ch.indexOf(x.u)<0)ch.push(x.u);pmRender(ch);pmBar();pmMsg('בוטל');return true}
   /* היעד במסגרת -> מפתח העורך (u<יחידה>.<n>): פסקה n, 0 = כותרת או כותרת צד, w = חלון המשנה */
   function pmKeyOf(t){
     var row=t&&t.closest&&t.closest('.row');if(!row||!row.getAttribute('data-u'))return null;
@@ -763,8 +817,9 @@
     if(S.phone||!t)return;
     var K=pmKeyOf(t);if(!K)return;
     var row=t.closest('.row');
-    if(row.classList.contains('hatz')||t.classList.contains('hatz')){pmMsg('עיטור אינו נערך כאן');return}
+    if(row.classList.contains('hatz')||t.classList.contains('hatz')){pmDecoSel(t.classList.contains('hatz')?t:row);return}
     if(S.editing&&S.editing.p===t)return;
+    pmDecoUnsel();S.decoUndo=null;
     if(off==null&&ev){var doc=t.ownerDocument,cr=doc.caretRangeFromPoint&&doc.caretRangeFromPoint(ev.clientX,ev.clientY);if(cr&&t.contains(cr.startContainer))off=pmOff(t,cr.startContainer,cr.startOffset)}
     pmLeave();
     var el=pmMainEl(K.u,K.k);
@@ -1209,6 +1264,10 @@
         pmClip(doc,'\u25C6');
         pmMsg('המעוין הועתק. עמוד בשורה אחרת ולחץ Ctrl+V - הוא יעמוד בצד השורה');return}
       if(S.editing&&S.editing.p.contains(e.target))return;
+      /* פרומפט 102: עיטור (חציצה) - נבחר בלחיצה, ו-Delete / Backspace או הכפתור מוחקים אותו, כמו בעורך */
+      var hz=e.target.closest&&e.target.closest('#prnout .row.hatz, #prnout .main p.hatz');
+      if(hz&&!S.phone){e.preventDefault();pmLeave();pmDecoSel(hz);return}
+      pmDecoUnsel();
       /* קישורי הקובץ (ציון דף, סימן התוס') אינם קופצים במצב דפוס: הלחיצה היא על השורה שמתחתם */
       if(e.target.closest&&e.target.closest('#prnout a'))e.preventDefault();
       var p=pmLineAt(doc,e);
@@ -1286,6 +1345,10 @@
     if(nx){pmEdit(nx.t,null,0);pmScrollTo(nx.t,'center')}}
   function pmKeys(e){
     if(S.proxying)return false;
+    if(S.deco&&!S.editing){
+      if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();pmDecoDel();return true}
+      if(e.key==='Escape'){e.preventDefault();pmDecoUnsel();return true}}
+    if(!S.editing&&S.decoUndo&&(e.ctrlKey||e.metaKey)&&!e.altKey&&(e.code==='KeyZ')){e.preventDefault();if(pmDecoUndo())return true}
     if(e.key==='F9'){e.preventDefault();pmComplete();return true}
     if(e.key==='F8'){e.preventDefault();pmClose();return true}
     /* 24.11.2026: Esc אחד (אחרי יציאה מן השורה) אינו סוגר את המצב - סגירה בטעות עלתה בעימוד מחדש של כל הפרק. שתי לחיצות Esc רצופות סוגרות */

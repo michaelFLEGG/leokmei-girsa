@@ -1,0 +1,52 @@
+/* ===== תוספת סיכום: מתג "סיכומים" לגולש, והסתרה בהדפסה (פרומפט 99, 29.11.2026) =====
+   פסקת סיכום היא שורה שהטקסט שלה מתחיל ב"לסיכום:" (נכנסת לאתר כ"השלמה" שאושרה בסקירה).
+   הגולש רואה אותה כברירת מחדל; מתג "סיכומים" בסרגל מסתיר אותה ונשמר בדפדפן.
+   בהדפסה: הדף מסמן את השורות בתוך .sikum-row, וההדפסה נעשית בלי אותן שורות כשהמתג כבוי. */
+(function(){
+  var KEY='lk-sikum', CSS_ID='lk-sikum-css';
+  function on(){try{return localStorage.getItem(KEY)!=='0'}catch(e){return true}}
+  function setOn(v){try{localStorage.setItem(KEY,v?'1':'0')}catch(e){}}
+  function ensureCss(){
+    if(document.getElementById(CSS_ID))return;
+    var s=document.createElement('style');s.id=CSS_ID;
+    s.textContent='body.lk-sikum-off .row.sikum-row{display:none!important}'+
+      '@media print{body.lk-sikum-off .row.sikum-row{display:none!important}}'+
+      '.row.sikum-row .main{text-align:justify}'+
+      '#sikumtog{font:inherit;padding:2px 8px;border:1px solid currentColor;background:transparent;cursor:pointer;border-radius:4px}'+
+      '#sikumtog[aria-pressed="false"]{opacity:.6}';
+    document.head.appendChild(s);
+  }
+  function isSikum(row){
+    var m=row.querySelector('.main');if(!m)return false;
+    return /^\s*לסיכום:/.test(m.textContent||'');
+  }
+  function mark(){
+    document.querySelectorAll('#flow .row').forEach(function(r){
+      if(isSikum(r))r.classList.add('sikum-row');else r.classList.remove('sikum-row');
+    });
+  }
+  function apply(){
+    ensureCss();mark();
+    document.body.classList.toggle('lk-sikum-off',!on());
+    var b=document.getElementById('sikumtog');
+    if(b){b.setAttribute('aria-pressed',on()?'true':'false');b.textContent=on()?'סיכומים: מוצגים':'סיכומים: מוסתרים'}
+  }
+  function addButton(){
+    if(document.getElementById('sikumtog'))return;
+    var host=document.querySelector('#bar .tools')||document.getElementById('bar');
+    if(!host)return;
+    var b=document.createElement('button');b.id='sikumtog';b.type='button';
+    b.title='הצג או הסתר את פסקאות הסיכום בסוגיות (נשמר בדפדפן)';
+    b.addEventListener('click',function(){setOn(!on());apply()});
+    host.appendChild(b);
+  }
+  function init(){
+    addButton();apply();
+    var f=document.getElementById('flow');
+    if(f&&window.MutationObserver){
+      var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){addButton();apply()},120)})
+        .observe(f,{childList:true,subtree:true});
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

@@ -40,6 +40,7 @@
     ['T09-entity', 'high', /&(amp|nbsp|quot|lt|gt|#\d+);/g, 'ישות HTML גלויה'],
     ['T10-replacement-char', 'high', /�/g, 'תו פגום (�)'],
     ['T11-final-letter-mid', 'med', /[ךםןףץ][א-ת]/g, 'אות סופית באמצע מילה'],
+    ['T13-plus-in-word', 'high', /[א-ת][\u0591-\u05c7]*\+[א-ת]/g, 'סימן + בתוך מילה (שארית סימון עריכה)'],
     ['T12-orphan-nikud', 'med', /(^|[\s.,:])[ְ-ׇּׁׂ]/g, 'ניקוד יתום']
   ];
   if (site === 'leokmei') TEXTRULES = TEXTRULES.concat([
@@ -151,6 +152,12 @@
     var pn = [].slice.call(document.querySelectorAll('#flow .row.perek-name')).length;
     var hadran = (T.match(/הדרן עלך/g) || []).length;
     if (pn && hadran < pn) add('L22-hadran-missing', 'high', null, 'פרקים: ' + pn + ', שורות "הדרן עלך": ' + hadran);
+    /* החוקר 29.11.2026: "הדרן עלך" כפול באותו פרק (שורת הדרן בתוך יחידה, ד"ה שהוא הדרן, או שתי יחידות הדרן רצופות) */
+    var hrows = rows.filter(function (r) { return /הד\+?ר\+?ן\s+עלך/.test(txt(r).replace(/\+/g, '')); });
+    for (var hi = 1; hi < hrows.length; hi++) {
+      var a0 = txt(hrows[hi - 1]).replace(/[+.:\s]|[\u0591-\u05c7]/g, '').replace(/^[א-ת]\./, ''), a1 = txt(hrows[hi]).replace(/[+.:\s]|[\u0591-\u05c7]/g, '');
+      if (a0.slice(-12) === a1.slice(-12)) add('L25-hadran-dup', 'high', hrows[hi], '"הדרן" כפול: ' + txt(hrows[hi]).slice(0, 60));
+    }
     /* כותרת לפני ילדיה בסוף טור (תצוגת ספר/טורים) */
     if (document.querySelector('#flow.book,.flow.book,.flow.cols')) rows.forEach(function (row, i) {
       var main = row.querySelector('.main'); if (!main || !main.querySelector('p.nose,p.dh')) return; var nx = rows[i + 1]; if (!nx) return;

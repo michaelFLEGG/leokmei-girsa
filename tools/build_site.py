@@ -3543,7 +3543,13 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     history.replaceState(history.state,'',location.pathname+location.search+'#p='+cur+'&daf='+encodeURIComponent(d))}catch(e){}}
   /* קישור לדף אחר באותה מסכת, כשהדף כבר פתוח (הכתובת משתנה בלי טעינה) */
   addEventListener('hashchange',()=>{const d=new URLSearchParams(location.hash.slice(1)).get('daf');if(!d)return;
-    const pi=D.pages.findIndex(p=>p.daf===d);if(pi<0||+$('#dafsel').value===pi)return;render(dafSec(pi));toDaf(pi)});
+    const pi=dafIdx(d);if(pi<0||+$('#dafsel').value===pi)return;render(dafSec(pi));toDaf(pi)});
+  /* החוקר 29.11.2026: קישור לדף שאין בו יחידה משלו (למשל בבא בתרא כ., שהקיצור מדלג עליו) נוחת על הדף הקרוב שאחריו,
+     ולא בראש המסכת. התאמה מדויקת קודמת; "כ" בלי נקודה = עמוד א. */
+  function dafVal(s){const g={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100,'ר':200,'ש':300,'ת':400};
+    let n=0;String(s||'').replace(/[א-ת]/g,c=>{n+=g[c]||0});return n?n*2+(/:/.test(s)?1:0):0}
+  function dafIdx(d){if(!d)return -1;let i=D.pages.findIndex(p=>p.daf===d);if(i>=0)return i;
+    const v=dafVal(d);if(!v)return -1;i=D.pages.findIndex(p=>dafVal(p.daf)>=v);return i>=0?i:D.pages.length-1}
   function dafSoon(){clearTimeout(DAFT);DAFT=setTimeout(dafTrack,100)}
   (function(){const f=$('#flow');if(f)f.addEventListener('scroll',dafSoon,{passive:true});
     addEventListener('scroll',dafSoon,{passive:true});addEventListener('resize',dafSoon);
@@ -4557,7 +4563,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
    const u0=params.get('u'), mn0=params.get('mn');
    if(mn0&&/^\d+-\d+$/.test(mn0)&&MBT.some(x=>x.p+'-'+x.n===mn0)){const e=MBT.find(x=>x.p+'-'+x.n===mn0);jump(mbPi(e.id),e.id)}
    else if(u0){let pi=0;D.pages.forEach((p,i)=>{if(p.units.some(x=>x.id==u0))pi=i});jump(pi,+u0)}
-   else if(params.get('daf')){let pi=0;D.pages.forEach((p,i)=>{if(p.daf===params.get('daf')&&!pi)pi=i});render(dafSec(pi));toDaf(pi)}
+   else if(params.get('daf')){let pi=Math.max(0,dafIdx(params.get('daf')));render(dafSec(pi));toDaf(pi)}
    else render(+(params.get('p')||0));
    sqBadge();netInit();viewUi();
    /* פרומפט 79: חלון הפרקים של הרצף זז בגלילה */

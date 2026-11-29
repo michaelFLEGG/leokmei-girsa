@@ -303,6 +303,18 @@ def measure_pdf(pdf, out, prefix):
     m = {'pages': len(d), 'size_mm': [round(d[0].rect.width / 72 * 25.4, 1), round(d[0].rect.height / 72 * 25.4, 1)] if len(d) else None,
          'empty_pages': [], 'em_dash': 0, 'en_dash': 0, 'latin': [], 'white_gaps': [], 'balance_last': None, 'fonts': {}, 'thumbs': []}
     latin_ok = re.compile(r'leokmei\.com|PDF|QR|B5|A4', re.I)
+    # החוקר 29.11.2026: סוף הפרק הוא העמוד שבו "הדרן עלך" (אחריו בא עמוד "שיננא" - סיכום הפרק). חלל אחרי ההדרן
+    # הוא סוף טבעי ולא "חלל לבן", ואיזון הטורים נמדד בעמוד ההדרן ולא בעמוד הסיכום.
+    texts = [pp.get_text() for pp in d]
+    endp = max([i for i, t in enumerate(texts) if 'הדרן' in t] or [len(d) - 1])
+    import collections as _c
+    _sz = _c.Counter()
+    for pp in d:
+        for b in pp.get_text('dict')['blocks']:
+            for ln in b.get('lines', []):
+                for sp in ln['spans']:
+                    _sz[round(sp['size'], 1)] += len(sp['text'])
+    body = _sz.most_common(1)[0][0] if _sz else 10
     for i, p in enumerate(d):
         t = p.get_text()
         if not t.strip():
@@ -325,20 +337,25 @@ def measure_pdf(pdf, out, prefix):
             if run_ > best:
                 best, best_at = run_, y
         gap_mm = round(best / 50 * 25.4, 1)
-        if gap_mm > 25 and i < len(d) - 1:
+        if gap_mm > 25 and i < endp:
             m['white_gaps'].append([i + 1, gap_mm])
-        if i == len(d) - 1:
-            def ink(x0, x1):
-                s = 0
-                for y in range(0, H, 2):
-                    for x in range(int(x0), int(x1), 3):
-                        if px[x, y] < 128:
-                            s = y  # השורה האחרונה שיש בה דיו
-                            break
-                return s
-            r_, l_ = ink(W * .52, W * .95), ink(W * .05, W * .48)
-            if r_ and l_:
-                m['balance_last'] = {'right_bottom_mm': round(r_ / 50 * 25.4, 1), 'left_bottom_mm': round(l_ / 50 * 25.4, 1), 'diff_mm': round(abs(r_ - l_) / 50 * 25.4, 1)}
+        if i == endp:
+            # איזון: היכן נגמר טקסט הגוף בכל טור (רק אותיות בגודל הגוף, בלי כותרת רצה, שוליים והערות התוס' הקטנות)
+            cols = {'r': 0, 'l': 0}
+            ph = p.rect.height
+            for b in p.get_text('dict')['blocks']:
+                for ln in b.get('lines', []):
+                    for sp in ln['spans']:
+                        if not sp['text'].strip() or sp['size'] < body * .9:
+                            continue
+                        y = sp['bbox'][3]
+                        if y < ph * .08 or y > ph * .93:
+                            continue
+                        c = 'r' if (sp['bbox'][0] + sp['bbox'][2]) / 2 > p.rect.width / 2 else 'l'
+                        cols[c] = max(cols[c], y)
+            if cols['r'] and cols['l']:
+                mm = lambda v: round(v / 72 * 25.4, 1)
+                m['balance_last'] = {'page': i + 1, 'right_bottom_mm': mm(cols['r']), 'left_bottom_mm': mm(cols['l']), 'diff_mm': mm(abs(cols['r'] - cols['l']))}
         if i < 40:
             tp = os.path.join(out, 'shots', '%s-p%03d.jpg' % (prefix, i + 1))
             os.makedirs(os.path.dirname(tp), exist_ok=True)

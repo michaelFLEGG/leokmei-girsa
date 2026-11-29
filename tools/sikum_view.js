@@ -40,11 +40,26 @@
     b.addEventListener('click',function(){setOn(!on());apply()});
     host.appendChild(b);
   }
+  /* כפתור "תוספת סיכום" גלוי בסרגל העליון במצב עריכה (לא רק בחלונית הסגנונות) */
+  function addSikumBtn(){
+    var b=document.getElementById('sikumadd');
+    if(!b){
+      var anchor=document.getElementById('skpbtn')||document.getElementById('sikumtog');
+      if(!anchor)return;
+      b=document.createElement('button');b.id='sikumadd';b.type='button';
+      b.textContent='תוספת סיכום';b.title='סמן סוגיה, ולחץ: הסיכום נכתב בענן ויופיע ב"סקור סכם"';
+      b.style.cssText='font:inherit;padding:2px 8px;margin-inline-start:4px;border:1px solid currentColor;background:transparent;cursor:pointer;border-radius:4px';
+      b.addEventListener('mousedown',function(e){e.preventDefault()});
+      b.addEventListener('click',function(){if(window.skmSikum)window.skmSikum()});
+      anchor.after(b);
+    }
+    b.style.display=document.body.classList.contains('ed')?'':'none';
+  }
   function init(){
-    addButton();apply();
+    addButton();addSikumBtn();apply();
     var f=document.getElementById('flow');
     if(f&&window.MutationObserver){
-      var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){addButton();apply()},120)})
+      var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){addButton();addSikumBtn();apply()},120)})
         .observe(f,{childList:true,subtree:true});
     }
   }

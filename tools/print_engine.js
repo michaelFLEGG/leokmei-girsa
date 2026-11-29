@@ -700,7 +700,7 @@
         /* פרומפט 104: רשת שורות אחידה. מילה בגופן גדול יותר מן הגוף (פסוק, אמוראים, ציון) הגדילה את תיבת השורה בפיקסל (19.95 במקום
            18.95), ונוצר "רווח" של 0.75 נק' בין שורות שאין ביניהן שום הפרדה. האלמנטים שבתוך השורה אינם קובעים את גובהה: רק הפסקה */
         '#flow .main p :is(span,b,i,em,strong,a,font,small,big,u,s,q,bdi,bdo):not(.mk),#prnsq .main p :is(span,b,i,em,strong,a,font,small,big,u,s,q,bdi,bdo):not(.mk),.pcol .ptx.flow .main p :is(span,b,i,em,strong,a,font,small,big,u,s,q,bdi,bdo):not(.mk),'+
-        '#flow .main.dh :is(span,b,i,em,strong,a,font,small,big):not(.mk),#flow .main.nose :is(span,b,i,em,strong,a,font,small,big):not(.mk),.pcol .ptx.flow .main.dh :is(span,b,i,em,strong,a,font,small,big):not(.mk),.pcol .ptx.flow .main.nose :is(span,b,i,em,strong,a,font,small,big):not(.mk){line-height:0}'+
+        '#flow .main.dh :is(span,b,i,em,strong,a,font,small,big):not(.mk),#flow .main.nose :is(span,b,i,em,strong,a,font,small,big):not(.mk),#prnsq .main.dh :is(span,b,i,em,strong,a,font,small,big):not(.mk),#prnsq .main.nose :is(span,b,i,em,strong,a,font,small,big):not(.mk),.pcol .ptx.flow .main.dh :is(span,b,i,em,strong,a,font,small,big):not(.mk),.pcol .ptx.flow .main.nose :is(span,b,i,em,strong,a,font,small,big):not(.mk){line-height:0}'+
         '.phd{font-family:'+h.family+',serif;font-weight:'+h.weight+';font-size:'+h.pt+'pt}'+
         '.pfn{width:'+P.measure+'mm;font-family:'+n.family+',serif;font-weight:'+n.weight+';font-size:'+n.pt+'pt;line-height:'+n.linePt+'pt;letter-spacing:'+n.letterSpacingPt+'pt;column-count:'+n.cols+';column-gap:'+n.colGapMm+'mm}'+
         '#prnmeas{width:'+P.measure+'mm}'+

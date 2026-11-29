@@ -1,12 +1,12 @@
 {
  "date": "2026-11-29",
- "raw": 196,
- "unique_tonight": 66,
- "new": 0,
+ "raw": 193,
+ "unique_tonight": 70,
+ "new": 2,
  "regressed": 0,
- "gone": 2,
+ "gone": 0,
  "open_by_sev": {
-  "high": 251,
+  "high": 255,
   "med": 754,
   "low": 474
  },

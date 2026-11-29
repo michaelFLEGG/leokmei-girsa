@@ -1,6 +1,6 @@
 # החוקר - סיכום הלילה 2026-11-29
 
-מסכים: 9 · הדפסות: 21 · כפתורים: 32 · ממצאים ייחודיים: 66 · חדשים: 0 · נסיגות: 0 · נעלמו/אומתו: 2
+מסכים: 9 · הדפסות: 21 · כפתורים: 32 · ממצאים ייחודיים: 70 · חדשים: 2 · נסיגות: 0 · נעלמו/אומתו: 0
 
 ## לפי כלל (פתוחים הלילה)
 
@@ -12,9 +12,9 @@
 - T08-space-before-punct (60) - רווח לפני סימן פיסוק
 - L05-peliga (41) - "חלקו/חולק" במקום פליגא/פלגו/פליג
 - T11-final-letter-mid (29) - אות סופית באמצע מילה
+- N01-foreign-domain (23) - נטפרי: הכל תחת דומיין האתר, בלי סקריפטים, גופנים או שרתים חיצוניים
 - P04-white-gap (23) - אין חללים לבנים גדולים בהדפסה
 - G05-font-fallback (22) - כל גופן שהדף מבקש נטען (לא גופן מערכת חלופי)
-- N01-foreign-domain (21) - נטפרי: הכל תחת דומיין האתר, בלי סקריפטים, גופנים או שרתים חיצוניים
 - L21-daf-jump (18) - כל דף ועמוד מסומן במקומו, ברצף בלי קפיצות
 - L18-heading-no-space (16) - כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0
 - L03-yesh-beineihem (15) - "נפק"מ" ולא "יש ביניהם"
@@ -29,6 +29,8 @@
 - T03-latin (1) - אותיות לועזיות בגוף הטקסט (מותר רק leokmei.com, PDF, QR, A4, B5)
 - E01-console (1) - אין שגיאות JavaScript
 - P06-print-slow (1) - ההדפסה מהירה גם למבקר
+- T13-plus-in-word (1) - סימן + בתוך מילה (שארית סימון עריכה, למשל 'הדר+ן עלך ה+שות+פין')
+- L25-hadran-dup (1) - 'הדרן עלך' פעם אחת בסוף כל פרק - לא שורה כפולה, לא ד"ה שהוא הדרן
 
 ## דוגמאות (עד 5 לכל כלל)
 
@@ -47,6 +49,7 @@
 - `8f5a84cae79f` [פתוח] L21-daf-jump shabbat · desktop/flow,wide/flow · רצף ציוני הדף נשבר: יט: ← כא.
 - `335f60d09a08` [פתוח] L23-heading-orphan kiddushin · desktop/book,tablet-l/book,tablet-l/flow · כותרת נותקה מילדיה בסוף טור: 'וְרָאִיתָ בַּשִּׁבְיָה' - בשעת שביה, 'א
 - `33192d7fb469` [פתוח] L23-heading-orphan kiddushin · desktop/book,wide/book · כותרת נותקה מילדיה בסוף טור: מי יאמר שאין הנאה לשניהם? ועוד: 'מִשְׁכּ
+- `0d3edb5a6f30` [פתוח] L25-hadran-dup bava-batra · wide/flow · "הדרן" כפול: הדרן עלך השותפין
 - `ff7c54737a20` [פתוח] N01-foreign-domain * · net · static.cloudflareinsights.com (17 בקשות) 
 - `f92bdde0130c` [פתוח] N01-foreign-domain * · net · leokmei-suggest.m7654301.workers.dev (42 בקשות) שרת ההצעות וההדפסה - לבדוק שנטפרי אינו חוסם (רצוי להעביר תחת leokmei.com)
 - `8a68a384d3da` [פתוח] N01-foreign-domain * · net · www.clarity.ms (9 בקשות) 
@@ -67,6 +70,7 @@
 - `740d512e6af9` [פתוח] T01-em-dash https://xn--8dbacdxfna0hp.com/%D7%A2%D7%AA%D7%99%D7%93%D7%99%D7%9D-%D7%91%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA-%D7%94%D7%96%D7%95%D7%94%D7%A8 · desktop/page,phone/page,tablet-l/page · מקף ארוך אסור בכל מקום: …לעורכים: כל שם ברשימה — מיקום להכנסת המפרש בפועל . ע…
 - `2a3c91a33d01` [פתוח] T01-em-dash https://xn--8dbacdxfna0hp.com/%D7%96%D7%95%D7%94%D7%A8 · desktop/page,phone/page,tablet-l/page · מקף ארוך אסור בכל מקום: …הטקסטים שבאתר — ההגהה, הניקוד, הפיסוק, התרגו…
 - `d1a82921aed4` [פתוח] T01-em-dash https://xn--8dbacdxfna0hp.com/%D7%96%D7%95%D7%94%D7%A8 · desktop/page,phone/page,tablet-l/page · מקף ארוך אסור בכל מקום: …או הפצה? אין כאן סירוב עקרוני — פנה אלינו ונשמח לסייע בדרך ה…
+- `2b40e211dfee` [פתוח] T13-plus-in-word bava-batra · wide/flow · סימן + בתוך מילה (שארית סימון עריכה): …הדר+ן עלך ה+שות+פין.…
 - `8a2f3737e020` [פתוח] E01-console https://shefa-yoel.com/ · desktop/page,phone/page,tablet-l/page · console.error: Failed to load resource: the server responded with a status of 401 ()
 - `bf30d04fb9f0` [פתוח] G02-offscreen https://nach.leokmei.com/ · phone/page · אלמנט חורג מרוחב המסך: ic
 - `3453c11b4c80` [פתוח] G02-offscreen https://nach.leokmei.com/ · phone/page · אלמנט חורג מרוחב המסך: [object SVGAnimatedString]

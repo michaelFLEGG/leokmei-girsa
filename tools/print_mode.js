@@ -22,7 +22,10 @@
   S.view=P.view||'page';S.spread=!!P.spread;S.zoom=P.zoom||'fit';S.z=+P.z||1;
 
   /* ---------- הנתונים שהמסגרת מעמדת: עותק של הדף כפי שהוא עכשיו ---------- */
-  window.__pmSnapshot=function(){try{return D.pages.map(function(p){return JSON.parse(JSON.stringify(p.units||[]))})}catch(e){return null}};
+  /* פרומפט 101: חתימת הנתונים שהמסגרת קראה, כדי לדעת אם מסגרת שהוכנה מראש עדיין נכונה */
+  function pmHash(t){var a=0x811c9dc5,b=0x9747b28c;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822519)^(b>>>13)}return t.length+'.'+(a>>>0).toString(36)+(b>>>0).toString(36)}
+  function pmSnapJs(){return D.pages.map(function(p){return JSON.stringify(p.units||[])})}
+  window.__pmSnapshot=function(){try{var js=pmSnapJs();window.__pmSnapSig=pmHash(js.join('\u0001'));return js.map(function(x){return JSON.parse(x)})}catch(e){return null}};
 
   /* ---------- הפרקים ---------- */
   function pmPerakim(){
@@ -54,6 +57,7 @@
     c.textContent=
       '#pm{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;background:#d9d5cc;direction:rtl;font:14px/1.4 Frank,serif;color:#2b2620}'+
       '#pm.open{display:flex}body.pmopen{overflow:hidden}'+
+      '#pm.warm:not(.open){display:flex;visibility:hidden;pointer-events:none}'+   /* פרומפט 101: מסגרת שמוכנה מראש, בלתי נראית */
       '#pmbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 10px;background:#f7f4ee;border-bottom:1px solid #c9bfa8;box-shadow:0 1px 4px rgba(0,0,0,.08)}'+
       '#pmbar .pmt{font-weight:700;color:#1d3557;margin-left:6px}'+
       '#pmbar select,#pmbar input,#pmbar button{font:inherit;font-size:13px;border:1px solid #c9bfa8;background:#fff;border-radius:5px;padding:2px 7px;cursor:pointer;color:inherit}'+
@@ -211,6 +215,7 @@
   function pmOpen(){
     if(!pmAdm()){pmMsg('מצב דפוס - למנהל בלבד');return}
     if(S.open)return;
+    try{if(window.__prnProfPrefetch)window.__prnProfPrefetch(pmProfile())}catch(e){}
     pmBuild();
     /* העורך הקיים פעיל, כדי שעריכה מן המצב תיכתב באותן רשומות ובאותו פרסום */
     try{if(typeof EDIT!=='undefined'&&!EDIT&&typeof setEdit==='function')setEdit(true)}catch(e){}
@@ -222,11 +227,60 @@
     /* פרומפט 52: העורך שמתחת למצב מחזיק רק את הפרק, לא את המסכת כולה ("רצף"). כל פקודה של העורך מעבדת את הדף שלו,
        ובמסכת שלמה (כ-3000 שורות) פיצול אחד לקח כ-120 אלפיות; בפרק אחד כ-20. ביציאה התצוגה חוזרת למה שהיתה */
     try{if(typeof ALL!=='undefined'&&ALL){S.wasAll=true;ALL=false}}catch(e){}
-    pmShowPerek(S.pk,S.wasAll);
     document.getElementById('pm-pk').value=S.pk||'';
+    var adopt=pmAdoptable();
     document.getElementById('pm').classList.add('open');document.body.classList.add('pmopen');
-    S.open=true;pmLsSet('lg-pm-on',1);
-    pmLoad()}
+    S.open=true;pmLsSet('lg-pm-on',1);pmLsSet('lg-pm-used',Date.now());
+    /* פרומפט 101: המסגרת מתחילה להיטען קודם, והדף הרגיל עובר לפרק בזמן שהיא בדרך (המסגרת קוראת את הנתונים רק כשהיא מוכנה).
+       מסגרת שהוכנה מראש לאותו פרק, באותן הגדרות ועל אותם נתונים - מוצגת מיד */
+    if(adopt)pmAdopt(adopt);else{pmUnwarm();pmLoad()}
+    pmShowPerek(S.pk,S.wasAll)}
+  /* ---------- פרומפט 101: הכנה מראש ----------
+     מנהל שעבד במצב דפוס בשבועיים האחרונים: אחרי שהדף נטען ונח, המסגרת של הפרק שבו הוא עומד נבנית ברקע (בלתי נראית, בפרוסות
+     קצרות שאינן חוסמות את הדף). F8 על אותו פרק ועל אותם נתונים מציג אותה מיד. נתונים שהשתנו בינתיים (עריכה) - טעינה רגילה,
+     והמדידות כבר במטמון */
+  function pmReset(fr){
+    S.fr=fr;S.busy=true;S.t0=performance.now();S.report=null;S.pages=[];S.issues=[];
+    S.editing=null;S.pend=0;S.bal=0;S.staleFrom=0;S.cross=0;S.badges={};S.mv={};S.base={};S.completing=null;S.resume=null;S.reconf=false}
+  function pmWarm(){
+    try{
+      if(S.open||S.warm||!pmAdm()||innerWidth<=700||document.visibilityState!=='visible')return;
+      var used=pmLs('lg-pm-used',0);if(!used||Date.now()-used>14*864e5)return;
+      if(typeof D==='undefined'||!document.querySelector('#flow .row'))return;
+      pmBuild();
+      var pk=pmCurPerek(pmTopUnit()),PL=pmPerakim();if(!PL.some(function(x){return x.key===pk}))pk=PL.length?PL[0].key:pk;
+      if(!pk)return;
+      S.pk=pk;document.getElementById('pm').classList.add('warm');
+      try{if(window.__prnProfPrefetch)window.__prnProfPrefetch(pmProfile())}catch(e){}
+      var old=document.getElementById('pmf'),fr=document.createElement('iframe');fr.id='pmf';fr.title='מצב דפוס';fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
+      old.parentNode.replaceChild(fr,old);pmFrameSize(fr);
+      var url=pmUrl();window.__pmSnapSig=null;
+      var w=S.warm={fr:fr,pk:pk,url:url,t:Date.now(),done:false};
+      fr.src=url;
+      w.iv=setInterval(function(){
+        if(S.warm!==w){clearInterval(w.iv);return}
+        var W=null;try{W=fr.contentWindow.__PRN}catch(e){}
+        if(W&&W.state==='done'){clearInterval(w.iv);w.done=true;w.rep=W.report;w.sig=window.__pmSnapSig}
+        else if((W&&(W.state==='error'||W.state==='blocked'))||Date.now()-w.t>240000){clearInterval(w.iv);pmUnwarm()}},400)}catch(e){}}
+  function pmUnwarm(){
+    var w=S.warm;S.warm=null;if(!w)return;clearInterval(w.iv);
+    var p=document.getElementById('pm');if(p)p.classList.remove('warm');
+    if(!S.open){try{w.fr.src='about:blank'}catch(e){}}}
+  function pmAdoptable(){
+    var w=S.warm;if(!w)return null;
+    try{
+      if(w.fr!==document.getElementById('pmf')||w.pk!==S.pk||Date.now()-w.t>20*60000)return null;
+      if(pmUrl()!==w.url)return null;
+      var sg=w.sig||window.__pmSnapSig;if(!sg)return null;   /* המסגרת עוד לא קראה את הנתונים */
+      if(pmHash(pmSnapJs().join('\u0001'))!==sg)return null;
+      return w}catch(e){return null}}
+  function pmAdopt(w){
+    S.warm=null;clearInterval(w.iv);
+    var p=document.getElementById('pm');if(p)p.classList.remove('warm');
+    w.fr.removeAttribute('aria-hidden');w.fr.removeAttribute('tabindex');
+    pmReset(w.fr);S.adopted=1;
+    if(w.done){pmDone(w.rep);return}
+    pmStat('מעמד '+pmWhat()+'...',1);pmWait()}
   function pmClose(){
     if(!S.open)return;
     pmCommit();
@@ -245,7 +299,7 @@
     if(a<0){a=0;b=D.pages.length-1}
     S.pkPi=[Math.max(0,a-1),Math.min(D.pages.length-1,b+1)];
     q.set('from',D.pages[a].daf);q.set('to',D.pages[b].daf);q.set('pk',pk);
-    q.set('tos',pmTos());q.set('duplex','0');q.set('profile',pmProfile());
+    q.set('tos',pmTos());q.set('duplex','0');q.set('profile',pmProfile());if(window.__PMCHUNK)q.set('chunk',window.__PMCHUNK);
     /* 24.11.2026: גרסת הקוד של הדף הזה. הדפדפן שומר את דף המסכת עד 10 דקות, ובלי זה המסגרת נטענה לפעמים מגרסה ישנה
        (מנוע ישן שאינו מקבל "תוס'" בלי טעינה מחדש - הכפתור סומן והתוס' לא הופיעו). עכשיו המסגרת תמיד מאותה גרסה כמו הדף */
     try{var mv=[].map.call(document.scripts,function(x){return x.src||''}).filter(function(x){return /\/mas\.js\?v=/.test(x)})[0];if(mv)q.set('b',mv.split('v=')[1])}catch(e){}
@@ -268,9 +322,9 @@
     var old=document.getElementById('pmf'),fr=document.createElement('iframe');fr.id='pmf';fr.title='מצב דפוס';
     old.parentNode.replaceChild(fr,old);
     pmFrameSize(fr);
-    S.fr=fr;S.busy=true;S.t0=performance.now();S.report=null;S.pages=[];S.issues=[];
-    S.editing=null;S.pend=0;S.bal=0;S.staleFrom=0;S.cross=0;S.badges={};S.mv={};S.base={};S.completing=null;S.resume=null;
+    pmReset(fr);
     pmStat('מעמד '+pmWhat()+'...',1);
+    try{var PC=window.__prnProfC;if(window.__prnProfPrefetch&&!(PC&&Date.now()-PC.t<5000))window.__prnProfPrefetch(pmProfile())}catch(e){}   /* פרומפט 101: הפרופיל בדרך עוד לפני שהמסגרת נטענת */
     fr.src=pmUrl();
     pmWait()}
   function pmWait(){
@@ -280,6 +334,7 @@
       var W=null;try{W=fr.contentWindow.__PRN}catch(e){}
       if(W&&W.state==='done'){clearInterval(S.iv);pmDone(W.report)}
       else if(W&&W.state==='error'){clearInterval(S.iv);S.busy=false;pmStat('שגיאה: '+W.error,1)}
+      else if(W&&W.prog&&W.prog!==S.lastProg){S.lastProg=W.prog;pmStat(pmWhat()+' · '+W.prog,1)}   /* פרומפט 101: "מעמד: עמוד 4 מתוך כ-12" בסרגל */
       else if(performance.now()-t0>120000){clearInterval(S.iv);S.busy=false;pmStat('העימוד לא הסתיים',1)}},120)}
   /* עימוד חוזר אחרי עריכה: באותה מסגרת, בלי טעינה */
   var PMT=0;
@@ -332,7 +387,7 @@
     var n=S.pages.length;
     document.getElementById('pm-pgn').textContent='/ '+n;document.getElementById('pm-pg').max=n;
     var dl='';if(oldPages&&oldPages!==n)dl=' · '+(n>oldPages?'+':'')+(n-oldPages)+' עמ\'';
-    pmStat(pmWhat()+' · '+n+' עמודים'+dl+' · '+(S.lastMs/1000).toFixed(1)+' שנ\'',0);
+    pmStat(pmWhat()+' · '+n+' עמודים'+dl+' · '+(S.adopted&&S.lastMs<150?'הוכן מראש':(S.lastMs/1000).toFixed(1)+' שנ\''),0);
     /* מקום הקריאה: היחידה שבה עמדת, או הפסקה שנערכה - באותו גובה על המסך */
     if(keep){var el=pmFindRow(doc,keep.k.u,keep.k.li);if(el){var dy=el.getBoundingClientRect().top-keep.y;doc.scrollingElement.scrollTop+=dy}}
     else if(S.anchor){var r0=pmFindRow(doc,S.anchor,0);if(r0)pmScrollTo(r0,'start')}
@@ -759,17 +814,23 @@
     if(t.classList.contains('anchor'))return {u:u,k:row.classList.contains('u')?'0':'w'};
     if(t.tagName==='P')return {u:u,k:String([].indexOf.call(row.querySelectorAll(':scope > .main > p'),t)+1)};
     return {u:u,k:'0'}}
-  function pmMainEl(u,k){
+  /* פרומפט 101: כמה אלמנטים באותו מפתח (עותק תצוגה של כותרת צד וכד') - תמיד העותק שבעריכה, ומאותו סוג כמו השורה במסגרת */
+  function pmPickEl(key,hint){
+    var L=[].slice.call(document.querySelectorAll('#flow [data-ek="'+key+'"]'));if(L.length<2)return L[0]||null;
+    var sc=function(x){var v=0;if(x.getAttribute('contenteditable')==='true')v+=4;if(hint&&x.tagName===hint.tagName)v+=2;
+      if(hint&&['nose','dh','hatz','anchor'].every(function(c){return x.classList.contains(c)===hint.classList.contains(c)}))v+=1;return v};
+    L.sort(function(a,b){return sc(b)-sc(a)});return L[0]}
+  function pmMainEl(u,k,hint){
     var key='u'+u+'.'+(k==null?0:k);
-    var el=document.querySelector('#flow [data-ek="'+key+'"]');
-    if(!el){pmShowPerek(S.pk);try{if(typeof revealTail==='function')revealTail()}catch(e){}el=document.querySelector('#flow [data-ek="'+key+'"]')}
+    var el=pmPickEl(key,hint);
+    if(!el){pmShowPerek(S.pk);try{if(typeof revealTail==='function')revealTail()}catch(e){}el=pmPickEl(key,hint)}
     /* 17.11.2026 (נמצא בבדיקה): הדף שבו פרק נגמר ופרק חדש מתחיל (ברכות יג.) שייך בדף הרגיל לפרק הבא, ולכן השורות של סוף
        הפרק שבו לא היו בעורך: לחיצה עליהן במצב דפוס לא נכנסה לעריכה, וההקלדה הלכה לאיבוד. עכשיו - מציירים בעורך את
        הקטע שמכיל את הדף של השורה */
     if(!el){try{var upi=-1;for(var q=0;q<D.pages.length&&upi<0;q++)if(D.pages[q].units.some(function(x){return x.id===+u}))upi=q;
       if(upi>-1&&typeof SEC!=='undefined'&&typeof render==='function')for(var si=0;si<SEC.length;si++){if(SEC[si].from<=upi&&upi<=SEC[si].to){if(si!==cur)render(si);break}}
       try{if(typeof revealTail==='function')revealTail()}catch(e){}
-      el=document.querySelector('#flow [data-ek="'+key+'"]')}catch(e){}}
+      el=pmPickEl(key,hint)}catch(e){}}
     if(el&&el.getAttribute('contenteditable')!=='true'){try{if(typeof setEdit==='function'&&typeof EDIT!=='undefined'&&!EDIT)setEdit(true)}catch(e){}}
     return el}
   /* העותק הנראה של היעד בעמוד (שורה שחוצה טור נמצאת בשני הטורים: זו שבחלון הנראה) */
@@ -825,7 +886,7 @@
     pmDecoUnsel();S.decoUndo=null;
     if(off==null&&ev){var doc=t.ownerDocument,cr=doc.caretRangeFromPoint&&doc.caretRangeFromPoint(ev.clientX,ev.clientY);if(cr&&t.contains(cr.startContainer))off=pmOff(t,cr.startContainer,cr.startOffset)}
     pmLeave();
-    var el=pmMainEl(K.u,K.k);
+    var el=pmMainEl(K.u,K.k,t);
     if(!el){pmMsg('השורה לא נמצאה בעורך. פתח אותה בדף הרגיל');return}
     try{if(el.__was===undefined&&typeof edBase==='function')edBase(el)}catch(e){}
     t=pmFrameEl(pmDoc(),K.u,K.k)||t;row=t.closest('.row');
@@ -867,7 +928,7 @@
   /* ליטוש הפסקה שבעריכה (סגנון בלבד, הטקסט אינו משתנה): כמו בעימוד המלא */
   function pmFitEd(p){var w=pmWin();try{if(w&&w.__pmEng&&w.__pmEng.fitP)w.__pmEng.fitP(p,false)}catch(e){}}
   function pmCommit(cancel){pmLeave()}
-  function pmEnsureEl(E){if(E.el&&E.el.isConnected)return E.el;var el=pmMainEl(E.u,E.k);if(el)E.el=el;return el}
+  function pmEnsureEl(E){if(E.el&&E.el.isConnected)return E.el;var el=pmMainEl(E.u,E.k,E.p);if(el)E.el=el;return el}
   /* הקלדה: בלי עבודה על כל הקשה. רק מדידת השורות של הפסקה (בפריים הבא), והעברה לעורך אחרי הפסקה קצרה */
   function pmOnInput(){var E=S.editing;if(!E)return;E.dirty=E.touched=true;
     clearTimeout(S.syncT);S.syncT=setTimeout(pmSyncNow,150);
@@ -1350,6 +1411,9 @@
     if(S.proxying)return false;
     if(S.deco&&!S.editing){
       if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();pmDecoDel();return true}
+      /* פרומפט 101: Ctrl+3 / Ctrl+5 על עיטור - מוחלף בשורת כותרת נושא / ד"ה משנה (כמו הכפתור) */
+      if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.code==='Digit3'||e.code==='Digit5')){e.preventDefault();
+        if(S.deco.hz.closest('.main.mishna'))pmMsg('זו שורת עיטור בתוך משנה: אפשר רק למחוק אותה (Delete)');else pmDecoDel(e.code==='Digit3'?'nose':'dh');return true}
       if(e.key==='Escape'){e.preventDefault();pmDecoUnsel();return true}}
     if(!S.editing&&S.decoUndo&&(e.ctrlKey||e.metaKey)&&!e.altKey&&(e.code==='KeyZ')){e.preventDefault();if(pmDecoUndo())return true}
     if(e.key==='F9'){e.preventDefault();pmComplete();return true}
@@ -1390,10 +1454,12 @@
   /* 17.11.2026: מנהל שיצא במצב דפוס חוזר אליו מיד כשהדף מוכן (עד כאן אחרי כארבע שניות של המתנה קבועה) */
   (function(){var t0=Date.now();var go=function(){if(S.open)return;if(typeof D==='undefined'||!document.getElementById('flow')||!document.querySelector('#flow .row')||!window.__LGSYNC){if(Date.now()-t0<8000)return setTimeout(go,150)}   /* __LGSYNC: העריכות מן השרת כבר בנתונים */
       if(pmAdm()&&pmLs('lg-pm-on',0)&&innerWidth>700&&!S.open)pmOpen()};
-    if(pmAdm()&&pmLs('lg-pm-on',0))setTimeout(go,200)})();
+    if(pmAdm()&&pmLs('lg-pm-on',0))setTimeout(go,200)
+    /* פרומפט 101: הכנה מראש (ראה pmWarm) - אחרי שהדף נח */
+    else if(pmAdm()&&!window.__PMNOWARM)setTimeout(function(){var f=function(){if(!S.open)pmWarm()};try{if(window.requestIdleCallback)requestIdleCallback(f,{timeout:4000});else f()}catch(e){f()}},4500)})();
   setTimeout(function(){pmButton()},3200);
   setInterval(function(){if(pmAdm()&&!document.getElementById('pmbtn'))pmButton()},5000);
-  window.lkPrintMode={open:pmOpen,close:pmClose,state:function(){return {open:S.open,busy:S.busy,pages:S.pages.length,issues:S.issues.map(function(i){return {type:i.type,page:i.page,u:i.u,detail:i.detail,src:i.src}}),ms:S.lastMs,zoom:S.z,view:S.view,editing:S.editing?{u:S.editing.u,k:S.editing.k}:null,pend:S.pend,bal:S.bal,cross:S.cross,lastCmd:S.lastCmd,cmdMs:S.cmdMs.slice()}},
+  window.lkPrintMode={open:pmOpen,close:pmClose,warm:pmWarm,warmState:function(){var w=S.warm;return w?{pk:w.pk,done:w.done,age:Date.now()-w.t,sig:!!(w.sig||window.__pmSnapSig)}:null},adopted:function(){return !!S.adopted},state:function(){return {open:S.open,busy:S.busy,pages:S.pages.length,issues:S.issues.map(function(i){return {type:i.type,page:i.page,u:i.u,detail:i.detail,src:i.src}}),ms:S.lastMs,zoom:S.z,view:S.view,editing:S.editing?{u:S.editing.u,k:S.editing.k}:null,pend:S.pend,bal:S.bal,cross:S.cross,lastCmd:S.lastCmd,cmdMs:S.cmdMs.slice()}},
     complete:pmComplete,
     relayout:pmRelayout,next:pmNext,go:pmGoPage,report:function(){return S.report}};
   })();

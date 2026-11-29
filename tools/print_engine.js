@@ -59,7 +59,7 @@
       lsSet('lg-prn-day',JSON.stringify({d:day,k:key}));
       return {allowed:true,offline:!j}})}
   /* פס ההתקדמות של חלון ההדפסה (#prnprog נוצר בראש הדף, לפני טעינת הנתונים - ראה PRN_EARLY ב-build_site.py) */
-  function prnProg(txt,frac){var s=document.getElementById('prnps'),i=document.getElementById('prnpi');
+  function prnProg(txt,frac){var s=document.getElementById('prnps'),i=document.getElementById('prnpi');try{if(txt!=null&&window.__PRN)window.__PRN.prog=txt}catch(e){}
     if(s&&txt!=null)s.textContent=txt;if(i&&frac!=null)i.style.width=Math.max(3,Math.min(100,Math.round(frac*100)))+'%'}
   function prnProgEnd(title,msg,isErr){var p=document.getElementById('prnprog');if(!p)return;
     try{clearInterval(window.__prnTick)}catch(e){}
@@ -634,6 +634,20 @@
       if(headNL(h)<2){h.dataset.sq25=String(Math.round(q*25)/10);return true}}
     h.style.wordSpacing='';h.style.letterSpacing='';return false}
   window.__PRNX={lineInfo:lineInfo,squeeze25:squeeze25,loneFix:loneFix,headNL:headNL,headSqueeze:headSqueeze};
+  /* פרומפט 101: פרופיל ההדפסה. במצב דפוס דף המנהל כבר מביא אותו ברגע הלחיצה (שתי בקשות ברצף ב-B5, כשליש שנייה),
+     והמסגרת לוקחת את הטקסט משם; אחרת - כמו קודם */
+  function prnProfText(name){var u='print-profiles/'+name+'.json';return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.text()})}
+  window.__prnProfPrefetch=function(param){
+    try{var nm=String(param||'a4lg').replace(/v[0-9a-z]+$/,'')||'a4lg';if(/^k9/.test(nm))nm='booklet-9x13';
+      nm=({a4:'a4-large',a4lg:'a4-large',b5:'b5-large',b5lg:'b5-large',a4ref:'archive/a4'})[nm]||nm;
+      var C=window.__prnProfC={t:Date.now()},one=function(n){return C[n]||(C[n]=prnProfText(n))};
+      /* הפרופיל שהוא "הקטנה" של אחר (B5 מ-A4): השני מתבקש במקביל לפי מה שנראה בפעם הקודמת */
+      var fk='lg-prn-from-'+nm,f0=null;try{f0=localStorage.getItem(fk)}catch(e){}if(f0)one(f0);
+      one(nm).then(function(t){var j=JSON.parse(t);try{if(j.from)localStorage.setItem(fk,j.from);else localStorage.removeItem(fk)}catch(e){}if(j.from)one(j.from)}).catch(function(){})}catch(e){}};
+  async function prnProfGet(name){
+    if(QS.get('pm')==='1'){try{var C=window.parent&&window.parent!==window&&window.parent.__prnProfC;
+      if(C&&C[name]&&Date.now()-C.t<60000){var t=await C[name];return JSON.parse(t)}}catch(e){}}
+    return JSON.parse(await prnProfText(name))}
   async function runPrint(){
     var R={warn:[],pages:[],notes:0,placed:0,moved:[],issues:[],holes:[],t:{},tm:{}};R0=R;var T0=performance.now();function TM(k){R.t[k]=Math.round(performance.now()-T0)}
     /* פרומפט 86: תתי-שלבים של המדידה (מצטבר על כל הנתחים, מילישניות), למדידת לפני/אחרי. אינו משנה דבר בעימוד */
@@ -666,14 +680,14 @@
        לכל פרק ובוחר בו רק כשהוא חוסך עמוד שלם. בחוברת בלבד */
     var K9=/^k9(?:p(\d{1,5}))?(t)?$/.exec(PNAME),K9T=0;if(K9){if(K9[1])PG0=+K9[1];if(K9[2])K9T=1;PNAME='booklet-9x13'}
     PNAME=({a4:'a4-large',a4lg:'a4-large',b5:'b5-large',b5lg:'b5-large',a4ref:'archive/a4'})[PNAME]||PNAME;
-    var prof=await (await fetch('print-profiles/'+PNAME+'.json',{cache:'no-store'})).json();PROF=prof;
+    var prof=await prnProfGet(PNAME);PROF=prof;
     /* פרומפט 103: בחוברת הכיס - בלי תוס' ובלי עמודי שיננא, גם בלי פרמטר */
     var BOOK=prof.id==='booklet-9x13',NOQR=QS.get('noqr')==='1'||BOOK;R.pg0=PG0;if(BOOK)R.booklet=1;
     if(BOOK){var LP=K9T?10.1:+(QS.get('lp')||0);if(LP>=10.1&&LP<prof.body.linePt){prof.body.linePt=LP;R.tight=LP}}
     /* פרומפט 48 (16.11.2026 20:45, הכרעת בעל הפרויקט): B5 לעולם אינו מעומד מחדש. פרופיל B5 הוא רק "הקטנה" של פרופיל A4
        (שדה from): העימוד כולו נעשה בפרופיל ה-A4, ושבירת השורות זהה לו בדיוק. בסוף כל עמוד מוקטן כגוש אחד לדף B5 (ראה applyShrink) */
     var SHRINK=null;
-    if(prof.from){SHRINK=prof.shrink;SHRINK.name=PNAME;SHRINK.from=prof.from;prof=await (await fetch('print-profiles/'+prof.from+'.json',{cache:'no-store'})).json();PROF=prof;R.shrink={name:PNAME,from:SHRINK.from,scale:SHRINK.scale}}
+    if(prof.from){SHRINK=prof.shrink;SHRINK.name=PNAME;SHRINK.from=prof.from;prof=await prnProfGet(prof.from);PROF=prof;R.shrink={name:PNAME,from:SHRINK.from,scale:SHRINK.scale}}
     /* 16.11.2026: גודל העמוד מן הפרופיל (B5 ועוד). עד כאן היה קבוע A4 בעיצוב, וכותרת רצה וחיתוך העמוד נשענו עליו */
     if(prof.page&&(prof.page.w!==210||prof.page.h!==297)){var stPg=document.createElement('style');stPg.textContent='@page{size:'+prof.page.w+'mm '+prof.page.h+'mm;margin:0}.pg{width:'+prof.page.w+'mm!important;height:'+prof.page.h+'mm!important}';document.head.appendChild(stPg)}
     (function(){var P=prof,n=P.notes,h=P.header,ft=P.footer;
@@ -888,7 +902,7 @@
       groups.forEach(function(g){g[0]++;g[1]++});groups[0][0]=0}
     /* מקבצים לנתחים של כמה מאות יחידות לפי גבולות עמוד: פריסה של מסכת שלמה בגוש אחד נמדדה בדקות */
     var chunks=[],cur0=0;
-    groups.forEach(function(g){if(g[1]-cur0>=150){chunks.push([cur0,g[1]]);cur0=g[1]}});
+    var CHN=+(QS.get('chunk')||150);groups.forEach(function(g){if(g[1]-cur0>=CHN){chunks.push([cur0,g[1]]);cur0=g[1]}});
     if(cur0<recs.length)chunks.push([cur0,recs.length]);
     /* אלמנט הסרגל נוצר כאן מחדש (id=flow, כדי ש-fitAnchors של האתר ימדוד אותו) */
     var f=document.createElement('div');f.id='flow';f.className='flow';
@@ -1284,7 +1298,10 @@
       return o+paren(t.slice(last))}
     /* פרומפט 16 (29.10.2026): הערה ארוכה מתפצלת כמו בגמרות וילנא. pt.t = רק t המילים הראשונות (בטור של השורה המפנה);
        pt.f = מן המילה f ועד הסוף (בראש אזור ההערות של הטור הבא; פרומפט 67: בלי מספר ובלי "המשך", כמו בוילנא). המספר אינו משתנה */
-    function noteHTML(n,pt){
+    var nhMemo={};
+    function noteHTML(n,pt){var mk=n+'<'+(pt&&pt.t!==undefined?pt.t:'')+'>'+(pt&&pt.f!==undefined?pt.f:'');
+      if(nhMemo.hasOwnProperty(mk))return nhMemo[mk];return (nhMemo[mk]=noteHTML0(n,pt))}
+    function noteHTML0(n,pt){
       var it=byN[n];var t=PUBN[n]||it.sum||'';
       var num=prof.notes.numbering==='digits'?String(it.dn||it.n):tosHeb(it);
       if(pt&&pt.f!==undefined)
@@ -1305,7 +1322,7 @@
        fnverify=1 - כל מדידה נעשית בשתי הדרכים ומושווית (R.fnVerify), לבדיקת הזהות */
     var FNSH=QS.get('fnshadow')!=='0'&&!!document.body.attachShadow,FNV=QS.get('fnverify')==='1',measHost=null,measV=null;
     var meas=document.createElement('div');meas.id='prnmeas';
-    if(FNSH){measHost=document.createElement('div');measHost.id='prnmh';measHost.style.cssText='position:absolute;left:0;top:0;width:0;height:0;overflow:visible;visibility:hidden';document.body.appendChild(measHost);
+    if(FNSH){measHost=document.createElement('div');measHost.id='prnmh';measHost.style.cssText='position:absolute;left:0;top:0;width:0;height:0;overflow:visible;visibility:hidden;contain:strict';document.body.appendChild(measHost);
       var mroot=measHost.attachShadow({mode:'open'});
       [].forEach.call(document.querySelectorAll('style'),function(x){if(x.textContent.indexOf('.pfn')>-1){var c=document.createElement('style');c.textContent=x.textContent;mroot.appendChild(c)}});
       mroot.appendChild(meas);
@@ -1314,8 +1331,43 @@
     var fcache={};
     function partsOf(d){var t=0;[].forEach.call(d.getClientRects(),function(r){t+=r.height});return t}
     /* מילוי האזור M בהערות ומדידה, כולל דחיסת מילה בודדת בשורה האחרונה (ב6) */
+    /* פרומפט 101 (29.11.2026, כתובות פרק ג: 35 שניות כניסה, מתוכן 31 במדידת ההערות): ההכרעה "מילה בודדת בשורה האחרונה?"
+       והכיווץ שמצליח הם תכונה של ההערה עצמה (רוחב טור ההערות קבוע), לא של שכנותיה. עד כאן כל צירוף הערות נמדד מחדש
+       בעשרות פריסות של אזור בן שני טורים (כ-36 אלף פריסות בפרק). עכשיו כל הערה נמדדת פעם אחת לבדה ברוחב הטור (מטמון),
+       והאזור נפרס פעם אחת. שמירה: אחרי הפריסה האחת כל הערה נבדקת - הגובה בדיוק כמו לבדה, אותה הכרעת "מילה בודדת",
+       ואינה חוצה טור כשהיא בכיווץ; אחרת - הדרך הקודמת לאותו צירוף. fnfast=0 - הדרך הקודמת תמיד */
+    var FNF=QS.get('fnfast')!=='0',measI=null,icache={};
+    function fnIntr(d,M,one){
+      var key=(one?'1|':'0|')+d.outerHTML;if(icache[key])return icache[key];
+      if(!measI){measI=document.createElement('div');measI.id='prnmi';measI.style.position='absolute';
+        if(measHost)measHost.shadowRoot.appendChild(measI);else{measI.style.visibility='hidden';document.body.appendChild(measI)}}
+      var wk=one?'__w1':'__w0',W=icache[wk];
+      if(!W){var cs=getComputedStyle(M),cn=+cs.columnCount||1,g=parseFloat(cs.columnGap)||0;
+        W=icache[wk]={w:(parseFloat(cs.width)-(cn-1)*g)/cn,cn:cn}}
+      measI.className='pfn one';measI.style.width=W.cn>1?W.w+'px':'';
+      measI.innerHTML=d.outerHTML;var k=measI.firstChild,SQN=N.squeeze||[[-0.03,0],[-0.06,-0.01],[-0.09,-0.02]];
+      var h0=k.getBoundingClientRect().height,lone=loneStrict(k),q=-1,h=h0;
+      if(lone)for(var j=0;j<SQN.length;j++){k.style.wordSpacing=SQN[j][0]+'em';k.style.letterSpacing=SQN[j][1]?SQN[j][1]+'em':'';
+        var hj=k.getBoundingClientRect().height;if(hj<h0-1){q=j;h=hj;break}}
+      measI.innerHTML='';
+      return (icache[key]={lone:lone,q:q,h0:h0,h:h})}
+    function measureFast(M,html,one,FS){
+      var kids=[].slice.call(M.children),nk=kids.length,info=kids.map(function(d){return fnIntr(d,M,one)}),sqd=0;
+      var SQN=N.squeeze||[[-0.03,0],[-0.06,-0.01],[-0.09,-0.02]];
+      /* אותו רצף השמות בסגנון כמו בדרך הקודמת (גם style="" של הערה שלא הצליחה), כדי שה-HTML יהיה זהה */
+      for(var i=0;i<nk;i++){var I=info[i],d=kids[i];if(!I.lone)continue;
+        var last=I.q<0?SQN.length-1:I.q;
+        for(var j=0;j<=last;j++){d.style.wordSpacing=SQN[j][0]+'em';d.style.letterSpacing=SQN[j][1]?SQN[j][1]+'em':''}
+        if(I.q<0){d.style.wordSpacing='';d.style.letterSpacing=''}else sqd++}
+      for(var t=0;t<nk;t++){var J=info[t],e=kids[t],rc=e.getClientRects(),frag=rc.length>1;
+        if(frag&&J.lone)return null;
+        if(!frag&&Math.abs(e.getBoundingClientRect().height-(J.q>=0?J.h:J.h0))>0.01)return null;
+        if(J.q<0&&loneStrict(e)!==J.lone)return null}
+      FS.fast=(FS.fast||0)+1;FS.ok+=sqd;
+      return {html:sqd?M.innerHTML:html,sqd:sqd,nk:nk,h:M.getBoundingClientRect().height,parts:kids.map(partsOf)}}
     function measureInto(M,html,one,FS){
       M.className='pfn'+(one?' one':'');M.innerHTML=html;
+      if(FNF&&M!==measV){var rf=measureFast(M,html,one,FS);if(rf)return rf;FS.fb=(FS.fb||0)+1;M.innerHTML=html}
       /* ב6 (5.11.2026): מילה בודדת בשורה אחרונה של הערה - נדחסת לשורה הקודמת בכיווץ מתון, בגבולות notes.squeeze שבפרופיל */
       var SQN=N.squeeze||[[-0.03,0],[-0.06,-0.01],[-0.09,-0.02]],sqd=0;
       /* פרומפט 86 (מהירות, אותו פלט בדיוק): מדידה אחת לכל מצב של הפריסה. עד כאן כל הערה נמדדה ("מילה בודדת?") אחרי
@@ -1341,13 +1393,54 @@
       if(fcache[k])return fcache[k];
       var o={html:'',h:0,spec:sp,parts:[]};var FS=R.fnStat||(R.fnStat={miss:0,kids:0,snaps:0,trials:0,ok:0,ms:0}),fT=performance.now();FS.miss++;
       if(sp.length){
-        var html=sp.map(function(e){return noteHTML(e.n,e)}).join(''),r=measureInto(meas,html,sp.length<2,FS);
+        var html=sp.map(function(e){return noteHTML(e.n,e)}).join(''),one1=sp.length<2,pk1=fnPKey(html,one1),r=fnPGet(pk1,html);
+        if(!r){if(YON&&performance.now()-YB>YBUDGET)throw YIELDX;   /* פרומפט 101: העימוד נעצר כאן ונמשך אחרי הפסקה קצרה לדפדפן */
+          r=measureInto(meas,html,one1,FS);fnPPut(pk1,html,r)}
         if(measV){var v=measureInto(measV,html,sp.length<2,{snaps:0,trials:0,ok:0});R.fnVerify.n++;
           if(v.h!==r.h||v.html!==r.html||JSON.stringify(v.parts)!==JSON.stringify(r.parts)){R.fnVerify.bad++;if(R.fnVerify.ex.length<5)R.fnVerify.ex.push({k:k,h:[r.h,v.h],p:[r.parts,v.parts],html:v.html!==r.html})}}
-        o.html=r.html;o.h=r.h;o.parts=r.parts;
+        o.html=r.html;o.sq=r.sq||null;o.h=r.h;o.parts=r.parts;
         if(r.sqd)R.noteSqueeze=(R.noteSqueeze||0)+r.sqd;
         o.one=sp.length<2;FS.kids+=r.nk}
       FS.ms+=performance.now()-fT;fcache[k]=o;return o}
+    /* פרומפט 101: מטמון קבוע (IndexedDB, בדפדפן הזה בלבד) של מדידות ההערות לפרק: הכניסה השנייה למצב דפוס (ואחרי עריכה -
+       כל צירוף שלא השתנה) אינה מודדת שוב. המפתח: ה-HTML של ההערות עצמו, ובחתימה - עיצוב ההערות, הדפדפן וגרסת המדידה,
+       כך שכל שינוי בעיצוב, בגופן או בדפדפן מתחיל מטמון חדש. בכל ריצה המדידות הראשונות מן המטמון נמדדות גם בפועל
+       ומושוות; הבדל אחד - המטמון כולו נזרק לריצה הזאת. fncache=0 - בלי מטמון */
+    var FNC=QS.get('fncache')!=='0'&&typeof indexedDB!=='undefined',PCM=null,PCU={},PCVAL=6,FNCV='p101a';
+    var YON=false,YB=0,YBUDGET=+(QS.get('ybudget')||120),YIELDX={yield:1};
+    function fnHash(t){var a=0x811c9dc5,b=0x9747b28c;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822519)^(b>>>13)}return (a>>>0).toString(36)+(b>>>0).toString(36)}
+    function fnPKey(html,one){return (one?'1':'0')+html.length+'.'+fnHash(html)}
+    function fnPHtml(html,sq){if(!sq)return html;var dv=document.createElement('div');dv.innerHTML=html;var ks=dv.children;sq.forEach(function(x){if(ks[x[0]])ks[x[0]].setAttribute('style',x[1])});return dv.innerHTML}
+    /* ה-HTML המכווץ נבנה רק כשהעמוד נבנה באמת (colGeom); רוב הצירופים נמדדים לחיפוש בלבד */
+    function fnPDec(html,e){return {h:e[0],parts:e[1],sqd:e[3]||0,nk:e[1].length,sq:e[2]||null,html:html}}
+    function fnPGet(key,html){
+      if(!PCM)return null;var e=PCM[key];if(!e)return null;
+      var r=fnPDec(html,e);
+      if(PCVAL>0){PCVAL--;var FS0={snaps:0,trials:0,ok:0},m=measureInto(meas,html,html&&key.charAt(0)==='1',FS0);
+        if(m.h!==r.h||m.html!==fnPHtml(html,r.sq)||JSON.stringify(m.parts)!==JSON.stringify(r.parts)){R.fnCache.bad=(R.fnCache.bad||0)+1;PCM=null;PCU={};return null}}
+      R.fnCache.hit++;PCU[key]=e;return r}
+    function fnPPut(key,html,r){
+      if(!FNC)return;var sq=null;
+      if(r.html!==html){sq=[];[].forEach.call(meas.children,function(d,i){var a=d.getAttribute('style');if(a!==null)sq.push([i,a])});
+        if(fnPHtml(html,sq)!==r.html)return}   /* רק מה שמשוחזר בדיוק נשמר */
+      PCU[key]=[r.h,r.parts,sq,r.sqd||0];R.fnCache.put++}
+    function fnSig(){var t=[].map.call(document.querySelectorAll('style'),function(x){return x.textContent.indexOf('.pfn')>-1?x.textContent:''}).join('');
+      return fnHash(FNCV+'|'+navigator.userAgent+'|'+(window.devicePixelRatio||1)+'|'+t)}
+    function fnIdb(){return new Promise(function(ok){var done=false,fin=function(v){if(!done){done=true;ok(v)}};setTimeout(function(){fin(null)},1500);
+      try{var q=indexedDB.open('lg-prn',1);q.onupgradeneeded=function(){try{q.result.createObjectStore('fn')}catch(e){}};q.onsuccess=function(){fin(q.result)};q.onerror=function(){fin(null)};q.onblocked=function(){fin(null)}}catch(e){fin(null)}})}
+    var PCB='';
+    async function fnCacheLoad(){
+      R.fnCache={hit:0,put:0,on:0};if(!FNC)return;
+      PCB=SLUG+'|'+(QS.get('pk')||QS.get('from')||'')+'|'+PNAME+'|'+fnSig();
+      var db=await fnIdb();if(!db)return;
+      var v=await new Promise(function(ok){var done=false,fin=function(x){if(!done){done=true;ok(x)}};setTimeout(function(){fin(null)},1500);
+        try{var g=db.transaction('fn','readonly').objectStore('fn').get(PCB);g.onsuccess=function(){fin(g.result||null)};g.onerror=function(){fin(null)}}catch(e){fin(null)}});
+      PCM=(v&&v.m)||{};R.fnCache.on=1;R.fnCache.n=Object.keys(PCM).length}
+    async function fnCacheSave(){
+      if(!FNC||!R.fnCache||!R.fnCache.on)return;
+      if(!R.fnCache.put&&PCM&&Object.keys(PCU).length===Object.keys(PCM).length)return;
+      var db=await fnIdb();if(!db)return;
+      try{db.transaction('fn','readwrite').objectStore('fn').put({m:PCU,t:Date.now()},PCB)}catch(e){}}
     function fnBox(ids){return fnSpec(ids.map(function(n){return {n:n}}))}
     /* ההערות של טור: ההמשך שעבר אליו (carry) ראשון, ואחריו הערותיו; הערה שמתפצלת בו (split) - רק חלקה הראשון */
     function specOf(ids,carry,split){
@@ -1615,13 +1708,18 @@
         got={m:m,e:e,ps:ps,capT:capT}}
       return ppFinish(i,got)}
     /* פרומפט 86: פס ההתקדמות בעימוד - "מעמד: עמוד N מתוך כ-M". M הוא אומדן: גובה הטקסט שנמדד, ועוד חלק ההערות (כשיש תוס') */
+    await fnCacheLoad();
     var PGEST=Math.max(1,Math.round((L.length?L[L.length-1].y1-L[0].y0:0)*(withTos?1.45:1.04)/(A*(prof.cols||1)))),lastPgShown=-1;
     while(i<L.length){
       var pgNow=Math.floor(cols.length/(prof.cols||1))+1;
       if(pgNow!==lastPgShown){lastPgShown=pgNow;var pgOf=Math.max(PGEST,pgNow);
         prnProg('מעמד: עמוד '+pgNow+' מתוך כ-'+pgOf,0.58+0.34*Math.min(1,(i/L.length)));await yieldUI()}
       /* פרומפט 84 ג: עמוד חדש (הטור הימני) - קודם הפריסה של עמוד שלם עם מאגר הערות אחד */
-      if(POOL&&cols.length%2===0&&noteIds(i,Math.min(L.length,i+1)).length>=0){var pp2=pagePair(i);
+      var pp2=null;
+      /* פרומפט 101: פרוסות קצרות - חישוב העמוד נעצר אחרי YBUDGET אלפיות (רק בין מדידות), הדפדפן מגיב, והחישוב חוזר
+         על אותו עמוד: כל מדידה שכבר נעשתה במטמון, ולכן התוצאה זהה */
+      if(POOL&&cols.length%2===0)for(;;){YB=performance.now();YON=true;try{pp2=pagePair(i);YON=false;break}catch(ex){YON=false;if(ex!==YIELDX)throw ex;R.ySlices=(R.ySlices||0)+1;await yieldUI()}}
+      if(POOL&&cols.length%2===0&&noteIds(i,Math.min(L.length,i+1)).length>=0){
         if(pp2&&noteIds(i,pp2.e).length){var H=pp2.ps.h;
           cols.push({s:i,e:pp2.m,notes:noteIds(i,pp2.m),sq:0,carry:null,split:null,why:'',pspec:pp2.ps.s1,pH:H,pall:noteIds(i,pp2.e),ptight:pp2.tight||0});
           cols.push({s:pp2.m,e:pp2.e,notes:noteIds(pp2.m,pp2.e),sq:0,carry:null,split:null,why:'',pspec:pp2.ps.s2,pH:H,pall:noteIds(i,pp2.e),ptight:pp2.tight||0});
@@ -1886,6 +1984,7 @@
         var ln=L[c.s],le=L[c.e-1];
         var yS=ln.y0-1,yE=le.y1,sqz=c.sq||0,spanY=Math.max(1,le.y1-ln.y0);
         var spc=c.pspec||specOf(c.notes,c.carry,c.split),fb=spc.length?fnSpec(spc):null;
+        if(fb&&fb.sq){fb.html=fnPHtml(fb.html,fb.sq);fb.sq=null}   /* פרומפט 101: הכיווץ מן המטמון */
         /* פרומפט 84 ג: בעמוד של מאגר הערות - גובה אזור ההערות זהה בשני הטורים (pH), והקו בראשו */
         if(c.pH!==undefined)fb=fb?{html:fb.html,h:c.pH,one:fb.one,spec:fb.spec,parts:fb.parts,pool:1}:(c.pH?{html:'',h:c.pH,one:false,pool:1,empty:1}:null);
         /* פרומפט 16, ב: ריק קטן שנשאר (עד שורה וחצי) מתפזר בשווה בין גבולות הפסקאות שבטור - לא בתוך פסקה, ועד 3 נק'
@@ -2150,7 +2249,7 @@
           var a=document.createElement('a');a.className='dml';a.setAttribute('href',siteBase+encodeURIComponent(d));
           b.parentNode.insertBefore(a,b);a.appendChild(b)})})
     }catch(e){W('קישורים בקובץ: '+e.message)}
-    TM('pages');R.cols=cols.length;R.lines=L.length;
+    TM('pages');R.cols=cols.length;R.lines=L.length;try{fnCacheSave()}catch(e){}
     /* פרומפט 95 (25.11.2026): המעוין שבתוך השורה - כיול הגובה והמרכז, והריק העודף בשורה לשני צדיו (dmFit, tools/dm_fit.js).
        רץ אחרי כל ההצרות והאיחויים ואחרי חלוקת העמודים, ולכן אינו משנה שום שבירה: כל תוספת קטנה מן הריק שבשורה עצמה */
     try{if(window.dmFit){R.dmFit=dmFit([out]);var dmH=0;[].forEach.call(out.querySelectorAll('.pg .ptx p'),function(p){if(p.querySelector('.bkx.dm'))dmH++});R.dmParas=dmH}}catch(e){W('המעוין שבתוך השורה: '+e.message)}
@@ -2244,7 +2343,7 @@
     await document.fonts.ready;
     /* מדפיסים רק אחרי שהעמודים צוירו: הדפסה מיידית הניבה קובץ ריק (בלי טקסט) */
     await new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})});
-    await new Promise(function(r){setTimeout(r,300)});
+    if(QS.get('pm')!=='1')await new Promise(function(r){setTimeout(r,300)});   /* פרומפט 101: במצב דפוס אין לכידת PDF - בלי ההמתנה */
     try{R.fonts=Array.from(document.fonts).map(function(f){return f.family+" "+f.weight+" "+f.status})}catch(e){}
     [].forEach.call(document.querySelectorAll('style'),function(x){if(HEAD0.indexOf(x)<0)x.setAttribute('data-prnrun','1')});
     window.__PRN.state='done';

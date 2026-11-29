@@ -6160,15 +6160,32 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     if(on){sPush(el);on.replaceWith(...on.childNodes);el.normalize();s.removeAllRanges();capture(el);hideSty();nscFix(el);return}
     setCs(c)}
   /* Ctrl+3 / Ctrl+5: הפסקה הופכת לכותרת נושא / כותרת ד"ה משנה; שוב על אותו מקש - חוזרת לגוף */
+  /* פרומפט 101 (29.11.2026, מיכאל: "Ctrl+3 תמיד מחיל כותרת נושא על השורה, בלי משחקים"): השורה שהפקודה חלה עליה.
+     סמן בכותרת צד - השורה שלה; עיטור (***) - מוחלף בשורת כותרת ריקה (כמו "החלף בכותרת"); רק שורת מערכת (טווח הדפים,
+     שם הפרק, ההדרן) אינה מקבלת סגנון - ואז הודעה מה השורה ולמה. לעולם לא סירוב סתמי */
+  function psTarget(k){
+    let el=edEl();
+    if(el&&el.tagName==='SPAN'&&el.classList.contains('anchor')){
+      const row=el.closest('.row'),p=row&&row.querySelector('.main > p[contenteditable="true"]');
+      if(p)return p;flash('זו כותרת צד בלי שורת גוף לצידה. העמד את הסמן בשורה עצמה');return null}
+    if(!isTxt(el)){flash('העמד את הסמן בתוך שורה');return null}
+    if(el.tagName==='P'&&el.classList.contains('hatz')){flash('זו שורת עיטור (***) בתוך משנה: אפשר רק למחוק אותה (לחיצה על העיטור ואז Delete)');return null}
+    if(el.tagName==='DIV'&&!isHeadEl(el)){
+      const h=hostOf(el),uk=h&&h.u?h.u.k:'';
+      if(uk==='hatz'||el.classList.contains('hatz')){
+        if((k==='nose'||k==='dh')&&typeof decoDo==='function'&&typeof DECO!=='undefined'){DECO.el=el;decoDo('hrep',k);return null}
+        flash('זו שורת עיטור (***), לא שורת טקסט: לחיצה על העיטור ואז "החלף בכותרת" או Delete');return null}
+      const why=uk==='perek-range'?'זו שורת טווח הדפים של הפרק':uk==='perek-start'?'זו שורת שם הפרק':uk==='hadran'?'זו שורת ההדרן שבסוף הפרק':'זו שורת מערכת ('+(uk||'ללא סוג')+')';
+      flash(why+' - היא נבנית אוטומטית ואין לה סגנון פסקה. העמד את הסמן בשורת טקסט');return null}
+    return el}
+  function psMenu(c){const el=psTarget(c);if(el)setPs(c,el)}
   function headKey(k){
-    const el=edEl();
-    if(!isTxt(el)){flash('העמד את הסמן בתוך פסקה');return}
-    if(el.tagName==='DIV'&&!isHeadEl(el)){flash('הסגנון הזה חל על פסקת גוף או על כותרת');return}
+    const el=psTarget(k);if(!el)return;
     if(!PSTY.some(p=>p[0]===k)){flash('אין סגנון כזה בקובץ הזה');return}
     /* כותרת אחרת (ד"ה משנה) - יוצאת לגוף ומקבלת את הסגנון (setPs -> headToBody); שורה במשנה - הסגנון
        מחליף את סגנון המשנה בוורד (pstyle), והיא יוצאת מן התיבה בבנייה הבאה */
     const on=el.classList.contains(k);
-    setPs(on?'':k);
+    setPs(on?'':k,el);
     flash(on?'השורה חזרה לגוף':(k==='nose'?'השורה היא עכשיו כותרת נושא':'השורה היא עכשיו כותרת ד"ה משנה'))}
   function keysCard(){
     const old=$('#keyscard');if(old){old.remove();return}
@@ -6472,7 +6489,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     if(el.tagName==='P'){
       const now=pcls(el);
       const pb=p=>btn(p[0]==='sp'?el.classList.contains('sp'):now===p[0],
-          p[0]==='sp'?'spToggle()':"setPs('"+p[0]+"')",p[1],p[0]==='sp'?'Ctrl+0':p[0]==='nose'?'Ctrl+3':p[0]==='dh'?'Ctrl+5':'');
+          p[0]==='sp'?'spToggle()':"psMenu('"+p[0]+"')",p[1],p[0]==='sp'?'Ctrl+0':p[0]==='nose'?'Ctrl+3':p[0]==='dh'?'Ctrl+5':'');
       h+='<div class="stgrp"><span class="ttl">סגנון פסקה</span>'+PSTY.filter(p=>ST_P.indexOf(p[0])>-1).map(pb).join('')+'</div>';
       rare+=PSTY.filter(p=>p[0]&&ST_P.indexOf(p[0])<0).map(pb).join('')}
     if(isTxt(el)){
@@ -6670,8 +6687,8 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       if(an&&an.textContent.trim()&&el===rw.querySelector('.main > p')){flash('לשורה הזו יש כותרת צד - היא ההפרדה, ומעוין לא נוסף');return true}}
     if(!has&&!PSTY.some(p=>p[0]==='mu'))return false;
     setPs(has?'':'mu');flash(has?'המעוין הוסר':'מעוין בצד השורה (Alt+0 שוב מסיר)');return true}
-  function setPs(c){
-    const el=edEl();if(!isTxt(el))return;
+  function setPs(c,el0){
+    const el=el0||edEl();if(!isTxt(el))return;
     if(el.tagName==='DIV'){
       /* כותרת שנבחר לה סגנון אחר: היא חוזרת לגוף ומקבלת אותו */
       if(isHeadEl(el)){headToBody(el,c||'');STYSIG='';styLater()}

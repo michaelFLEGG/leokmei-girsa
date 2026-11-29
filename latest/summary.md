@@ -1,39 +1,39 @@
-# החוקר - סיכום הלילה 2026-11-28
+# החוקר - סיכום הלילה 2026-11-29
 
-מסכים: 929 · הדפסות: 640 · כפתורים: 1147 · ממצאים ייחודיים: 3904 · חדשים: 334 · נסיגות: 0 · נעלמו/אומתו: 124
+מסכים: 929 · הדפסות: 640 · כפתורים: 1183 · ממצאים ייחודיים: 3398 · חדשים: 246 · נסיגות: 0 · נעלמו/אומתו: 691
 
 ## לפי כלל (פתוחים הלילה)
 
-- G04-tap-small (1059) - כפתורים נוחים למגע בטאבלט ובטלפון
-- G02-offscreen (734) - אף רכיב לא חורג מרוחב המסך
-- P07-engine-warn (667) - מנוע ההדפסה אינו מתריע
-- B01-btn-fail (539) - כל כפתור לחיץ ועובד
-- L13-side-long (212) - כותרת צד עד שתי מילים, שלוש רק בחריג
-- T01-em-dash (147) - מקף ארוך אסור בכל מקום (תצוגה, הדפסה, ייצוא, ממשק)
-- N02-http-error (65) - אין בקשה שנכשלת (404/500)
-- E01-console (62) - אין שגיאות JavaScript
-- T08-space-before-punct (61) - רווח לפני סימן פיסוק
-- T06-gregorian (53) - תאריכים עבריים בלבד
-- G05-font-fallback (49) - כל גופן שהדף מבקש נטען (לא גופן מערכת חלופי)
-- L05-peliga (43) - "חלקו/חולק" במקום פליגא/פלגו/פליג
+- G04-tap-small (890) - כפתורים נוחים למגע בטאבלט ובטלפון
+- G02-offscreen (732) - אף רכיב לא חורג מרוחב המסך
+- B01-btn-fail (553) - כל כפתור לחיץ ועובד
+- P07-engine-warn (307) - מנוע ההדפסה אינו מתריע
+- L13-side-long (210) - כותרת צד עד שתי מילים, שלוש רק בחריג
+- T01-em-dash (156) - מקף ארוך אסור בכל מקום (תצוגה, הדפסה, ייצוא, ממשק)
+- T08-space-before-punct (60) - רווח לפני סימן פיסוק
+- E01-console (58) - אין שגיאות JavaScript
+- T06-gregorian (55) - תאריכים עבריים בלבד
+- G05-font-fallback (47) - כל גופן שהדף מבקש נטען (לא גופן מערכת חלופי)
+- N02-http-error (46) - אין בקשה שנכשלת (404/500)
+- L05-peliga (41) - "חלקו/חולק" במקום פליגא/פלגו/פליג
 - L20-pasuk-color (36) - פסוקים בשחור
 - N01-foreign-domain (30) - נטפרי: הכל תחת דומיין האתר, בלי סקריפטים, גופנים או שרתים חיצוניים
-- T11-final-letter-mid (26) - אות סופית באמצע מילה
+- T11-final-letter-mid (29) - אות סופית באמצע מילה
 - P04-white-gap (23) - אין חללים לבנים גדולים בהדפסה
 - L18-heading-no-space (18) - כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0
 - L21-daf-jump (18) - כל דף ועמוד מסומן במקומו, ברצף בלי קפיצות
-- P05-unbalanced-end (17) - כל סוף פרק מאוזן בין שני הטורים ולא "צולע"
 - P01-print-fail (17) - כל פרק מודפס בכל פרופיל (A4, B5, חוברת) עד הסוף
 - L03-yesh-beineihem (15) - "נפק"מ" ולא "יש ביניהם"
+- P05-unbalanced-end (6) - כל סוף פרק מאוזן בין שני הטורים ולא "צולע"
 - L11-dup-row (2) - שורה כפולה - "ודאי טעות", להסיר בלי לשאול
-- L15-side-two-lines (2) - כותרת צד שלא נכנסת - להקטין מעט ולא לשבור לשורה שנייה ("מבלבל")
+- L16-side-repeat (2) - אחרי כותרת אין לכפול בשורה שאחריה את מה שכבר כתוב בה
 - L23-heading-orphan (2) - לעולם אין להפריד כותרת מהילדים שלה
 - L04-shaninu-sham (1) - "תנן שם"/"תנא שם" ולא "שנינו שם"
 - L19-sliku (1) - "סליקו תוספות"/"כאן נשלמו דברי התוס'" ו"הדרן" אינם תוס' - לא להציג ולא למספר
-- L16-side-repeat (1) - אחרי כותרת אין לכפול בשורה שאחריה את מה שכבר כתוב בה
+- L15-side-two-lines (1) - כותרת צד שלא נכנסת - להקטין מעט ולא לשבור לשורה שנייה ("מבלבל")
 - L02-shone-kan (1) - "שאני כאן" ולא "שונה כאן"
 - T03-latin (1) - אותיות לועזיות בגוף הטקסט (מותר רק leokmei.com, PDF, QR, A4, B5)
-- T02-en-dash (1) - מקף בינוני אסור
+- P06-print-slow (1) - ההדפסה מהירה גם למבקר
 
 ## דוגמאות (עד 5 לכל כלל)
 
@@ -91,17 +91,16 @@ Call log:
 - `95a2cb2bced2` [פתוח] P04-white-gap yevamot · print/a4lg/פרק  תשיעי|יש מותרות,print/a4lg/פרק אחד עשר|נושאין על האנוסה,print/a4lg/פרק ארבעה עשר|חרש שנשא · חלל לבן של 249.9 מ"מ בעמוד 1
 - `42796e5ecc9b` [פתוח] P04-white-gap shabbat · print/a4lg/פרק אחד ועשרים|נוטל,print/a4lg/פרק אחד עשר|הזורק,print/a4lg/פרק ארבעה ועשרים|מי שהחשיך · חלל לבן של 164.6 מ"מ בעמוד 1
 - `a5c2f644e07b` [פתוח] P04-white-gap rosh-hashanah · print/a4lg/פרק ראשון|ארבעה ראשי שנים,print/a4lg/פרק רביעי|יום טוב,print/a4lg/פרק שלישי|ראוהו ב"ד · חלל לבן של 74.7 מ"מ בעמוד 1
-- `901e204bf4be` [פתוח] P05-unbalanced-end berakhot · print/book/פרק ראשון|מאמתי · סוף הפרק צולע: הפרש 22.4 מ"מ בין הטורים
-- `c5435b70d555` [פתוח] P05-unbalanced-end beitzah · print/book/פרק ראשון|ביצה · סוף הפרק צולע: הפרש 39.6 מ"מ בין הטורים
-- `574f324d5abf` [פתוח] P05-unbalanced-end shabbat · print/a4lg/פרק ארבעה עשר|שמונה שרצים,print/a4lg/פרק עשירי|המצניע,print/a4lg/פרק שבעה עשר|כל הכלים · סוף הפרק צולע: הפרש 12.2 מ"מ בין הטורים
-- `3103fd40c560` [פתוח] P05-unbalanced-end rosh-hashanah · print/book/פרק ראשון|ארבעה ראשי שנים · סוף הפרק צולע: הפרש 22.4 מ"מ בין הטורים
-- `2bca731f80a0` [פתוח] P05-unbalanced-end kiddushin · print/book/פרק ראשון|האשה נקנית · סוף הפרק צולע: הפרש 36.6 מ"מ בין הטורים
+- `574f324d5abf` [פתוח] P05-unbalanced-end shabbat · print/a4lg/פרק אחד עשר|הזורק,print/a4lg/פרק ארבעה עשר|שמונה שרצים,print/a4lg/פרק עשירי|המצניע · סוף הפרק צולע: הפרש 12.2 מ"מ בין הטורים
+- `d418b668f3ab` [פתוח] P05-unbalanced-end taanit · print/a4lg/פרק ראשון|מאימתי,print/book/פרק ראשון|מאימתי · סוף הפרק צולע: הפרש 11.2 מ"מ בין הטורים
+- `5099c261d166` [פתוח] P05-unbalanced-end keritot · print/a4lg/פרק שני|ארבעה מחוסרי כפרה · סוף הפרק צולע: הפרש 13.2 מ"מ בין הטורים
+- `01a0871ae0c2` [פתוח] P05-unbalanced-end yoma · print/b5lg/פרק רביעי|טרף בקלפי,print/b5lg/פרק שישי|שני שעירי · סוף הפרק צולע: הפרש 11.2 מ"מ בין הטורים
+- `0c22a01d4242` [פתוח] P05-unbalanced-end bava-kamma · print/b5lg/פרק שלישי|המניח · סוף הפרק צולע: הפרש 14.2 מ"מ בין הטורים
 - `9f1589f6dad3` [פתוח] T01-em-dash https://xn--8dbacdxfna0hp.com/%D7%A9%D7%A2%D7%A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D · desktop/page,phone/page,tablet-l/page · מקף ארוך אסור בכל מקום: …ופדיית הנושאים של הזוהר הקדוש — כל ערך: הגדרה, כינוייו בזוהר…
 - `e714f0cdf497` [פתוח] T01-em-dash https://xn--8dbacdxfna0hp.com/%D7%A2%D7%AA%D7%99%D7%93%D7%99%D7%9D-%D7%91%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA-%D7%94%D7%96%D7%95%D7%94%D7%A8 · desktop/page,phone/page,tablet-l/page · מקף ארוך אסור בכל מקום: …הר שמצטרפים לממלכת הזוהר בקרוב— לפי קטגוריה. לחצו על קטגוריה…
 - `740d512e6af9` [פתוח] T01-em-dash https://xn--8dbacdxfna0hp.com/%D7%A2%D7%AA%D7%99%D7%93%D7%99%D7%9D-%D7%91%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA-%D7%94%D7%96%D7%95%D7%94%D7%A8 · desktop/page,phone/page,tablet-l/page · מקף ארוך אסור בכל מקום: …לעורכים: כל שם ברשימה — מיקום להכנסת המפרש בפועל . ע…
 - `2a3c91a33d01` [פתוח] T01-em-dash https://xn--8dbacdxfna0hp.com/%D7%96%D7%95%D7%94%D7%A8 · desktop/page,phone/page,tablet-l/page · מקף ארוך אסור בכל מקום: …הטקסטים שבאתר — ההגהה, הניקוד, הפיסוק, התרגו…
 - `d1a82921aed4` [פתוח] T01-em-dash https://xn--8dbacdxfna0hp.com/%D7%96%D7%95%D7%94%D7%A8 · desktop/page,phone/page,tablet-l/page · מקף ארוך אסור בכל מקום: …או הפצה? אין כאן סירוב עקרוני — פנה אלינו ונשמח לסייע בדרך ה…
-- `c96d2db4b616` [פתוח] T02-en-dash https://xn--8dbacdxfna0hp.com/%D7%96%D7%95%D7%94%D7%A8-%D7%91%D7%92%D7%A8%D7%A1%D7%90 · desktop/page,phone/page,tablet-l/page · מקף בינוני אסור בכל מקום: … ע"י ישיבת המקובלים אור הרשב"י– כל הזכויות שמורות. נראה שמסנ…
 - `aa594375d7db` [פתוח] E01-console https://xn--8dbacdxfna0hp.com/%D7%96%D7%95%D7%94%D7%A8-%D7%91%D7%92%D7%A8%D7%A1%D7%90 · desktop/page,phone/page,tablet-l/page · console.error: Failed to load resource: the server responded with a status of 403 ()
 - `e751237be987` [פתוח] E01-console https://xn--8dbacdxfna0hp.com/%D7%96%D7%95%D7%94%D7%A8-%D7%A8%D7%91%D7%90 · desktop/page,phone/page,tablet-l/page · console.error: Failed to load resource: the server responded with a status of 403 ()
 - `add2d718b55e` [פתוח] E01-console https://xn--8dbacdxfna0hp.com/%D7%A8%D7%96%D7%90-%D7%93%D7%A4%D7%A8%D7%A9%D7%AA%D7%90 · desktop/page,phone/page,tablet-l/page · console.error: Failed to load resource: the server responded with a status of 403 ()
@@ -129,19 +128,20 @@ Call log:
 - `8175f174b98f` [פתוח] L13-side-long beitzah · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: רב יוסף: לא כרי"צ
 - `7155367ff2a5` [פתוח] L13-side-long beitzah · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: רבינא ישב לפני ר"א
 - `50cef437ee80` [פתוח] L13-side-long beitzah · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: ב. רב יוסף ה"ק
-- `b868d1d1b8e7` [פתוח] L15-side-two-lines sukkah · wide/flow · כותרת צד נשברת לשתי שורות: א. לריה"ג: א. רבב"ח מרי"ו: א. מרי"ו
-- `b0e4cdbf4b73` [פתוח] L15-side-two-lines sukkah · desktop/flow · כותרת צד נשברת לשתי שורות: א. לריה"ג:א. רבב"ח מרי"ו:א. מרי"ו
+- `b868d1d1b8e7` [פתוח] L15-side-two-lines sukkah · desktop/flow,wide/flow · כותרת צד נשברת לשתי שורות: א. לריה"ג: א. רבב"ח מרי"ו: א. מרי"ו
 - `25aa9cf2fc1b` [פתוח] L16-side-repeat sukkah · desktop/flow,wide/flow · הטקסט חוזר על כותרת הצד: ת"ר
+- `619706044958` [פתוח] L16-side-repeat ketubot · desktop/book,desktop/flow,phone/flow · הטקסט חוזר על כותרת הצד: איבעיא
 - `c48f9858a972` [פתוח] L18-heading-no-space bava-batra · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: 'ובנות ילדו להם' - רביה או מריבה לרי"ו: 
 - `e6ffc48c1ece` [פתוח] L18-heading-no-space berakhot · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: אמר שלמה כנגד דוד אביו, שדר בחמשה עולמים
 - `16c24c31ff58` [פתוח] L18-heading-no-space bava-batra · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: 'בִּרְכַּת אֹבֵד עָלַי תָּבֹא' - גוזל שד
 - `3ce4eab36c84` [פתוח] L18-heading-no-space bava-batra · desktop/flow,wide/flow · כותרת בלי רווח לפניה: א"כ היה לו לשנות 'חצר אחרת - מותר'! אלא 
 - `1bc88ec00bec` [פתוח] L18-heading-no-space bava-batra · desktop/flow,wide/flow · כותרת בלי רווח לפניה: מלמדי תינוקות - הולכתם, מספרם והחלפתם
+- `02b8b560e3fe` [פתוח] P06-print-slow nazir · print/a4lg/פרק רביעי|מי שאמר,print/a4lg/פרק שביעי|כהן גדול,print/a4lg/פרק שישי|שלושה מינין · העימוד נמשך 61.3 שניות
 - `9e2b9f104d33` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק ראשון|מאמתי,print/a4lg/פרק שני|היה קורא,print/b5lg/פרק ראשון|מאמתי · 30 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ד', ה', י', י"א, י"ב, י"ג, י"ח, כ', כ"ד, כ"ה, כ"ו, כ"ז, כ"ח,
-- `7db0f843b384` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק ראשון|מאמתי,print/b5lg/פרק ראשון|מאמתי,print/book/פרק ראשון|מאמתי · גובה פסקה אינו כפולה של גובה השורה (u): 8.27 (ב:, יחידה 35)
-- `289a38eb36c1` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק ראשון|מאמתי,print/b5lg/פרק ראשון|מאמתי,print/book/פרק ראשון|מאמתי · גובה פסקה אינו כפולה של גובה השורה (m): 10.21 (י:, יחידה 725)
-- `a1c15b30fb33` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק שני|היה קורא,print/b5lg/פרק שני|היה קורא · גובה פסקה אינו כפולה של גובה השורה (m): 5.27 (יג., יחידה 900)
-- `5ef039353365` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק שני|היה קורא,print/b5lg/פרק שני|היה קורא · גובה פסקה אינו כפולה של גובה השורה (u): 13.32 (יג:, יחידה 944)
+- `add4f76735fc` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק שלישי|מי שמתו.,print/b5lg/פרק שלישי|מי שמתו. · עוגן תוספות: ב' (פרק 3, יז:): העוגן שנקבע ("שהרבה בטלנים יש בשוק") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה
+- `426eee67bcc8` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק שלישי|מי שמתו.,print/b5lg/פרק שלישי|מי שמתו. · עוגן תוספות: ג' (פרק 3, יז:): העוגן שנקבע ("שהרבה בטלנים יש בשוק") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה
+- `f2b36ad2e43c` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק שלישי|מי שמתו.,print/b5lg/פרק שלישי|מי שמתו. · עוגן תוספות: ד' (פרק 3, יז:): העוגן שנקבע ("שהרבה בטלנים יש בשוק") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה
+- `86a46c1e4bd8` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק שלישי|מי שמתו.,print/b5lg/פרק שלישי|מי שמתו. · 13 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: י"ד, ט"ז, כ"א, כ"ג, כ"ה, כ"ו, כ"ז, ל"א, ל"ה, ל"ז, נ"ד, נ"ו, 
 - `1c1493af50c1` [פתוח] T03-latin https://nach.leokmei.com/about · desktop/page,phone/page,tablet-l/page · אותיות לועזיות בגוף הטקסט: …י, נשמח לשמוע ולתקן: M7654301@gmail.com.…
 - `25d6c0f8cd02` [פתוח] T06-gregorian bava-batra · desktop/book,desktop/flow,phone/flow · תאריך לועזי (רק תאריכים עבריים): …אית? א"ל: עולם הפוך ראיתי - עליונים למטה ותחתונים למעלה. א"ל…
 - `efb36165a914` [פתוח] T06-gregorian berakhot · desktop/book,desktop/flow,phone/flow · תאריך לועזי (רק תאריכים עבריים): …ר"מ ביקש על בריונים שבשכנותו שציערוהו - שימו…

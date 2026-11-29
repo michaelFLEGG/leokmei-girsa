@@ -1,0 +1,224 @@
+{
+ "slugs": {
+  "arakhin": {
+   "slug": "arakhin",
+   "jobs": [
+    {
+     "jid": "arakhin-s706-mwue0mtj",
+     "before": 0,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-11-29 12:15",
+   "all": [
+    "arakhin-s666-mwmely1n:done:1/1",
+    "arakhin-s717-mwmelyxg:done:1/1",
+    "arakhin-s762-mwmelzs3:done:2/2",
+    "arakhin-s666-mwmemjeg:done:1/1",
+    "arakhin-s717-mwmemk1f:done:1/1",
+    "arakhin-s762-mwmemksk:done:2/2",
+    "arakhin-s762-mwmeq97d:done:2/2",
+    "arakhin-s1384-mwmeqayj:done:1/1",
+    "arakhin-s1395-mwmeqbko:done:1/1",
+    "arakhin-s1498-mwmeqm9o:done:2/2",
+    "arakhin-s1552-mwmeqn6o:done:1/1",
+    "arakhin-s1498-mwmf7e34:done:2/2",
+    "arakhin-s2557-mwmkig63:done:1/1",
+    "arakhin-s2630-mwmkih2x:done:1/1",
+    "arakhin-s2665-mwmkihyw:done:1/1",
+    "arakhin-s2296-mwmkiivp:done:2/2",
+    "arakhin-s2327-mwmkmeqr:done:1/1",
+    "arakhin-s2483-mwmkmfk6:done:1/1",
+    "arakhin-s0-mwucp9ip:done:30/30",
+    "arakhin-s464-mwuctev4:done:26/26",
+    "arakhin-s464-mwucvmrc:done:26/26",
+    "arakhin-s706-mwue0mtj:ready:0/0",
+    "arakhin-s845-mx1o5f4z:done:2/2",
+    "arakhin-s869-mx1o5nn2:done:2/2"
+   ],
+   "after": [
+    "arakhin-s666-mwmely1n:done:1/1",
+    "arakhin-s717-mwmelyxg:done:1/1",
+    "arakhin-s762-mwmelzs3:done:2/2",
+    "arakhin-s666-mwmemjeg:done:1/1",
+    "arakhin-s717-mwmemk1f:done:1/1",
+    "arakhin-s762-mwmemksk:done:2/2",
+    "arakhin-s762-mwmeq97d:done:2/2",
+    "arakhin-s1384-mwmeqayj:done:1/1",
+    "arakhin-s1395-mwmeqbko:done:1/1",
+    "arakhin-s1498-mwmeqm9o:done:2/2",
+    "arakhin-s1552-mwmeqn6o:done:1/1",
+    "arakhin-s1498-mwmf7e34:done:2/2",
+    "arakhin-s2557-mwmkig63:done:1/1",
+    "arakhin-s2630-mwmkih2x:done:1/1",
+    "arakhin-s2665-mwmkihyw:done:1/1",
+    "arakhin-s2296-mwmkiivp:done:2/2",
+    "arakhin-s2327-mwmkmeqr:done:1/1",
+    "arakhin-s2483-mwmkmfk6:done:1/1",
+    "arakhin-s0-mwucp9ip:done:30/30",
+    "arakhin-s464-mwuctev4:done:26/26",
+    "arakhin-s464-mwucvmrc:done:26/26",
+    "arakhin-s706-mwue0mtj:ready:0/0",
+    "arakhin-s845-mx1o5f4z:done:2/2",
+    "arakhin-s869-mx1o5nn2:done:2/2"
+   ],
+   "emptied": [
+    "arakhin-s706-mwue0mtj"
+   ],
+   "ready_after": [],
+   "errors": []
+  },
+  "bava-kamma": {
+   "slug": "bava-kamma",
+   "jobs": [
+    {
+     "jid": "bava-kamma-s10-mwrlfotv",
+     "before": 0,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-11-29 12:15",
+   "all": [
+    "bava-kamma-p1:done:56/56",
+    "bava-kamma-p2:done:34/34",
+    "bava-kamma-p3:done:29/29",
+    "bava-kamma-p4:done:30/30",
+    "bava-kamma-p5:done:39/39",
+    "bava-kamma-p6:done:29/29",
+    "bava-kamma-p7:done:60/60",
+    "bava-kamma-p8:done:48/48",
+    "bava-kamma-p9:done:64/64",
+    "bava-kamma-p10:done:36/36",
+    "bava-kamma-s10-mwrlfotv:ready:0/0",
+    "bava-kamma-s2656-mwrmucjk:done:1/1"
+   ],
+   "after": [
+    "bava-kamma-p1:done:56/56",
+    "bava-kamma-p2:done:34/34",
+    "bava-kamma-p3:done:29/29",
+    "bava-kamma-p4:done:30/30",
+    "bava-kamma-p5:done:39/39",
+    "bava-kamma-p6:done:29/29",
+    "bava-kamma-p7:done:60/60",
+    "bava-kamma-p8:done:48/48",
+    "bava-kamma-p9:done:64/64",
+    "bava-kamma-p10:done:36/36",
+    "bava-kamma-s10-mwrlfotv:ready:0/0",
+    "bava-kamma-s2656-mwrmucjk:done:1/1"
+   ],
+   "emptied": [
+    "bava-kamma-s10-mwrlfotv"
+   ],
+   "ready_after": [],
+   "errors": []
+  },
+  "taanit": {
+   "slug": "taanit",
+   "jobs": [
+    {
+     "jid": "taanit-p4",
+     "before": 0,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "recount": 1,
+     "pending_after": 0
+    },
+    {
+     "jid": "taanit-s0-mwnmk0wz",
+     "before": 0,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "taanit-s856-mwnmk1r7",
+     "before": 0,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "taanit-s1059-mwnmk2le",
+     "before": 0,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-11-29 12:15",
+   "all": [
+    "taanit-p1:done:50/50",
+    "taanit-p2:done:14/14",
+    "taanit-p3:done:30/30",
+    "taanit-p4:ready:0/27",
+    "taanit-s0-mwnmk0wz:ready:0/0",
+    "taanit-s856-mwnmk1r7:ready:0/0",
+    "taanit-s0-mwnmltpa:done:5/5",
+    "taanit-s856-mwnmluz3:done:1/1",
+    "taanit-s1059-mwnmlw1u:done:2/2",
+    "taanit-s1059-mwnmk2le:ready:0/0"
+   ],
+   "after": [
+    "taanit-p1:done:50/50",
+    "taanit-p2:done:14/14",
+    "taanit-p3:done:30/30",
+    "taanit-p4:done:27/27",
+    "taanit-s0-mwnmk0wz:ready:0/0",
+    "taanit-s856-mwnmk1r7:ready:0/0",
+    "taanit-s0-mwnmltpa:done:5/5",
+    "taanit-s856-mwnmluz3:done:1/1",
+    "taanit-s1059-mwnmlw1u:done:2/2",
+    "taanit-s1059-mwnmk2le:ready:0/0"
+   ],
+   "emptied": [
+    "taanit-s0-mwnmk0wz",
+    "taanit-s856-mwnmk1r7",
+    "taanit-s1059-mwnmk2le"
+   ],
+   "ready_after": [],
+   "errors": []
+  }
+ },
+ "started": "2026-11-29 12:15",
+ "reconcile": true
+}

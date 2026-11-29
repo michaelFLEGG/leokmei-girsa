@@ -810,7 +810,10 @@
   function pmSep(x,p,off,str){
     var nx=/^<i class="[a-z]+">([^]*?)<\/i>/.exec(str.slice(off+x.length)),
         t=(nx?nx[1]:'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&nbsp;/g,' ').trim();
+    /* פרומפט 104 ז: אות מספור (א. ב. ג.) או סימן חלוקה אחר אחרי הפסיק - בלי מעוין, רווח רגיל (אותו כלל כמו lgSep) */
+    if(PM_ENUM.test(t))return p+' ';
     return PM_SRC.test(t)?p+' ':p+' <span class="bkx dm" contenteditable="false">&nbsp;&nbsp;</span>'}
+  var PM_ENUM=/^(?:[\u05d0-\u05ea]{1,2}[.)](?![.)])|[-\u2013\u2022\u00b0\u25e6])/;
   function pmLook(h){return String(h||'').replace(/([,.])(?:\s|&nbsp;| )*(?=<i class="(?:am|kt|ot)">)/g,pmSep)}
   /* ---- כניסה לשורה ---- */
   function pmEdit(t,ev,off){

@@ -85,9 +85,12 @@
  },
  "continuationPt": 8.4,
  "stretch": {
-  "maxLines": 3,
-  "maxPtPerGap": 3
+  "maxLines": 0,
+  "maxPtPerGap": 0,
+  "maxPtPerGapHole": 0
  },
+ "squeeze": false,
+ "_הערה_104": "פרומפט 104 (29.11.2026): גובה שורה אחיד בכל העמוד - בלי מתיחה ובלי דחיסה בין שורות. הריק מרוכז מעל קו התוס' או בתחתית הטור. לחזרה אחורה: stretch.maxLines 3, maxPtPerGap 3, ולהסיר squeeze:false.",
  "widowOrphan": 2,
  "keepAfterHeading": 2,
  "vilnaLetterSpacingPt": 0.2,

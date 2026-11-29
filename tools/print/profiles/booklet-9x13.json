@@ -16,7 +16,7 @@
   "footer": {"pt": 6.5, "numberFromBottomMm": 2.2, "siteText": "לאוקמי גירסא", "siteUrlText": "leokmei.com", "sitePt": 6, "qrMm": 8, "pageQr": false, "bookQr": false, "siteUrl": "https://leokmei.com/", "siteFromBottomMm": 2.2},
   "notes": {"family": "Frank", "weight": 400, "dhFamily": "Vilna", "dhWeight": 700, "dhPt": 5.3, "dhLetterSpacingPt": 0.2, "markFamily": "Vilna", "pt": 5.56, "linePt": 6.3, "letterSpacingPt": 0, "cols": 1, "colGapMm": 2.4, "gapAboveMm": 2, "betweenMm": 0.35, "numberScale": 0.62, "numberRise": 0.45, "numberWeight": 400, "markScale": 0.58, "markWeight": 400, "markRise": 1.15, "nameScale": 0.86, "parenLessPt": 2, "nameColor": "#6b6b6b", "numbering": "digits"},
   "continuationPt": 6.5,
-  "stretch": {"maxLines": 3, "maxPtPerGap": 3},
+  "stretch": {"maxLines": 0, "maxPtPerGap": 0, "maxPtPerGapHole": 0}, "squeeze": false,
   "widowOrphan": 2,
   "keepAfterHeading": 2,
   "vilnaLetterSpacingPt": 0.2,

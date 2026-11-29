@@ -33,9 +33,9 @@ with sync_playwright() as p:
         open(fp, 'wb').write(body)
         saved.append(path)
     pg.on('response', on)
-    q = urllib.parse.urlencode({'print': '1', 'from': 'ב.', 'to': 'ב.', 'profile': 'a4'})
+    q = urllib.parse.urlencode({'print': '1', 'from': 'ב.', 'to': 'ב.', 'profile': 'a4', 'dry': '1'})   # פרומפט 104: כלי פנימי - בלי הגבלת המבקר
     pg.goto(a.base + a.slug + '.html?' + q, wait_until='domcontentloaded', timeout=180000)
-    pg.wait_for_function("window.__PRN && (window.__PRN.state==='done'||window.__PRN.state==='error')", timeout=300000)
+    pg.wait_for_function("window.__PRN && (window.__PRN.state==='done'||window.__PRN.state==='error'||window.__PRN.state==='blocked')", timeout=300000)
     b.close()
 need = [a.slug + '.html', 'mas.js', a.slug + '.data.js']
 miss = [x for x in need if x not in saved]

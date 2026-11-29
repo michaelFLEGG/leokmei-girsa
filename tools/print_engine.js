@@ -695,6 +695,10 @@
            1.2 מגודל הגוף (16.9px) ובהדפסה את רשת הגוף (18.9px): המדידה נעשתה במסך והקובץ הודפס בהדפסה, ותיבת המשנה
            (7 שורות) גדלה בשורה וחצי מעל מה שנמדד ודרסה את השורה שאחריה */
         '#flow .main.mishna,#flow .main.dh,#flow .main.nose,.pcol .ptx.flow .main.mishna,.pcol .ptx.flow .main.dh,.pcol .ptx.flow .main.nose{line-height:var(--lhpx)}'+
+        /* פרומפט 104: רשת שורות אחידה. מילה בגופן גדול יותר מן הגוף (פסוק, אמוראים, ציון) הגדילה את תיבת השורה בפיקסל (19.95 במקום
+           18.95), ונוצר "רווח" של 0.75 נק' בין שורות שאין ביניהן שום הפרדה. האלמנטים שבתוך השורה אינם קובעים את גובהה: רק הפסקה */
+        '#flow .main p :is(span,b,i,em,strong,a,font,small,big,u,s,q,bdi,bdo):not(.mk),#prnsq .main p :is(span,b,i,em,strong,a,font,small,big,u,s,q,bdi,bdo):not(.mk),.pcol .ptx.flow .main p :is(span,b,i,em,strong,a,font,small,big,u,s,q,bdi,bdo):not(.mk),'+
+        '#flow .main.dh :is(span,b,i,em,strong,a,font,small,big):not(.mk),#flow .main.nose :is(span,b,i,em,strong,a,font,small,big):not(.mk),.pcol .ptx.flow .main.dh :is(span,b,i,em,strong,a,font,small,big):not(.mk),.pcol .ptx.flow .main.nose :is(span,b,i,em,strong,a,font,small,big):not(.mk){line-height:0}'+
         '.phd{font-family:'+h.family+',serif;font-weight:'+h.weight+';font-size:'+h.pt+'pt}'+
         '.pfn{width:'+P.measure+'mm;font-family:'+n.family+',serif;font-weight:'+n.weight+';font-size:'+n.pt+'pt;line-height:'+n.linePt+'pt;letter-spacing:'+n.letterSpacingPt+'pt;column-count:'+n.cols+';column-gap:'+n.colGapMm+'mm}'+
         '#prnmeas{width:'+P.measure+'mm}'+
@@ -1162,6 +1166,20 @@
       crecs.forEach(function(x){if(!x.joined||!x.el)return;var m=x.el.querySelector(':scope > .main');if(!m)return;
         R.dhJoin=R.dhJoin||{pairs:0,one:0,two:0,list:[]};R.dhJoin.pairs++;
         var n=headNL(m);if(n<=1){R.dhJoin.one++;if(R.dhJoin.list.length<40)R.dhJoin.list.push({daf:x.daf,u:x.u.id,t:m.textContent.trim().slice(0,70)})}else R.dhJoin.two++});
+      /* פרומפט 104 ט (מיכאל, 29.11.2026): הזחה שמוסיפה שורה לפסקה - מתבטלת באותה פסקה. מדידה אחת בבת אחת לפני מדידת השורות:
+         כל פסקה מוזחת (p.hg) בגובהה הנוכחי, ומולה אותה פסקה בסרגל בלי ההזחה. אם בלי ההזחה היא נמוכה בשורה - ההזחה מוסרת */
+      (function(){if(!HANG)return;var HG=[];
+        crecs.forEach(function(x){var m=x.el&&x.el.querySelector(':scope > .main');if(!m)return;
+          [].slice.call(m.querySelectorAll(':scope > p.hg')).forEach(function(b){HG.push([b,m])})});
+        if(!HG.length)return;
+        var fr0=document.createDocumentFragment(),RW=[];
+        HG.forEach(function(z){var b=z[0],rw=document.createElement('div');rw.className='row';rw.innerHTML='<div class="rail"></div><div class="main"><p></p></div>';
+          var mm=rw.lastChild,pp=mm.firstChild;mm.className=z[1].className;pp.className=b.className.replace(/\b(hg|rag)\b/g,'');pp.setAttribute('style',b.getAttribute('style')||'');pp.innerHTML=b.innerHTML;
+          RW.push(pp);fr0.appendChild(rw)});
+        sq.appendChild(fr0);
+        var H1=HG.map(function(z){return [z[0].offsetHeight,parseFloat(getComputedStyle(z[0]).lineHeight)||0]}),H0=RW.map(function(pp){return pp.offsetHeight});
+        RW.forEach(function(pp){pp.parentNode.parentNode.remove()});
+        HG.forEach(function(z,i){var lh=H1[i][1];if(lh&&H1[i][0]-H0[i]>lh*0.5){z[0].classList.remove('hg');R.hangOff=(R.hangOff||0)+1}})})();
       /* ---- מדידת שורות הנתח ---- */
       var fr=f.getBoundingClientRect(),Lc0=L.length,LDEF=[];
       crecs.forEach(function(x,i){
@@ -1345,7 +1363,12 @@
       return h/NLH}
     var GAP=N.gapAboveMm*MM;
     /* חור = ריק של יותר משורה וחצי (בקרה, קבוע). המתיחה: עד stretch.maxLines שורות, ועד stretch.maxPtPerGap נק' לכל גבול פסקה (מן הפרופיל) */
-    var STR=prof.stretch||{},NLH=N.linePt*PT,LH=prof.body.linePt*PT,HOLE=1.5*LH,STRMAX=(STR.maxLines||1.5)*LH,STRETCH=(STR.maxPtPerGap||3)*PT,STRHOLE=(STR.maxPtPerGapHole||8)*PT;
+    /* פרומפט 104 (29.11.2026, מיכאל: "תשאיר את המרחב בין שורה לשורה אותו דבר בכל המקומות... תרכז את כל הרווח למטה"):
+       stretch.maxLines=0 בפרופיל = אין שום מתיחה (חור, יחידות, סוף פרק), ו-"squeeze":false = אין דחיסה אנכית. הריק נשאר
+       מעל קו התוס' או בתחתית הטור. הערכים 0 נקראים כ-0 (לא כברירת המחדל), כך שאפשר לחזור אחורה בשינוי מספר בפרופיל */
+    function strV(v,d){return (v===undefined||v===null)?d:+v}
+    var STR=prof.stretch||{},NLH=N.linePt*PT,LH=prof.body.linePt*PT,HOLE=1.5*LH,STRMAX=strV(STR.maxLines,1.5)*LH,STRETCH=strV(STR.maxPtPerGap,3)*PT,STRHOLE=strV(STR.maxPtPerGapHole,8)*PT;
+    var NOSTR=STRMAX<=0||STRETCH<=0;R.uniformLines=NOSTR?1:0;
     var HFIX=QS.get('holefix')!=='0';
     /* 17.11.2026 (מיכאל: "רווחים לא נכונים בין שורה לשורה"): בלאוקמי גירסא כמעט כל שורה היא פסקה, ולכן מתיחה "בין
        גבולות הפסקאות" פיזרה רווח בין כל שתי שורות, ובכל טור במידה אחרת - רשת השורות לא הייתה אחידה. מעכשיו מותחים
@@ -1365,7 +1388,7 @@
       return l.first&&(l.co||l.kind==='perek-range'||(l.kind==='perek-start'&&!(i>0&&L[i-1].kind==='perek-range')))}
     /* ה (14.10.2026): שורה בודדת שנותרה מקטע (עד הכותרת הבאה) אינה פותחת טור: קודם דחיסה זעירה בטור הקודם
        (עד 2 נקודות, בהזזה מדורגת של השורות - לא בכיווץ אותיות), ואם אינה מספיקה - שורה נוספת עוברת אל הטור הבא */
-    var SQ=2*PT,SOFT=false;   /* SOFT: כללי ב5 החדשים מוותרים כשבלעדיהם נשאר חור (חור גרוע מהם) */
+    var SQ=prof.squeeze===false?0:2*PT,SOFT=false;   /* פרומפט 104: squeeze:false - בלי דחיסה אנכית */   /* SOFT: כללי ב5 החדשים מוותרים כשבלעדיהם נשאר חור (חור גרוע מהם) */
     /* פרומפט 60 ב: כותרת = יחידת כותרת (HEADS) או פסקת כותרת בתוך יחידה (hb). isHS: השורה הראשונה של כותרת */
     function isH(l){return !!(HEADS[l.kind]||l.hb)}
     function isHS(l){return !!((l.first&&HEADS[l.kind])||(l.hb&&l.k===0))}
@@ -1794,7 +1817,7 @@
         if(balPair){hu1=L[cols[ci-1].e-1].y1-L[cols[ci-1].s].y0;hu2=L[c.e-1].y1-L[c.s].y0}
         /* פרומפט 48 סבב ב (16.11.2026): כשאין נקודת שבירה שמאזנת עד שתי שורות, הטור הקצר של סוף הפרק נמתח בגבולות הפסקאות
            (עד stretch.maxPtPerGap לכל גבול, כמו מתיחת חור), כך שתחתית שני הטורים מתקרבת. הבודק מודד אחרי המתיחה */
-        if(HFIX&&c.bal&&cols[ci-1].bal&&Math.abs(hu1-hu2)>2*LH+0.5){
+        if(!NOSTR&&HFIX&&c.bal&&cols[ci-1].bal&&Math.abs(hu1-hu2)>2*LH+0.5){
           var sc=hu1<hu2?cols[ci-1]:c,nbS=nbBrk(L[sc.s].ri,L[sc.e-1].ri);
           if(nbS>0){sc.balPer=Math.min(STRETCH,Math.abs(hu1-hu2)/nbS);R.perekStretched=(R.perekStretched||0)+1;
             if(hu1<hu2)hu1+=sc.balPer*nbS;else hu2+=sc.balPer*nbS}}
@@ -1871,15 +1894,15 @@
            ריק גדול משורה וחצי שנשאר בגלל כללי העימוד (כותרת עם שתי שורות אחריה, יתומה/אלמנה) - מתפזר גם הוא, רק בגבולות
            הקיימים (לפני כותרת, רווח לפני, תיבת משנה), עד STRHOLE לכל גבול. מה שנשאר מעבר לזה - נרשם כחור כמו קודם */
         var natH=(yE-yS)+(fb?fb.h+cGap(c):0);
-        if(HFIX&&natH-sqz>A+0.25&&natH-sqz-A<=SQ){sqz=natH-A+0.25;gapPx=A-(yE-yS-sqz)-(fb?fb.h+cGap(c):0);if(!dry)R.overSq=(R.overSq||0)+1}
+        if(SQ>0&&HFIX&&natH-sqz>A+0.25&&natH-sqz-A<=SQ){sqz=natH-A+0.25;gapPx=A-(yE-yS-sqz)-(fb?fb.h+cGap(c):0);if(!dry)R.overSq=(R.overSq||0)+1}
         /* פרומפט 85: בטור שיש מתחתיו תוס' - ריק של יותר משורה מעל הקו מתפזר עד STRHOLE לכל גבול (כמו חור גדול), ולא רק עד STRETCH */
-        if(HFIX&&BALMID&&fb&&!endCol&&gapPx>LH&&nb>0&&!(c.sq)&&sqz<0.5){per=Math.min(STRHOLE,gapPx/nb);gapPx-=per*nb;if(!dry)R.holeStretched=(R.holeStretched||0)+1}
-        else if(HFIX&&!endCol&&gapPx>0.5&&gapPx<=STRMAX&&nb>0&&!(c.sq)){per=Math.min(STRETCH,gapPx/nb);gapPx-=per*nb;if(!dry)R.stretched=(R.stretched||0)+1}
-        else if(HFIX&&!endCol&&!c.sq&&gapPx>STRMAX&&nb>0){per=Math.min(STRHOLE,gapPx/nb);gapPx-=per*nb;if(!dry)R.holeStretched=(R.holeStretched||0)+1}
-        else if(c.balPer&&nb>0&&!sqz){per=Math.min(c.balPer,Math.max(0,gapPx)/nb);gapPx-=per*nb}
+        if(!NOSTR&&HFIX&&BALMID&&fb&&!endCol&&gapPx>LH&&nb>0&&!(c.sq)&&sqz<0.5){per=Math.min(STRHOLE,gapPx/nb);gapPx-=per*nb;if(!dry)R.holeStretched=(R.holeStretched||0)+1}
+        else if(!NOSTR&&HFIX&&!endCol&&gapPx>0.5&&gapPx<=STRMAX&&nb>0&&!(c.sq)){per=Math.min(STRETCH,gapPx/nb);gapPx-=per*nb;if(!dry)R.stretched=(R.stretched||0)+1}
+        else if(!NOSTR&&HFIX&&!endCol&&!c.sq&&gapPx>STRMAX&&nb>0){per=Math.min(STRHOLE,gapPx/nb);gapPx-=per*nb;if(!dry)R.holeStretched=(R.holeStretched||0)+1}
+        else if(!NOSTR&&c.balPer&&nb>0&&!sqz){per=Math.min(c.balPer,Math.max(0,gapPx)/nb);gapPx-=per*nb}
         /* פרומפט 85: מה שנשאר מעל קו התוס' (יותר מחצי שורה) מתפזר גם בין כל היחידות שבטור, עד STRETCH (3 נק') לכל גבול */
         var nu=le.ri-ln.ri,per2=0;
-        if(HFIX&&BALMID&&fb&&!fb.empty&&!endCol&&!c.sq&&sqz<0.5&&gapPx>0.5*LH&&nu>0){per2=Math.min(STRETCH,gapPx/nu);gapPx-=per2*nu;if(!dry)R.unitStretched=(R.unitStretched||0)+1}
+        if(!NOSTR&&HFIX&&BALMID&&fb&&!fb.empty&&!endCol&&!c.sq&&sqz<0.5&&gapPx>0.5*LH&&nu>0){per2=Math.min(STRETCH,gapPx/nu);gapPx-=per2*nu;if(!dry)R.unitStretched=(R.unitStretched||0)+1}
         return {ln:ln,le:le,yS:yS,yE:yE,sqz:sqz,spanY:spanY,spc:spc,fb:fb,endCol:endCol,gapPx:gapPx,nb:nb,per:per,nu:nu,per2:per2}}
       if(pgBal)cs2.forEach(function(c){var g=colGeom(c,true);pgT=Math.max(pgT,g.yE-g.yS-g.sqz+g.per*g.nb)});
       cs2.forEach(function(c,ci){
@@ -1889,9 +1912,12 @@
         /* שמירה (פרומפט 41): הטור לעולם אינו גבוה מגובה הנטו. מתיחה שהייתה מוציאה אותו מן השוליים מוקטנת, וחריגה שנשארת נרשמת */
         if((per||per2)&&(yE-yS-sqz+per*nb+per2*nu)+(fb?fb.h+cGap(c):0)>A+0.25){per2=0;per=Math.max(0,(A-(yE-yS-sqz)-(fb?fb.h+cGap(c):0))/(nb||1));R.stretchCut=(R.stretchCut||0)+1}
         if((yE-yS-sqz+per*nb+per2*nu)+(fb?fb.h+cGap(c):0)>A+0.5)W('טור גבוה מגובה הנטו: עמוד '+(pgi+1)+', '+ln.daf+': '+((yE-yS-sqz+per*nb+per2*nu)+(fb?fb.h+cGap(c):0)-A).toFixed(2)+'px (טקסט '+(yE-yS).toFixed(1)+', דחיסה '+sqz.toFixed(1)+', מתיחה '+(per*nb).toFixed(1)+')');
-        /* פרומפט 85 ג: בודק קבוע - בעמוד שיש בו תוס', ריק של יותר משורה אחת מעל הקו (אחרי המתיחה) = כישלון שעוצר את המסירה.
+        /* פרומפט 104: בודק קבוע - גובה שורה אחיד. כל מתיחה (per/per2) או דחיסה (sqz) בטור = כישלון שעוצר את המסירה.
+           (בפרופיל עם stretch.maxLines=0. הרווחים הקבועים לפני כותרת / תיבת משנה / הדרן הם חלק מן הסרגל ואינם נמדדים כאן) */
+        if(NOSTR&&(per>0.01||per2>0.01||sqz>0.01)){R.issues.push({type:'מרווח שורות לא אחיד',page:pgi+1,daf:ln.daf,unit:recs[ln.ri]&&recs[ln.ri].u&&recs[ln.ri].u.id,detail:'טור '+(ci===0?'ימני':'שמאלי')+': מתיחה '+(per*nb+per2*nu).toFixed(1)+'px, דחיסה '+sqz.toFixed(1)+'px'})}
+        /* פרומפט 104: הריק מעל הקו מותר עד שלוש שורות (בלי מתיחה). פרומפט 85 ג: בודק קבוע - בעמוד שיש בו תוס', ריק של יותר משורה אחת מעל הקו (אחרי המתיחה) = כישלון שעוצר את המסירה.
            סוף פרק וסוף הטווח - לפי הכלל הקיים (טורים מאוזנים, הדרן ממורכז), ואינם נבדקים כאן */
-        if(BALMID&&fb&&!fb.empty&&!endCol&&!pgBal&&gapPx>LH+0.5){R.tosHoles=R.tosHoles||[];
+        if(BALMID&&fb&&!fb.empty&&!endCol&&!pgBal&&gapPx>(NOSTR?3:1)*LH+0.5){R.tosHoles=R.tosHoles||[];
           R.tosHoles.push({page:pgi+1,col:ci===0?'ימני':'שמאלי',daf:ln.daf,lines:+(gapPx/LH).toFixed(2),why:c.why||'',nb:nb,s:c.s,e:c.e,pre:c.pre||0,pool:c.pH!==undefined?1:0,tight:c.ptight||0});
           R.issues.push({type:"ריק מעל קו התוס'",page:pgi+1,daf:ln.daf,unit:recs[ln.ri]&&recs[ln.ri].u&&recs[ln.ri].u.id,detail:'טור '+(ci===0?'ימני':'שמאלי')+': ריק של '+(gapPx/LH).toFixed(1)+' שורות מעל הקו'})}
         if(!endCol&&gapPx>HOLE){
@@ -2292,7 +2318,8 @@
       '#prnmeas{position:absolute;left:0;top:0;visibility:hidden;contain:layout style}'+
       /* ג (6.11.2026): הערה עוברת באמצעה מטור ההערות הימני לשמאלי שתחת אותו טור, כמו בוילנא - בלי "המשך"; שתי שורות לפחות בכל צד, והטורים מתאזנים */
       /* פרומפט 84 א: הזחה תלויה לשורות ההמשך (1.25 רוחב אות של הטקסט הרץ), ושורת רעיון קצרה (שורה-שתיים) צמודה לימין בלי מתיחה */
-      'html.prn .main p.hg{padding-right:1.25em;text-indent:-1.25em}'+
+      /* פרומפט 104 ט (מיכאל: "לא יותר ממילימטר או שניים"): 1.5 מ"מ ב-A4 (גוף 77.5/19.103 = 4.06 מ"מ לאות, ולכן 0.37em), ויחסית לגוף בשאר הפרופילים */
+      'html.prn .main p.hg{padding-right:0.37em;text-indent:-0.37em}'+
       'html.prn .main p.rag{text-align:right!important;text-align-last:right!important}'+
       '.pfn .fnn{break-inside:auto;orphans:2;widows:2;margin:0}'+
       '.pfn{direction:rtl;text-align:justify;hyphens:none;column-fill:balance}'+

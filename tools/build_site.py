@@ -4329,7 +4329,11 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     if(!LG_DM)return p+'<span class="bkx og" contenteditable="false"></span> ';
     const nx=/^<i class="[a-z]+">([^]*?)<\/i>/.exec(str.slice(off+x.length)),
           t=(nx?nx[1]:'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&nbsp;/g,' ').trim();
+    /* פרומפט 104 ז (מיכאל, 29.11.2026): מעוין באמצע שורה רק כשאין אחריו אות מספור (א. ב. ג.) או סימן חלוקה אחר - האות עצמה
+       כבר מסמנת את החלוקה ("א.בע"ח נדחים, ◆ב.דחוי מעיקרא" - המעוין מיותר). שם: רווח רגיל לפני האות */
+    if(LG_ENUM.test(t))return p+' ';
     return LG_SRC.test(t)?p+' ':p+' <span class="bkx dm" contenteditable="false">&nbsp;&nbsp;</span>'}
+  const LG_ENUM=/^(?:[\u05d0-\u05ea]{1,2}[.)](?![.)])|[-\u2013\u2022\u00b0\u25e6])/;
   function unitHTML0(u,daf,pi){
     const mk=daf!=null?dafMark(pi):'';
     const H=(u.ref?' data-ref="'+u.ref+'"':''),

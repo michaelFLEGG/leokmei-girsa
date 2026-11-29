@@ -90,6 +90,10 @@ def main():
     from playwright.sync_api import sync_playwright
 
     q = {'print': '1', 'tos': a.tos, 'duplex': a.duplex, 'profile': a.profile}
+    # פרומפט 104: כלי פנימי (מחולל "שורה שהתארכה", בדיקות) אינו מבקר. בלי dry=1 הגבלת המבקר של פרומפט 86 ("מסכת שלמה אינה זמינה
+    # להדפסה") חסמה כל הרצה של --all, והמנוע נשאר במצב blocked עד פקיעת הזמן (10 דקות). כך נכשל המחולל בכל המסכתות מאז 22.11.2026,
+    # והאיחוי האוטומטי לא רץ. dry=1 גם אינו רושם את ההרצה ביומן ההדפסות.
+    q['dry'] = '1'
     if a.holefix == '0':
         q['holefix'] = '0'
     # פרומפט 49 חלק 0: יש מרשם של הכרעות "שורה שהתארכה" למסכת - רושמים את השורות כדי לבדוק אותן בסוף
@@ -168,7 +172,7 @@ def main():
         page.on('console', lambda m: logs.append('%s: %s' % (m.type, m.text)))
         page.on('pageerror', lambda e: logs.append('pageerror: %s' % e))
         page.goto(url, wait_until='domcontentloaded', timeout=180000)
-        page.wait_for_function("window.__PRN && (window.__PRN.state==='done' || window.__PRN.state==='error')", timeout=600000)
+        page.wait_for_function("window.__PRN && (window.__PRN.state==='done' || window.__PRN.state==='error' || window.__PRN.state==='blocked')", timeout=600000)
         st = page.evaluate('window.__PRN.state')
         rep = page.evaluate('window.__PRN.report')
         if st != 'done':
@@ -243,8 +247,16 @@ def main():
     print('ריק_מעל_קו_התוס=%d' % len(th))
     for o in th[:30]:
         print("  ריק מעל קו התוס': עמוד %s (%s): %s" % (o.get('page'), o.get('daf'), o.get('detail')))
+    # פרומפט 104: הריק מעל הקו מותר (בלי מתיחה); ריק של יותר משלוש שורות - אזהרה בלבד. הכישלון החדש: גובה שורה לא אחיד
+    # (כל מתיחה או דחיסה של רווחים בין שורות, מלבד הרווחים הקבועים לפני כותרת, תיבת משנה והדרן)
+    if rep.get('uniformLines'):
+        th = []
+    un = [x for x in rep.get('issues') or [] if x.get('type') == 'מרווח שורות לא אחיד']
+    print('מרווח_שורות_לא_אחיד=%d' % len(un))
+    for o in un[:20]:
+        print('  מרווח שורות לא אחיד: עמוד %s (%s): %s' % (o.get('page'), o.get('daf'), o.get('detail')))
     # פרומפט 48: סוף פרק לא מאוזן עוצר את המסירה, כמו חפיפה
-    if ov or bd or ce or oo or kb or rb or th:
+    if ov or bd or ce or oo or kb or rb or th or un:
         sys.exit(3)
 
 

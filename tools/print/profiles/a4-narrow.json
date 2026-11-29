@@ -68,5 +68,11 @@
   },
   "continuationPt": 6.5,
   "widowOrphan": 2,
-  "keepAfterHeading": 2
+  "keepAfterHeading": 2,
+ "stretch": {
+  "maxLines": 0,
+  "maxPtPerGap": 0,
+  "maxPtPerGapHole": 0
+ },
+ "squeeze": false
 }

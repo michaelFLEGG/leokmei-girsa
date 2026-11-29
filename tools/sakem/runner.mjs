@@ -677,6 +677,23 @@ if (cmd === 'status') {
                    changes: (s.changes || []).map(String).slice(0, 24), layers, stat: cp.stat, skipped: String(s.skipped || ''), adds, warn: ck.warns || [], read,
                    keep: (Array.isArray(s.keep) ? s.keep : s.keep ? [s.keep] : []).map((x) => (typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 300)) });
   }
+  /* פרומפט 99 (29.11.2026): עבודת סיכום (pk.sikum) - רק פסקה אחת "לסיכום:" אחרי היחידה האחרונה של הסוגיה, והקטע עצמו בלי שינוי.
+     עוצר בקול: שינוי בקטע, יותר מפריט אחד, עוגן שאינו pk.after, נוסח שאינו בפורמט, מקף ארוך, נקודה-פסיק, הדרן / סליקו, אורך מחוץ ל-3 עד 5 משפטים */
+  if (pk.sikum) {
+    const ms = Array.isArray(s.missing) ? s.missing : [];
+    if (!s.nochange) die('עבודת סיכום: הקטע חייב להישאר זהה למקור ("nochange": true). הפסקה נכתבת רק ב-missing.');
+    if (ms.length !== 1) die('עבודת סיכום: בדיוק פריט אחד ב-missing (נמצאו ' + ms.length + ').');
+    const m0 = ms[0], t0 = String(m0.text || '').replace(/\r/g, '').trim();
+    if (+m0.after !== +pk.after) die('עבודת סיכום: missing.after חייב להיות מזהה היחידה האחרונה של הסוגיה (' + pk.after + ').');
+    if (t0.indexOf('{הס:לסיכום:}') !== 0) die('עבודת סיכום: הפסקה חייבת להתחיל ב-{הס:לסיכום:}.');
+    if (t0.split('{ב:העולה:}').length !== 2) die('עבודת סיכום: חייב להופיע {ב:העולה:} פעם אחת, ואחריו השורה התחתונה.');
+    if (/[\u2013\u2014\u2012\u2015]/.test(t0) || /;/.test(t0)) die('עבודת סיכום: אסורים מקף ארוך ונקודה-פסיק.');
+    if (/הדרן|סליקו/.test(t0)) die('עבודת סיכום: אסור "הדרן" או "סליקו".');
+    const plain = t0.replace(/\{[^:{}]*:/g, '').replace(/[{}]/g, '');
+    const nSent = (plain.match(/[.?!](\s|$)/g) || []).length;
+    if (nSent < 3 || nSent > 5) die('עבודת סיכום: ' + nSent + ' משפטים. נדרשים 3 עד 5 משפטים (שאלה פותחת, שיטות, מה נדחה, והעולה).');
+    if (!String(m0.gem || '').trim()) die('עבודת סיכום: ב-gem יש לצטט את לשון המקור שמאמתת את הטענות.');
+  }
   /* חסר גדול מן הגמרא: פריט נפרד במקומו, אחרי הקטע */
   (Array.isArray(s.missing) ? s.missing : []).forEach((m, k) => {
     const anchor = +m.after || r.ids[r.ids.length - 1];

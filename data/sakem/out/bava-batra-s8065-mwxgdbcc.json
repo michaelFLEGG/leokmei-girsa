@@ -3,7 +3,7 @@
  "jid": "bava-batra-s8065-mwxgdbcc",
  "slug": "bava-batra",
  "title": "בבא בתרא פרק עשירי - גט פשוט · סבב על הנוסח החי (s3)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 8065,
@@ -54,6 +54,14 @@
     "nose": 0,
     "lenA": 692,
     "lenB": 692
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 8,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -114,7 +122,15 @@
      "ok": true
     }
    ],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 11,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -151,8 +167,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 5,
+    "nose": 1,
+    "widow": 0
+   }
   }
  ],
- "t": 1795967802784
+ "t": 1795967880729,
+ "summary": "בפרק: 0 הדגשות במשנה, 1 רווחים, 7 מקפי תירוץ, 4 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 1,
+  "dash": 7,
+  "side": 4,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 3,
+  "perSeg": {
+   "bold": 0,
+   "space": 0.33,
+   "dash": 2.33,
+   "side": 8,
+   "nose": 1,
+   "widow": 0
+  },
+  "bold": 0,
+  "space": 1,
+  "dash": 7,
+  "side": 4,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 5,
+  "block": 0,
+  "lenPct": -1.2,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 10
+  }
+ },
+ "counts": {
+  "shown": 2,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

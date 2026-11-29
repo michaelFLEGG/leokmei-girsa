@@ -3,7 +3,7 @@
  "jid": "bava-batra-s6660-mwxg5aru",
  "slug": "bava-batra",
  "title": "בבא בתרא פרק שמיני - יש נוחלין · סבב על הנוסח החי (s36, s37, s38, s39, s40)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 6660,
@@ -143,6 +143,14 @@
     "nose": 0,
     "lenA": 211,
     "lenB": 211
+   },
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 0,
+    "widow": 1
    }
   },
   {
@@ -171,6 +179,14 @@
     "nose": 0,
     "lenA": 340,
     "lenB": 340
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 7,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -195,6 +211,14 @@
     "nose": 0,
     "lenA": 144,
     "lenB": 144
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 3,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -244,7 +268,15 @@
    "read": [],
    "keep": [
     "אמרו לו אשתך - דו-שיח קצר בשורה אחת (הגדרה 34), השורה הראשונה של המעשה תחת כותרת הנושא, והדוברים בסגנון אמורא"
-   ]
+   ],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 8,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -268,6 +300,14 @@
     "nose": 0,
     "lenA": 176,
     "lenB": 176
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 2,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -291,6 +331,14 @@
     "nose": 0,
     "lenA": 111,
     "lenB": 111
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 1,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -315,6 +363,14 @@
     "nose": 0,
     "lenA": 273,
     "lenB": 273
+   },
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 0,
+    "side": 1,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -356,7 +412,15 @@
     "שורה אלמנה (רבו.) - להדק או לשבור מוקדם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 3,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -379,6 +443,14 @@
     "nose": 0,
     "lenA": 181,
     "lenB": 181
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 2,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -417,6 +489,14 @@
     "nose": 0,
     "lenA": 370,
     "lenB": 370
+   },
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 1,
+    "side": 2,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -439,6 +519,14 @@
     "nose": 0,
     "lenA": 48,
     "lenB": 48
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 1,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -475,7 +563,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 3,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -502,6 +598,14 @@
     "nose": 0,
     "lenA": 257,
     "lenB": 257
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 5,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -545,7 +649,15 @@
     "שורה שאוחדה ארוכה מן השורה בהדפסה המוגדלת (116 תווים, עד 52): 'נכסי לך ואחריך לפלוני ואחריו לפלוני', מ"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 4,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s15",
@@ -585,7 +697,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 6,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s16",
@@ -608,6 +728,14 @@
     "nose": 0,
     "lenA": 153,
     "lenB": 153
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 2,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -647,7 +775,15 @@
     "שורה אלמנה (לא,) - להדק או לשבור מוקדם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 3,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s18",
@@ -681,7 +817,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 1,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s19",
@@ -704,8 +848,70 @@
     "nose": 0,
     "lenA": 211,
     "lenB": 211
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 2,
+    "nose": 1,
+    "widow": 0
    }
   }
  ],
- "t": 1795951045524
+ "t": 1795951055330,
+ "summary": "בפרק: 10 הדגשות במשנה, 1 רווחים, 8 מקפי תירוץ, 3 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 10,
+  "space": 1,
+  "dash": 8,
+  "side": 3,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 19,
+  "perSeg": {
+   "bold": 0.53,
+   "space": 0.05,
+   "dash": 0.42,
+   "side": 2.95,
+   "nose": 0.68,
+   "widow": 0.05
+  },
+  "bold": 10,
+  "space": 1,
+  "dash": 8,
+  "side": 3,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 9,
+  "block": 0,
+  "lenPct": -0.2,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 22
+  }
+ },
+ "counts": {
+  "shown": 8,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 1
+ }
 }

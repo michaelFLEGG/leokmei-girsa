@@ -1,1 +1,16 @@
-{"order":"book.json","next":"bava-batra","done":[]}
+{
+ "order": "book.json",
+ "next": "berakhot",
+ "done": [
+  "bava-batra"
+ ],
+ "log": [
+  {
+   "date": "2026-11-29",
+   "masechet": "bava-batra",
+   "screens": 41,
+   "print_pages": 258,
+   "note": "הליכה מקומית מלאה אחרי תיקון הבדיקות; עיון בגיליונות: 7 גיליונות מסך ו-5 מתוך 33 גיליונות הדפסה (השאר נמדדו במכונה)"
+  }
+ ]
+}

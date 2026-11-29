@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 HEB = 'א-ת'
 NIK = '\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7'   # ניקוד וטעמים, בלי מקף (05BE), פסק, סוף פסוק ונון הפוכה
-T08 = re.compile('([\u05d0-\u05ea"\'\u05f3\u05f4' + NIK + r']) ([.,:])(?=\s|$)')
+T08 = re.compile('((?:[\u05d0-\u05ea"\'\u05f3\u05f4' + NIK + r']|&#x27;|&#39;|&quot;)) ([.,:])(?=\s|$)')   # גם אחרי ישות HTML של גרש/גרשיים
 TOK = re.compile('[%s%s]+' % (HEB, NIK))
 FINAL = 'ךםןףץ'
 

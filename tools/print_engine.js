@@ -1896,6 +1896,9 @@
            ריק גדול משורה וחצי שנשאר בגלל כללי העימוד (כותרת עם שתי שורות אחריה, יתומה/אלמנה) - מתפזר גם הוא, רק בגבולות
            הקיימים (לפני כותרת, רווח לפני, תיבת משנה), עד STRHOLE לכל גבול. מה שנשאר מעבר לזה - נרשם כחור כמו קודם */
         var natH=(yE-yS)+(fb?fb.h+cGap(c):0);
+        /* פרומפט 104: בלי דחיסה - חריגה של עד 1.5 פיקסל (סבולת השבירה) נבלעת במרווח העליון של הטור (yS מתחיל פיקסל מעל השורה):
+           כל הטור עולה בשבר פיקסל, ומרווח השורות אינו משתנה */
+        if(NOSTR&&natH>A+0.25&&natH-A<=1.5){yS+=natH-A;gapPx=A-(yE-yS)-(fb?fb.h+cGap(c):0);if(!dry)R.overLift=(R.overLift||0)+1}
         if(SQ>0&&HFIX&&natH-sqz>A+0.25&&natH-sqz-A<=SQ){sqz=natH-A+0.25;gapPx=A-(yE-yS-sqz)-(fb?fb.h+cGap(c):0);if(!dry)R.overSq=(R.overSq||0)+1}
         /* פרומפט 85: בטור שיש מתחתיו תוס' - ריק של יותר משורה מעל הקו מתפזר עד STRHOLE לכל גבול (כמו חור גדול), ולא רק עד STRETCH */
         if(!NOSTR&&HFIX&&BALMID&&fb&&!endCol&&gapPx>LH&&nb>0&&!(c.sq)&&sqz<0.5){per=Math.min(STRHOLE,gapPx/nb);gapPx-=per*nb;if(!dry)R.holeStretched=(R.holeStretched||0)+1}

@@ -55,7 +55,10 @@
      (8.11.2026, פרומפט 22) נוספו:
        {multi:[...]}          כמה פעולות בקבלה אחת (למשל כותרת נושא + כותרת צד קצרה); ביטול אחד מבטל את כולן
        {heading:{text,above}} above: הכותרת נכנסת מעל היחידה (אחרי הפסקה שלפניה), כמו Enter מעל כותרת צד בעורך
-       {anchor:{clear:1}}     כותרת הצד נמחקת (תוכנה עבר לכותרת הנושא) */
+       {anchor:{clear:1}}     כותרת הצד נמחקת (תוכנה עבר לכותרת הנושא)
+     (29.11.2026, פרומפט 104) נוסף:
+       {hrep:{text}}          העיטור שמיד לפני השורה מוחלף בכותרת נושא text (כמו "החלף בכותרת" בעורך: רשומת struct hrep).
+                              הכלל של בעל הפרויקט: עיטור תמיד פחות עדיף מכותרת */
   function bkOpRaw(o){
     if(!o||typeof o!=='object')return null;
     if(Array.isArray(o.multi)){const ops=o.multi.map(bkOpRaw).filter(x=>x&&/^(rep|ins|style|anchor|heading|split|join)$/.test(x.t));
@@ -70,6 +73,7 @@
     if(o.heading&&o.heading.text)return {t:'heading',text:String(o.heading.text).trim(),above:!!o.heading.above};
     if(o.split&&o.split.at)return {t:'split',at:String(o.split.at)};
     if(o.join)return {t:'join'};
+    if(o.hrep&&o.hrep.text)return {t:'hrep',text:String(o.hrep.text).trim()};
     if(o.ask)return {t:'q',why:String(o.ask)};
     if(o.none)return {t:'none',why:String(o.none)};
     return null}
@@ -87,11 +91,11 @@
   /* עד שלושה נוסחים: המטען עצמו ואחריו החלופות (f.alts, באותו מבנה של f.op). מקש 1/2/3 בוחר ומחיל */
   function bkOpts(f){
     const a=[bkOp(f)];
-    for(const x of (Array.isArray(f.alts)?f.alts:[])){const o=bkOpRaw(x);if(o&&/^(rep|ins|style|anchor|heading|split|join|multi)$/.test(o.t))a.push(o)}
+    for(const x of (Array.isArray(f.alts)?f.alts:[])){const o=bkOpRaw(x);if(o&&/^(rep|ins|style|anchor|heading|split|join|multi|hrep)$/.test(o.t))a.push(o)}
     return a.slice(0,3)}
   /* שער התור (26.10.2026): רק ממצא שיש לו פעולה מוכנה להחלה נכנס לתור של המחבר. שאלה למחבר
      (סוג ח) היא היחידה שמותרת בלי מטען. השאר חוזר להפקה, ומוצג בלשונית "ניהול" בלבד */
-  const BKEXEC={rep:1,ins:1,style:1,anchor:1,heading:1,split:1,join:1,multi:1};
+  const BKEXEC={rep:1,ins:1,style:1,anchor:1,heading:1,split:1,join:1,multi:1,hrep:1};
   /* (8.11.2026) כותרת צד ארוכה / כפילות שאין לה הצעה ברורה (ידני): מוצגת להכרעה בתור, בלי מטען */
   function bkReady(f){const o=bkOp(f);return !!BKEXEC[o.t]||(o.t==='q'&&(bkTyp(f)==='h'||bkTyp(f)==='k'))}
   window.bkReady=bkReady;
@@ -101,7 +105,7 @@
     if(o.t==='style')return o.cs==='am'?'am':(o.cs==='ps'?'ps':'plain');
     return o.t}
   const BKACT={rep:'החלפה בנוסח',ins:'הוספת הסבר בסוגריים',am:'סגנון אמוראים',ps:'סגנון פסוק',plain:'חזרה לסגנון רגיל',
-               anchor:'כותרת צד',heading:'כותרת נושא חדשה',split:'פיצול שורה',join:'איחוי עם השורה הבאה',multi:'כותרת נושא + כותרת צד קצרה',
+               anchor:'כותרת צד',heading:'כותרת נושא חדשה',split:'פיצול שורה',join:'איחוי עם השורה הבאה',multi:'כותרת נושא + כותרת צד קצרה',hrep:'עיטור ⟵ כותרת נושא',
                q:'בדיקה או שאלה: אין שינוי בטקסט',none:'אין עדיין הצעה מוכנה'};
   /* ---- התיישנות (19.10.2026): ממצא שהטקסט הנוכחי (כולל עריכות המנהל) כבר מכסה אותו אינו מוצג ---- */
   const BKUSE=/^[ודלכמשבה]{1,3}(?=ר)/;
@@ -427,6 +431,7 @@
       if(op.take)return 'הדובר '+q(op.take)+' יוצא לכותרת צד'+(op.text&&op.text!==op.take?': <ins>'+esc(op.text)+'</ins>':'');
       return 'כותרת צד: <ins>'+esc(op.text)+'</ins>'+(op.rest?' · לשורה: <ins>'+esc(op.rest)+'</ins>':'')}
     if(op.t==='heading')return 'כותרת נושא: <ins>'+esc(op.text)+'</ins>'+(op.above?' <span class="dim">(מעל)</span>':'');
+    if(op.t==='hrep')return '<del>עיטור</del> ⟵ כותרת נושא: <ins>'+esc(op.text)+'</ins>';
     if(op.t==='split')return 'פיצול השורה אחרי '+q(op.at);
     if(op.t==='join')return 'איחוי עם השורה הבאה';
     if(op.t==='q')return esc(op.why||f.fix||'שאלה למחבר')+' <span class="dim">(Enter: נענתה, בלי שינוי בטקסט)</span>';
@@ -864,6 +869,20 @@
       if(typeof r==='string'){const back=seq.slice().reverse();BK.undo=null;back.forEach(u=>bkUndoRec(u,1));return r}
       if(BK.undo)seq.push(BK.undo);last=r}
     BK.undo=seq.length?{id:f.id,f,seq}:null;return last||{k:''}}
+  /* פרומפט 104 ו (29.11.2026): העיטור שמיד לפני השורה של הממצא מוחלף בכותרת נושא. אותה רשומה בדיוק כמו "החלף בכותרת"
+     בעורך (m2_ui.js: decoDo + hrepCapture) - struct hrep, texts = השורות שמשני צדי העיטור - כך שהיא עוברת לקיפול ולוורד */
+  function bkApplyHrep(f,op){
+    const x=bkUnitOf(f);if(!x)return 'הממצא לא אותר בטקסט הנוכחי.';
+    if(typeof decoItems!=='function'||typeof decoApplyData!=='function')return 'החלפת עיטור אינה זמינה כאן.';
+    const items=decoItems(),j=x.i<0?0:x.i;
+    const k=items.findIndex(it=>!it.deco&&it.u===x.u&&(it.j===null||it.j===j));
+    if(k<1||!items[k-1].deco)return 'אין עיטור מיד לפני השורה (אולי כבר נמחק).';
+    const h=items[k-1];if(h.j!==null)return 'עיטור בתוך משנה: אפשר רק למחוק אותו (E).';
+    const [prev,next]=decoNb(items,k-1),t=Date.now();
+    const e={op:'struct',kind:'hrep',texts:[prev,next],head:'nose',res:[['nose',esc(op.text)]],resT:[op.text],psw:wsty('nose'),
+             daf:h.daf,t,pub:0,cl:{sug:op.text,fin:op.text,i:0,dec:0}};
+    bkStructCommit(f,e,h.pi,()=>{decoApplyData(h,e)});
+    return {k:'u'+t+'.0'}}
   function bkApplyHeading(f,op){
     if(op.above)return bkApplyHeadingAbove(f,op);
     const x=bkUnitOf(f);if(!x||x.i<0||!x.u.l[x.i])return 'כותרת נושא נכנסת לפני פסקת גוף בלבד.';
@@ -904,6 +923,7 @@
     if(op.t==='style')return bkApplyStyle(f,op);
     if(op.t==='anchor')return bkApplyAnchor(f,op);
     if(op.t==='heading')return bkApplyHeading(f,op);
+    if(op.t==='hrep')return bkApplyHrep(f,op);
     if(op.t==='split')return bkApplySplit(f,op);
     if(op.t==='join')return bkApplyJoin(f);
     return 'אין מה להחיל.'}
@@ -915,6 +935,7 @@
     if(op.t==='ins')return '['+bkInsText(op.text)+']';
     if(op.t==='anchor')return op.unside?'(כותרת הצד חזרה לשורה)':(op.take?'כותרת צד: '+(op.text||op.take):'כותרת צד: '+op.text+(op.rest?' | לשורה: '+op.rest:''));
     if(op.t==='heading')return 'כותרת: '+op.text;
+    if(op.t==='hrep')return 'עיטור הוחלף בכותרת: '+op.text;
     if(op.t==='split')return 'פיצול אחרי: '+op.at;
     if(op.t==='join')return 'איחוי';
     if(op.t==='style')return BKACT[op.cs==='am'?'am':(op.cs==='ps'?'ps':'plain')]+': '+(op.range||'');

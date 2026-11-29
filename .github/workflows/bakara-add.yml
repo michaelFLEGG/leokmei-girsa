@@ -1,0 +1,32 @@
+name: סקירה - הוספת ממצאים מן המאגר
+# פרומפט 104 (29.11.2026): שיחה בענן אינה מחזיקה את מפתח המנהל. ממצאים לסקירה (למשל "עיטור ⟵ כותרת נושא") נכתבים
+# ל-data/bakara/add/<שם>.json, ופעולה זו מצרפת אותם לשרת בלי להחליף את הפרק (tools/bakara/add.py) ומעבירה את הקובץ ל-done.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/bakara/add/*.json']
+permissions:
+  contents: write
+concurrency:
+  group: bakara-add
+  cancel-in-progress: false
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: הוספה לשרת
+        env:
+          LG_ADMIN_KEY: ${{ secrets.LEOKMEI_ADMIN_KEY }}
+        run: python tools/bakara/add.py
+      - name: שמירה
+        run: |
+          git config user.name "leokmei-bakara"
+          git config user.email "bakara@leokmei.com"
+          git add data/bakara/add
+          git diff --cached --quiet && exit 0
+          git commit -m "סקירה: ממצאים נוספו לשרת [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done

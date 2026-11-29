@@ -3,7 +3,7 @@
  "jid": "bava-batra-s8283-mwxg5wwh",
  "slug": "bava-batra",
  "title": "בבא בתרא פרק עשירי - גט פשוט · סבב על הנוסח החי (s16, s17)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 8283,
@@ -52,6 +52,14 @@
     "nose": 0,
     "lenA": 753,
     "lenB": 753
+   },
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 1,
+    "side": 6,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -80,6 +88,14 @@
     "nose": 0,
     "lenA": 539,
     "lenB": 539
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 8,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -108,8 +124,70 @@
     "nose": 0,
     "lenA": 495,
     "lenB": 495
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 6,
+    "nose": 0,
+    "widow": 0
    }
   }
  ],
- "t": 1795968821275
+ "t": 1795968827775,
+ "summary": "בפרק: 4 הדגשות במשנה, 1 רווחים, 5 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 4,
+  "space": 1,
+  "dash": 5,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 3,
+  "perSeg": {
+   "bold": 1.33,
+   "space": 0.33,
+   "dash": 1.67,
+   "side": 6.67,
+   "nose": 0,
+   "widow": 0
+  },
+  "bold": 4,
+  "space": 1,
+  "dash": 5,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 0
+  }
+ },
+ "counts": {
+  "shown": 0,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

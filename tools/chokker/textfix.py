@@ -1,0 +1,174 @@
+# -*- coding: utf-8 -*-
+"""החוקר - תיקוני טקסט מכניים ודאיים בשכבת העריכה (29.11.2026). בלי בינה מלאכותית, בלי וורד.
+
+שני סוגים בלבד, שאין בהם שיקול דעת:
+  T08  רווח לפני פסיק, נקודה או נקודתיים ("כ'הסכת' ," -> "כ'הסכת',")
+  T11  אות סופית באמצע מילה = רווח שנשמט ("וסכיןולא" -> "וסכין ולא"),
+       רק כששני החלקים בני שתי אותיות לפחות, בלי גרש/גרשיים במילה, ורק בשורה שאינה משובשת כולה
+       (שורה שרוב רווחיה חסרים נרשמת לעיון ב-data/chokker/textfix.json ואינה נוגעת).
+
+כמו tools/dup_lines.py --apply: רשומה רגילה בשכבה data/edits/<מסכת>.json, מפתח קפוא, ושומרת הכל (was/wasH).
+לא נוגעים: מסכת נעולה ב-.locks, שורה או יחידה שנערכו בשרת ב-12 השעות האחרונות (hot_keys).
+
+  python tools/chokker/textfix.py               (דוח בלבד)
+  python tools/chokker/textfix.py --apply [--only sukkah,berakhot]
+"""
+import os, sys, io, re, json, time, argparse, datetime, html as _html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+
+HEB = 'א-ת'
+NIK = '\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7'   # ניקוד וטעמים, בלי מקף (05BE), פסק, סוף פסוק ונון הפוכה
+T08 = re.compile('([\u05d0-\u05ea"\'\u05f3\u05f4' + NIK + r']) ([.,:])(?=\s|$)')
+TOK = re.compile('[%s%s]+' % (HEB, NIK))
+FINAL = 'ךםןףץ'
+
+
+def plain(h):
+    return _html.unescape(re.sub(r'<[^>]+>', '', h or '')).replace('\xa0', ' ')
+
+
+def on_text(h, fn):
+    """מפעיל fn על קטעי הטקסט בלבד (לא בתוך תגיות)."""
+    parts = re.split(r'(<[^>]+>)', h)
+    return ''.join(p if p.startswith('<') else fn(p) for p in parts)
+
+
+def letters(s):
+    return re.sub('[%s]' % NIK, '', s)
+
+
+def split_final(tok):
+    """מחזיר את המילה עם רווח אחרי כל אות סופית שבאמצעה, או None אם אינו ודאי."""
+    base = letters(tok)
+    if not re.search('[%s][%s]' % (FINAL, HEB), base):
+        return None
+    out, cur = [], ''
+    for ch in tok:
+        if cur and re.match('[%s]' % HEB, ch) and letters(cur) and letters(cur)[-1] in FINAL:
+            out.append(cur); cur = ''
+        cur += ch
+    out.append(cur)
+    if any(len(letters(p)) < 2 for p in out):
+        return None
+    return ' '.join(out)
+
+
+def garbled(t):
+    ws = [w for w in t.split() if re.search('[%s]' % HEB, w)]
+    if not ws:
+        return False
+    long_ = sum(1 for w in ws if len(letters(re.sub('[^%s%s]' % (HEB, NIK), '', w))) >= 10)
+    return long_ >= 2 or long_ / len(ws) > .2
+
+
+def fix_line(h):
+    """מחזיר (nowH, [סוגים]) או (None, [], review)"""
+    kinds = []
+    t = plain(h)
+    review = None
+
+    def f08(s):
+        n = T08.sub(r'\1\2', s)
+        if n != s:
+            kinds.append('T08')
+        return n
+
+    def f11(s):
+        def rep(m):
+            tok = m.group(0)
+            st = m.start()
+            prev = s[st - 1] if st else ''
+            nxt = s[m.end()] if m.end() < len(s) else ''
+            if (prev and prev in '"\'\u05f3\u05f4') or (nxt and nxt in '"\'\u05f3\u05f4'):
+                return tok
+            r = split_final(tok)
+            if r:
+                kinds.append('T11')
+                return r
+            return tok
+        return TOK.sub(rep, s)
+    nh = on_text(h, f08)
+    if re.search('[%s][%s]' % (FINAL, HEB), letters(t)):
+        if garbled(t):
+            review = 'שורה משובשת (רווחים רבים חסרים) - לעיון'
+        else:
+            nh = on_text(nh, f11)
+    return (nh if nh != h else None), sorted(set(kinds)), review
+
+
+def locked(slug):
+    d = os.path.join(ROOT, '.locks')
+    if not os.path.isdir(d):
+        return False
+    now = time.time()
+    for f in os.listdir(d):
+        if slug in f and now - os.path.getmtime(os.path.join(d, f)) < 3 * 3600:
+            return True
+    return False
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--only', default='')
+    ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--hot-hours', type=float, default=12)
+    a = ap.parse_args()
+    import mishna_check as MC, mishna_gaps as MG
+    from dup_lines import hot_keys
+    book = json.load(io.open(os.path.join(ROOT, 'data', 'book.json'), encoding='utf-8'))
+    slugs = [s for s in book['slugs'] if not a.only or s in a.only.split(',')]
+    rep = {'when': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'masechtot': {}}
+    t0 = int(time.time() * 1000)
+    total = 0
+    for s in slugs:
+        if locked(s):
+            rep['masechtot'][s] = {'skipped': 'נעולה ב-.locks'}
+            print('%-14s נעולה - דילוג' % s)
+            continue
+        try:
+            rows = MG.rows_from_pages(MC.pages_of(s, True))
+        except Exception as e:
+            rep['masechtot'][s] = {'error': str(e)[:200]}
+            print(s, 'שגיאה', e)
+            continue
+        hot = hot_keys(s, None, a.hot_hours)
+        eds, rev, held = [], [], []
+        for r in rows:
+            if r.get('k') not in ('u', 'm'):
+                continue
+            for it in r['items']:
+                if it.get('anchor'):
+                    continue
+                nh, kinds, review = fix_line(it['h'])
+                if review:
+                    rev.append({'daf': r.get('daf'), 'ek': it['ek'], 'why': review, 't': plain(it['h'])[:200]})
+                if not nh:
+                    continue
+                ek = it['ek']
+                if ek in hot or ek.split('.')[0] in hot:
+                    held.append({'daf': r.get('daf'), 'ek': ek, 'why': 'נערך היום בידי מיכאל - לא נגעתי'})
+                    continue
+                t0 += 1
+                eds.append({'k': '%s~%d' % (ek, t0), 't': t0, 'was': plain(it['h']), 'now': plain(nh), 'wasH': it['h'], 'nowH': nh,
+                            'daf': r.get('daf') or '', 'wasP': '', 'chokker': {'why': '+'.join(kinds), 'by': 'החוקר'}})
+        rep['masechtot'][s] = {'fixed': [{'daf': e['daf'], 'k': e['k'], 'was': e['was'], 'now': e['now'], 'why': e['chokker']['why']} for e in eds],
+                               'review': rev, 'held': held}
+        print('%-14s תיקונים %3d  לעיון %3d  נשמרו (חמים) %d' % (s, len(eds), len(rev), len(held)))
+        if a.apply and eds:
+            p = os.path.join(ROOT, 'data', 'edits', s + '.json')
+            doc = json.load(io.open(p, encoding='utf-8')) if os.path.exists(p) else {'v': 1, 'slug': s, 'edits': []}
+            have = {str(e.get('was')) + '|' + str(e.get('k', '')).split('~')[0] for e in doc.get('edits') or [] if e.get('chokker')}
+            new = [e for e in eds if e['was'] + '|' + e['k'].split('~')[0] not in have]
+            doc['edits'] = (doc.get('edits') or []) + new
+            io.open(p, 'w', encoding='utf-8', newline='\n').write(json.dumps(doc, ensure_ascii=False, indent=1))
+            total += len(new)
+    io.open(os.path.join(ROOT, 'data', 'chokker', 'textfix.json'), 'w', encoding='utf-8', newline='\n').write(
+        json.dumps(rep, ensure_ascii=False, indent=1) + '\n')
+    print('נכתבו לשכבה:', total)
+
+
+if __name__ == '__main__':
+    main()

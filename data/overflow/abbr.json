@@ -6,7 +6,7 @@
    "long": "הקדוש ברוך הוא",
    "short": "הקב\"ה",
    "nLong": 1,
-   "nShort": 787,
+   "nShort": 786,
    "kind": "abbr"
   },
   {
@@ -55,7 +55,7 @@
    "long": "שמע מינה",
    "short": "ש\"מ",
    "nLong": 22,
-   "nShort": 717,
+   "nShort": 716,
    "kind": "abbr"
   },
   {
@@ -117,15 +117,15 @@
   {
    "long": "כל שכן",
    "short": "כ\"ש",
-   "nLong": 35,
-   "nShort": 354,
+   "nLong": 30,
+   "nShort": 359,
    "kind": "abbr"
   },
   {
    "long": "אם כן",
    "short": "א\"כ",
    "nLong": 96,
-   "nShort": 370,
+   "nShort": 371,
    "kind": "abbr"
   },
   {
@@ -167,7 +167,7 @@
    "long": "ראש השנה",
    "short": "ר\"ה",
    "nLong": 32,
-   "nShort": 499,
+   "nShort": 501,
    "kind": "abbr"
   },
   {
@@ -348,36 +348,36 @@
   {
    "long": "שלש",
    "short": "ג'",
-   "nLong": 532,
-   "nShort": 967,
+   "nLong": 533,
+   "nShort": 958,
    "kind": "num"
   },
   {
    "long": "שלשה",
    "short": "ג'",
    "nLong": 671,
-   "nShort": 967,
+   "nShort": 958,
    "kind": "num"
   },
   {
    "long": "שלושה",
    "short": "ג'",
    "nLong": 130,
-   "nShort": 967,
+   "nShort": 958,
    "kind": "num"
   },
   {
    "long": "ארבע",
    "short": "ד'",
    "nLong": 438,
-   "nShort": 604,
+   "nShort": 603,
    "kind": "num"
   },
   {
    "long": "ארבעה",
    "short": "ד'",
    "nLong": 365,
-   "nShort": 604,
+   "nShort": 603,
    "kind": "num"
   },
   {

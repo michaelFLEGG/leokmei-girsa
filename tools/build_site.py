@@ -1614,7 +1614,7 @@ DEV_CLASS_JS = (
   # הרוחב הקובע הוא רוחב עמודת הטקסט בפועל (כשמגירת "מקור" או צורת הדף פתוחות לצדה, היא צרה), חלקי הגדלת הדף שבתצוגה.
   "var n=function(){var z=1;try{z=+localStorage.getItem('lg-vz')||1}catch(e){}"
   "var f=document.getElementById('flow'),fw=f&&f.clientWidth?f.clientWidth:innerWidth;"
-  "d.classList.toggle('dev-narrow',d.classList.contains('dev-desk')&&self===top&&fw/z<640)};n();"
+  "d.classList.toggle('dev-narrow',d.classList.contains('dev-desk')&&self===top&&fw/z<640&&!/[?&]print=1/.test(location.search))};n();"
   "addEventListener('resize',n);document.addEventListener('DOMContentLoaded',function(){n();"
   "if(window.MutationObserver)new MutationObserver(n).observe(document.body,{attributes:true,attributeFilter:['class']})})}catch(e){}})();")
 

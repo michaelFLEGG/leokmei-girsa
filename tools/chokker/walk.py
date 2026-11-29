@@ -110,6 +110,11 @@ def reveal_all(pg, limit_s=90):
 
 
 def probe(pg, site, mobile):
+    # גופן שעוד נטען אינו "גופן חלופי": מחכים שהגופנים יסיימו (עד 5 שניות) לפני הבדיקה
+    try:
+        pg.evaluate("Promise.race([document.fonts.ready.then(()=>1), new Promise(r=>setTimeout(r,5000))])")
+    except Exception:
+        pass
     return pg.evaluate(PROBE + '({site:%s, mobile:%s})' % (json.dumps(site), 'true' if mobile else 'false'))
 
 
@@ -172,33 +177,7 @@ def leokmei_masechet(br, run, base, slug, parts, a):
                 run.res['screens'].append(rb)
             # כל כפתור בסרגל (מבקר, בלי פעולות כותבות)
             if 'buttons' in parts and name in ('desktop', 'phone'):
-                pg.evaluate("typeof setView==='function'&&setView('col')")
-                pg.reload(wait_until='domcontentloaded'); pg.wait_for_selector('#flow .row', timeout=60000); pg.wait_for_timeout(800)
-                btns = pg.evaluate("""()=>[].slice.call(document.querySelectorAll('button,[role=button],a.tbpill')).filter(b=>{var r=b.getBoundingClientRect();
-                    return r.width>0&&r.height>0&&!b.closest('#flow')}).map((b,i)=>{b.setAttribute('data-chk',i);return {i:i,t:(b.title||b.getAttribute('aria-label')||b.innerText||'').trim().slice(0,40)}})""")
-                for b in btns[:a.max_buttons]:
-                    if SKIP_BTN.search(b['t'] or ''):
-                        continue
-                    errs.clear()
-                    r = {'site': 'leokmei', 'page': slug, 'vp': name, 'btn': b['t'], 'i': b['i']}
-                    try:
-                        before = pg.evaluate("location.href")
-                        pg.click('[data-chk="%d"]' % b['i'], timeout=4000)
-                        pg.wait_for_timeout(900)
-                        r['shot'] = run.shot(pg, '%s/%s/btn-%03d' % (slug, name, b['i']))
-                        r['probe'] = probe(pg, 'leokmei', mob)
-                        r['nav'] = pg.evaluate("location.href") != before
-                        r['errors'] = errs[:]
-                        if r['nav']:
-                            pg.go_back(); pg.wait_for_timeout(1200)
-                        pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-                        # ממשקים שנפתחו ולא נסגרו ב-Escape נסגרים בטעינה מחדש
-                        if r.get('nav') or pg.evaluate("!!document.querySelector('.sheet:not([hidden]),.panel.open,dialog[open]')"):
-                            pg.reload(wait_until='domcontentloaded'); pg.wait_for_selector('#flow .row', timeout=60000); pg.wait_for_timeout(600)
-                            pg.evaluate("""()=>[].slice.call(document.querySelectorAll('button,[role=button],a.tbpill')).filter(b=>{var r=b.getBoundingClientRect();return r.width>0&&r.height>0&&!b.closest('#flow')}).forEach((b,i)=>b.setAttribute('data-chk',i))""")
-                    except Exception as e:
-                        r['fail'] = str(e)[:200]
-                    run.res['buttons'].append(r)
+                walk_buttons(pg, run, slug, name, mob, url, errs, a)
         except Exception:
             rec['fatal'] = traceback.format_exc()[-600:]
             rec['errors'] = errs[:]
@@ -207,6 +186,64 @@ def leokmei_masechet(br, run, base, slug, parts, a):
         time.sleep(a.pause)
     if 'print' in parts:
         leokmei_print(br, run, base, slug, perek_keys, a)
+
+
+TAG_JS = """()=>{var seen={};return [].slice.call(document.querySelectorAll('button,[role=button],a.tbpill')).filter(b=>{var r=b.getBoundingClientRect();
+    return r.width>0&&r.height>0&&!b.closest('#flow')}).map((b,i)=>{var t=(b.title||b.getAttribute('aria-label')||b.innerText||'').trim().slice(0,40);
+    var k=t+'#'+(seen[t]=(seen[t]||0)+1);b.setAttribute('data-chk',k);return {k:k,t:t}})}"""
+
+SIG_JS = """()=>location.href+'|'+document.body.className+'|'+document.documentElement.className+'|'+[].slice.call(document.querySelectorAll('body *')).filter(e=>{var c=getComputedStyle(e);
+    if(c.position!=='fixed'&&c.position!=='absolute'||c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return false;var r=e.getBoundingClientRect();return r.width>40&&r.height>40}).length"""
+
+
+def baseline(pg, url):
+    """מצב התחלה נקי: הדף טעון מחדש מן הכתובת המקורית, וכל כפתור מסומן במפתח יציב (טקסט + מספר מופע).
+    החוקר 29.11.2026: אסור go_back - הדף מחליף את ה-hash ב-replaceState, וחזרה אחורה יצאה ל-about:blank,
+    ומשם כל הכפתורים הבאים "נכשלו" בשרשרת (553 ממצאי B01 כוזבים)."""
+    pg.goto(url, wait_until='domcontentloaded', timeout=90000)
+    pg.wait_for_selector('#flow .row', timeout=60000)
+    pg.wait_for_timeout(800)
+    return pg.evaluate(TAG_JS)
+
+
+def walk_buttons(pg, run, slug, name, mob, url, errs, a):
+    pg.evaluate("typeof setView==='function'&&setView('col')")
+    btns = baseline(pg, url)
+    sig0 = pg.evaluate(SIG_JS)
+    dirty = False
+    for n, b in enumerate(btns[:a.max_buttons]):
+        if SKIP_BTN.search(b['t'] or ''):
+            continue
+        r = {'site': 'leokmei', 'page': slug, 'vp': name, 'btn': b['t'], 'i': n, 'key': b['k']}
+        last = None
+        for attempt in (1, 2):
+            try:
+                if dirty or attempt == 2:
+                    baseline(pg, url); dirty = False
+                errs.clear()
+                sel = '[data-chk="%s"]' % b['k'].replace('"', '\\"')
+                if not pg.query_selector(sel):
+                    r['skip'] = 'הכפתור אינו קיים במצב ההתחלה'
+                    last = None
+                    break
+                before = pg.evaluate("location.href")
+                pg.click(sel, timeout=4000)
+                pg.wait_for_timeout(900)
+                r['shot'] = run.shot(pg, '%s/%s/btn-%03d' % (slug, name, n))
+                r['probe'] = probe(pg, 'leokmei', mob)
+                r['nav'] = pg.evaluate("location.href") != before
+                r['errors'] = errs[:]
+                pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+                # לחיצה ששינתה מצב (דף, תפריט פתוח, תצוגה) - הכפתור הבא מתחיל מדף נקי; אחרת ממשיכים בלי טעינה
+                dirty = pg.evaluate(SIG_JS) != sig0
+                last = None
+                break
+            except Exception as e:
+                last = str(e)[:200]
+                dirty = True
+        if last:
+            r['fail'] = last
+        run.res['buttons'].append(r)
 
 
 def leokmei_print(br, run, base, slug, keys, a):
@@ -220,7 +257,8 @@ def leokmei_print(br, run, base, slug, keys, a):
         for prof in profs:
             if prof == 'book' and ki > 0 and not a.all_booklets:
                 continue
-            q = {'print': '1', 'pk': key, 'tos': '1', 'duplex': '0', 'profile': 'a4lg' if prof == 'book' else prof}
+            # dry=1: בלי מכסת "פרק אחד ביום" ובלי רישום במונה ההדפסות (החוקר אינו מבקר; 17 "כשלים" ב-28.11 היו המכסה)
+            q = {'print': '1', 'pk': key, 'tos': '1', 'duplex': '0', 'dry': '1', 'profile': 'a4lg' if prof == 'book' else prof}
             if prof == 'book':
                 q['lay'] = 'book'
             from urllib.parse import urlencode

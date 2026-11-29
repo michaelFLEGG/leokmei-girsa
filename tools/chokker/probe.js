@@ -34,7 +34,7 @@
     ['T03-latin', 'med', /[A-Za-z]{2,}/g, 'אותיות לועזיות בגוף הטקסט'],
     ['T04-steinsaltz', 'high', /שטיינזלץ/g, 'אין לכתוב "שטיינזלץ"'],
     ['T05-shlad', 'high', /שלד הסוגיה/g, 'אין לכתוב "שלד הסוגיה"'],
-    ['T06-gregorian', 'med', /\b(19|20)\d\d\b|ינואר|פברואר|מרץ|אפריל|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר/g, 'תאריך לועזי (רק תאריכים עבריים)'],
+    ['T06-gregorian', 'med', /(^|[^\d.:/])(19|20)\d\d(?![\d])(?=[\s.,]|$)|(^|[\s\d])ב?(ינואר|פברואר|מרץ|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר)(?=[\s,.]+\d)|\d\s*ב?(ינואר|פברואר|מרץ|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר)(?![א-ת])/g, 'תאריך לועזי (רק תאריכים עבריים)'],
     ['T07-double-space', 'low', /[^\s] {2,}[^\s]/g, 'רווח כפול'],
     ['T08-space-before-punct', 'low', /[א-ת"'] [.,:](?=\s|$)/g, 'רווח לפני סימן פיסוק'],
     ['T09-entity', 'high', /&(amp|nbsp|quot|lt|gt|#\d+);/g, 'ישות HTML גלויה'],
@@ -66,13 +66,33 @@
   /* ---------- ב. גיאומטריה (כל האתרים) ---------- */
   var de = document.documentElement;
   if (de.scrollWidth > innerWidth + 2) add('G01-hscroll', 'high', null, 'גלילה אופקית: רוחב הדף ' + de.scrollWidth + ' מול ' + innerWidth);
+  /* החוקר 29.11.2026: רכיב שבתוך מכל גלילה או חיתוך (overflow שאינו visible, כמו עמודי תצוגת הספר שנגללים לרוחב),
+     או בתוך מגירה קבועה/מוזזת (fixed/sticky/transform) - אינו חורג מן המסך: הוא פשוט מחוץ לחלון הגלילה.
+     נבדק רק רכיב שאין לו אב כזה, ורק העליון ברצף (ילדיו של רכיב חורג אינם ממצא נוסף). */
+  function parked(el) {
+    for (var p = el.parentElement; p && p !== document.body && p !== de; p = p.parentElement) {
+      var cs = getComputedStyle(p);
+      if (cs.overflowX !== 'visible' || cs.position === 'fixed' || cs.position === 'sticky' || (cs.transform && cs.transform !== 'none')) return true;
+    }
+    var cs0 = getComputedStyle(el); return cs0.position === 'fixed' || cs0.position === 'sticky';
+  }
+  var offEls = [];
   [].slice.call(document.querySelectorAll('body *')).slice(0, 6000).forEach(function (el) {
     if (!vis(el)) return; var r = el.getBoundingClientRect();
-    if (r.right > innerWidth + 3 || r.left < -3) { if (getComputedStyle(el).position !== 'fixed' && !el.closest('[hidden],.lz')) add('G02-offscreen', 'med', el, 'אלמנט חורג מרוחב המסך: ' + (el.className || el.tagName)); }
+    if (!(r.right > innerWidth + 3 || r.left < -3)) return;
+    if (el.closest('[hidden],.lz') || parked(el)) return;
+    if (offEls.some(function (o) { return o.contains(el); })) return;
+    offEls.push(el);
+    add('G02-offscreen', 'med', el, 'אלמנט חורג מרוחב המסך: ' + (el.className || el.tagName) + ' (' + Math.round(r.left) + '..' + Math.round(r.right) + ' מתוך ' + innerWidth + ')');
   });
   [].slice.call(document.querySelectorAll('img')).forEach(function (im) { if (im.complete && im.naturalWidth === 0 && vis(im)) add('G03-broken-img', 'high', im, 'תמונה שבורה: ' + (im.getAttribute('src') || '').slice(0, 80)); });
   if (opts.mobile) [].slice.call(document.querySelectorAll('button,a,[role=button],input,select')).forEach(function (b) {
     if (!vis(b)) return; var r = b.getBoundingClientRect(); if (r.top > innerHeight * 3) return;
+    /* החוקר 29.11.2026: רק כפתור שהגולש יכול לגעת בו עכשיו (בתוך רוחב המסך, לא בעמוד ספר שגלול הצידה),
+       ולא סימן קטן בתוך שורת הטקסט עצמה (תווית משנה, סמל הזוהר): מטרה בתוך טקסט פטורה מגודל מגע (WCAG 2.5.8) */
+    if (r.right < 0 || r.left > innerWidth || parked(b) && (r.right > innerWidth + 3 || r.left < -3)) return;
+    if (b.closest('#flow .row')) return;
+    if (getComputedStyle(b).display === 'inline' && b.parentElement && txt(b.parentElement).length > txt(b).length + 20) return;
     if (r.width < 28 || r.height < 28) add('G04-tap-small', 'low', b, 'כפתור קטן מדי למגע (' + Math.round(r.width) + 'x' + Math.round(r.height) + '): ' + (b.title || txt(b)).slice(0, 30));
   });
   /* גופן חלופי: הגופן הראשון ברשימה לא נטען, והדפדפן צייר בגופן מערכת */
@@ -102,7 +122,8 @@
       /* כותרת צד */
       if (rail) [].slice.call(rail.querySelectorAll('.anchor')).forEach(function (a) {
         var at = txt(a).replace(/[.:]+$/, ''); if (!at) return;
-        var words = at.split(/\s+/).filter(function (w) { return w && !/^[-–]$/.test(w); });
+        /* החוקר 29.11.2026: אות המספור ("א.", "יא.") והקו אינם מילים בכותרת הצד */
+        var words = at.split(/\s+/).filter(function (w) { return w && !/^[-–]$/.test(w) && !/^[א-ת]{1,2}[.:]$/.test(w); });
         if (words.length > 3) add('L13-side-long', 'med', a, 'כותרת צד ארוכה מ-3 מילים: ' + at);
         var ar = a.getBoundingClientRect();
         if (main) { var mr = main.getBoundingClientRect(); if (ar.left < mr.right - 2 && ar.right > mr.left + 2 && ar.top < mr.bottom && ar.bottom > mr.top) add('L14-side-in-text', 'high', a, 'כותרת צד נכנסת לשדה הטקסט: ' + at); }
@@ -112,13 +133,14 @@
         if (/\*/.test(at)) add('L17-side-star', 'low', a, 'כוכבית בכותרת צד (להחליף במעוין)');
       });
       /* כותרת נושא בלי רווח לפני */
-      if (main && main.querySelector('p.nose') && prev && prevTxt) {
+      /* החוקר 29.11.2026: אחרי מפריד (***) הרווח כבר קיים בעין - אינו ממצא */
+      if (main && main.querySelector('p.nose') && prev && prevTxt && !prev.matches('.hatz') && !/^[*\s◇◆⬥-]+$/.test(prevTxt)) {
         var gap = r.top - prev.getBoundingClientRect().bottom; if (gap < 2 && Math.abs(prev.getBoundingClientRect().left - r.left) < 4) add('L18-heading-no-space', 'med', row, 'כותרת בלי רווח לפניה: ' + t.slice(0, 40));
       }
       /* הדרן כהערת תוס' / סליקו */
       if (/סליקו|כאן נשלמו דברי/.test(t)) add('L19-sliku', 'high', row, '"סליקו/כאן נשלמו" מוצג: ' + t.slice(0, 50));
       /* פסוק בצבע */
-      [].slice.call(row.querySelectorAll('.ps,.pasuk,[data-s="פסוק"]')).forEach(function (p) { var c = getComputedStyle(p).color; if (!/rgb\(0, 0, 0\)|rgb\(17, 17, 17\)|rgb\(34, 34, 34\)/.test(c)) add('L20-pasuk-color', 'low', p, 'פסוק לא בשחור: ' + c); });
+      [].slice.call(row.querySelectorAll('.ps,.pasuk,[data-s="פסוק"]')).forEach(function (p) { var c = getComputedStyle(p).color; if (!/rgb\(0, 0, 0\)|rgb\(17, 17, 17\)|rgb\(34, 34, 34\)|rgb\(46, 63, 107\)/.test(c)) add('L20-pasuk-color', 'low', p, 'פסוק לא בשחור: ' + c); });
       prev = row; prevTxt = t;
     });
     /* ציוני הדף: רצף בלי קפיצות */

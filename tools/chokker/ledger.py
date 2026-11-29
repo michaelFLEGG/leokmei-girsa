@@ -36,6 +36,9 @@ def collect(w):
         if s.get('fatal'):
             out.append(('E00-fatal', s['site'], s['page'], scope, s['fatal'][-200:], {}))
         for e in s.get('errors') or []:
+            # החוקר 29.11.2026: 403 בממלכת הזוהר הוא הגנת הגירוד שחוסמת את הדפדפן של החוקר, לא תקלה של גולש (נספר ב-N03)
+            if s['site'] == 'zohar' and 'status of 403' in e:
+                continue
             out.append(('E01-console', s['site'], s['page'], scope, e, {}))
         for v in (s.get('probe') or {}).get('v') or []:
             out.append((v['rule'], s['site'], s['page'], scope, v.get('text', ''), {k: v[k] for k in ('rect', 'daf', 'unit') if k in v}))
@@ -54,6 +57,10 @@ def collect(w):
                 out.append((v['rule'], b['site'], b['page'], sc + ':' + b['btn'], v.get('text', ''), {}))
     for p in w.get('print', []):
         sc = 'print/%s/%s' % (p['profile'], p['perek'])
+        if p.get('state') == 'blocked' and 'ביום' in str((p.get('report') or {}).get('error') or ''):
+            # מכסת המבקר ("פרק אחד ביום") - החוקר אמור לרוץ עם dry=1; אם הגיע לכאן, זו תקלה בחוקר ולא בהדפסה
+            out.append(('E02-walk', p['site'], p['page'], sc, 'ההדפסה נחסמה במכסת המבקר - החוקר רץ בלי dry=1', {}))
+            continue
         if p.get('fatal') or p.get('state') != 'done':
             out.append(('P01-print-fail', p['site'], p['page'], sc, 'מצב %s %s' % (p.get('state'), (p.get('report') or {}).get('error') or (p.get('fatal') or '')[-150:]), {}))
             continue
@@ -80,7 +87,12 @@ def collect(w):
         for host, c in n.get('foreign', {}).items():
             note = next((v for k, v in kf.items() if host.endswith(k)), '')
             out.append(('N01-foreign-domain', '*', '*', 'net', '%s (%d בקשות) %s' % (host, c, note), {}))
+        blocked = [k for k in n.get('bad', {}) if k.startswith('403 ') and any(h in k for h in SITES['zohar']['allowed'])]
+        if blocked:
+            out.append(('N03-bot-block', 'zohar', '*', 'net', 'הגנת הגירוד חסמה את החוקר ב-%d כתובות (403). דוגמה: %s' % (len(blocked), blocked[0][4:120]), {}))
         for k, c in n.get('bad', {}).items():
+            if k in blocked:
+                continue
             out.append(('N02-http-error', '*', '*', 'net', k, {}))
     for e in w.get('errors') or []:
         out.append(('E02-walk', '*', '*', 'walk', e, {}))
@@ -94,9 +106,23 @@ def main():
     F = db['findings']
     today = os.path.basename(run.rstrip('/'))
     raw = collect(w)
+    # החוקר 29.11.2026: קפיצות בציוני הדף - ממצא אחד לכל מסכת (עם הרשימה), לא אחד לכל קפיצה.
+    # המקור המלא והשער הם tools/daf_check.py (data/daf-check/<מסכת>.json); כאן רק סימן שהגולש רואה את זה.
+    jumps = collections.OrderedDict()
+    for t in raw:
+        if t[0] == 'L21-daf-jump':
+            jumps.setdefault((t[1], t[2]), []).append(t[4].split(':', 1)[-1].strip())
+    raw = [t for t in raw if t[0] != 'L21-daf-jump']
+    for (site, page), js in jumps.items():
+        u = sorted(set(js))
+        raw.append(('L21-daf-jump', site, page, 'flow', 'רצף ציוני הדף נשבר ב-%d מקומות (פירוט: data/daf-check/%s.json): %s' % (len(u), page, ' ; '.join(u[:12])), {}))
     seen = set()
     scope_pages = {(s['site'], s['page']) for s in w['screens']} | {(p['site'], p['page']) for p in w.get('print', [])}
     newc, regr = 0, 0
+    # רכיב משותף לכל דפי אתר כללי (סרגל, כפתור, מקף בתבנית) - ממצא אחד לאתר, לא אחד לכל דף
+    SITEWIDE = {'G04-tap-small', 'G02-offscreen', 'T01-em-dash', 'G05-font-fallback', 'G06-font-foreign'}
+    raw = [(r_, s_, '*' if r_ in SITEWIDE and s_ not in ('leokmei', '*') else p_, sc_ if not (r_ in SITEWIDE and s_ not in ('leokmei', '*')) else sc_ + ' ' + str(p_)[-40:], t_, e_)
+           for r_, s_, p_, sc_, t_, e_ in raw]
     for rule, site, page, scope, text, ev in raw:
         k = key(rule, site, page, norm(text))
         if k in seen:

@@ -273,8 +273,26 @@ def lg_am_words(h):
     return ''.join(out)
 
 
+# פרומפט 104: אותו כלל בדיוק כמו lgSep שבאתר (tools/build_site.py): לפני מקור/ייחוס - רווח רגיל; לפני אות מספור (א. ב.) או סימן
+# חלוקה - רווח רגיל; אחרת - המעוין שבתוך השורה (span.bkx.dm, שני רווחים קשיחים). עד כאן הבדיקה הכניסה את הרווח הישן (bkx og)
+# בכל מקום, ולכן השורה שנבדקה לא תמיד הייתה השורה שמודפסת (ctlMismatch)
+LG_SRC = re.compile(r'''^(?:ו?כ(?!אן|יוצ|ן(?:\s|$)|ל(?:\s|$)|י(?:\s|$)|ך|מה|מי|ש(?:\s|$)|ה(?:\s|$))[א-ת"'׳]|ו?ש?מוד(?:ה|ים)(?![א-ת])|שנא(?:מר)?(?![א-ת])|ו?ד(?:תנן|תניא|כתיב|איתא|אמרינן|אמר|א"ר|אר"[א-ת]?|ס"ל|ס''ל|סבר|סברי)(?![א-ת])|ו?דל(?=ר['"]|ר[א-ת])|ו?סימנך|שהרי\s+(?:תניא|תנן)|\([א-ת]{1,3}[.:]\)|ע"ש|עיין)''')
+LG_ENUM = re.compile(r'^(?:[\u05d0-\u05ea]{1,2}[.)](?![.)])|[-\u2013\u2022\u00b0\u25e6])')
+LG_NXT = re.compile(r'^<i class="[a-z]+">(.*?)</i>', re.S)
+
+
+def lg_sep(m):
+    p, rest = m.group(1), m.string[m.end():]
+    nx = LG_NXT.match(rest)
+    t = re.sub(r'<[^>]+>', '', nx.group(1) if nx else '').replace('&quot;', '"').replace('&#x27;', "'").replace('&#39;', "'").replace('&nbsp;', ' ').strip()
+    if LG_ENUM.match(t) or LG_SRC.match(t):
+        return p + ' '
+    return p + ' <span class="bkx dm" contenteditable="false">&nbsp;&nbsp;</span>'
+
+
 def lg_look(h):
-    h = re.sub(r'([,.])(?:\s|&nbsp;|\u00a0)*(?=<i class="(?:am|kt|ot)">)', r'\1<span class="bkx og" contenteditable="false"></span> ', h)
+    if 'class="row u enl"' not in h:
+        h = re.sub(r'([,.])(?:\s|&nbsp;|\u00a0)*(?=<i class="(?:am|kt|ot)">)', lg_sep, h)
     return lg_am_words(h)
 
 

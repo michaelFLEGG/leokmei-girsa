@@ -188,7 +188,7 @@
   /* פרומפט 103 (29.11.2026): פריסת "חוברת כיס 9x13" - טור אחד ברוחב 60 מ"מ עם מסילה 20, גמרא בלבד. אותו מנוע ואותה עריכה;
      העריכה היא עריכת הטקסט של האתר כולו, וצמצום המרווח של פרק (ה1) חל בפרופיל החוברת בלבד ואינו נוגע בעימוד ה-A4 */
   function pmK9(){return P.paper==='k9'}
-  function pmTosBtn(){var b=document.getElementById('pm-tos');if(!b)return;b.disabled=pmK9();b.title=pmK9()?'בחוברת הכיס אין תוס\'':'עם הערות התוס\' או בלעדיהן (T)';b.classList.toggle('on',!!+P.tos);b.textContent=+P.tos?'✓ תוס\'':'תוס\'';b.setAttribute('aria-pressed',+P.tos?'true':'false')}
+  function pmTosBtn(){var b=document.getElementById('pm-tos');if(!b)return;b.disabled=pmK9();b.title=pmK9()?'בחוברת הכיס אין תוס\'':'עם הערות התוס\' או בלעדיהן (T)';var on=!!+P.tos&&!pmK9();b.classList.toggle('on',on);b.textContent=on?'✓ תוס\'':'תוס\'';b.setAttribute('aria-pressed',on?'true':'false')}
   function pmTosToggle(){if(pmK9()){pmMsg('בחוברת הכיס אין תוס\'');return}P.tos=+P.tos?0:1;pmLsSet('lg-pm-prefs',P);pmTosBtn();pmReconf()}
   function pmWhat(){return pmK9()?'חוברת כיס 9x13':(P.paper==='a4'?'A4':'B5')+(+P.tos?' עם תוס\'':' בלי תוס\'')}
   function pmTos(){return pmK9()?'0':(+P.tos?'1':'0')}

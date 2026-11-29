@@ -2567,6 +2567,7 @@
       var tosY=document.getElementById('prn-tos-y'),tosN=document.getElementById('prn-tos-n'),tl=document.getElementById('prn-tl'),tn=document.getElementById('prn-tn');
       var K9S=prnK9();
       var layEl=document.getElementById('prn-lay');if(layEl)layEl.style.display=K9S?'none':'';
+      var h2=PRD.querySelector('h2');if(h2)h2.textContent=K9S?'הדפסה (חוברת כיס, טור אחד)':'הדפסה (שני טורים)';
       if(K9S&&lnEl)lnEl.hidden=true;
       tosY.disabled=!n||K9S;tl.style.opacity=(n&&!K9S)?'':'.55';
       if(K9S){tosN.checked=true;tn.textContent="חוברת כיס: גמרא בלבד, בלי תוס'"+(r.t==='all'?'. מסכת שלמה מופקת פרק אחר פרק ומאוחדת לקובץ אחד':'')}
@@ -2576,7 +2577,7 @@
          כל המנוע (דקות בפרק עם תוס'), רק כדי לכתוב את מספר העמודים - והמסגרת המשיכה לעמד ברקע גם אחרי "הדפס". עכשיו:
          הערכה מיידית מן הנתונים (אורך הטקסט והתוס' בטווח) */
       clearTimeout(DRYT);
-      var est=prnEst(a,b,rpn,tosOn());if(K9S&&est)est=Math.round(est*3.3);   /* ברכות: פרק א 7 עמודי A4, 23 בחוברת */
+      var est=prnEst(a,b,rpn,tosOn());if(K9S&&est)est=Math.round(est*4.2);   /* כיול 29.11.2026: ברכות כולה - אומדן A4 של 41, בחוברת 174 */
       cnt.textContent=est?'בערך '+est+(est===1?' עמוד':' עמודים'):''}
     function tosOn(){var y=document.getElementById('prn-tos-y');return !!(y&&y.checked&&!y.disabled)}
     function prnK9(){return !!(PRD&&PRD.querySelector('input[name=prpaper][value=k9]:checked'))}

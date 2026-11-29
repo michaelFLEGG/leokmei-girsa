@@ -1730,7 +1730,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "75fc45469881": {
    "rule": "G04-tap-small",
@@ -1763,7 +1763,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "cceefa67c514": {
    "rule": "G05-font-fallback",
@@ -1789,7 +1789,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "162dc24e4bdb": {
    "rule": "B01-btn-fail",
@@ -2228,7 +2228,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "8289df405f23": {
    "rule": "P07-engine-warn",
@@ -2256,7 +2256,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "fc408089f44e": {
    "rule": "P07-engine-warn",
@@ -2381,9 +2381,19 @@
    "sev": "high",
    "title": "כל סוף פרק מאוזן בין שני הטורים ולא \"צולע\"",
    "scopes": [
+    "print/a4lg/פרק עשירי|גט פשוט",
+    "print/a4lg/פרק ראשון|השותפין",
+    "print/a4lg/פרק שישי|המוכר פירות",
     "print/a4lg/פרק שלישי|חזקת",
+    "print/a4lg/פרק שמיני|יש נוחלין",
     "print/a4lg/פרק שני|לא יחפור",
+    "print/a4lg/פרק תשיעי|מי שמת",
+    "print/b5lg/פרק עשירי|גט פשוט",
+    "print/b5lg/פרק ראשון|השותפין",
     "print/b5lg/פרק רביעי|המוכר את הבית",
+    "print/b5lg/פרק שישי|המוכר פירות",
+    "print/b5lg/פרק שמיני|יש נוחלין",
+    "print/b5lg/פרק תשיעי|מי שמת",
     "print/book/פרק ראשון|השותפין"
    ],
    "history": [
@@ -2397,7 +2407,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "993444b7840a": {
    "rule": "P07-engine-warn",
@@ -2428,7 +2438,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "b70ec8cf71b9": {
    "rule": "P07-engine-warn",
@@ -2455,7 +2465,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "dd93efe3e4c2": {
    "rule": "P07-engine-warn",
@@ -2509,7 +2519,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "658018d64621": {
    "rule": "P07-engine-warn",
@@ -2617,7 +2627,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "e79938ca8bc6": {
    "rule": "P07-engine-warn",
@@ -2644,7 +2654,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "3d9ad196ecb7": {
    "rule": "P07-engine-warn",
@@ -2671,7 +2681,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "e24122372bcb": {
    "rule": "P07-engine-warn",
@@ -2887,7 +2897,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "9d07f7d38dd5": {
    "rule": "P07-engine-warn",
@@ -2995,7 +3005,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "93ae47ecbf78": {
    "rule": "P07-engine-warn",
@@ -3022,7 +3032,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "03d58902054e": {
    "rule": "P07-engine-warn",
@@ -3049,7 +3059,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "c6ef74ea7f8d": {
    "rule": "P07-engine-warn",
@@ -3130,7 +3140,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 3
+   "nights": 4
   },
   "6841dbe4d869": {
    "rule": "P07-engine-warn",
@@ -3395,7 +3405,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "f92bdde0130c": {
    "rule": "N01-foreign-domain",
@@ -3417,7 +3427,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "8a68a384d3da": {
    "rule": "N01-foreign-domain",
@@ -3439,7 +3449,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "be7acd5b08c0": {
    "rule": "N01-foreign-domain",
@@ -3461,7 +3471,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "111afc66f5e2": {
    "rule": "N01-foreign-domain",
@@ -3483,7 +3493,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "23c1bc5ae47f": {
    "rule": "N01-foreign-domain",
@@ -3505,7 +3515,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "b7a545359d5b": {
    "rule": "N01-foreign-domain",
@@ -3527,7 +3537,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "b858fdc8c7da": {
    "rule": "N01-foreign-domain",
@@ -3549,7 +3559,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "7ac571353359": {
    "rule": "N01-foreign-domain",
@@ -3571,7 +3581,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "e648e1d5fd0d": {
    "rule": "N01-foreign-domain",
@@ -3593,7 +3603,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "a78a2ee5ab38": {
    "rule": "N01-foreign-domain",
@@ -3615,7 +3625,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "7caf3e7ba314": {
    "rule": "N01-foreign-domain",
@@ -3637,7 +3647,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "66779e728158": {
    "rule": "N01-foreign-domain",
@@ -3659,7 +3669,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "eac348b4678d": {
    "rule": "N01-foreign-domain",
@@ -3681,7 +3691,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "d71a3ae84ec2": {
    "rule": "N01-foreign-domain",
@@ -3707,7 +3717,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 5
+   "nights": 6
   },
   "32e7cd584082": {
    "rule": "N01-foreign-domain",
@@ -3729,7 +3739,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "67369c3760f0": {
    "rule": "N01-foreign-domain",
@@ -3751,7 +3761,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "2b4016c6a053": {
    "rule": "N01-foreign-domain",
@@ -3773,7 +3783,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "2bcf329bf073": {
    "rule": "N01-foreign-domain",
@@ -3795,7 +3805,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "dcd22e01bd32": {
    "rule": "N01-foreign-domain",
@@ -3821,7 +3831,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 5
+   "nights": 6
   },
   "8cf7ff7370db": {
    "rule": "N01-foreign-domain",
@@ -3843,7 +3853,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "a19b40b8ba3a": {
    "rule": "N01-foreign-domain",
@@ -3891,7 +3901,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 6
+   "nights": 7
   },
   "efb36165a914": {
    "rule": "T06-gregorian",
@@ -9577,7 +9587,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 5
+   "nights": 6
   },
   "cca10d17419f": {
    "rule": "T06-gregorian",
@@ -9705,7 +9715,7 @@
     "daf": "יט:"
    },
    "first": "2026-11-27",
-   "status": "פתוח",
+   "status": "נעלם",
    "sev": "med",
    "title": "כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0",
    "scopes": [
@@ -9716,6 +9726,10 @@
     [
      "2026-11-27",
      "נמצא"
+    ],
+    [
+     "2026-11-29",
+     "נעלם"
     ]
    ],
    "last": "2026-11-29",
@@ -9771,7 +9785,7 @@
     "daf": "כא."
    },
    "first": "2026-11-27",
-   "status": "פתוח",
+   "status": "נעלם",
    "sev": "med",
    "title": "כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0",
    "scopes": [
@@ -9782,6 +9796,10 @@
     [
      "2026-11-27",
      "נמצא"
+    ],
+    [
+     "2026-11-29",
+     "נעלם"
     ]
    ],
    "last": "2026-11-29",
@@ -9802,7 +9820,7 @@
     "daf": "כה:"
    },
    "first": "2026-11-27",
-   "status": "פתוח",
+   "status": "נעלם",
    "sev": "med",
    "title": "כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0",
    "scopes": [
@@ -9813,6 +9831,10 @@
     [
      "2026-11-27",
      "נמצא"
+    ],
+    [
+     "2026-11-29",
+     "נעלם"
     ]
    ],
    "last": "2026-11-29",
@@ -9868,7 +9890,7 @@
     "daf": "כז."
    },
    "first": "2026-11-27",
-   "status": "פתוח",
+   "status": "נעלם",
    "sev": "med",
    "title": "כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0",
    "scopes": [
@@ -9879,6 +9901,10 @@
     [
      "2026-11-27",
      "נמצא"
+    ],
+    [
+     "2026-11-29",
+     "נעלם"
     ]
    ],
    "last": "2026-11-29",
@@ -117923,7 +117949,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 4
+   "nights": 5
   },
   "a18966a0047c": {
    "rule": "N01-foreign-domain",
@@ -117945,7 +117971,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 5
+   "nights": 6
   },
   "c88ebd5dfb2c": {
    "rule": "N01-foreign-domain",
@@ -117971,7 +117997,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 4
+   "nights": 5
   },
   "158d9d2ed40d": {
    "rule": "N01-foreign-domain",
@@ -137160,7 +137186,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "357d630d3376": {
    "rule": "G04-tap-small",
@@ -137182,7 +137208,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "2fab704519a4": {
    "rule": "G04-tap-small",
@@ -137204,7 +137230,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "d8f6c5f5e877": {
    "rule": "G04-tap-small",
@@ -137226,7 +137252,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "657ab3773a81": {
    "rule": "G04-tap-small",
@@ -137248,7 +137274,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "3b211a44b71e": {
    "rule": "G04-tap-small",
@@ -137270,7 +137296,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "aec6e9aa14f2": {
    "rule": "G04-tap-small",
@@ -137294,7 +137320,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "776ad6fc4e4e": {
    "rule": "G04-tap-small",
@@ -137318,7 +137344,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "a92080fa4fc5": {
    "rule": "G04-tap-small",
@@ -137342,7 +137368,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "f506e2846bc6": {
    "rule": "G04-tap-small",
@@ -137366,7 +137392,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "b129bf23c804": {
    "rule": "G04-tap-small",
@@ -137390,7 +137416,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "1b473d73c27f": {
    "rule": "P07-engine-warn",
@@ -137414,7 +137440,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "c2cb41a00d81": {
    "rule": "P07-engine-warn",
@@ -137437,7 +137463,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "8358e68d1cba": {
    "rule": "P07-engine-warn",
@@ -137460,7 +137486,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "fe83bad5df41": {
    "rule": "P07-engine-warn",
@@ -137483,7 +137509,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "79f74eb50eac": {
    "rule": "P07-engine-warn",
@@ -137506,7 +137532,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "7bdefaf911a6": {
    "rule": "P07-engine-warn",
@@ -137529,7 +137555,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "9af5e6b16e2f": {
    "rule": "P07-engine-warn",
@@ -137552,7 +137578,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "1c2040e593da": {
    "rule": "P07-engine-warn",
@@ -137575,7 +137601,7 @@
     ]
    ],
    "last": "2026-11-29",
-   "nights": 2
+   "nights": 3
   },
   "fbc124f049a7": {
    "rule": "L21-daf-jump",
@@ -137584,7 +137610,7 @@
    "text": "רצף ציוני הדף נשבר ב-1 מקומות (פירוט: data/daf-check/bava-batra.json): יט: ← כא.",
    "evidence": {},
    "first": "2026-11-29",
-   "status": "פתוח",
+   "status": "נעלם",
    "sev": "high",
    "title": "כל דף ועמוד מסומן במקומו, ברצף בלי קפיצות",
    "scopes": [
@@ -137594,6 +137620,10 @@
     [
      "2026-11-29",
      "נמצא"
+    ],
+    [
+     "2026-11-29",
+     "נעלם"
     ]
    ],
    "last": "2026-11-29",
@@ -137631,6 +137661,50 @@
     "rec": "ב'. גולש בטלפון לוחץ חזור מתוך הרגל ומאבד את מקומו; גלילה רגילה לא תירשם, רק מעבר בכפתור או בבחירת דף, ולכן לא יהיו עשרים לחיצות.",
     "asked": "2026-11-29"
    }
+  },
+  "2dcb5e1971e5": {
+   "rule": "X05-404",
+   "site": "leokmei",
+   "page": "breaker",
+   "text": "דף שאינו קיים מציג דף שגיאה באנגלית (404): ",
+   "evidence": {},
+   "first": "2026-11-29",
+   "status": "פתוח",
+   "sev": "med",
+   "title": "כתובת שאינה קיימת - דף 404 בעברית של האתר",
+   "scopes": [
+    "mixed/breaker"
+   ],
+   "history": [
+    [
+     "2026-11-29",
+     "נמצא"
+    ]
+   ],
+   "last": "2026-11-29",
+   "nights": 1
+  },
+  "62ea1d88dab5": {
+   "rule": "X06-back-leaves",
+   "site": "leokmei",
+   "page": "breaker",
+   "text": "אחרי \"דף הבא\", כפתור \"חזור\" של הדפדפן יוצא מן האתר (about:blank) במקום לחזור לדף הקודם",
+   "evidence": {},
+   "first": "2026-11-29",
+   "status": "פתוח",
+   "sev": "low",
+   "title": "כפתור 'חזור' של הדפדפן אחרי מעבר דף נשאר באתר (מדידה; ההכרעה אצל מיכאל)",
+   "scopes": [
+    "mixed/breaker"
+   ],
+   "history": [
+    [
+     "2026-11-29",
+     "נמצא"
+    ]
+   ],
+   "last": "2026-11-29",
+   "nights": 1
   }
  }
 }

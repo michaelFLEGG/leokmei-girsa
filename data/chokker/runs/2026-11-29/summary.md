@@ -1,6 +1,6 @@
 # החוקר - סיכום הלילה 2026-11-29
 
-מסכים: 9 · הדפסות: 21 · כפתורים: 32 · ממצאים ייחודיים: 66 · חדשים: 0 · נסיגות: 0 · נעלמו/אומתו: 2
+מסכים: 10 · הדפסות: 21 · כפתורים: 32 · ממצאים ייחודיים: 64 · חדשים: 2 · נסיגות: 0 · נעלמו/אומתו: 5
 
 ## לפי כלל (פתוחים הלילה)
 
@@ -15,9 +15,9 @@
 - P04-white-gap (23) - אין חללים לבנים גדולים בהדפסה
 - G05-font-fallback (22) - כל גופן שהדף מבקש נטען (לא גופן מערכת חלופי)
 - N01-foreign-domain (21) - נטפרי: הכל תחת דומיין האתר, בלי סקריפטים, גופנים או שרתים חיצוניים
-- L21-daf-jump (18) - כל דף ועמוד מסומן במקומו, ברצף בלי קפיצות
-- L18-heading-no-space (16) - כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0
+- L21-daf-jump (17) - כל דף ועמוד מסומן במקומו, ברצף בלי קפיצות
 - L03-yesh-beineihem (15) - "נפק"מ" ולא "יש ביניהם"
+- L18-heading-no-space (12) - כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0
 - P05-unbalanced-end (6) - כל סוף פרק מאוזן בין שני הטורים ולא "צולע"
 - L11-dup-row (2) - שורה כפולה - "ודאי טעות", להסיר בלי לשאול
 - L16-side-repeat (2) - אחרי כותרת אין לכפול בשורה שאחריה את מה שכבר כתוב בה
@@ -29,6 +29,8 @@
 - T03-latin (1) - אותיות לועזיות בגוף הטקסט (מותר רק leokmei.com, PDF, QR, A4, B5)
 - E01-console (1) - אין שגיאות JavaScript
 - P06-print-slow (1) - ההדפסה מהירה גם למבקר
+- X05-404 (1) - כתובת שאינה קיימת - דף 404 בעברית של האתר
+- X06-back-leaves (1) - כפתור 'חזור' של הדפדפן אחרי מעבר דף נשאר באתר (מדידה; ההכרעה אצל מיכאל)
 
 ## דוגמאות (עד 5 לכל כלל)
 
@@ -95,9 +97,9 @@
 - `619706044958` [פתוח] L16-side-repeat ketubot · desktop/book,desktop/flow,phone/flow · הטקסט חוזר על כותרת הצד: איבעיא
 - `e6ffc48c1ece` [פתוח] L18-heading-no-space berakhot · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: אמר שלמה כנגד דוד אביו, שדר בחמשה עולמים
 - `16c24c31ff58` [פתוח] L18-heading-no-space bava-batra · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: 'בִּרְכַּת אֹבֵד עָלַי תָּבֹא' - גוזל שד
-- `3ce4eab36c84` [פתוח] L18-heading-no-space bava-batra · desktop/flow,wide/flow · כותרת בלי רווח לפניה: א"כ היה לו לשנות 'חצר אחרת - מותר'! אלא 
-- `5284f6c39966` [פתוח] L18-heading-no-space bava-batra · desktop/flow,wide/flow · כותרת בלי רווח לפניה: מלמד תינוקות, נוטע, טבח, מקיז דם וסופר ה
-- `c609a2dc5e2f` [פתוח] L18-heading-no-space bava-batra · desktop/flow,wide/flow · כותרת בלי רווח לפניה: ובבור למעלה - שמחלידין את הקרקע ומקלקלין
+- `8540cefcd2ed` [פתוח] L18-heading-no-space shabbat · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: וטעם הגזירה:
+- `80f2c26962ee` [פתוח] L18-heading-no-space shabbat · desktop/flow,wide/flow · כותרת בלי רווח לפניה: כדי שתאחז האש משני צדדין. זכר לדבר: 'אֵת
+- `8c2e6cab32c5` [פתוח] L18-heading-no-space shabbat · desktop/flow,wide/flow · כותרת בלי רווח לפניה: סיבים של צמר הנמצאים בין קליפת הארז לעץ.
 - `02b8b560e3fe` [פתוח] P06-print-slow nazir · print/a4lg/פרק רביעי|מי שאמר,print/a4lg/פרק שביעי|כהן גדול,print/a4lg/פרק שישי|שלושה מינין · העימוד נמשך 61.3 שניות
 - `9e2b9f104d33` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק ראשון|מאמתי,print/a4lg/פרק שני|היה קורא,print/b5lg/פרק ראשון|מאמתי · 30 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ד', ה', י', י"א, י"ב, י"ג, י"ח, כ', כ"ד, כ"ה, כ"ו, כ"ז, כ"ח,
 - `add4f76735fc` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק שלישי|מי שמתו.,print/b5lg/פרק שלישי|מי שמתו. · עוגן תוספות: ב' (פרק 3, יז:): העוגן שנקבע ("שהרבה בטלנים יש בשוק") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה
@@ -110,6 +112,7 @@
 - `9d35fd605c47` [פתוח] T11-final-letter-mid sukkah · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …שוי וכן תל אן ולא פסקן, רב עמרםחסיד אבשם רחב"א בשם רב פסיקתן…
 - `71a6b08159de` [פתוח] T11-final-letter-mid sukkah · desktop/flow,wide/flow · אות סופית באמצע מילה: …אביי:תשבוכעיןתדורו, רב:א:פרצהקוראתלגנב, ונ…
 - `d52bd8c38f7a` [פתוח] T11-final-letter-mid kiddushin · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…
+- `2dcb5e1971e5` [פתוח] X05-404 breaker · mixed/breaker · דף שאינו קיים מציג דף שגיאה באנגלית (404): 
 - `36f34a7d015c` [פתוח] G04-tap-small https://xn--8dbacdxfna0hp.com/%D7%9E%D7%97%D7%9C%D7%A7%D7%AA-%D7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D · phone/page,tablet-l/page,tablet-p/page · כפתור קטן מדי למגע (99x27): ⌂ חזרה לבית
 - `77ac5bde7332` [פתוח] G04-tap-small https://xn--8dbacdxfna0hp.com/%D7%9E%D7%97%D7%9C%D7%A7%D7%AA-%D7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D · phone/page,tablet-l/page,tablet-p/page · כפתור קטן מדי למגע (88x22): הזדהות לעריכה
 - `0d804e2933d3` [פתוח] G04-tap-small https://xn--8dbacdxfna0hp.com/%D7%96%D7%95%D7%94%D7%A8-%D7%91%D7%92%D7%A8%D7%A1%D7%90 · phone/page,tablet-l/page,tablet-p/page · כפתור קטן מדי למגע (102x24): חזרה לעמוד הראשי של ממלכת הזוה
@@ -120,3 +123,4 @@
 - `1b8a385518c9` [פתוח] T08-space-before-punct rosh-hashanah · desktop/book,desktop/flow,phone/flow · רווח לפני סימן פיסוק: …ן מלאין - בה', שניהן חסרין -בז' , אחד מלא ואחד חסר - בו'.…
 - `fb6c36b9b547` [פתוח] T08-space-before-punct temurah · desktop/book,desktop/flow,phone/flow · רווח לפני סימן פיסוק: …ה לאיש לכל עונשין שבתורה! הוצרך , מהו דתאמר ה"מ עונש דשוה בי…
 - `be3dd75e0b8f` [פתוח] T08-space-before-punct temurah · desktop/book,desktop/flow,phone/flow · רווח לפני סימן פיסוק: …תרם - תרומתו תרומה. ומשמע שמאלו , תיובתא דרבא - א"ל רבא שאני…
+- `62ea1d88dab5` [פתוח] X06-back-leaves breaker · mixed/breaker · אחרי "דף הבא", כפתור "חזור" של הדפדפן יוצא מן האתר (about:blank) במקום לחזור לדף הקודם

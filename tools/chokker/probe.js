@@ -40,7 +40,6 @@
     ['T09-entity', 'high', /&(amp|nbsp|quot|lt|gt|#\d+);/g, 'ישות HTML גלויה'],
     ['T10-replacement-char', 'high', /�/g, 'תו פגום (�)'],
     ['T11-final-letter-mid', 'med', /[ךםןףץ][א-ת]/g, 'אות סופית באמצע מילה'],
-    ['T13-plus-in-word', 'high', /[א-ת][\u0591-\u05c7]*\+[א-ת]/g, 'סימן + בתוך מילה (שארית סימון עריכה)'],
     ['T12-orphan-nikud', 'med', /(^|[\s.,:])[ְ-ׇּׁׂ]/g, 'ניקוד יתום']
   ];
   if (site === 'leokmei') TEXTRULES = TEXTRULES.concat([
@@ -63,6 +62,18 @@
       if (m) add(r[0], r[1], el, r[3] + ': …' + t.slice(Math.max(0, m.index - 30), m.index + 30) + '…');
     });
   });
+
+  /* T13: "+" בתוך מילה. בגופן וילנא זהו סימן מתיחת אות מכוון (כותרות פרק, הדרן, פסוקים) ונראה כקו - לא ממצא.
+     בכל גופן אחר הוא נראה כפלוס של ממש. */
+  (function () {
+    var w = document.createTreeWalker(flow, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (!/[א-ת][\u0591-\u05c7]*\+[א-ת]/.test(n.nodeValue)) continue;
+      var e = n.parentElement; if (!e || !vis(e)) continue;
+      if (/vilna/i.test(getComputedStyle(e).fontFamily.split(',')[0])) continue;
+      add('T13-plus-in-word', 'high', e, 'סימן + גלוי בתוך מילה: ' + n.nodeValue.trim().slice(0, 60));
+    }
+  })();
 
   /* ---------- ב. גיאומטריה (כל האתרים) ---------- */
   var de = document.documentElement;
@@ -155,7 +166,7 @@
     /* החוקר 29.11.2026: "הדרן עלך" כפול באותו פרק (שורת הדרן בתוך יחידה, ד"ה שהוא הדרן, או שתי יחידות הדרן רצופות) */
     var hrows = rows.filter(function (r) { return /הד\+?ר\+?ן\s+עלך/.test(txt(r).replace(/\+/g, '')); });
     for (var hi = 1; hi < hrows.length; hi++) {
-      var a0 = txt(hrows[hi - 1]).replace(/[+.:\s]|[\u0591-\u05c7]/g, '').replace(/^[א-ת]\./, ''), a1 = txt(hrows[hi]).replace(/[+.:\s]|[\u0591-\u05c7]/g, '');
+      var a0 = txt(hrows[hi - 1]).replace(/[^א-ת]/g, ''), a1 = txt(hrows[hi]).replace(/[^א-ת]/g, '');
       if (a0.slice(-12) === a1.slice(-12)) add('L25-hadran-dup', 'high', hrows[hi], '"הדרן" כפול: ' + txt(hrows[hi]).slice(0, 60));
     }
     /* כותרת לפני ילדיה בסוף טור (תצוגת ספר/טורים) */

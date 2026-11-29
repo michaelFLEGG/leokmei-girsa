@@ -366,6 +366,111 @@ def measure_pdf(pdf, out, prefix):
     return m
 
 
+def breaker(br, run, base, a):
+    """השובר (29.11.2026): מסלולי גולש שההליכה הרגילה אינה עוברת בהם. כל תקלה נרשמת כהפרה רגילה (נכנסת ליומן).
+    יומן הרעיונות: data/chokker/breaker-log.md."""
+    from urllib.parse import quote
+    V = []
+    def v(rule, sev, text):
+        V.append({'rule': rule, 'sev': sev, 'text': text})
+    slug = a.breaker_slug
+    url = base.rstrip('/') + '/' + slug + '.html'
+    def fresh(vp=(1440, 900), mob=False, **kw):
+        ctx = br.new_context(viewport={'width': vp[0], 'height': vp[1]}, is_mobile=mob, has_touch=mob, locale='he-IL', **kw)
+        pg = ctx.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)[:150]))
+        return ctx, pg, errs
+    # 1. קישור עמוק לדף שאין לו יחידה משלו - לא נוחת בראש המסכת
+    try:
+        ctx, pg, errs = fresh()
+        pg.goto(url + '#daf=' + quote(a.breaker_missing), wait_until='domcontentloaded', timeout=90000)
+        pg.wait_for_selector('#flow .row', timeout=60000); pg.wait_for_timeout(3000)
+        cd = pg.evaluate("(document.querySelector('#curdaf')||{}).textContent||''").strip()
+        if cd in ('ב.', ''):
+            v('X01-deeplink-missing', 'high', 'קישור ל-%s#daf=%s נחת בראש המסכת (%s) ולא ליד הדף' % (slug, a.breaker_missing, cd))
+        for e in errs:
+            v('E01-console', 'high', 'קישור עמוק: ' + e)
+        ctx.close()
+    except Exception as e:
+        run.res['errors'].append('breaker deeplink: ' + str(e)[:150])
+    # 2. נטפרי חוסם workers.dev: הדף נטען, ההדפסה עובדת
+    try:
+        ctx, pg, errs = fresh()
+        ctx.route('**/*.workers.dev/**', lambda r: r.abort())
+        pg.goto(url, wait_until='domcontentloaded', timeout=90000); pg.wait_for_selector('#flow .row', timeout=60000); pg.wait_for_timeout(2000)
+        for e in errs:
+            v('X02-netfree-workers', 'high', 'כשנטפרי חוסם את workers.dev: ' + e)
+        pg.goto(url + '?print=1&pk=1&tos=1&dry=1&profile=a4lg', wait_until='domcontentloaded', timeout=90000)
+        st = None
+        for _ in range(240):
+            st = pg.evaluate("window.__PRN&&window.__PRN.state")
+            if st in ('done', 'error', 'blocked'):
+                break
+            pg.wait_for_timeout(500)
+        if st != 'done':
+            v('X02-netfree-workers', 'high', 'כשנטפרי חוסם את workers.dev ההדפסה אינה מסתיימת (מצב %s)' % st)
+        ctx.close()
+    except Exception as e:
+        run.res['errors'].append('breaker netfree: ' + str(e)[:150])
+    # 3. טלפון קטן (320) וגופן מערכת מוגדל 150%: בלי גלילה לרוחב ובלי כפתור שבורח מהמסך
+    try:
+        ctx, pg, errs = fresh((320, 568), True)
+        pg.goto(url, wait_until='domcontentloaded', timeout=90000); pg.wait_for_selector('#flow .row', timeout=60000); pg.wait_for_timeout(2000)
+        for big in (False, True):
+            if big:
+                pg.add_style_tag(content='html{font-size:150%!important}'); pg.wait_for_timeout(800)
+            sw = pg.evaluate('document.documentElement.scrollWidth')
+            out = pg.evaluate("[].slice.call(document.querySelectorAll('button,[role=button]')).filter(b=>{var r=b.getBoundingClientRect();return r.width&&(r.right>innerWidth+1||r.left<-1)&&getComputedStyle(b).visibility!='hidden'&&!b.closest('#flow')&&!b.closest('[hidden]')}).map(b=>(b.title||b.innerText).trim().slice(0,20))")
+            tag = 'גופן מוגדל' if big else 'רגיל'
+            if sw > 322:
+                v('X03-small-phone', 'med', 'טלפון 320 (%s): גלילה לרוחב, רוחב הדף %d' % (tag, sw))
+            if out:
+                v('X03-small-phone', 'med', 'טלפון 320 (%s): כפתורים מחוץ למסך: %s' % (tag, ', '.join(out[:6])))
+        ctx.close()
+    except Exception as e:
+        run.res['errors'].append('breaker small: ' + str(e)[:150])
+    # 4. רשת איטית (3G): השורה הראשונה תוך 20 שניות
+    try:
+        ctx, pg, errs = fresh((390, 844), True)
+        cdp = ctx.new_cdp_session(pg); cdp.send('Network.enable')
+        cdp.send('Network.emulateNetworkConditions', {'offline': False, 'latency': 300, 'downloadThroughput': 750 * 1024 / 8, 'uploadThroughput': 250 * 1024 / 8})
+        t0 = time.time(); pg.goto(url, wait_until='domcontentloaded', timeout=180000); pg.wait_for_selector('#flow .row', timeout=180000)
+        tr = round(time.time() - t0, 1)
+        kb = pg.evaluate("Math.round((performance.getEntriesByType('resource').reduce((a,e)=>a+(e.transferSize||0),0)+((performance.getEntriesByType('navigation')[0]||{}).transferSize||0))/1024)")
+        run.res.setdefault('breaker_metrics', {})['slow3g'] = {'first_row_s': tr, 'kb': kb}
+        if tr > 20:
+            v('X04-slow-3g', 'med', 'ברשת איטית (3G) השורה הראשונה אחרי %.1f שניות (%d ק"ב)' % (tr, kb))
+        ctx.close()
+    except Exception as e:
+        run.res['errors'].append('breaker 3g: ' + str(e)[:150])
+    # 5. דף שאינו קיים: דף 404 בעברית של האתר, לא דף ברירת המחדל באנגלית של GitHub
+    try:
+        ctx, pg, errs = fresh()
+        r = pg.goto(base.rstrip('/') + '/no-such-page-chokker.html', timeout=60000)
+        body = pg.evaluate("document.body?document.body.innerText.slice(0,300):''")
+        if 'GitHub' in body or 'File not found' in body or not re.search('[א-ת]', body):
+            v('X05-404', 'med', 'דף שאינו קיים מציג דף שגיאה באנגלית (%s): %s' % (r.status if r else '?', body[:60].replace('\n', ' ')))
+        ctx.close()
+    except Exception as e:
+        run.res['errors'].append('breaker 404: ' + str(e)[:150])
+    # 6. כפתור "חזור" של הדפדפן אחרי "דף הבא": נשאר באתר
+    try:
+        ctx, pg, errs = fresh()
+        pg.goto(url, wait_until='domcontentloaded', timeout=90000); pg.wait_for_selector('#flow .row', timeout=60000); pg.wait_for_timeout(1500)
+        b = pg.query_selector('button[title^="דף הבא"]') or pg.query_selector('text=דף הבא')
+        if b:
+            b.click(); pg.wait_for_timeout(1500)
+            pg.go_back(); pg.wait_for_timeout(1500)
+            if not pg.url.startswith(base):
+                run.res.setdefault('breaker_metrics', {})['back_leaves_site'] = pg.url
+                v('X06-back-leaves', 'low', 'אחרי "דף הבא", כפתור "חזור" של הדפדפן יוצא מן האתר (%s) במקום לחזור לדף הקודם' % pg.url[:40])
+        ctx.close()
+    except Exception as e:
+        run.res['errors'].append('breaker back: ' + str(e)[:150])
+    run.res['screens'].append({'site': 'leokmei', 'page': 'breaker', 'vp': 'mixed', 'mode': 'breaker', 'probe': {'v': V}, 'errors': []})
+    log('breaker', len(V), 'violations')
+
+
 def generic_site(br, run, key, a):
     """אתר כללי (ממלכת הזוהר, נ"ך המפורש, שפע יואל): זחילה מעמוד הבית, כל גודל מסך, כל הכללים הכלליים."""
     cfg = SITES[key]
@@ -426,6 +531,9 @@ def main():
     ap.add_argument('--max-pages', type=int, default=40)
     ap.add_argument('--pause', type=float, default=1.5)
     ap.add_argument('--shard', default='', help='i/n - חלק מן המסכתות, להרצה מקבילה')
+    ap.add_argument('--no-breaker', action='store_true', help='בלי מסלולי השובר')
+    ap.add_argument('--breaker-slug', default='bava-batra')
+    ap.add_argument('--breaker-missing', default='כ.', help='דף שאין לו יחידה משלו במסכת השובר (data/daf-check)')
     a = ap.parse_args()
     day = datetime.date.today().isoformat()
     out = a.out or os.path.join(ROOT, 'data', 'chokker', 'runs', day)
@@ -444,6 +552,8 @@ def main():
                 for slug in slugs:
                     log('== leokmei', slug)
                     leokmei_masechet(br, run, SITES['leokmei']['base'], slug, parts, a)
+                if not a.no_breaker and (not a.shard or a.shard.startswith('0/')):
+                    breaker(br, run, SITES['leokmei']['base'], a)
             else:
                 log('== site', s)
                 generic_site(br, run, s, a)

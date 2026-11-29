@@ -1190,6 +1190,66 @@
    "src": "החוקר 29.11.2026 (בבא בתרא פרקים א, ו, ט); כלל השורה הכפולה",
    "check": "probe",
    "fix": "מכני-ודאי"
+  },
+  {
+   "id": "X01-deeplink-missing",
+   "site": "leokmei",
+   "layer": "שובר",
+   "sev": "high",
+   "text": "קישור עמוק לדף שאין לו יחידה משלו נוחת ליד הדף, לא בראש המסכת",
+   "src": "השובר 29.11.2026",
+   "check": "walk.breaker",
+   "fix": "קוד"
+  },
+  {
+   "id": "X02-netfree-workers",
+   "site": "leokmei",
+   "layer": "שובר",
+   "sev": "high",
+   "text": "כשנטפרי חוסם את workers.dev - הדף נטען בלי שגיאה וההדפסה מסתיימת",
+   "src": "השובר 29.11.2026",
+   "check": "walk.breaker",
+   "fix": "קוד"
+  },
+  {
+   "id": "X03-small-phone",
+   "site": "leokmei",
+   "layer": "שובר",
+   "sev": "med",
+   "text": "טלפון 320 ובגופן מערכת מוגדל 150% - בלי גלילה לרוחב ובלי כפתור מחוץ למסך",
+   "src": "השובר 29.11.2026",
+   "check": "walk.breaker",
+   "fix": "קוד"
+  },
+  {
+   "id": "X04-slow-3g",
+   "site": "leokmei",
+   "layer": "שובר",
+   "sev": "med",
+   "text": "ברשת איטית (3G) השורה הראשונה תוך 20 שניות",
+   "src": "השובר 29.11.2026",
+   "check": "walk.breaker",
+   "fix": "קוד"
+  },
+  {
+   "id": "X05-404",
+   "site": "leokmei",
+   "layer": "שובר",
+   "sev": "med",
+   "text": "כתובת שאינה קיימת - דף 404 בעברית של האתר",
+   "src": "השובר 29.11.2026",
+   "check": "walk.breaker",
+   "fix": "קוד"
+  },
+  {
+   "id": "X06-back-leaves",
+   "site": "leokmei",
+   "layer": "שובר",
+   "sev": "low",
+   "text": "כפתור 'חזור' של הדפדפן אחרי מעבר דף נשאר באתר (מדידה; ההכרעה אצל מיכאל)",
+   "src": "השובר 29.11.2026",
+   "check": "walk.breaker",
+   "fix": "קוד"
   }
  ]
 }

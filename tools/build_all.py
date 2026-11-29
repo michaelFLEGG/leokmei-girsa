@@ -537,6 +537,7 @@ if(a){{a.classList.add('now');var tag=document.createElement('span');tag.classNa
         'ברישיון CC BY-NC 4.0. הלימוד באתר חינמי.</p>'
         '<p><a href="index.html">חזרה לשער</a></p></main></body></html>')
     write_privacy(SITE)
+    write_404(SITE)
     json.dump({'built': built, 'time': now}, open(os.path.join(SITE, 'status.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     write_shas(built)
     import build_seo
@@ -574,6 +575,20 @@ def write_privacy(site):
         '<p>האתר משתמש בכלי ניתוח של Cloudflare ושל Microsoft לשיפור הנוחות, בלי עוגיות ובלי איסוף פרטים מזהים. '
         'נתוני ההקלדה בשדות האתר מוסתרים.</p>'
         '<p><a href="index.html">חזרה לשער</a></p></main></body></html>')
+
+
+def write_404(site):
+    # החוקר 29.11.2026: כתובת שאינה קיימת הציגה את דף השגיאה של GitHub באנגלית. דף 404 בעברית, בכתובות מוחלטות
+    # (הוא מוגש בכל נתיב), בלי משאב חיצוני.
+    open(os.path.join(site, '404.html'), 'w', encoding='utf-8').write(
+        '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>הדף לא נמצא · לאוקמי גירסא</title>'
+        '<meta name="robots" content="noindex"><base href="/">'
+        '<style>' + build_seo_mini_style() + '</style></head><body>' + build_seo_mini_header() + '<main>'
+        '<h1>הדף לא נמצא</h1>'
+        '<p>הכתובת שהוקלדה אינה קיימת באתר. ייתכן שהקישור ישן או שנפלה בו טעות.</p>'
+        '<p><a href="/index.html">לשער האתר</a> · <a href="/masechtot.html">לרשימת המסכתות</a> · <a href="/yomi.html">לדף היומי</a></p>'
+        '</main></body></html>')
 
 
 def build_seo_mini_style():

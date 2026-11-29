@@ -12,8 +12,8 @@ import argparse, collections, json, os, sys, time, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-ENGINE = os.path.join(ROOT, 'tools', 'print_engine.js')
-PROFILES = os.path.join(HERE, 'profiles')
+ENGINE = os.environ.get('LR_ENGINE') or os.path.join(ROOT, 'tools', 'print_engine.js')   # LR_ENGINE / LR_PROFILES: גרסה ישנה למדידת "לפני"
+PROFILES = os.environ.get('LR_PROFILES') or os.path.join(HERE, 'profiles')
 SITE = 'leokmei.com'
 
 PROBE_DEFAULT = r"""
@@ -108,7 +108,7 @@ def main():
     t0 = time.time()
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get('PRINT_CHROMIUM') or None, args=['--font-render-hinting=none'])
-        ctx = b.new_context(viewport={'width': 794, 'height': 1123})
+        ctx = b.new_context(viewport={'width': 794, 'height': 1123}, device_scale_factor=2 if a.shot else 1)
         ctx.route('**/*', handler)
         page = ctx.new_page()
         page.emulate_media(media='print')

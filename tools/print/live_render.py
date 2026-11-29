@@ -28,8 +28,9 @@ PROBE_DEFAULT = r"""
           if (!b.textContent.trim()) return;
           if (b.matches('.main') && b.querySelector(':scope > p')) return;
           const cs = getComputedStyle(b), r = b.getBoundingClientRect();
-          const lh = parseFloat(cs.lineHeight); if (!lh) return;
-          const pt = parseFloat(cs.paddingTop)||0, pb = parseFloat(cs.paddingBottom)||0;
+          const sc = b.offsetHeight ? b.getBoundingClientRect().height / b.offsetHeight : 1;   // B5: העמוד מוקטן בהתמרה - גובה השורה בפועל
+          const lh = parseFloat(cs.lineHeight) * sc; if (!lh) return;
+          const pt = (parseFloat(cs.paddingTop)||0)*sc, pb = (parseFloat(cs.paddingBottom)||0)*sc;
           const h = r.height - pt - pb, n = Math.max(1, Math.round(h/lh));
           const t0 = r.top + pt;
           if (r.bottom < tr.top - 1 || r.top > tr.top + tx.offsetHeight + 1) return;

@@ -274,6 +274,8 @@
     '.qrmh .qrn{white-space:nowrap}.qrmh .qrd{flex:1}'+
     '.qrns{font-family:Frank,serif;font-weight:700;font-size:8.6pt;line-height:1.35;color:#222;margin-top:0.6mm}.qrns .qrsep{color:#888;font-weight:400}'+
     '.qri{display:flex;align-items:baseline;gap:2mm;break-inside:avoid;line-height:1.38}'+
+    '.qrc.qrtight .qri{line-height:1.24}.qrc.qrtight .qrmh,.qrc.qrtight .qrns{line-height:1.22}.qrc.qrtight .qrm{margin:1.6mm 0 0.6mm}.qrc.qrtight .qrm:first-child{margin-top:0}.qrc.qrtight .qr-dh{margin-top:0.5mm}'+
+    '.qrc.qrtight2 .qri{line-height:1.13}.qrc.qrtight2 .qrmh,.qrc.qrtight2 .qrns{line-height:1.12}.qrc.qrtight2 .qrm{margin:1mm 0 0.4mm}.qrc.qrtight2 .qrm:first-child{margin-top:0}.qrc.qrtight2 .qr-dh{margin-top:0.2mm}'+
     '.qri .qrt{flex:1}.qrf{font-family:Vilna,serif;font-weight:700;font-size:8pt;color:#4d4d4d;white-space:nowrap;min-width:6mm;text-align:left}'+
     '.qr-dh{font-family:Vilna,serif;font-weight:700;font-size:9.2pt;margin-top:0.9mm}'+
     '.qr-nose{font-family:Frank,serif;font-weight:700;font-size:8.8pt;padding-right:3.5mm}'+
@@ -2102,11 +2104,13 @@
           donePk[qn]=1;
           var qd=qrData(qn),qb=qrBlocks(qd);if(!qb.length)continue;
           var qlab=qd.lab||{},CHQ=(D.chap&&D.chap[qlab.perek])||{},qttl='שיננא <span class="qrsub">(לחזרה מהירה)</span><small>'+ge(qlab.perek||'')+((CHQ.full||qlab.perekName)?' - '+ge(CHQ.full||qlab.perekName):'')+'</small>';
-          var made=[],bi=0,guard=0;
+          /* החוקר 30.11.2026: שיננא שגולשת בכמה שורות לעמוד נוסף (כמעט ריק) - מנסים שוב בריווח צפוף יותר (אותו גודל אות),
+             ומשתמשים בו רק אם הוא חוסך עמוד */
+          var layQ=function(tight){var made=[],bi=0,guard=0;
           while(bi<qb.length&&guard++<12){
             var qpg=document.createElement('section');qpg.className='pg qrp';
             qpg.innerHTML=(made.length?'':'<div class="qrtt" style="left:'+MG.left+'mm;right:'+(MG.right+prof.rail)+'mm;top:'+MG.top+'mm">'+qttl+'</div>')+
-              '<div class="qrc" style="left:'+MG.left+'mm;right:'+(MG.right+prof.rail)+'mm;top:'+(MG.top+(made.length?0:17))+'mm;bottom:'+MG.bottom+'mm"></div>';
+              '<div class="qrc'+(tight?' qrtight':'')+(tight>1?' qrtight2':'')+'" style="left:'+MG.left+'mm;right:'+(MG.right+prof.rail)+'mm;top:'+(MG.top+(made.length?0:17))+'mm;bottom:'+MG.bottom+'mm"></div>';
             hold.appendChild(qpg);
             var qc=qpg.querySelector('.qrc'),qr=qc.getBoundingClientRect(),n0=bi;
             for(;bi<qb.length;bi++){qc.insertAdjacentHTML('beforeend',qb[bi]);var le=qc.lastElementChild,lr=le.getBoundingClientRect();
@@ -2114,6 +2118,10 @@
             /* כותרת משנה לא תישאר לבד בתחתית הטור האחרון בעמוד */
             if(bi<qb.length&&qc.lastElementChild&&qc.lastElementChild.classList.contains('qrm')&&qc.children.length>1){qc.lastElementChild.remove();bi--}
             made.push(qpg)}
+          return made};
+          var made=layQ(0);
+          for(var tl=1;tl<=2&&made.length>1;tl++){var madeT=layQ(tl);
+            if(madeT.length<made.length){made.forEach(function(m){m.remove()});made=madeT;break}else madeT.forEach(function(m){m.remove()})}
           /* העמוד האחרון: טורים מאוזנים (לא טור מלא ולידו ריק) */
           if(made.length){var lq=made[made.length-1].querySelector('.qrc');if(lq)lq.style.columnFill='balance'}
           if(duplex&&made.length%2){var bl=document.createElement('section');bl.className='pg qrp qrblank';made.push(bl)}

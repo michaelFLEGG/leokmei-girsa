@@ -79,6 +79,8 @@ jobs:
         id: m
         run: |
           D=$(TZ=Asia/Jerusalem date +%F)
+          # סבב דחיפה (מסכת אחת) אינו דורס את ההליכה הלילית המלאה של אותו יום (החוקר 30.11.2026)
+          if [ "${{ github.event_name }}" = "push" ]; then D="$D-push"; fi
           R=data/chokker/runs/$D
           python tools/chokker/merge.py work $(ls -d parts/*/* 2>/dev/null)
           mkdir -p $R && cp work/walk.json $R/walk.json
@@ -89,6 +91,8 @@ jobs:
           echo "run=$R" >> $GITHUB_OUTPUT
           echo "day=$D" >> $GITHUB_OUTPUT
       - name: גיליונות המגע לענף chokker-sheets
+        # סבב דחיפה אינו מחליף את גיליונות הלילה (latest) שהמוח קורא
+        if: github.event_name != 'push'
         run: |
           R=${{ steps.m.outputs.run }}; D=${{ steps.m.outputs.day }}
           git config --global user.name "החוקר"; git config --global user.email "chokker@leokmei.com"

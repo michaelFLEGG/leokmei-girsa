@@ -64,6 +64,8 @@ def collect(w):
         if p.get('fatal') or p.get('state') != 'done':
             out.append(('P01-print-fail', p['site'], p['page'], sc, 'מצב %s %s' % (p.get('state'), (p.get('report') or {}).get('error') or (p.get('fatal') or '')[-150:]), {}))
             continue
+        if p.get('measure_error'):
+            out.append(('E02-walk', '*', '*', 'walk', 'מדידת ה-PDF נכשלה (תקלה בחוקר): %s' % p['measure_error'][-150:], {}))
         m = p.get('measure') or {}
         if m.get('empty_pages'):
             out.append(('P02-empty-page', p['site'], p['page'], sc, 'עמודים ריקים: %s' % m['empty_pages'], {}))
@@ -104,7 +106,7 @@ def main():
     w = json.load(io.open(os.path.join(run, 'walk.json'), encoding='utf-8'))
     db = json.load(io.open(DB, encoding='utf-8')) if os.path.exists(DB) else {'about': 'יומן הממצאים הקבוע של החוקר. לא מוחקים ממנו לעולם.', 'findings': {}}
     F = db['findings']
-    today = os.path.basename(run.rstrip('/'))
+    today = os.path.basename(run.rstrip('/'))[:10]  # runs/<תאריך>-push (סבב דחיפה) נרשם בתאריך עצמו
     raw = collect(w)
     # החוקר 29.11.2026: קפיצות בציוני הדף - ממצא אחד לכל מסכת (עם הרשימה), לא אחד לכל קפיצה.
     # המקור המלא והשער הם tools/daf_check.py (data/daf-check/<מסכת>.json); כאן רק סימן שהגולש רואה את זה.
@@ -116,8 +118,22 @@ def main():
     for (site, page), js in jumps.items():
         u = sorted(set(js))
         raw.append(('L21-daf-jump', site, page, 'flow', 'רצף ציוני הדף נשבר ב-%d מקומות (פירוט: data/daf-check/%s.json): %s' % (len(u), page, ' ; '.join(u[:12])), {}))
+    # החוקר 30.11.2026: אזהרות מנוע ההדפסה על עוגני תוס' (P07) - ממצא אחד למסכת, לא אחד לכל אזהרה ופרופיל (315 ממצאים).
+    # המקור והמעקב המלא הם בודק העוגנים (data/fold/anchor-check.json); כאן רק סימן שהבעיה נראית בהדפסה.
+    warns = collections.OrderedDict()
+    for t in raw:
+        if t[0] == 'P07-engine-warn':
+            warns.setdefault((t[1], t[2]), set()).add(re.sub(r'\s+', ' ', t[4])[:120])
+    raw = [t for t in raw if t[0] != 'P07-engine-warn']
+    for (site, page), ws in warns.items():
+        ws = sorted(ws)
+        raw.append(('P07-engine-warn', site, page, 'print', 'מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): %d אזהרות' % len(ws), {'sample': ws[:3]}))
     seen = set()
     scope_pages = {(s['site'], s['page']) for s in w['screens']} | {(p['site'], p['page']) for p in w.get('print', [])}
+    # ממצא כלל-אתרי (page='*') נבדק בכל הליכה על האתר; ממצא רשת ('*','*') רק בהליכה שעברה על כל האתרים
+    walked_sites = {sp[0] for sp in scope_pages}
+    scope_pages |= {(st, '*') for st in walked_sites}
+    full_walk = len(walked_sites) >= 3
     newc, regr = 0, 0
     # רכיב משותף לכל דפי אתר כללי (סרגל, כפתור, מקף בתבנית) - ממצא אחד לאתר, לא אחד לכל דף
     SITEWIDE = {'G04-tap-small', 'G02-offscreen', 'T01-em-dash', 'G05-font-fallback', 'G06-font-foreign'}
@@ -146,6 +162,8 @@ def main():
     gone = 0
     for k, f in F.items():
         if k in seen or (f['site'], f['page']) not in scope_pages and f['site'] != '*':
+            continue
+        if f['site'] == '*' and not full_walk:
             continue
         if f['status'] in ('פתוח', 'תוקן', 'חזר'):
             f['status'] = 'אומת' if f['status'] in ('תוקן', 'חזר') else 'נעלם'

@@ -285,7 +285,11 @@ def leokmei_print(br, run, base, slug, keys, a):
                     os.makedirs(os.path.dirname(pdf), exist_ok=True)
                     pg.pdf(path=pdf, prefer_css_page_size=True, print_background=True)
                     rec['pdf'] = os.path.relpath(pdf, run.out)
-                    rec['measure'] = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))
+                    # החוקר 30.11.2026: תקלה במדידה היא תקלה בחוקר (E02), לא כשל הדפסה של הגולש (P01)
+                    try:
+                        rec['measure'] = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))
+                    except Exception:
+                        rec['measure_error'] = traceback.format_exc()[-300:]
             except Exception:
                 rec['fatal'] = traceback.format_exc()[-500:]
             rec['errors'] = errs[:20]

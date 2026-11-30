@@ -156,7 +156,7 @@
         var z=m&&(m[0].match(/<w:szCs w:val="(\d+)"/)||m[0].match(/<w:sz w:val="(\d+)"/));return z?+z[1]/2:d};
       var ptD=szOf(P.D,10),ptH=szOf(P.H,11);
       var MEAS=document.createElement('div');MEAS.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;direction:rtl;left:-9999px;top:0';document.body.appendChild(MEAS);
-      function wFits(hd,hn){MEAS.innerHTML='<span style="font-family:Vilna,serif;font-weight:900;font-size:'+ptD+'pt">'+hd+'</span><span style="font-size:'+ptD+'pt">\u2003</span>'+
+      function wFits(hd,hn){MEAS.innerHTML='<span style="font-family:Vilna,serif;font-weight:900;font-size:'+ptD+'pt">'+hd+'</span><span style="font-size:'+ptD+'pt"> - </span>'+
         '<span style="font-family:Frank,serif;font-weight:700;font-size:'+ptH+'pt">'+hn+'</span>';var w=MEAS.getBoundingClientRect().width;return w<=colPx*0.97}
       D.pages.forEach(function(pg){
         if(!pg.units||!pg.units.length)return;
@@ -169,7 +169,7 @@
           var nx=its[ii+1];
           if(it.t==='D'&&nx&&nx.t==='H'&&it.u&&nx.u&&typeof dhJoinable==='function'&&dhJoinable(it.u,nx.u,1)&&wFits(it.h,nx.h)){
             nx.skip=1;JOINED++;
-            var pp=para(P.D,it.h),gap='<w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">\u2003</w:t></w:r>';
+            var pp=para(P.D,it.h),gap='<w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve"> - </w:t></w:r>';/* פרומפט 106 ד: מקף בין הד"ה לכותרת */
             var nr=para(null,nx.h).replace(/^<w:p><w:pPr><w:bidi\/><\/w:pPr>/,'').replace(/<\/w:p>$/,'')
               .replace(/<w:rPr>/g,'<w:rPr>'+(C.ns?'<w:rStyle w:val="'+C.ns+'"/>':'<w:b/><w:bCs/>'));
             xs.push(pp.replace(/<\/w:p>$/,gap+nr+'</w:p>'));return}

@@ -4382,7 +4382,8 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     if(/מכאן כתוב|כתוב כאן/.test(t(nx.a)))return false;
     return true}
   function dhJoinHTML(uh,nx){const i=uh.lastIndexOf('</div></div>');if(i<0)return uh;
-    const sep=DHQ.get('dhsep')==='dash'?'<span class="dhsp dsh"> – </span>':'<span class="dhsp"> </span>';
+    /* פרומפט 106 ד (30.11.2026): בין הד"ה לכותרת - מקף (הכרעת מיכאל: "ובין שתיהן מקף"). ?dhsep=space - הרווח המוגדל הישן */
+    const sep=DHQ.get('dhsep')==='space'?'<span class="dhsp"> </span>':'<span class="dhsp dsh"> - </span>';
     return uh.slice(0,i)+sep+'<span class="nsi" id="u'+nx.id+'" data-nu="'+nx.id+'">'+LTX(nx.a)+'</span>'+uh.slice(i)}
   /* פרומפט 102 ג (29.11.2026): ד"ה משנה הוא חלק מן המשנה. ד"ה שמיד אחריו יחידת משנה (כתובות מא.: "האומר פתיתי את בתו של
      פלוני" ואחריו "משלם בושת ופגם...") נראה כראש תיבת המשנה - אותו רקע ואותו פס, ממורכז, בלי רווח ביניהם - ותגית "משנה ט"

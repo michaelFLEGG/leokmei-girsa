@@ -137,6 +137,7 @@ def run(pages, blocks, CS, role_of, masechet):
 
     out.extend(_heading_checks(pages))
     out.extend(_spacing_checks(pages))
+    out.extend(_p106_checks(pages))
     return out
 
 
@@ -208,4 +209,34 @@ def _spacing_checks(pages):
     out = [('רווח לפני', 'נספרו %d פסקאות עם "רווח לפני" במסכת' % n, [])]
     if dbl:
         out.append(('רווח לפני כפול', '%d פסקאות עם "רווח לפני" שאחרי כותרת, ד"ה משנה, חציצה או פסקה כזאת' % dbl, locs))
+    return out
+
+
+def _p106_checks(pages):
+    """פרומפט 106 (30.11.2026): בדיקות קבועות לחמשת כללי הסדר. התיקון עצמו - tools/p106_rules.py (וכלל 31 בסכם).
+    א. תיבת משנה בלי שורת ד"ה משנה (Ctrl+6) בתוכה.  ג. תיבת משנה ריקה.
+    ה. עיטור שצמוד לכותרת נושא / ד"ה משנה / תיבת משנה / פתח או סוף פרק (ודאי מיותר)."""
+    out = []
+    nodh, empty, deco = [], [], []
+    flat = [(pi, u) for pi, p in enumerate(pages) for u in p['units']]
+    heads = ('nose', 'dh', 'm', 'perek-start', 'hadran', 'perek-range')
+    for n, (pi, u) in enumerate(flat):
+        if u['k'] == 'm':
+            ls = [l for l in u.get('l', []) if l and len(l) > 1]
+            if not _plain(''.join(l[1] for l in ls)).strip():
+                empty.append([pi, u['id'], u.get('mbw') or ''])
+            elif not any((l[0] or '').split()[:1] == ['dh'] for l in ls):
+                nodh.append([pi, u['id'], _plain(ls[0][1])[:30]])
+        elif u['k'] == 'hatz':
+            a = flat[n - 1][1]['k'] if n else 'perek-start'
+            b = flat[n + 1][1]['k'] if n + 1 < len(flat) else 'hadran'
+            if a in heads or b in heads:
+                deco.append([pi, u['id'], '***'])
+    if nodh:
+        out.append(('משנה בלי כותרת משנה', '%d תיבות משנה שאין בהן שורת ד"ה משנה (פרומפט 106 א)' % len(nodh), nodh[:LIMIT]))
+    if empty:
+        out.append(('תיבת משנה ריקה', '%d תיבות משנה בלי טקסט (פרומפט 106 ג)' % len(empty), empty[:LIMIT]))
+    if deco:
+        out.append(('עיטור ליד כותרת', '%d עיטורים צמודים לכותרת, לד"ה משנה, לתיבת משנה או לפתח/סוף פרק (פרומפט 106 ה)'
+                    % len(deco), deco[:LIMIT]))
     return out

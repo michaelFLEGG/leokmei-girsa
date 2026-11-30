@@ -131,6 +131,22 @@ def mech_cands(h, abbr):
         rep = '' if re.match(r' +(?=[.,:;!?])', flat[m.start():]) else ' '
         cands.append((ro[0], m.start() - ro[1], m.end() - ro[1], rep, 'רווח מיותר', 'space', ('space', '', k)))
         k += 1
+    # פרומפט 106 ב (30.11.2026, מיכאל): "הצורך באיחוי השורה גדול מהמקף בשורה". מקף מפריד (" - ") בין נושא לדין או בין
+    # דובר לדבריו בתוך שורה רגילה - יוצא, כשזה מה שמאחה את השורה. לא: בתוך ציטוט/סוגריים (protected_spans), מקף בין
+    # קושיא לתירוץ (לפני המקף "!" או "?" - כלל 17.11 א), מקף בתוך ראשי תיבות או שם (בלי רווחים משני צדיו), ומקף בפתח
+    # השורה. מקף התירוץ שבכותרת הצד אינו כאן (הכותרת אינה חלק מ-h של השורה).
+    k = 0
+    for m in re.finditer(r'(?<=\S) - (?=\S)', flat):
+        if is_prot(m.start(), m.end()):
+            continue
+        before = flat[:m.start()].rstrip()
+        if not before or before[-1] in '!?' or m.start() < 3:
+            continue
+        ro = run_of(m.start(), m.end())
+        if not ro:
+            continue
+        cands.append((ro[0], m.start() - ro[1], m.end() - ro[1], ' ', 'מקף שיצא לאיחוי השורה', 'dash', ('dash', '', k)))
+        k += 1
     return runs, cands
 
 

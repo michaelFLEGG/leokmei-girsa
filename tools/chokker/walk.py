@@ -463,11 +463,18 @@ def breaker(br, run, base, a):
         pg.goto(url, wait_until='domcontentloaded', timeout=90000); pg.wait_for_selector('#flow .row', timeout=60000); pg.wait_for_timeout(1500)
         b = pg.query_selector('button[title^="דף הבא"]') or pg.query_selector('text=דף הבא')
         if b:
+            # הכרעת מיכאל 30.11.2026: "חזור" מחזיר לדף הקודם (נסיגה = ממצא)
+            d0 = pg.evaluate("(document.querySelector('#curdaf')||{}).textContent||''").strip()
             b.click(); pg.wait_for_timeout(1500)
+            d1 = pg.evaluate("(document.querySelector('#curdaf')||{}).textContent||''").strip()
             pg.go_back(); pg.wait_for_timeout(1500)
             if not pg.url.startswith(base):
                 run.res.setdefault('breaker_metrics', {})['back_leaves_site'] = pg.url
-                v('X06-back-leaves', 'low', 'אחרי "דף הבא", כפתור "חזור" של הדפדפן יוצא מן האתר (%s) במקום לחזור לדף הקודם' % pg.url[:40])
+                v('X06-back-leaves', 'med', 'אחרי "דף הבא", כפתור "חזור" של הדפדפן יוצא מן האתר (%s) במקום לחזור לדף הקודם' % pg.url[:40])
+            else:
+                d2 = pg.evaluate("(document.querySelector('#curdaf')||{}).textContent||''").strip()
+                if d1 != d0 and d2 != d0:
+                    v('X06-back-leaves', 'med', 'אחרי "דף הבא" (%s -> %s), "חזור" נשאר ב-%s ולא חזר לדף הקודם' % (d0, d1, d2))
         ctx.close()
     except Exception as e:
         run.res['errors'].append('breaker back: ' + str(e)[:150])

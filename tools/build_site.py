@@ -3637,7 +3637,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
      שלפני הקטע שנראה בראש התצוגה, ובעריכה - לפני הפסקה שהסמן בה. זה נכון
      גם בטורים (גלילה אופקית) וגם ברצף (גלילת העמוד). אחרי קפיצה יזומה
      (בורר הדפים, תוכן העניינים) הוא שותק רגע כדי לא לבטל אותה. */
-  let DAFNAV=0,DAFT=0;
+  let DAFNAV=0,DAFT=0,NAVP=0;
   function dafTrack(){
     if(Date.now()-DAFNAV<900)return;
     const f=$('#flow'),ds=$('#dafsel');if(!f||!ds||!f.children.length)return;
@@ -3668,8 +3668,11 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   function hashDaf(pi){try{const d=D.pages[pi]&&D.pages[pi].daf;if(!d||/[?&]?me=/.test(location.hash))return;
     history.replaceState(history.state,'',location.pathname+location.search+'#p='+cur+'&daf='+encodeURIComponent(d))}catch(e){}}
   /* קישור לדף אחר באותה מסכת, כשהדף כבר פתוח (הכתובת משתנה בלי טעינה) */
-  addEventListener('hashchange',()=>{const d=new URLSearchParams(location.hash.slice(1)).get('daf');if(!d)return;
-    const pi=dafIdx(d);if(pi<0||+$('#dafsel').value===pi)return;render(dafSec(pi));toDaf(pi)});
+  addEventListener('hashchange',()=>{const hp=new URLSearchParams(location.hash.slice(1)),d=hp.get('daf');
+    /* "חזור" לרשומה שיש בה רק פרק (p=, הכניסה הראשונה או בחירת פרק): לראש הפרק */
+    let pi;if(d)pi=dafIdx(d);else{const pp=hp.get('p');if(pp===null||!/^\d+$/.test(pp)||!SEC[+pp])return;pi=SEC[+pp].from}
+    if(pi<0||+$('#dafsel').value===pi)return;
+    toDaf(pi,-1)});   /* "חזור": בלי רשומה חדשה (30.11.2026) */
   /* החוקר 29.11.2026: קישור לדף שאין בו יחידה משלו (למשל בבא בתרא כ., שהקיצור מדלג עליו) נוחת על הדף הקרוב שאחריו,
      ולא בראש המסכת. התאמה מדויקת קודמת; "כ" בלי נקודה = עמוד א. */
   function dafVal(s){const g={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100,'ר':200,'ש':300,'ת':400};
@@ -4540,9 +4543,10 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     f.innerHTML=q?hl(h,esc(q).replace(/"/g,'&quot;').replace(/'/g,'&#x27;')):h;
     if(!ALL&&!BOOK){f.scrollTop=0;f.scrollLeft=SGN>0?f.scrollWidth:0}
     if(BOOK){f.scrollTop=0;f.scrollLeft=0}
-    $('#peresel').value=cur;$('#curdaf').textContent=D.pages[s.from].label||D.pages[s.from].daf;$('#dafsel').value=s.from;
+    /* הרחבת החלון ברקע (WKEEP) אינה מזיזה את הקורא - לא מחזירים את תווית הדף לראש הפרק (30.11.2026) */
+    $('#peresel').value=cur;if(!WKEEP){$('#curdaf').textContent=D.pages[s.from].label||D.pages[s.from].daf;$('#dafsel').value=s.from}
     document.title=`לאוקמי גירסא · ${D.masechet} · ${ALL?'רצף':(s.perekName||s.perek||D.pages[s.from].daf)}`;
-    if(WKEEP){try{history.replaceState(history.state,'',location.pathname+location.search+'#p='+cur)}catch(e){}}else location.hash=`p=${cur}`;
+    if(WKEEP||NAVP){try{history.replaceState(history.state,'',location.pathname+location.search+'#p='+cur+location.hash.replace(/^#p=\d+/,''))}catch(e){}}else location.hash=`p=${cur}`;
     if(BOOK||PRINTING)fitAnchors();else fitSoon();
     markEditable();applyEdits();
     if(typeof sqMark==='function')sqMark();
@@ -4572,16 +4576,21 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       if(x.classList.contains('row'))x.classList.add('dy')}
     m.classList.add('dy0');m.title='הדף היומי'}
   function hl(h,q){const r=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g');return h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(r,'<mark>$1</mark>')+'<')}
-  function toDaf(pi){DAFNAV=Date.now();const si=dafSec(pi),se=secOf(dafEnd(pi));
-    if(si!==cur||(!EDIT&&(WINR?(WA>si||WB<se):CURB<se)))render(si);else WFORCE=null;
+  /* הכרעת מיכאל 30.11.2026 (שאלת החוקר): מעבר דף בכפתור, בבחירת דף או בדף היומי נרשם בהיסטוריה, ו"חזור" של
+     הדפדפן או הטלפון מחזיר לדף הקודם (דרך hashchange). גלילה אינה נרשמת (hashDaf - replaceState), ולכן אין עשרים לחיצות. */
+  function toDaf(pi,push){DAFNAV=Date.now();const si=dafSec(pi),se=secOf(dafEnd(pi));
+    if(push>0&&D.pages[pi]&&(push===2||+$('#dafsel').value!==pi)&&!/[?&]?me=/.test(location.hash)){
+      try{history.pushState(history.state,'',location.pathname+location.search+'#p='+si+'&daf='+encodeURIComponent(D.pages[pi].daf));NAVP=1}catch(e){}}
+    if(push<0)NAVP=1;
+    try{if(si!==cur||(!EDIT&&(WINR?(WA>si||WB<se):CURB<se)))render(si);else WFORCE=null}finally{NAVP=0}
     setTimeout(()=>{const e=$('#d'+pi);if(e){toEl(e,1);jumpMark(e)}$('#curdaf').textContent=D.pages[pi].label||D.pages[pi].daf;$('#dafsel').value=pi;hashDaf(pi)},20)}
   function dafYomi(){const t=window.LGDaf&&LGDaf.today();if(!t)return;
     if(t.slug===SLUG){const pi=D.pages.findIndex(p=>p.daf===t.daf);
       if(pi<0){alert('הדף '+t.daf+' אינו במסכת '+D.masechet);return}
-      render(dafSec(pi));toDaf(pi);return}
+      toDaf(pi,1);return}
     fetch(t.slug+'.html',{method:'HEAD'}).then(r=>{if(r.ok)location.href=t.slug+'.html#daf='+encodeURIComponent(t.daf);
       else alert('מסכת '+t.name+' עדיין אינה באתר')}).catch(()=>alert('מסכת '+t.name+' עדיין אינה באתר'))}
-  function goDaf(d){const now=+$('#dafsel').value||0;toDaf(Math.max(0,Math.min(D.pages.length-1,now+d)))}
+  function goDaf(d){const now=+$('#dafsel').value||0;toDaf(Math.max(0,Math.min(D.pages.length-1,now+d)),1)}
   function goScreen(d){const f=$('#flow');
     if(f.classList.contains('vert'))f.scrollBy({top:d*f.clientHeight*.9,behavior:'smooth'});
     else f.scrollBy({left:-d*f.clientWidth,behavior:'smooth'})}
@@ -4653,7 +4662,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   function build(){
    setDafW();
    /* מדידה חוזרת אחרי טעינת הגופנים נעשית פעם אחת, במטפל המאוחד (again, בנוסף ל-ltFitSoon): מעבר נוסף על כל השורות נמדד ב-100 עד 250 מילישניות בטלפון (10.10.2026) */
-   const ds=$('#dafsel');D.pages.forEach((p,i)=>ds.add(new Option(p.label||p.daf,i)));ds.onchange=()=>toDaf(+ds.value);
+   const ds=$('#dafsel');D.pages.forEach((p,i)=>ds.add(new Option(p.label||p.daf,i)));ds.onchange=()=>toDaf(+ds.value,2);
    const ps=$('#peresel');SEC.forEach((s,i)=>ps.add(new Option((s.perek||'רצף')+(s.perekName?' · '+s.perekName:''),i)));ps.onchange=()=>render(+ps.value);
    let t='',lp=-1;const TL={dh:'ד\u05f4ה',m:'משנה'};
    for(const [pi,id,s,kind] of D.toc){const si=secOf(pi);

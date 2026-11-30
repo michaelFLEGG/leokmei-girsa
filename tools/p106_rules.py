@@ -441,6 +441,7 @@ def main():
     ap.add_argument('--pages-dir', default='')
     ap.add_argument('--heads-dir', default=os.path.join(ROOT, 'data', 'fold', 'p106'))
     ap.add_argument('--skip-perek', default='', help='פרקים שלא נוגעים בהם, מופרדים ב-|')
+    ap.add_argument('--skip-daf', default='', help='דפים שלא כותבים בהם (קיפול יבש החזיר אותם), מופרדים בפסיק')
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--out', default=os.path.join(ROOT, 'data', 'fold', 'p106'))
     a = ap.parse_args()
@@ -459,8 +460,13 @@ def main():
         dp = os.path.join(a.heads_dir, slug + '.deco.json')
         decos = json.load(io.open(dp, encoding='utf-8')) if os.path.exists(dp) else {}
         edits, opn, st = scan(slug, pages, srv, heads, skip, mine_only=True, decos=decos)
-        res, qa, _ = try_apply(slug, pages, edits)
         dropped = []
+        sd = {x.strip() for x in a.skip_daf.split(',') if x.strip()}
+        if sd:
+            bad_g = {e[TAG]['g'] for e in edits if e.get('daf') in sd}
+            dropped += [e for e in edits if e[TAG]['g'] in bad_g]
+            edits = [e for e in edits if e[TAG]['g'] not in bad_g]
+        res, qa, _ = try_apply(slug, pages, edits)
         for _round in range(3):
             if not res or not res.get('lost'):
                 break

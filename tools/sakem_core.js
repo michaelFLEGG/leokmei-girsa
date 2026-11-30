@@ -847,8 +847,12 @@
       /* 26.11.2026: הקטע (בין הנעולים) של כל עוגן. כשמספר הקטעים שווה - עוגן שבנוסח יושב בקטע אחר מבדף אינו "במקומו" */
       var segOf=function(S,pl){var g=0;while(g<S.b.length&&S.b[g]<=pl)g++;return g};
       var segOK=O.b.length===T.b.length;
-      var oSeg={};O.a.forEach(function(x){oSeg[x.k]=segOf(O,x.pl)});
-      var inSeg=function(x){return !segOK||oSeg[x.k]===segOf(T,x.pl)};
+      /* 30.11.2026 (בבא מציעא לז.): לפי מופע ולא לפי מפתח - עוגן שחוזר כמה פעמים ([תוס':3032] שלוש פעמים, במשנה
+         ובגמרא) נבדק כל מופע מול הקטע של אותו מופע בדף. קודם נשמר רק הקטע של המופע האחרון, ו-orig מול orig נכשל */
+      var oSeg={};O.a.forEach(function(x){(oSeg[x.k]=oSeg[x.k]||[]).push(segOf(O,x.pl))});
+      var inSeg=function(x,i,arr){if(!segOK)return true;var list=arr||T.a,n=0;
+        for(var z=0;z<list.length&&list[z]!==x;z++)if(list[z].k===x.k)n++;
+        var L=oSeg[x.k]||[];return L.length?(n<L.length?L[n]:L[L.length-1])===segOf(T,x.pl):false};
       if(ok.join('|')===tk.join('|')&&T.a.every(inSeg))return {text:text,moved:moved};
       /* האם העוגנים שבנוסח הם תת-סדרה של המקור, באותו סדר (רק חסרים)? */
       var keep=[],j=0;

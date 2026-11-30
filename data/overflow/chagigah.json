@@ -1,6 +1,6 @@
 {
  "slug": "chagigah",
- "made": "2026-11-29 15:48",
+ "made": "2026-11-30 18:11",
  "profile": "a4-large",
  "pages": {
   "a4": 15,
@@ -17,7 +17,7 @@
  "joinCands": 4,
  "mechSplitCands": 0,
  "ctlMismatch": [],
- "rejected": 0,
+ "rejected": 1,
  "stale": [],
  "unplaced": [],
  "heads": {

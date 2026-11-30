@@ -724,6 +724,13 @@
         onSafe:t2=>{let r2;try{r2=skmApply(S.p,t2)}catch(er){flash('לא הוחל: '+(er.message||er));return}
           skmRemember(SKP.rev.jid+':'+it.iid,t2,r2.recs||[]);skmClose(true);R.cnt.edit++;R.hist.push({i:R.i,iid:it.iid,act:'edit',undo:r2.n>0});
           skpDec(it,'edit',{final:t2});toast('הוחל בלי החלק הבעייתי',4000);skpMove(1)}});return}
+      /* 30.11.2026: הסיבה נשארת כתובה בכרטיס (לא רק הבזק), והשורה הבעייתית מסומנת ומגוללת למרכז */
+      try{g.querySelectorAll('.skpconf.skiuerr').forEach(x=>x.remove());const m=document.createElement('div');m.className='skpconf skiuerr';
+        m.textContent=String(e.message||e).replace(/^(?!לא הוחל)/,'לא הוחל: ');const ch=g.querySelector('.skpchips');if(ch)ch.after(m);else g.prepend(m);
+        if(e.skmLine){const want=skmNearNorm(String(e.skmLine).replace(/^צד: /,'')),nn=el=>skmNearNorm(nonik(el.textContent||''));
+          const els=[...g.querySelectorAll('p,li,div')].filter(el=>!el.querySelector('p,li,div'));
+          const el=els.find(el=>nn(el)===want)||els.find(el=>nn(el).indexOf(want)>-1);
+          if(el){el.classList.add('skmbad');el.scrollIntoView({block:'center',behavior:'smooth'})}}}catch(_){}
       flash('לא הוחל: '+(e.message||e));return}
     skmClose(true);
     const act=edited||text!==it.text?'edit':'accept';

@@ -592,6 +592,12 @@
     /* היחידות הסמוכות נכללות בהשוואה: כותרת צד שנמחקה מצרפת את שורתה ליחידה שלפניה (כמו בעורך) */
     const prevO=i0>0?FU0[i0-1]:null,nextO=i1>-1&&i1+1<FU0.length?FU0[i1+1]:null;
     const VB={prev:prevO?{id:prevO.u.id,L:skmVerifyLines(skmInter([prevO]))}:null,next:nextO?{id:nextO.u.id,L:skmVerifyLines(skmInter([nextO]))}:null};
+    /* 30.11.2026 (מיכאל, בבא בתרא קי:): בדיקת השלמות (פרומפט 94) עצרה קבלה בגלל שורה שהייתה בדף עוד לפני ההחלה
+       ("יצא בלילה - גובה כל הלילה וכל היום" - ביחידה הסמוכה, ולא בהצעה כלל). עכשיו נבדק רק מה שההחלה יצרה:
+       שורה או צירוף שהיו באותו חלון לפני ההחלה אינם "תלושים". ואם בכל זאת נעצר - לחיצה שנייה תוך דקה מחילה */
+    try{const L0=skmVerifyLines(skmInter((prevO?[prevO]:[]).concat(os,nextO?[nextO]:[])));
+      VB.before=new Set(L0.map(skmNearNorm));VB.beforePairs=new Set(L0.slice(1).map((y,i)=>skmNearNorm(L0[i])+'\u0001'+skmNearNorm(y)))}catch(e){}
+    {const IG=window.__SKMIGAT||(window.__SKMIGAT={}),k=String(p.id||p.iid||'');VB.igKey=k;VB.igForce=!!(IG[k]&&Date.now()-IG[k]<60000);if(VB.igForce)delete IG[k]}
     /* 10.11.2026: עיטור למחיקה שמחוץ לגבולות הקטע - מאותר בדף כולו, ונכנס לגיבוי לביטול */
     const hdOut=(p.hdel||[]).filter(id=>!os.some(x=>x.u.id===id)).map(id=>skmUnits([id]).find(x=>x.u.k==='hatz')).filter(Boolean);
     const pis=[...new Set(os.concat(hdOut).map(o=>o.pi))];
@@ -822,7 +828,10 @@
     /* פרומפט 43 (15.11.2026): הבדיקה שאחרי "קבל". מה שבדף בין היחידה שלפני הקטע ובין היחידה שאחריו חייב להיות
        בדיוק ההצעה שאושרה: כל שורה וכל כותרת צד, בלי שארית (כותרת צד ישנה שנשארה לבד, "והך:" יתום) ובלי חוסר.
        אם לא - ההחלה מתבטלת כולה, כאילו לא נלחץ דבר, וההודעה אומרת מה לא תאם. לעולם לא חצי החלה. */
-    try{const bad=skmVerify(newText,VB);if(bad)throw new Error('ההחלה לא תאמה להצעה ובוטלה כולה ('+bad+'). שום דבר לא השתנה')}
+    try{const bad=skmVerify(newText,VB);if(bad){
+        if(VB.igHit){(window.__SKMIGAT||(window.__SKMIGAT={}))[VB.igKey]=Date.now();
+          const e=new Error('לא הוחל - '+bad+'. השורה מסומנת באדום. אם היא נכונה כך, לחץ שוב (Enter) - והיא תוחל');e.skmLine=VB.igLine||'';throw e}
+        throw new Error('ההחלה לא תאמה להצעה ובוטלה כולה ('+bad+'). שום דבר לא השתנה')}}
     catch(err){
       pre.forEach(z=>{D.pages[z.pi].units=JSON.parse(z.snap)});
       RECS.forEach(e=>{const i=ED.indexOf(e);if(i>-1)ED.splice(i,1)});
@@ -871,21 +880,21 @@
        של אבותי") אינה "שורה תלושה" גם כשהיא זהה לשורה במקום אחר - כותרת מתוך לשון התוכן היא כלל של בעל הפרויקט */
     const heads=new Set(String(text||'').split('\n').map(x=>x.trim()).filter(x=>/^\((נושא|דה|משנה)\)/.test(x)||/^\[כותרת-(נושא|דה):/.test(x))
       .flatMap(x=>[skmVerifyLines(x.replace(/^\[כותרת-(?:נושא|דה):(.*)\]$/,'$1')).join(' '),skmVerifyLines(x).join(' ')]).map(skmNearNorm).filter(Boolean));
-    const ig=skmIntegrity(got,fu,a,b,heads);if(ig)return ig;
+    if(!VB.igForce){const ig=skmIntegrity(got,fu,a,b,heads,VB);if(ig){VB.igHit=true;return ig}}
     return ''}
   /* פרומפט 94: (א) כותרת (נושא/צד) שמופיעה גם כשורה או כסוף השורה שלפניה; (ב) כותרת צד שחוזרת בתחילת השורה שתחתיה;
      (ג) שורה ארוכה (5 מילים ומעלה) שזהה לשורה מחוץ לקטע, עד 60 יחידות ממנו - שורה תלושה שהועתקה ממקום אחר.
      אותם כללים כמו בבודק השלמות הלילי (tools/integrity_check.py) */
-  function skmIntegrity(got,fu,a,b,heads){heads=heads||new Set();
-    const N=x=>skmNearNorm(x),isH=x=>/^צד: /.test(x);
-    for(let i=0;i+1<got.length;i++){const x=got[i],y=got[i+1];
+  function skmIntegrity(got,fu,a,b,heads,VB){heads=heads||new Set();VB=VB||{};
+    const N=x=>skmNearNorm(x),isH=x=>/^צד: /.test(x),B0=VB.before||new Set(),P0=VB.beforePairs||new Set();
+    for(let i=0;i+1<got.length;i++){const x=got[i],y=got[i+1];if(P0.has(N(x)+'\u0001'+N(y)))continue;
       if(!isH(x)&&isH(y)){const xn=N(x),yn=N(y);
-        if(yn.split(' ').length>=2&&(xn===yn||xn.endsWith(' '+yn)))return 'כותרת שהועתקה לשורה שלפניה: "'+yn.slice(0,40)+'"'}
+        if(yn.split(' ').length>=2&&(xn===yn||xn.endsWith(' '+yn))){VB.igLine=x;return 'כותרת שהועתקה לשורה שלפניה: "'+yn.slice(0,40)+'"'}}
       if(isH(x)&&!isH(y)){const xn=N(x),yn=N(y);
-        if(xn.length>=4&&xn.split(' ').length>=1&&!/^[-־]$/.test(xn)&&(yn===xn||yn.startsWith(xn+' ')))return 'כותרת צד שחוזרת בתחילת השורה: "'+xn.slice(0,40)+'"'}}
+        if(xn.length>=4&&xn.split(' ').length>=1&&!/^[-־]$/.test(xn)&&(yn===xn||yn.startsWith(xn+' '))){VB.igLine=y;return 'כותרת צד שחוזרת בתחילת השורה: "'+xn.slice(0,40)+'"'}}}
     try{const lo=Math.max(0,a-60),hi=Math.min(fu.length-1,b+60);
       const out=new Set(skmVerifyLines(skmInter(fu.slice(lo,a).concat(fu.slice(b+1,hi+1)).filter(o=>o.u&&o.u.k!=='m'))).filter(x=>!isH(x)).map(N).filter(x=>x.split(' ').length>=5));
-      for(const x of got){if(isH(x))continue;const n=N(x);if(heads.has(n))continue;if(n.split(' ').length>=5&&out.has(n)&&!/^(גופא|תנן|תניא)/.test(n))return 'שורה זהה לשורה במקום אחר בדף (שורה תלושה?): "'+n.slice(0,40)+'"'}}
+      for(const x of got){if(isH(x))continue;const n=N(x);if(heads.has(n)||B0.has(n))continue;if(n.split(' ').length>=5&&out.has(n)&&!/^(גופא|תנן|תניא)/.test(n)){VB.igLine=x;return 'שורה זהה לשורה במקום אחר בדף (שורה תלושה?): "'+n.slice(0,40)+'"'}}}
     catch(e){}
     return ''}
   function skmNearNorm(t){

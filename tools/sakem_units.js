@@ -199,6 +199,14 @@
       const m=document.createElement('div');m.className='skpconf skiuerr';m.textContent=why;
       const ch=SKM.ghost.querySelector('.skpchips');if(ch)ch.after(m);else SKM.ghost.prepend(m);
       try{m.scrollIntoView({block:'nearest'})}catch(e){}};
+    /* 30.11.2026 (מיכאל: "אתה צריך לסמן לי בדיוק את השורה הבעייתית, שאני אוכל להגיע אליה ישר"): השורה שהבדיקה עצרה עליה
+       מסומנת באדום בכרטיס ומגוללת למרכז המסך. ואם היא מחוץ לכרטיס (יחידה סמוכה) - מסומנת שם בדף */
+    const mark=line=>{if(!line)return;const want=skmNearNorm(String(line).replace(/^צד: /,''));if(!want)return;
+      const nn=el=>skmNearNorm(nonik(el.textContent||''));
+      const pick=root=>{if(!root)return null;const els=[...root.querySelectorAll('p,li,div')].filter(el=>!el.querySelector('p,li,div'));
+        return els.find(el=>nn(el)===want)||els.find(el=>nn(el).indexOf(want)>-1)||els.find(el=>{const t=nn(el);return t.length>8&&want.indexOf(t)>-1})};
+      const el=pick(SKM.ghost&&SKM.ghost.querySelector('.skmbody'))||pick(document.querySelector('#pages,main,body'));if(!el)return;
+      el.classList.add('skmbad','skiubadln');setTimeout(()=>{try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},60)};
     if(allR){skpReject();if(R.hist.length>hist0)skiuDrop(it)}
     else{
       const act=allA?'accept':'edit',final=allA?it.text:text;
@@ -213,7 +221,7 @@
               const b2=$('#skiubar');if(b2)b2.remove();skmClose(true);
               R.cnt.edit++;R.hist.push({i:R.i,iid:it.iid,act:'edit',undo:r2.n>0});skpDec(it,'edit',{final:t2});
               toast('הוחל בלי החלק הבעייתי',4000);skpMove(1)}});return}
-        back(/לחץ שוב/.test(msg)?msg:'לא הוחל: '+msg+'. שנה הכרעה באחת היחידות או ערוך אותה, ולחץ "החל את התוצאה"');return}
+        back(/לחץ שוב/.test(msg)?msg:'לא הוחל: '+msg+'. שנה הכרעה באחת היחידות או ערוך אותה, ולחץ "החל את התוצאה"');mark(e.skmLine);return}
       skiuDrop(it);skmClose(true);
       R.cnt[act]++;R.hist.push({i:R.i,iid:it.iid,act,undo:r.n>0});
       skpDec(it,act,{final:act==='edit'?final:''});

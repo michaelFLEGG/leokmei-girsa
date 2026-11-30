@@ -138,8 +138,16 @@ def main():
     newc, regr = 0, 0
     # רכיב משותף לכל דפי אתר כללי (סרגל, כפתור, מקף בתבנית) - ממצא אחד לאתר, לא אחד לכל דף
     SITEWIDE = {'G04-tap-small', 'G02-offscreen', 'T01-em-dash', 'G05-font-fallback', 'G06-font-foreign'}
-    raw = [(r_, s_, '*' if r_ in SITEWIDE and s_ not in ('leokmei', '*') else p_, sc_ if not (r_ in SITEWIDE and s_ not in ('leokmei', '*')) else sc_ + ' ' + str(p_)[-40:], t_, e_)
-           for r_, s_, p_, sc_, t_, e_ in raw]
+    # החוקר 30.11.2026: גם בלאוקמי רכיבי הממשק (סרגל, מגירה, כפתורי הדפדוף) זהים בכל המסכתות - כללי הממשק (G) ממצא אחד לאתר.
+    # וממצא גודל-מגע שגם רוחבו וגם גובהו 24 ומעלה אינו ממצא (WCAG 2.5.8), גם אם הגיע מהליכה בבודק הישן.
+    def _wide(r_, s_):
+        return r_ in SITEWIDE and s_ != '*' and (s_ != 'leokmei' or r_.startswith('G'))
+
+    def _big(r_, t_):
+        m_ = re.search(r'\((\d+)x(\d+)\)', t_ or '')
+        return r_ == 'G04-tap-small' and m_ and min(int(m_.group(1)), int(m_.group(2))) >= 24
+    raw = [(r_, s_, '*' if _wide(r_, s_) else p_, sc_ + ' ' + str(p_)[-40:] if _wide(r_, s_) else sc_, t_, e_)
+           for r_, s_, p_, sc_, t_, e_ in raw if not _big(r_, t_)]
     for rule, site, page, scope, text, ev in raw:
         k = key(rule, site, page, norm(text))
         if k in seen:

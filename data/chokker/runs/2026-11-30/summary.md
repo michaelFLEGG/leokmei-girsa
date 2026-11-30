@@ -1,13 +1,13 @@
 # החוקר - סיכום הלילה 2026-11-30
 
-מסכים: 930 · הדפסות: 640 · כפתורים: 1185 · ממצאים ייחודיים: 1471 · חדשים: 735 · נסיגות: 0 · נעלמו/אומתו: 789
+מסכים: 930 · הדפסות: 640 · כפתורים: 1185 · ממצאים ייחודיים: 546 · חדשים: 40 · נסיגות: 0 · נעלמו/אומתו: 838
 
 ## לפי כלל (פתוחים הלילה)
 
-- G04-tap-small (528) - כפתורים נוחים למגע בטאבלט ובטלפון
-- P07-engine-warn (407) - מנוע ההדפסה אינו מתריע
 - L13-side-long (157) - כותרת צד עד שתי מילים, שלוש רק בחריג
+- G04-tap-small (103) - כפתורים נוחים למגע בטאבלט ובטלפון
 - L05-peliga (38) - "חלקו/חולק" במקום פליגא/פלגו/פליג
+- P07-engine-warn (36) - מנוע ההדפסה אינו מתריע
 - P04-white-gap (29) - אין חללים לבנים גדולים בהדפסה
 - T08-space-before-punct (25) - רווח לפני סימן פיסוק
 - P05-unbalanced-end (24) - כל סוף פרק מאוזן בין שני הטורים ולא "צולע"
@@ -16,8 +16,8 @@
 - L03-yesh-beineihem (15) - "נפק"מ" ולא "יש ביניהם"
 - L18-heading-no-space (11) - כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0
 - L21-daf-jump (8) - כל דף ועמוד מסומן במקומו, ברצף בלי קפיצות
-- G05-font-fallback (6) - כל גופן שהדף מבקש נטען (לא גופן מערכת חלופי)
 - T01-em-dash (6) - מקף ארוך אסור בכל מקום (תצוגה, הדפסה, ייצוא, ממשק)
+- G05-font-fallback (4) - כל גופן שהדף מבקש נטען (לא גופן מערכת חלופי)
 - L23-heading-orphan (3) - לעולם אין להפריד כותרת מהילדים שלה
 - L11-dup-row (2) - שורה כפולה - "ודאי טעות", להסיר בלי לשאול
 - T13-plus-in-word (2) - סימן + בתוך מילה (שארית סימון עריכה, למשל 'הדר+ן עלך ה+שות+פין')
@@ -40,8 +40,7 @@
 - `767254c33b97` [פתוח] G05-font-fallback * · desktop/page https://xn--8dbacdxfna0hp.com/,phone/page https://xn--8dbacdxfna0hp.com/,tablet-l/page https://xn--8dbacdxfna0hp.com/ · גופן לא נטען: Heebo (2 רכיבים)
 - `60ef09587fcd` [פתוח] G05-font-fallback * · desktop/page %94%D7%A8-%D7%91%D7%92%D7%A8%D7%A1%D7%90,desktop/page %96%D7%95%D7%94%D7%A8-%D7%A8%D7%91%D7%90,phone/page %94%D7%A8-%D7%90%D7%95%D7%93%D7%99%D7%95 · גופן לא נטען: Frank Ruhl Libre (4 רכיבים)
 - `9412a56d01ac` [פתוח] G05-font-fallback * · desktop/page %94%D7%9C%D7%99%D7%9D/%D7%A7%D7%9B%D7%90,desktop/page %94%D7%9C%D7%99%D7%9D/%D7%A7%D7%9E%D7%90,desktop/page %97%D7%96%D7%A7%D7%90%D7%9C/%D7%9B%D7%96 · גופן לא נטען: BA Vilna (36 רכיבים)
-- `c79ecf801b90` [פתוח] G05-font-fallback yevamot · phone/btn:הש"ס · גופן לא נטען: Vilna (202 רכיבים)
-- `f4e0a30b2517` [פתוח] G05-font-fallback nedarim · phone/btn:הש"ס · גופן לא נטען: Vilna (183 רכיבים)
+- `afb5d1af77a4` [פתוח] G05-font-fallback * · phone/btn:הש"ס arakhin,phone/btn:הש"ס avodah-zarah,phone/btn:הש"ס bava-batra · גופן לא נטען: Vilna (4 רכיבים)
 - `b032248141ca` [פתוח] L11-dup-row sukkah · desktop/book,desktop/flow,phone/flow · שורה כפולה: היכן מעמיד את הטפח
 - `5630864048d6` [פתוח] L11-dup-row sukkah · desktop/book,desktop/flow,phone/flow · שורה כפולה: שלוש לשונות ברבא
 - `66fce903c3a3` [פתוח] L19-side-dup bava-metzia · desktop/book,desktop/flow,phone/flow · אותו דובר בשורת הכותרת ובשורה שאחריה: את"ל:
@@ -102,11 +101,11 @@
 - `8540cefcd2ed` [פתוח] L18-heading-no-space shabbat · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: וטעם הגזירה:
 - `b819e7975065` [פתוח] L18-heading-no-space sukkah · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: סוכה רבים דיניה, ולכן פסק ושנה פסולה בכו
 - `4a0e3ad16747` [פתוח] L18-heading-no-space sukkah · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: בניה ישבו אצלה, ואפ"ה לא אמרו לה דבר. שי
-- `9e2b9f104d33` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק ראשון|מאמתי,print/a4lg/פרק שלישי|מי שמתו.,print/a4lg/פרק שני|היה קורא · 30 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ד', ה', י', י"א, י"ב, י"ג, י"ח, כ', כ"ד, כ"ה, כ"ו, כ"ז, כ"ח,
-- `add4f76735fc` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק שלישי|מי שמתו.,print/b5lg/פרק שלישי|מי שמתו. · עוגן תוספות: ב' (פרק 3, יז:): העוגן שנקבע ("שהרבה בטלנים יש בשוק") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה
-- `426eee67bcc8` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק שלישי|מי שמתו.,print/b5lg/פרק שלישי|מי שמתו. · עוגן תוספות: ג' (פרק 3, יז:): העוגן שנקבע ("שהרבה בטלנים יש בשוק") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה
-- `9e84b842f8f4` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק רביעי|תפלת השחר,print/a4lg/פרק תשיעי|הרואה מקום,print/b5lg/פרק רביעי|תפלת השחר · 16 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ה', ז', ח', י"ד, י"ז, י"ח, י"ט, כ', כ"א, כ"ב, כ"ג, כ"ד, כ"ז,
-- `208d86b4e1fe` [פתוח] P07-engine-warn berakhot · print/a4lg/פרק חמישי|אין עומדין,print/b5lg/פרק חמישי|אין עומדין · 5 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ג', י"א, כ"ב, ל', ל"א
+- `73e81a9e41c8` [פתוח] P07-engine-warn berakhot · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 13 אזהרות
+- `6f900e952815` [פתוח] P07-engine-warn beitzah · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 5 אזהרות
+- `774cc3a774ff` [פתוח] P07-engine-warn yevamot · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 36 אזהרות
+- `36d99ea23266` [פתוח] P07-engine-warn bava-metzia · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 11 אזהרות
+- `03d363101caf` [פתוח] P07-engine-warn arakhin · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 14 אזהרות
 - `1c1493af50c1` [פתוח] T03-latin https://nach.leokmei.com/about · desktop/page,phone/page,tablet-l/page · אותיות לועזיות בגוף הטקסט: …י, נשמח לשמוע ולתקן: M7654301@gmail.com.…
 - `9d35fd605c47` [פתוח] T11-final-letter-mid sukkah · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …שוי וכן תל אן ולא פסקן, רב עמרםחסיד אבשם רחב"א בשם רב פסיקתן…
 - `71a6b08159de` [פתוח] T11-final-letter-mid sukkah · desktop/flow,wide/flow · אות סופית באמצע מילה: …אביי:תשבוכעיןתדורו, רב:א:פרצהקוראתלגנב, ונ…
@@ -114,11 +113,11 @@
 - `f781f7eafb6d` [פתוח] T11-final-letter-mid avodah-zarah · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …ין להם חרב, ואין מוכרין להן סדןלרגליים ולא קולרין תלייה, ולא…
 - `230a21661fb4` [פתוח] T11-final-letter-mid yoma · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …דם לבניו, באבנט פליגי מקראי, אםאבנט דכה"ג זה אבנט דכהן הדיוט…
 - `2dcb5e1971e5` [פתוח] X05-404 breaker · mixed/breaker · דף שאינו קיים מציג דף שגיאה באנגלית (404): 
-- `fecd8e2bc610` [פתוח] G04-tap-small bava-batra · phone/btn:גמרא,phone/btn:השתקת צליל הלחיצה,phone/btn:עוד · כפתור קטן מדי למגע (390x20): 
-- `357d630d3376` [פתוח] G04-tap-small bava-batra · phone/btn:גמרא · כפתור קטן מדי למגע (26x30): הדף הקודם בגמרא (Alt+חץ ימינה)
-- `2fab704519a4` [פתוח] G04-tap-small bava-batra · phone/btn:גמרא · כפתור קטן מדי למגע (26x30): הדף הבא בגמרא (Alt+חץ שמאלה)
-- `d8f6c5f5e877` [פתוח] G04-tap-small bava-batra · phone/btn:גמרא · כפתור קטן מדי למגע (26x30): צמוד לטקסט (לחיצה: דפדוף חופשי
-- `657ab3773a81` [פתוח] G04-tap-small bava-batra · phone/btn:גמרא · כפתור קטן מדי למגע (26x30): תצוגה: גודל המגירה
+- `5f59f235f149` [פתוח] G04-tap-small * · phone/page 7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D,tablet-l/page 7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D,tablet-p/page 7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D · כפתור קטן מדי למגע (88x22): הזדהות לעריכה
+- `0837bbab26d9` [פתוח] G04-tap-small * · phone/page %90-%D7%93%D7%A4%D7%A8%D7%A9%D7%AA%D7%90,phone/page %94%D7%A8-%D7%90%D7%95%D7%93%D7%99%D7%95,phone/page %97-%D7%A2%D7%A0%D7%99%D7%A0%D7%99%D7%9D · כפתור קטן מדי למגע (104x23): → חזרה לדף הבית
+- `6534956f476a` [פתוח] G04-tap-small * · phone/page s://xn--8dbacdxfna0hp.com/chumash-rashbi,tablet-l/page s://xn--8dbacdxfna0hp.com/chumash-rashbi,tablet-p/page s://xn--8dbacdxfna0hp.com/chumash-rashbi · כפתור קטן מדי למגע (187x17): לדף הבית של ממלכת הזוהר
+- `a0f839c38716` [פתוח] G04-tap-small * · phone/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D,tablet-l/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D,tablet-p/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D · כפתור קטן מדי למגע (94x21): ⌂ ממלכת הזוהר
+- `3acb7c545162` [פתוח] G04-tap-small * · phone/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D,tablet-l/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D,tablet-p/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D · כפתור קטן מדי למגע (81x21): ערכי הכינויים
 - `dd7dbec83a28` [פתוח] N03-bot-block * · net · הגנת הגירוד חסמה את החוקר ב-45 כתובות (403). דוגמה: https://xn--8dbacdxfna0hp.com/d/bk/girsa/_index.js?v=72c8c5a35a
 - `3ae636150f74` [פתוח] T08-space-before-punct berakhot · desktop/flow,wide/flow · רווח לפני סימן פיסוק: …ש צריכה כוונה, ד'שמע' - כ'הסכת' , ובראש האילן אינו מכוון!…
 - `d67b8fc3bb3d` [פתוח] T08-space-before-punct temurah · desktop/book,desktop/flow,phone/flow · רווח לפני סימן פיסוק: …אמר מר : מריב"י- אף קבלת הדם. טעמא …

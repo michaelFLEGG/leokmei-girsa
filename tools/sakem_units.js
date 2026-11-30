@@ -180,24 +180,44 @@
     const text=SKU.compose(SKIU.M,SKIU.dec),key=skiuKey(it),snap={key,v:skiuAll()[key],iid:it.iid,jid:R.jid};
     const n=vis.length,na=vis.filter(u=>SKIU.dec[u.id]==='a').length,nr=vis.filter(u=>SKIU.dec[u.id]==='r').length;
     const hist0=R.hist.length;
+    /* 30.11.2026 (מיכאל: "גם אחרי שאני לוחץ Enter... וגם כשאני לוחץ החל את התוצאה - הוא לא מאפשר לי"):
+       א. הקטע השתנה בדף מאז שהכרטיס נפתח (למשל כרטיס קודם באותו קטע שהתקבל) - קודם "הקטע השתנה מאז ההצעה" חלף בהבזק,
+          וכל לחיצה חוזרת נכשלה שוב. עכשיו: הכרטיס נפתח מחדש מול הנוסח שבדף (מצב "נערך אצלך"), והסקירה הפנימית חוזרת
+          מיד עם השינויים שנשארו בלבד. שום עריכה שכבר בדף אינה נדרסת.
+       ב. "כל השינויים התקבלו" עובר עכשיו באותו מסלול של התוצאה המעורבת (לא דרך skpAccept, שהודעתו חלפה בהבזק):
+          הסיבה האמיתית נשארת כתובה בכרטיס, הצעה שהשומר מעכב פותחת את החלון "החל בכל זאת בלי השינוי הבעייתי",
+          ושורה שננעלה בהדפסה - לחיצה שנייה על "החל את התוצאה" (או Enter) מחילה. */
+    if(it.kind==='seg'&&!R.conflict&&!skmSame(it.ids,it.orig)){
+      skiuSave();SKIU.on=false;SKIU.ed=false;document.documentElement.classList.remove('skiu');const b0=$('#skiubar');if(b0)b0.remove();
+      SKIU.reopen=it.iid;skpShow();
+      toast('הקטע השתנה בדף מאז שההצעה נפתחה. השינויים חושבו מחדש מול הנוסח שבדף - הכרע על מה שנשאר',7000);return}
     SKIU.on=false;SKIU.ed=false;document.documentElement.classList.remove('skiu');const bb=$('#skiubar');if(bb)bb.remove();
     const back=why=>{
-      /* לא הוחל (השומר, או אישור שורה שננעלה בהדפסה - "לחץ שוב"): נשארים בסקירה הפנימית, וההכרעות אינן אובדות */
+      /* לא הוחל: נשארים בסקירה הפנימית, ההכרעות אינן אובדות, והסיבה כתובה בכרטיס עד הלחיצה הבאה */
       if(R.items[R.i]!==it||!SKM.ghost)return;
       SKIU.on=true;document.documentElement.classList.add('skiu');SKM.ghost.classList.add('skiu');skiuPaint();
       const m=document.createElement('div');m.className='skpconf skiuerr';m.textContent=why;
-      const ch=SKM.ghost.querySelector('.skpchips');if(ch)ch.after(m);else SKM.ghost.prepend(m)};
+      const ch=SKM.ghost.querySelector('.skpchips');if(ch)ch.after(m);else SKM.ghost.prepend(m);
+      try{m.scrollIntoView({block:'nearest'})}catch(e){}};
     if(allR){skpReject();if(R.hist.length>hist0)skiuDrop(it)}
-    else if(allA){skpAccept(R.conflict);if(R.hist.length>hist0)skiuDrop(it);else back('לא הוחל. קרא את ההודעה, ולחץ "החל את התוצאה" שוב לאישור')}
     else{
+      const act=allA?'accept':'edit',final=allA?it.text:text;
       let orig;if(R.conflict)orig=skmInter(skmUnits(it.ids));
-      let r;try{r=skpApplyOne(it,text,orig)}catch(e){
-        /* השומר חסם את הצירוף (למשל נעול שזז): נשארים בסקירה הפנימית, וההכרעות אינן אובדות */
-        back('הצירוף הזה לא הוחל: '+(e.message||e)+'. שנה הכרעה באחת היחידות, ערוך אותה, או לחץ "החל את התוצאה" שוב');
-        flash('לא הוחל: '+(e.message||e));return}
+      let r;try{r=skpApplyOne(it,final,orig)}catch(e){
+        const msg=String(e.message||e).replace('לחץ שוב "קבל"','לחץ שוב "החל את התוצאה" (או Enter)');
+        if(e.skpStuck&&window.skmStuck){const S=e.skpStuck;
+          back('לא הוחל: '+msg+'. בחלון שנפתח: "החל בכל זאת בלי השינוי הבעייתי", או שנה/ערוך את היחידה הבעייתית');
+          skmStuck({orig:S.orig,text:S.text,errs:S.errs,onEdit:()=>{},
+            onSafe:t2=>{let r2;try{r2=skmApply(S.p,t2)}catch(er){back('לא הוחל: '+(er.message||er));return}
+              skmRemember(SKP.rev.jid+':'+it.iid,t2,r2.recs||[]);skiuDrop(it);SKIU.on=false;document.documentElement.classList.remove('skiu');
+              const b2=$('#skiubar');if(b2)b2.remove();skmClose(true);
+              R.cnt.edit++;R.hist.push({i:R.i,iid:it.iid,act:'edit',undo:r2.n>0});skpDec(it,'edit',{final:t2});
+              toast('הוחל בלי החלק הבעייתי',4000);skpMove(1)}});return}
+        back(/לחץ שוב/.test(msg)?msg:'לא הוחל: '+msg+'. שנה הכרעה באחת היחידות או ערוך אותה, ולחץ "החל את התוצאה"');return}
       skiuDrop(it);skmClose(true);
-      R.cnt.edit++;R.hist.push({i:R.i,iid:it.iid,act:'edit',undo:r.n>0});
-      skpDec(it,'edit',{final:text});
+      R.cnt[act]++;R.hist.push({i:R.i,iid:it.iid,act,undo:r.n>0});
+      skpDec(it,act,{final:act==='edit'?final:''});
+      if(r.moved&&r.moved.length)toast('הוחזר למקום משוער - כדאי להציץ: '+r.moved.join(', '),6000);
       skpMove(1)}
     if(R.hist.length>hist0){
       SKIU.undo=snap;const hh=R.hist[R.hist.length-1];

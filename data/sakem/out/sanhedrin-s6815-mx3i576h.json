@@ -3,7 +3,7 @@
  "jid": "sanhedrin-s6815-mx3i576h",
  "slug": "sanhedrin",
  "title": "סנהדרין פרק עשירי - אלו הן הנחנקין · סבב על הנוסח החי (s5)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 6815,
@@ -78,6 +78,14 @@
     "nose": 0,
     "lenA": 206,
     "lenB": 206
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 2,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -117,7 +125,15 @@
     "ציות: הדגשה מן המקור שנוסחה מחדש בלי הדגשה: בעל מום, במיתה, באזהרה"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 2,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -156,7 +172,15 @@
     "ציות: הדגשה מן המקור שנוסחה מחדש בלי הדגשה: הזיד במעילה, במיתה, באזהרה"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 2,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -201,7 +225,15 @@
     "שורה אלמנה (ימות',) - להדק או לשבור מוקדם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 9,
+    "nose": 0,
+    "widow": 1
+   }
   },
   {
    "iid": "s5",
@@ -236,6 +268,14 @@
     "nose": 0,
     "lenA": 668,
     "lenB": 668
+   },
+   "abs": {
+    "bold": 1,
+    "space": 0,
+    "dash": 2,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -283,7 +323,15 @@
     "ציות: משנה בלי הדגשת עיקר (נמשכת לקטע הבא): "
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 8,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -334,7 +382,15 @@
     "שורה שאוחדה ארוכה מן השורה בהדפסה המוגדלת (86 תווים, עד 52): וכך פירושה: ומה במקום מצוה - מצוה שלא לה"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 14,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -390,8 +446,70 @@
      "ok": true
     }
    ],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 1,
+    "side": 8,
+    "nose": 1,
+    "widow": 0
+   }
   }
  ],
- "t": 1796059068720
+ "t": 1796059075781,
+ "summary": "בפרק: 6 הדגשות במשנה, 1 רווחים, 7 מקפי תירוץ, 2 כותרות צד חדשות, 2 עיטורים נמחקו",
+ "compliance": {
+  "bold": 6,
+  "space": 1,
+  "dash": 7,
+  "side": 2,
+  "hatz": 2
+ },
+ "learnedNew": 1,
+ "score": {
+  "segs": 8,
+  "perSeg": {
+   "bold": 0.75,
+   "space": 0.13,
+   "dash": 0.88,
+   "side": 6.75,
+   "nose": 0.75,
+   "widow": 0.13
+  },
+  "bold": 6,
+  "space": 1,
+  "dash": 7,
+  "side": 2,
+  "nose": 2,
+  "hatz": 2,
+  "abbr": 0,
+  "warnLeft": 11,
+  "block": 0,
+  "lenPct": 0.5,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 2,
+   "coins": 0,
+   "overLeft": 23
+  }
+ },
+ "counts": {
+  "shown": 6,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

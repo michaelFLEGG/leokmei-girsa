@@ -4385,6 +4385,15 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     /* פרומפט 106 ד (30.11.2026): בין הד"ה לכותרת - מקף (הכרעת מיכאל: "ובין שתיהן מקף"). ?dhsep=space - הרווח המוגדל הישן */
     const sep=DHQ.get('dhsep')==='space'?'<span class="dhsp"> </span>':'<span class="dhsp dsh"> - </span>';
     return uh.slice(0,i)+sep+'<span class="nsi" id="u'+nx.id+'" data-nu="'+nx.id+'">'+LTX(nx.a)+'</span>'+uh.slice(i)}
+  /* פרומפט 106 ד: הכותרת שלא נכנסה בשורת הד"ה יורדת לשורה הבאה (span.nsi) - אז המקף שבסוף שורת הד"ה מוסתר, כדי שלא
+     יישאר תלוי. רק המקף שבאותה שורה עם הכותרת נראה. רץ על מה שקרוב למסך (גלילה, שינוי רוחב), ובהדפסה על כל העמודים. */
+  window.dhSepFix=function(root,all){const H=innerHeight||900;
+    (root||document).querySelectorAll('.dhsp.dsh').forEach(s=>{const n=s.nextElementSibling;if(!n)return;
+      const a=s.getBoundingClientRect();if(!all&&(a.bottom<-H||a.top>2*H))return;
+      const b=n.getClientRects()[0];if(!b)return;s.style.visibility=(b.top-a.top>a.height*0.5)?'hidden':''})};
+  (function(){let T=0;const go=()=>{if(T)return;T=setTimeout(()=>{T=0;try{dhSepFix()}catch(e){}},250)};
+    addEventListener('scroll',go,{passive:true});addEventListener('resize',go);addEventListener('load',go);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go)})();
   /* פרומפט 102 ג (29.11.2026): ד"ה משנה הוא חלק מן המשנה. ד"ה שמיד אחריו יחידת משנה (כתובות מא.: "האומר פתיתי את בתו של
      פלוני" ואחריו "משלם בושת ופגם...") נראה כראש תיבת המשנה - אותו רקע ואותו פס, ממורכז, בלי רווח ביניהם - ותגית "משנה ט"
      עוברת לשורת הד"ה, כלומר תמיד במקביל לתחילת המשנה ולעולם לא לפני החלק השני שלה. תצוגה בלבד: היחידות, מפתחות העריכה

@@ -321,16 +321,16 @@
   "bava-batra-s7589-mwxg5z7b@1795691181909",
   "makkot-p1@1795970186374"
  ],
- "learnT": 1795978243356,
+ "learnT": 1796032375160,
  "post": {
-  "bava-batra": 5010,
+  "bava-batra": 5585,
   "bekhorot": 9290,
-  "berakhot": 16331,
-  "ketubot": 4976,
-  "kiddushin": 432,
-  "shabbat": 24257,
-  "sukkah": 8863,
-  "bava-kamma": 6893,
+  "berakhot": 16334,
+  "ketubot": 4993,
+  "kiddushin": 486,
+  "shabbat": 24269,
+  "sukkah": 8933,
+  "bava-kamma": 8668,
   "beitzah": 31,
   "chagigah": 8,
   "chullin": 62,
@@ -352,11 +352,11 @@
   "nazir": 58,
   "pesachim": 37,
   "rosh-hashanah": 10,
-  "sanhedrin": 90,
+  "sanhedrin": 126,
   "shevuot": 27,
   "sotah": 27,
   "yevamot": 128,
   "zevachim": 48,
-  "makkot": 21
+  "makkot": 78
  }
 }

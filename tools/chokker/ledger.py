@@ -137,9 +137,16 @@ def main():
     for (site, page), ws in warns.items():
         ws = sorted(ws)
         raw.append(('P07-engine-warn', site, page, 'print', 'מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): %d אזהרות' % len(ws), {'sample': ws[:3]}))
+    # סריקת קובצי הספר (srcscan.py) - שיבושים שההליכה אינה רואה, כי היא רואה רק את המסכים הראשונים
+    src = {}
+    if os.path.exists(os.path.join(run, 'srcscan.json')):
+        src = json.load(io.open(os.path.join(run, 'srcscan.json'), encoding='utf-8'))
+        for h in src.get('hits', []):
+            raw.append((h['rule'], 'leokmei', h['page'], 'src', h['text'], {}))
     seen = set()
     scope_pages = {(s['site'], s['page']) for s in w['screens']} | {(p['site'], p['page']) for p in w.get('print', [])}
     # ממצא כלל-אתרי (page='*') נבדק בכל הליכה על האתר; ממצא רשת ('*','*') רק בהליכה שעברה על כל האתרים
+    scope_pages |= {('leokmei', f_) for f_ in src.get('files', [])}
     walked_sites = {sp[0] for sp in scope_pages}
     scope_pages |= {(st, '*') for st in walked_sites}
     full_walk = len(walked_sites) >= 3

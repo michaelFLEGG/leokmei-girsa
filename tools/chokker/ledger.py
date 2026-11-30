@@ -87,9 +87,17 @@ def collect(w):
     for s in SITES.values():
         kf.update(s.get('known_foreign', {}))
     for vp, n in (w.get('net') or {}).items():
+        # החוקר 30.11.2026: לפי הדומיין הרשום (clarity.ms ולא a.clarity.ms ... u.clarity.ms - 17 ממצאים על שירות אחד)
+        agg = collections.OrderedDict()
         for host, c in n.get('foreign', {}).items():
             note = next((v for k, v in kf.items() if host.endswith(k)), '')
-            out.append(('N01-foreign-domain', '*', '*', 'net', '%s (%d בקשות) %s' % (host, c, note), {}))
+            base = '.'.join(host.split('.')[-2:]) if not note or note.startswith('מאושר') else host
+            a_ = agg.setdefault(base, [0, set(), note])
+            a_[0] += c; a_[1].add(host)
+        for base, (c, hs, note) in agg.items():
+            if note.startswith('מאושר'):
+                continue   # שירות חיצוני שבעל הפרויקט אישר במפורש
+            out.append(('N01-foreign-domain', '*', '*', 'net', '%s (%d בקשות%s) %s' % (base, c, ', %d שרתים' % len(hs) if len(hs) > 1 else '', note), {}))
         blocked = [k for k in n.get('bad', {}) if k.startswith('403 ') and any(h in k for h in SITES['zohar']['allowed'])]
         if blocked:
             out.append(('N03-bot-block', 'zohar', '*', 'net', 'הגנת הגירוד חסמה את החוקר ב-%d כתובות (403). דוגמה: %s' % (len(blocked), blocked[0][4:120]), {}))

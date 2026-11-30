@@ -1,21 +1,8 @@
 {
  "slug": "sukkah",
- "made": "2026-11-30 09:10",
+ "made": "2026-11-30 09:52",
  "found": 2,
- "applied": 2,
- "liveSkipped": 0,
- "examples": [
-  {
-   "daf": "כה:",
-   "key": "u801.7",
-   "before": "ב. רבא:",
-   "after": "<i class=\"am\">ב.</i> רבא:"
-  },
-  {
-   "daf": "כה:",
-   "key": "u801.8",
-   "before": "ב. רבא:משום צער חתן, <i class=\"kt\">ונפק&quot;מ</i> באנשים שיוצאים ונכנסים,",
-   "after": "<i class=\"am\">ב.</i> רבא:משום צער חתן, <i class=\"kt\">ונפק\"מ</i> באנשים שיוצאים ונכנסים,"
-  }
- ]
+ "applied": 0,
+ "liveSkipped": 2,
+ "examples": []
 }

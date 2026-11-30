@@ -100,6 +100,17 @@
     add('G02-offscreen', 'med', el, 'אלמנט חורג מרוחב המסך: ' + (el.className || el.tagName) + ' (' + Math.round(r.left) + '..' + Math.round(r.right) + ' מתוך ' + innerWidth + ')');
   });
   [].slice.call(document.querySelectorAll('img')).forEach(function (im) { if (im.complete && im.naturalWidth === 0 && vis(im)) add('G03-broken-img', 'high', im, 'תמונה שבורה: ' + (im.getAttribute('src') || '').slice(0, 80)); });
+  /* החוקר 30.11.2026: סף WCAG 2.5.8 (AA) - 24 פיקסלים, וכפתור קטן יותר עובר אם עיגול בקוטר 24 סביב מרכזו אינו נוגע
+     בכפתור אחר (חריג הריווח). הסף הקודם (28, בלי ריווח) הפיק מאות ממצאים על כפתורים תקינים */
+  var tapAll = opts.mobile ? [].slice.call(document.querySelectorAll('button,a,[role=button],input,select')).filter(vis).map(function (e) { return e.getBoundingClientRect(); }) : [];
+  function crowded(r) {
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    return tapAll.some(function (o) {
+      if (o.left === r.left && o.top === r.top && o.width === r.width) return false;
+      var dx = Math.max(o.left - cx, 0, cx - o.right), dy = Math.max(o.top - cy, 0, cy - o.bottom);
+      return dx * dx + dy * dy < 12 * 12;
+    });
+  }
   if (opts.mobile) [].slice.call(document.querySelectorAll('button,a,[role=button],input,select')).forEach(function (b) {
     if (!vis(b)) return; var r = b.getBoundingClientRect(); if (r.top > innerHeight * 3) return;
     /* החוקר 29.11.2026: רק כפתור שהגולש יכול לגעת בו עכשיו (בתוך רוחב המסך, לא בעמוד ספר שגלול הצידה),
@@ -107,7 +118,7 @@
     if (r.right < 0 || r.left > innerWidth || parked(b) && (r.right > innerWidth + 3 || r.left < -3)) return;
     if (b.closest('#flow .row')) return;
     if (getComputedStyle(b).display === 'inline' && b.parentElement && txt(b.parentElement).length > txt(b).length + 20) return;
-    if (r.width < 28 || r.height < 28) add('G04-tap-small', 'low', b, 'כפתור קטן מדי למגע (' + Math.round(r.width) + 'x' + Math.round(r.height) + '): ' + (b.title || txt(b)).slice(0, 30));
+    if ((r.width < 24 || r.height < 24) && crowded(r)) add('G04-tap-small', 'low', b, 'כפתור קטן מדי למגע (' + Math.round(r.width) + 'x' + Math.round(r.height) + '): ' + (b.title || txt(b)).slice(0, 30));
   });
   /* גופן חלופי: הגופן הראשון ברשימה לא נטען, והדפדפן צייר בגופן מערכת */
   var fams = {};

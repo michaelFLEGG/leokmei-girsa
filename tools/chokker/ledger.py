@@ -76,7 +76,8 @@ def collect(w):
         for g in m.get('white_gaps') or []:
             out.append(('P04-white-gap', p['site'], p['page'], sc, 'חלל לבן של %s מ"מ בעמוד %s' % (g[1], g[0]), {'page': g[0]}))
         bl = m.get('balance_last')
-        if bl and bl['diff_mm'] > 10:
+        # בחוברת (lay=book) כל גיליון נושא שני עמודים זה לצד זה, ולכן "שני הטורים" של המדידה הם שני עמודים - לא איזון (החוקר 30.11.2026)
+        if bl and bl['diff_mm'] > 10 and p.get('profile') != 'book':
             out.append(('P05-unbalanced-end', p['site'], p['page'], sc, 'סוף הפרק צולע: הפרש %s מ"מ בין הטורים' % bl['diff_mm'], {}))
         if p.get('t_layout', 0) > 60:
             out.append(('P06-print-slow', p['site'], p['page'], sc, 'העימוד נמשך %s שניות' % p['t_layout'], {}))

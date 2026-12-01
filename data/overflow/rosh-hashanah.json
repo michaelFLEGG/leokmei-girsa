@@ -1,6 +1,6 @@
 {
  "slug": "rosh-hashanah",
- "made": "2026-12-01 12:51",
+ "made": "2026-12-01 17:22",
  "profile": "a4-large",
  "pages": {
   "a4": 22,
@@ -25,9 +25,7 @@
   "count": 3,
   "withSug": 1,
   "rejected": 0,
-  "ctlMismatch": [
-   "h700009"
-  ],
+  "ctlMismatch": [],
   "stale": [],
   "unplaced": [],
   "engine": {
@@ -430,10 +428,6 @@
    "miss": 1,
    "long": false,
    "sug": [],
-   "ctlMismatch": {
-    "a4-large": 1,
-    "a4": 1
-   },
    "tool6": true
   }
  ]

@@ -6,7 +6,7 @@
    "long": "הקדוש ברוך הוא",
    "short": "הקב\"ה",
    "nLong": 1,
-   "nShort": 806,
+   "nShort": 805,
    "kind": "abbr"
   },
   {
@@ -47,15 +47,15 @@
   {
    "long": "אמר לו",
    "short": "א\"ל",
-   "nLong": 460,
-   "nShort": 3767,
+   "nLong": 459,
+   "nShort": 3766,
    "kind": "abbr"
   },
   {
    "long": "שמע מינה",
    "short": "ש\"מ",
-   "nLong": 22,
-   "nShort": 742,
+   "nLong": 21,
+   "nShort": 743,
    "kind": "abbr"
   },
   {
@@ -117,8 +117,8 @@
   {
    "long": "כל שכן",
    "short": "כ\"ש",
-   "nLong": 28,
-   "nShort": 388,
+   "nLong": 26,
+   "nShort": 389,
    "kind": "abbr"
   },
   {
@@ -202,14 +202,14 @@
    "long": "תלמוד לומר",
    "short": "ת\"ל",
    "nLong": 48,
-   "nShort": 482,
+   "nShort": 480,
    "kind": "abbr"
   },
   {
    "long": "מכל מקום",
    "short": "מ\"מ",
-   "nLong": 76,
-   "nShort": 90,
+   "nLong": 73,
+   "nShort": 92,
    "kind": "abbr"
   },
   {
@@ -222,7 +222,7 @@
   {
    "long": "עבודה זרה",
    "short": "ע\"ז",
-   "nLong": 37,
+   "nLong": 36,
    "nShort": 293,
    "kind": "abbr"
   },
@@ -243,8 +243,8 @@
   {
    "long": "בני אדם",
    "short": "בנ\"א",
-   "nLong": 185,
-   "nShort": 57,
+   "nLong": 184,
+   "nShort": 58,
    "kind": "abbr"
   },
   {
@@ -264,15 +264,15 @@
   {
    "long": "בעל הבית",
    "short": "בעה\"ב",
-   "nLong": 31,
-   "nShort": 206,
+   "nLong": 29,
+   "nShort": 213,
    "kind": "abbr"
   },
   {
    "long": "יום הכפורים",
    "short": "יוה\"כ",
-   "nLong": 26,
-   "nShort": 132,
+   "nLong": 25,
+   "nShort": 133,
    "kind": "abbr"
   },
   {
@@ -299,15 +299,15 @@
   {
    "long": "לשון הרע",
    "short": "לה\"ר",
-   "nLong": 36,
+   "nLong": 35,
    "nShort": 16,
    "kind": "abbr"
   },
   {
    "long": "דבר אחר",
    "short": "ד\"א",
-   "nLong": 118,
-   "nShort": 135,
+   "nLong": 117,
+   "nShort": 136,
    "kind": "abbr"
   },
   {
@@ -334,57 +334,57 @@
   {
    "long": "שתי",
    "short": "ב'",
-   "nLong": 973,
-   "nShort": 732,
+   "nLong": 970,
+   "nShort": 735,
    "kind": "num"
   },
   {
    "long": "שלש",
    "short": "ג'",
-   "nLong": 537,
-   "nShort": 938,
+   "nLong": 538,
+   "nShort": 941,
    "kind": "num"
   },
   {
    "long": "שלשה",
    "short": "ג'",
-   "nLong": 697,
-   "nShort": 938,
+   "nLong": 695,
+   "nShort": 941,
    "kind": "num"
   },
   {
    "long": "שלושה",
    "short": "ג'",
    "nLong": 128,
-   "nShort": 938,
+   "nShort": 941,
    "kind": "num"
   },
   {
    "long": "ארבע",
    "short": "ד'",
    "nLong": 436,
-   "nShort": 599,
+   "nShort": 602,
    "kind": "num"
   },
   {
    "long": "ארבעה",
    "short": "ד'",
-   "nLong": 369,
-   "nShort": 599,
+   "nLong": 366,
+   "nShort": 602,
    "kind": "num"
   },
   {
    "long": "חמש",
    "short": "ה'",
    "nLong": 294,
-   "nShort": 1613,
+   "nShort": 1617,
    "kind": "num"
   },
   {
    "long": "חמשה",
    "short": "ה'",
-   "nLong": 285,
-   "nShort": 1613,
+   "nLong": 284,
+   "nShort": 1617,
    "kind": "num"
   },
   {
@@ -397,8 +397,8 @@
   {
    "long": "שבעה",
    "short": "ז'",
-   "nLong": 325,
-   "nShort": 161,
+   "nLong": 323,
+   "nShort": 163,
    "kind": "num"
   },
   {

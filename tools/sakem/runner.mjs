@@ -409,7 +409,7 @@ if (cmd === 'status') {
     const b = pk.units.findIndex((u) => u.id === String(o.plan[e1].to) || +u.id === +o.plan[e1].to);
     const dk = new Set(pk.units.slice(a, b + 1).map((u) => dafKey(u.daf)).filter((n) => n !== null));
     /* דף אחד לפני ואחרי - הגמרא של קצה הסוגיה יושבת לעתים בדף הסמוך */
-    const ks = [...dk]; if (ks.length) { dk.add(Math.min(...ks) - 1); dk.add(Math.max(...ks) + 1); }
+    const ks = [...dk]; if (ks.length) { for (let n = Math.min(...ks) - 1; n <= Math.max(...ks) + 1; n++) dk.add(n); } /* 1.12.2026: כל העמודים שבטווח - עמוד בלי [דף:] ביחידות (חגיגה ט:, י:) נשמט קודם */
     part = { p, n: B.length - 1, s0, s1, e0, e1, a, b, dafs: dk };
     pk.pages = (pk.pages || []).filter((pg) => dk.has(dafKey(pg.daf)));
     Object.keys(prv.hv).forEach((d) => { if (!dk.has(dafKey(d))) delete prv.hv[d]; });
@@ -606,7 +606,18 @@ if (cmd === 'status') {
     /* פרומפט 28 (9.11.2026): כללי צורה של בעל הפרויקט, בקוד ולא רק בהנחיה - דובר בפתח שורה לכותרת צד, אות ומילה
        נסמכות לשם בסגנון האמורא, רווח לפני גופא / ת"ר / אמר מר. אינם משנים מילה בנוסח */
     { const ff = SKC.autofixForm(text, { orig: r.text }); if (ff.changed) { text = ff.text; s.changes = (s.changes || []).concat(ff.notes.map((x) => 'אוטומטי: ' + x)); } }
-    const gem = (pk.pages || []).filter((p) => r.ids.some((id) => (pk.units.find((u) => u.id === id) || {}).daf === p.daf)).map((p) => (p.g || []).map(strip).join(' ')).join(' ');
+    let gem = (pk.pages || []).filter((p) => r.ids.some((id) => (pk.units.find((u) => u.id === id) || {}).daf === p.daf)).map((p) => (p.g || []).map(strip).join(' ')).join(' ');
+    /* 1.12.2026 (פסחים מח:): עמוד שאין לו [דף:] בספר - יחידותיו רשומות בעמוד הקודם, ולשונו אינה בחבילה. לבדיקת השמות - גם העמוד הבא מ-data/sources */
+    try {
+      const dk = r.ids.map((id) => dafKey((pk.units.find((u) => u.id === id) || {}).daf || '')).filter((n) => n !== null);
+      if (dk.length) {
+        const src = rd(path.join(ROOT, 'data', 'sources', pk.slug + '.json')).pages || {};
+        for (let nx = Math.min(...dk); nx <= Math.max(...dk) + 1; nx++) {
+          const d = Object.keys(src).find((x) => dafKey(x) === nx);
+          if (d && !(pk.pages || []).some((p) => dafKey(p.daf) === nx)) gem += ' ' + (src[d].gemara || []).map(strip).join(' ');
+        }
+      }
+    } catch (e) {}
     /* הקשר המספור (6.11.2026): רשימה שהתחילה לפני הקטע או נמשכת אחריו. בקטע הראשון של הפרק - הרשימה עשויה
        להתחיל בפרק הקודם (סוכה ה, "ב. ג." אחרי "א." של פרק ד): אז ההקשר הוא המספר שהנוסח המקורי פותח בו */
     let before = SKC.toInter(pk.units.slice(Math.max(0, r.a - 3), r.a)).text;

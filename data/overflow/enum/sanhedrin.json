@@ -1,8 +1,15 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-01 15:34",
- "found": 0,
- "applied": 0,
+ "made": "2026-12-01 16:28",
+ "found": 1,
+ "applied": 1,
  "liveSkipped": 0,
- "examples": []
+ "examples": [
+  {
+   "daf": "יח:",
+   "key": "u1273.1",
+   "before": "א. שאלו את ר&#x27; יוסי מיכל אחר מיתת מירב נשאה.",
+   "after": "<i class=\"am\">א.</i> שאלו את ר' יוסי מיכל אחר מיתת מירב נשאה."
+  }
+ ]
 }

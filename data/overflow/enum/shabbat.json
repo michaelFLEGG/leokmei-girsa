@@ -1,21 +1,8 @@
 {
  "slug": "shabbat",
- "made": "2026-12-01 13:58",
+ "made": "2026-12-01 14:47",
  "found": 2,
- "applied": 2,
- "liveSkipped": 0,
- "examples": [
-  {
-   "daf": "קג.",
-   "key": "u7416.1",
-   "before": "א. <i class=\"am\">אביי</i>:",
-   "after": "<i class=\"am\">א.</i> <i class=\"am\">אביי</i>:"
-  },
-  {
-   "daf": "קיג:",
-   "key": "u8478.2",
-   "before": "ב. וי&quot;א:<i class=\"ps\">&#x27;וַתֹּאכַל&#x27;</i> - בימי דוד ושלמה, <i class=\"ps\">&#x27;וַתִּשְׂבַּע&#x27;</i> - בימי <i class=\"am\">חזקיה</i>, <i class=\"ps\">&#x27;וַתֹּתַר&#x27;</i> - בימי <i class=\"am\">רבי</i>,שאמר מר: שומר הסוסים <i class=\"am\">של רבי</i> היה עשיר משבור המלך.",
-   "after": "<i class=\"am\">ב.</i> וי\"א:<i class=\"ps\">'וַתֹּאכַל'</i> - בימי דוד ושלמה, <i class=\"ps\">'וַתִּשְׂבַּע'</i> - בימי <i class=\"am\">חזקיה</i>, <i class=\"ps\">'וַתֹּתַר'</i> - בימי <i class=\"am\">רבי</i>,שאמר מר: שומר הסוסים <i class=\"am\">של רבי</i> היה עשיר משבור המלך."
-  }
- ]
+ "applied": 0,
+ "liveSkipped": 2,
+ "examples": []
 }

@@ -356,14 +356,14 @@
   "sanhedrin-p8@1795970198220",
   "sanhedrin-p9@1795970199321"
  ],
- "learnT": 1796149364117,
+ "learnT": 1796150603104,
  "post": {
   "bava-batra": 7283,
   "bekhorot": 10334,
   "berakhot": 16403,
-  "ketubot": 5381,
+  "ketubot": 5384,
   "kiddushin": 642,
-  "shabbat": 25703,
+  "shabbat": 25727,
   "sukkah": 9080,
   "bava-kamma": 11453,
   "beitzah": 31,
@@ -387,11 +387,11 @@
   "nazir": 67,
   "pesachim": 42,
   "rosh-hashanah": 11,
-  "sanhedrin": 2820,
+  "sanhedrin": 2821,
   "shevuot": 27,
   "sotah": 33,
   "yevamot": 157,
   "zevachim": 55,
-  "makkot": 682
+  "makkot": 686
  }
 }

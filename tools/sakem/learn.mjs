@@ -20,6 +20,8 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { createRequire } from 'module';
+/* פרומפט 109: זוגות החלפה שבוטלו בכללים הקבועים - לא נקלטים לרשימת הכללים (ספר הכללים, ק4) */
+const CANCELLED_PAIRS = new Set(['שאני>שונה', 'דשאני>שונה', 'תנן>שנינו', 'דתנן>ששנינו', 'דתנן>כמו ששנינו', 'דתניא>כמו ששנינו', 'תניא>שנינו', 'תניתוה>שנינו', 'ותנה>וכן שנינו', 'אד>ויא', 'ואמרי>ויא', 'ונפקמ>והיינו', 'ויקשה>והך', 'והא>והך', 'והך>מיתיבי', 'ברא>שעבר', 'רחוק>הרחוק']);
 const require = createRequire(import.meta.url);
 const SKC = require('../sakem_core.js');
 
@@ -209,6 +211,8 @@ function patterns() {
   for (const p of rep) {
     /* מילה שמוחלפת פעם כך ופעם אחרת (ר"א = רב אשי / ר' אלעזר) - תלוית הקשר, אינה כלל; וכן קיצור בן שתי אותיות */
     if (outs[p.was].size > 1 || p.was.replace(/ /g, '').length <= 2 || p.now.replace(/ /g, '').length <= 1) continue;
+    /* פרומפט 109: זוג שסותר כלל קבוע של בעל הפרויקט (מטבעות 26-29, "והך" רק בצורת הגדרה 37) אינו נקלט אוטומטית - docs/sakem-סתירות.md ס3, ס17 */
+    if (CANCELLED_PAIRS.has(p.was + '>' + p.now)) continue;
     /* קבלה אוטומטית: שלושה משפטים שונים ומעלה, או שניים כשאחד מהם אחרי סכם (משקל כפול) */
     if (!(p.units.size >= 3 || (p.units.size >= 2 && p.post))) continue;
     const id = 'pair:' + p.was + '>' + p.now;

@@ -493,7 +493,7 @@ if (cmd === 'status') {
     '"והך": קושיה (ויקשה / וקשה / והא) ותירוץ קצר שנכנסים יחד בשורה אחת - שורה אחת תחת [צד:והך:] ("הקושיה! - התירוץ"; כלל 21). כשאינם נכנסים בשורה אחת - כותרת הקושיה ומקף התירוץ [צד:-], ולא "והך".',
     'סוגריים מרובעים בגוף השורה, גם בתיבת המשנה - {הס:[...]} (כלל 6א), הסוגריים והמילים כמות שהם. נשארים בלי {הס:} רק לשון הגמרא וציון מקור (נימוק ב-keep).',
     'שם תנא בתיבת המשנה - {אם:...} עם אותיות החיבור, "אומר:" והנקודתיים, גם בתוך ההדגשה ובמקום {מש:} ("{אם:רבי יוסי:}", "ולא הודו לו {אם:חכמים}."; כלל 4). ר"ח כסליו הוא ראש חודש, ב"ד אינו שם.',
-    'קוראים את פלט rules ואת docs/sakem-lessons.md במלואם - בלי טווח שורות. מי שמתדרך סוכן - מפנה לקובץ כולו.'
+    'קוראים את פלט rules במלואו - בו ספר הכללים המאוחד (docs/sakem-lessons.md, פרומפט 109) - בלי טווח שורות. מי שמתדרך סוכן - מפנה לקובץ כולו. בכל פריט ב-changes - מספר הכלל ("ב12", "הגדרה 31", "כ6").'
   ].map((x, i) => (i + 1) + '. ' + x).join('\n') + '\n');
   const src = fs.readFileSync(path.join(ROOT, 'worker', 'leokmei-suggest', 'src', 'sakem_prompt.js'), 'utf8');
   const sys = src.slice(src.indexOf('`') + 1, src.lastIndexOf('`')).replace(/\$\{SKC\.LINE\}/g, String(SKC.LINE)).replace(/\\\\n/g, '\\n');
@@ -505,16 +505,20 @@ if (cmd === 'status') {
   console.log('\n=== נבדק בקוד ועוצר את put (פרומפט 33) ===\n- סוגריים מרובעים בגוף השורה בלי {הס:}, גם בתיבת המשנה (פטור לציון מקור / לשון הגמרא - נימוק ב-keep)\n- שם תנא בתיבת המשנה בלי {אם:} (פרומפט 69; ספק - אזהרה)\n- תבליט "•" / "·" והדגשה יתומה {ב:.}\n- ארמית מרשימת ההחלפות שהמנהל כבר עשה: ' + Object.keys(SKC.OBEY_ARAM).map((k) => k + ' - ' + SKC.OBEY_ARAM[k]).join(', ') + '\n- "אם / הא / כש... <מקרה> <דין>" בלי מקף לפני הדין\n- עיטור צמוד לכותרת שלא נמחק (מפרומפט 29)');
   /* פרומפט 70: הצינור החסכוני - ליבה קומפקטית + קבצי הנושא שהעבודה צריכה, במקום כל הלקחים וכל rules.json.
      אף לקח אינו אובד: כל לקח מקורי ממופה (docs/sakem-lean/map.json), ולקח חדש שטרם זוקק מודפס כלשונו */
-  if (LEAN) {
+  /* פרומפט 109: ספר כללים אחד (map.json גרסה 2) - גם בלי --lean מודפס הספר המאוחד + כללי העימוד + מה שטרם אוחד,
+     ולא הספר הישן המלא וכל rules.json (כל כלל בהם כבר ממופה לכלל בספר) */
+  let V2 = false; try { V2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'sakem-lean', 'map.json'), 'utf8')).v === 2; } catch (e) {}
+  if (LEAN || V2) {
     let pkL = null; try { const jj = A[0] || ((runMark() || {}).jid); if (jj) pkL = pkOf(jj); } catch (e) {}
     const LT = await import('./lean.mjs');
     const lt = LT.leanText(pkL);
-    if (lt) { console.log('\n=== לקחים מהכרעות המנהל - ליבה ונושאים (הצינור החסכוני, פרומפט 70; גוברים על הכללים שלמעלה) ===\nנושאים שנטענו: ' + lt.topics.join(', ') + (lt.fresh ? ' · לקחים חדשים שטרם זוקקו: ' + lt.fresh : '') + '\n\n' + lt.text);
+    if (lt && lt.v === 2) console.log('\n=== ספר הכללים של סכם - לקחים מהכרעות המנהל, מאוחדים (פרומפט 109; גוברים על הכללים שלמעלה, ובסתירה - סולם העדיפות שבראשו) ===' + (lt.fresh ? '\nלקחים שטרם אוחדו: ' + lt.fresh : '') + '\n\n' + lt.text);
+    else if (lt) { console.log('\n=== לקחים מהכרעות המנהל - ליבה ונושאים (הצינור החסכוני, פרומפט 70; גוברים על הכללים שלמעלה) ===\nנושאים שנטענו: ' + lt.topics.join(', ') + (lt.fresh ? ' · לקחים חדשים שטרם זוקקו: ' + lt.fresh : '') + '\n\n' + lt.text);
       }
     else console.log('(הצינור החסכוני: docs/sakem-lean טרם נבנה - מדפיס את הכללים המלאים)');
   }
   /* בלי process.exit: יציאה מיידית קוטעת פלט גדול שנקרא דרך צינור (נמצא במבחן האיכות של פרומפט 70) */
-  const leanDone = LEAN && fs.existsSync(path.join(ROOT, 'docs', 'sakem-lean', 'map.json'));
+  const leanDone = (LEAN || V2) && fs.existsSync(path.join(ROOT, 'docs', 'sakem-lean', 'map.json'));
   const L = path.join(ROOT, 'docs', 'sakem-lessons.md');
   if (!leanDone && fs.existsSync(L)) console.log('\n=== לקחים מהכרעות המנהל (גוברים על הכללים שלמעלה) ===\n' + fs.readFileSync(L, 'utf8'));
   /* המקליט (פרומפט 28): כללים שנלמדו מעריכות המנהל ומהערותיו; כלל שבוטל ב"מה סכם למד" אינו מוצג */
@@ -863,7 +867,7 @@ if (cmd === 'status') {
   } else console.log('\n(הערות לקלוד ולוח הסקירה: אין מפתח מנהל בסביבה - דלג; הן נקראות בשיחה המקומית)');
   /* פרומפט 75 ג: הסקירה הפנימית - אילו סוגי שינויים מיכאל דוחה בעקביות כשהוא מכריע שינוי-שינוי (tools/sakem/units_report.mjs) */
   try { const UR = await import('./units_report.mjs'); const R = UR.analyze(0);
-    if (R.consistent.length || R.pairs.length) console.log('\n######## סקירה פנימית: נדחה בעקביות - חובה לכתוב מזה כלל ב-docs/sakem-lessons.md (ולשנות את ההצעות בהתאם)\n' +
+    if (R.consistent.length || R.pairs.length) console.log('\n######## סקירה פנימית: נדחה בעקביות - חובה לכתוב מזה כלל ב-docs/sakem-lessons.md, תחת "לקחים חדשים שטרם אוחדו" (ולשנות את ההצעות בהתאם)\n' +
       R.consistent.map((c) => '- ' + (c.label || c.kind) + ': נדחו ' + Math.round(100 * c.reject) + '% מתוך ' + c.n).join('\n') + (R.pairs.length ? '\n' + R.pairs.map((p) => '- "' + p.pair + '" נדחה ' + p.n + ' פעמים').join('\n') : ''));
   } catch (e) { console.log('\n(דוח הסקירה הפנימית לא נקרא: ' + e.message + ')'); }
   if (!todo.length && !nr.length && !ER.length) die('אין הכרעות חדשות.', 0);
@@ -916,6 +920,8 @@ if (cmd === 'status') {
   }
   wr(stF, st);
   console.log('סומן.');
+  /* פרומפט 109: לקחים חדשים נכתבים בסוף ספר הכללים, תחת הכותרת הקבועה; מעל 30 - מאחדים לגוף הספר */
+  try { const LT = await import('./lean.mjs'); const r = LT.check(); if (r.ok && r.v === 2) console.log('ספר הכללים: ' + r.freshL + ' לקחים תחת "' + LT.BOOK_END.slice(3) + '"' + (r.over ? ' - מעל ' + LT.FRESH_MAX + ': יש לאחד אותם לגוף הספר (docs/sakem-lean/book-src.md, ואז node tools/sakem/lean.mjs book).' : '.')); } catch (e) {}
   if (PUSH) push('סכם: לקחים מהכרעות המנהל', [stF, path.join(ROOT, 'docs', 'sakem-lessons.md')].concat(extra));
 } else {
   die('פקודה לא מוכרת. ראה docs/sakem-runner.md');

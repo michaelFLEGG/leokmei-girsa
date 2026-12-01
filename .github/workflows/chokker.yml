@@ -7,6 +7,10 @@ name: החוקר - הליכה לילית על כל האתרים
 on:
   schedule:
     - cron: '15 2 * * *'     # 04:15 שעון ישראל (חורף), אחרי הקיפול והבודקים
+    # גיבוי (החוקר 1.12.2026): התזמון של GitHub איחר 6-9 שעות ב-27-30.11 ודילג כליל על 1.12.
+    # הפעלה נוספת בדקות לא עגולות. שער "gate" מדלג אם הליכה מלאה של היום כבר נרשמה.
+    - cron: '41 3 * * *'
+    - cron: '53 6 * * *'
   push:
     branches: [main]
     paths: ['tools/chokker/**', '.github/workflows/chokker.yml']
@@ -24,7 +28,22 @@ env:
   ONLY: ${{ github.event_name == 'push' && 'bava-batra' || github.event.inputs.only }}
   PARTS: ${{ github.event.inputs.parts || 'flow,buttons,print' }}
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: 'data/chokker/runs', sparse-checkout-cone-mode: true }
+      - id: g
+        run: |
+          D=$(TZ=Asia/Jerusalem date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "data/chokker/runs/$D/summary.md" ]; then
+            echo "הליכה מלאה של $D כבר נרשמה - מדלג"; echo "go=0" >> $GITHUB_OUTPUT
+          else echo "go=1" >> $GITHUB_OUTPUT; fi
   walk:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -49,9 +68,10 @@ jobs:
         if: always()
         with: { name: 'walk-l${{ matrix.shard }}', path: out/, retention-days: 21, if-no-files-found: ignore }
   sites:
+    needs: gate
     runs-on: ubuntu-latest
     timeout-minutes: 200
-    if: github.event_name != 'push' && (github.event.inputs.sites != '' || github.event_name == 'schedule')
+    if: needs.gate.outputs.go == '1' && github.event_name != 'push' && (github.event.inputs.sites != '' || github.event_name == 'schedule')
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: 'tools/chokker', sparse-checkout-cone-mode: true }
@@ -64,8 +84,8 @@ jobs:
         if: always()
         with: { name: 'walk-s', path: out/, retention-days: 21, if-no-files-found: ignore }
   merge:
-    needs: [walk, sites]
-    if: always()
+    needs: [gate, walk, sites]
+    if: always() && needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

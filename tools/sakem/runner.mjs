@@ -100,6 +100,8 @@ function chavCtx(pk) {
 /* דפים שבאמצע הפרק ואינם בחבילה (למשל ברכות כח. בפרק ד, 15.11.2026) - לשון הגמרא מ-data/sources */
 function fillPages(pk) {
   const pages = pk.pages || [];
+  /* 1.12.2026: שם דף פגום בחבילה (עירובין "מו:-") - מנרמלים, אחרת הפירוש לא נמצא לפי המפתח */
+  pages.forEach((p) => { if (typeof p.daf === 'string') p.daf = p.daf.replace(/[^א-ת.:]+$/, ''); });
   const keys = pages.map((p) => dafKey(p.daf)).filter((n) => n !== null);
   if (!keys.length) return [];
   let src = null;

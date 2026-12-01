@@ -1,0 +1,293 @@
+{
+ "slugs": {
+  "arakhin": {
+   "slug": "arakhin",
+   "jobs": [
+    {
+     "jid": "arakhin-s995-mx4kywjo",
+     "before": 1,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 1,
+     "after": 1,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-01 13:57",
+   "all": [
+    "arakhin-s2557-mwmkig63:done:1/1",
+    "arakhin-s2630-mwmkih2x:done:1/1",
+    "arakhin-s2665-mwmkihyw:done:1/1",
+    "arakhin-s2296-mwmkiivp:done:2/2",
+    "arakhin-s2327-mwmkmeqr:done:1/1",
+    "arakhin-s2483-mwmkmfk6:done:1/1",
+    "arakhin-s0-mwucp9ip:done:30/30",
+    "arakhin-s464-mwuctev4:done:26/26",
+    "arakhin-s464-mwucvmrc:done:26/26",
+    "arakhin-s845-mx1o5f4z:done:2/2",
+    "arakhin-s869-mx1o5nn2:done:2/2",
+    "arakhin-s995-mx4kywjo:ready:0/1"
+   ],
+   "after": [
+    "arakhin-s2557-mwmkig63:done:1/1",
+    "arakhin-s2630-mwmkih2x:done:1/1",
+    "arakhin-s2665-mwmkihyw:done:1/1",
+    "arakhin-s2296-mwmkiivp:done:2/2",
+    "arakhin-s2327-mwmkmeqr:done:1/1",
+    "arakhin-s2483-mwmkmfk6:done:1/1",
+    "arakhin-s0-mwucp9ip:done:30/30",
+    "arakhin-s464-mwuctev4:done:26/26",
+    "arakhin-s464-mwucvmrc:done:26/26",
+    "arakhin-s845-mx1o5f4z:done:2/2",
+    "arakhin-s869-mx1o5nn2:done:2/2",
+    "arakhin-s995-mx4kywjo:ready:0/1"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "arakhin-s995-mx4kywjo"
+   ],
+   "errors": []
+  },
+  "beitzah": {
+   "slug": "beitzah",
+   "jobs": [
+    {
+     "jid": "beitzah-p1",
+     "before": 38,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 38,
+     "after": 38,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-p2",
+     "before": 41,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 41,
+     "after": 41,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-p3",
+     "before": 28,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 28,
+     "after": 28,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-p4",
+     "before": 23,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 23,
+     "after": 23,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-p5",
+     "before": 22,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 22,
+     "after": 22,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-01 13:57",
+   "all": [
+    "beitzah-p1:ready:0/38",
+    "beitzah-p2:ready:0/41",
+    "beitzah-p3:ready:0/28",
+    "beitzah-p4:ready:0/23",
+    "beitzah-p5:ready:0/22"
+   ],
+   "after": [
+    "beitzah-p1:ready:0/38",
+    "beitzah-p2:ready:0/41",
+    "beitzah-p3:ready:0/28",
+    "beitzah-p4:ready:0/23",
+    "beitzah-p5:ready:0/22"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "beitzah-p1",
+    "beitzah-p2",
+    "beitzah-p3",
+    "beitzah-p4",
+    "beitzah-p5"
+   ],
+   "errors": []
+  },
+  "pesachim": {
+   "slug": "pesachim",
+   "jobs": [
+    {
+     "jid": "pesachim-p2",
+     "before": 42,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 42,
+     "after": 42,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "pesachim-p3",
+     "before": 66,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 66,
+     "after": 66,
+     "st": "work",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-01 13:57",
+   "all": [
+    "pesachim-p10:sent:0/0",
+    "pesachim-p11:sent:0/0",
+    "pesachim-p2:ready:1/43",
+    "pesachim-p3:work:0/66",
+    "pesachim-p4:sent:0/0",
+    "pesachim-p5:sent:0/0",
+    "pesachim-p6:sent:0/0",
+    "pesachim-p7:sent:0/0",
+    "pesachim-p8:sent:0/0",
+    "pesachim-p9:sent:0/0"
+   ],
+   "after": [
+    "pesachim-p10:sent:0/0",
+    "pesachim-p11:sent:0/0",
+    "pesachim-p2:ready:1/43",
+    "pesachim-p3:work:0/66",
+    "pesachim-p4:sent:0/0",
+    "pesachim-p5:sent:0/0",
+    "pesachim-p6:sent:0/0",
+    "pesachim-p7:sent:0/0",
+    "pesachim-p8:sent:0/0",
+    "pesachim-p9:sent:0/0"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "pesachim-p2"
+   ],
+   "errors": []
+  },
+  "sanhedrin": {
+   "slug": "sanhedrin",
+   "jobs": [
+    {
+     "jid": "sanhedrin-p11",
+     "before": 71,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 71,
+     "after": 71,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "sanhedrin-p7",
+     "before": 47,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 47,
+     "after": 47,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "sanhedrin-s6815-mx3i576h",
+     "before": 5,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 5,
+     "after": 5,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-01 13:57",
+   "all": [
+    "sanhedrin-p1:done:56/56",
+    "sanhedrin-p10:done:28/28",
+    "sanhedrin-p11:ready:2/73",
+    "sanhedrin-p2:done:26/26",
+    "sanhedrin-p3:done:26/26",
+    "sanhedrin-p4:done:24/24",
+    "sanhedrin-p5:done:14/14",
+    "sanhedrin-p6:done:22/22",
+    "sanhedrin-p7:ready:0/47",
+    "sanhedrin-p8:done:27/27",
+    "sanhedrin-p9:done:25/25",
+    "sanhedrin-s6815-mx3i576h:ready:1/6"
+   ],
+   "after": [
+    "sanhedrin-p1:done:56/56",
+    "sanhedrin-p10:done:28/28",
+    "sanhedrin-p11:ready:2/73",
+    "sanhedrin-p2:done:26/26",
+    "sanhedrin-p3:done:26/26",
+    "sanhedrin-p4:done:24/24",
+    "sanhedrin-p5:done:14/14",
+    "sanhedrin-p6:done:22/22",
+    "sanhedrin-p7:ready:0/47",
+    "sanhedrin-p8:done:27/27",
+    "sanhedrin-p9:done:25/25",
+    "sanhedrin-s6815-mx3i576h:ready:1/6"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "sanhedrin-p11",
+    "sanhedrin-p7",
+    "sanhedrin-s6815-mx3i576h"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-01 13:57",
+ "reconcile": true
+}

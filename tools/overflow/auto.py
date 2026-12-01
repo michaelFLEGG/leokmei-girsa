@@ -28,6 +28,7 @@
     python tools/overflow/auto.py lock  --slug berakhot --large <דוח a4-large> --a4 <דוח a4>
     python tools/overflow/auto.py check --slug berakhot --report <דוח עם --lines>
     python tools/overflow/auto.py push  --slug berakhot            (צריך LEOKMEI_ADMIN_KEY)
+    python tools/overflow/auto.py release --slug taanit --spec data/overflow/review/p111-release.json   (פרומפט 111: שחרור נקודתי)
 """
 import argparse, hashlib, html as H, io, json, os, re, sys, time
 
@@ -74,6 +75,33 @@ def log_fp(slug):
     return os.path.join(ODIR, 'auto', slug + '.json')
 
 
+def review_fp(slug):
+    return os.path.join(ODIR, 'review', slug + '.json')
+
+
+# פרומפט 111 (1.12.2026): המפתח של שורה נעולה הוא האותיות בלבד (keep.norm), ולכן עריכה שמוסיפה רק סימן יישור (U+2064),
+# טאב, רווחים כפולים או עיצוב (הדגשה, סגנון אמוראים) אינה נראית בו, והשורה שהתארכה בגללה נרשמה "נשברה" במקום "נערכה"
+# (ברכות ו: "ונקרא מתלמידי אברהם אבינו" - סימן יישור ועשרים רווחים). החתימה כוללת את מה שהמפתח מוחק: תגיות וסוגיהן,
+# סימני יישור, טאבים ורווחים כפולים. נשמרת לכל שורה כשהיא בשורה אחת, ומשווים אליה בכל סבב.
+WS_MARK = re.compile(r'[\u2064\t]|(?:[ \u00a0]|&nbsp;){3,}')
+
+
+def sig(h):
+    """חתימת הנוסח כולל עיצוב ורווחים (ולא רק האותיות): None כשאין נוסח. ישויות (&#x27; מול ') וניקוד אינם משנים אותה"""
+    if h is None:
+        return None
+    t = H.unescape(re.sub(r'\u2060\d+', '', h))
+    t = re.sub(r'<(/?)([a-zA-Z0-9]+)(?:[^>]*?class="([^"]*)")?[^>]*>',
+               lambda m: '<%s%s.%s>' % (m.group(1), m.group(2).lower(), '.'.join(sorted((m.group(3) or '').split()))), t)
+    t = re.sub(r'[ \u00a0]{2,}', '\u2423', NIK.sub('', t))
+    return h16(re.sub(r'[^\u05d0-\u05ea0-9<>/.a-z\u2064\t\u2423]', '', t))
+
+
+def ws_marks(h):
+    """סימן יישור, טאב או רווחים כפולים בנוסח (עריכת רווחים/יישור שהמפתח אינו רואה)"""
+    return bool(h) and bool(WS_MARK.search(h))
+
+
 # ---------------- א. נעילה ----------------
 def lock(slug, large, a4, release_broken=False):
     """מעדכן את המרשם האוטומטי מתוך שני דוחות המנוע (עם --lines). מחזיר 0, או 1 אם נמצאה שבירה של שורה נעולה"""
@@ -92,6 +120,9 @@ def lock(slug, large, a4, release_broken=False):
             continue
         c = cur.setdefault(k, {'n': 0, 'daf': p.get('daf') or ''})
         c['n'] = max(c['n'], p.get('n') or 0)
+        if p.get('dh') is not None:
+            c.setdefault('sig', set()).add(sig(p.get('dh')))
+            c['ws'] = c.get('ws') or ws_marks(p.get('dh'))
     fp = lock_fp(slug)
     doc = jload(fp, {'slug': slug, 'items': {}, 'released': []})
     items = doc.setdefault('items', {})
@@ -106,7 +137,18 @@ def lock(slug, large, a4, release_broken=False):
             rel.append({'k': k[:80], 'daf': it.get('daf'), 'since': it.get('since'), 'out': t, 'why': 'הנוסח נערך'})
             del items[h]
             gone += 1
+        elif it.get('sig') and c.get('sig') and it['sig'] not in c['sig']:
+            # פרומפט 111: אותן אותיות, אבל העיצוב, היישור או הרווחים השתנו - עריכה (גוברת), לא שבירה
+            rel.append({'k': k[:80], 'daf': it.get('daf'), 'since': it.get('since'), 'out': t, 'why': 'נערך: עיצוב, יישור או רווחים'})
+            del items[h]
+            gone += 1
         elif c['n'] > 1 or nA.get(k, 1) > 1:
+            if not it.get('sig') and c.get('ws'):
+                # פרומפט 111: שורה מלפני החתימה, שנכנסו בה סימן יישור או רווחים כפולים - עריכה שהמפתח לא ראה
+                rel.append({'k': k[:80], 'daf': it.get('daf'), 'since': it.get('since'), 'out': t, 'why': 'נערך: יישור או רווחים (לפני החתימה)'})
+                del items[h]
+                gone += 1
+                continue
             if release_broken:
                 # פרומפט 56 א6: שינוי גודל (אמוראים +1) - שורה נעולה שגלשה רק בגלל הגודל החדש משתחררת פעם אחת,
                 # והמחולל וההחלה מאחים אותה מחדש בגודל החדש. בלי הדגל זו שבירה שעוצרת
@@ -115,11 +157,16 @@ def lock(slug, large, a4, release_broken=False):
                 gone += 1
                 continue
             broken.append((it.get('daf'), it.get('s') or k[:40], c['n']))
+        elif not it.get('sig') and len(c.get('sig') or ()) == 1:
+            # שורה תקינה מלפני החתימה: מקבלת עכשיו חתימה (רק כשהנוסח חד-משמעי בדף)
+            it['sig'] = next(iter(c['sig']))
     for k, c in cur.items():
         if c['n'] == 1 and nA.get(k) == 1:
             h = h16(k)
             if h not in items:
                 items[h] = {'k': k, 'daf': c['daf'], 'since': t}
+                if len(c.get('sig') or ()) == 1:
+                    items[h]['sig'] = next(iter(c['sig']))
                 added += 1
     doc['made'] = t
     doc['count'] = len(items)
@@ -149,6 +196,44 @@ def check(slug, report, partial=False):
     for d, s, m in bad[:30]:
         print('  X %s | %s | %d שורות' % (d, s, m))
     return 1 if bad else 0
+
+
+def release(slug, spec):
+    """פרומפט 111: שחרור נקודתי של שורות נעולות שנשברו ואין הצעה שמחזירה אותן - רק השורות שברשימה, לא המסכת.
+    spec: קובץ JSON [{"k": <תחילת המפתח, אותיות בלבד>, "daf", "why", "text", "m": {...מדידות}}]. כל שורה נרשמת ב-released
+    וגם בקובץ העיון data/overflow/review/<מסכת>.json. שורה שאינה במרשם, או שתחילתה מתאימה ליותר משורה אחת - עצירה."""
+    want = [x for x in jload(spec, []) if x.get('slug', slug) == slug]
+    if not want:
+        print('אין שורות לשחרור (%s)' % slug)
+        return 0
+    fp = lock_fp(slug)
+    doc = jload(fp, None)
+    if not doc:
+        sys.exit('עצירה: אין מרשם נעילה ל-' + slug)
+    items, rel = doc['items'], doc.setdefault('released', [])
+    rv = jload(review_fp(slug), {'slug': slug, '_הערה': 'שורות נעולות שנשברו ואין הצעה שמחזירה אותן לשורה אחת (פרומפט 111). שוחררו מן הנעילה אחת אחת, לעיון מיכאל.', 'items': []})
+    t, bad = now_s(), []
+    todo = []
+    for x in want:
+        hs = [h for h, it in items.items() if it.get('k', '').startswith(x['k'])]
+        if len(hs) != 1:
+            bad.append('%s %s: %d התאמות' % (x.get('daf'), x['k'][:30], len(hs)))
+        else:
+            todo.append((hs[0], x))
+    if bad:
+        sys.exit('עצירה (%s): %s' % (slug, '; '.join(bad)))
+    for h, x in todo:
+        it = items.pop(h)
+        rel.append({'k': it['k'][:80], 'daf': it.get('daf'), 'since': it.get('since'), 'out': t, 'why': x['why']})
+        rv['items'].append({'daf': x.get('daf') or it.get('daf'), 'key': x.get('key'), 'text': x.get('text'), 'why': x['why'],
+                            'm': x.get('m'), 'since': it.get('since'), 'out': t, 'by': 'פרומפט 111'})
+    doc['count'] = len(items)
+    doc['released'] = rel[-400:]
+    jsave(fp, doc)
+    rv['made'] = t
+    jsave(review_fp(slug), rv)
+    print('שחרור נקודתי (%s): %d שורות שוחררו ונרשמו לעיון' % (slug, len(todo)))
+    return 0
 
 
 # ---------------- ב. בחירה והחלה ----------------
@@ -301,7 +386,7 @@ def pick(slug, gen, site, apply_file):
                        'why': s.get('why3') or s.get('why') or '', 'before': plain(it['html']), 'after': after,
                        'kind': s['kind'], 'beforeH': it['html'],
                        'afterH': [domh(x) for x in s['parts']] if s['kind'] == 'split' else domh(s['html']), 'cls': lines[(it['u'], it['li'])][0],
-                       'recs': recs, 'at': now_s()})
+                       'recs': recs, 'at': now_s(), 'tail': bool(it.get('tail'))})
         apply_items.append(dict(it, sug=[s]))
     if apply_file:
         jsave(apply_file, {'items': apply_items})
@@ -327,6 +412,10 @@ def commit(slug, chosen):
     for c in chosen:
         if c.get('tool') == 7:
             continue  # אות מספור (פרומפט 60): אינה בדיקת "נכנס בשורה אחת" - לא ננעלת
+        if c.get('tail'):
+            # פרומפט 111: זנב קצר (פסקה של כמה שורות שנחסכה בה שורה) אינו "שורה אחת". עד כאן גם הוא ננעל, ובבדיקה
+            # הבאה נרשם "נשבר" (נדה יד. ולה: - פסקאות של שתיים ושלוש שורות שננעלו כשורה אחת)
+            continue
         for part in (c['afterH'] if c['kind'] == 'split' else [c['afterH']]):
             k = KEEP.norm(part)
             if k and h16(k) not in ld['items']:
@@ -495,7 +584,7 @@ def enum(slug, site):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['pick', 'lock', 'check', 'push', 'coin', 'enum'])
+    ap.add_argument('cmd', choices=['pick', 'lock', 'check', 'push', 'coin', 'enum', 'release'])
     ap.add_argument('--slug', default='berakhot')
     ap.add_argument('--gen', default='')
     ap.add_argument('--site', default='')
@@ -505,6 +594,7 @@ def main():
     ap.add_argument('--a4', default='')
     ap.add_argument('--report', default='')
     ap.add_argument('--partial', action='store_true')
+    ap.add_argument('--spec', default='', help='release: קובץ JSON של השורות לשחרור נקודתי (פרומפט 111)')
     ap.add_argument('--release-broken', action='store_true', help='lock: שחרור חד-פעמי של נעולות שגלשו בגלל שינוי גודל (פרומפט 56)')
     a = ap.parse_args()
     if a.cmd == 'pick':
@@ -526,6 +616,8 @@ def main():
         return lock(a.slug, a.large, a.a4, a.release_broken)
     if a.cmd == 'check':
         return check(a.slug, a.report, a.partial)
+    if a.cmd == 'release':
+        return release(a.slug, a.spec)
     return push(a.slug)
 
 

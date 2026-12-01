@@ -110,7 +110,11 @@ function fillPages(pk) {
   const all = [];
   for (let n = Math.min(...keys); n <= Math.max(...keys); n++) {
     const p = pages.find((x) => dafKey(x.daf) === n);
-    if (p) { all.push(p); continue; }
+    if (p) {
+      /* 1.12.2026: דף שבחבילה בלי לשון הגמרא (עירובין יד. יד: בעירובין פרק א) - משלימים מן המאגר, אחרת gemara.md ריק והפירוש לא מוצג */
+      const pd = Object.keys(src || {}).find((d) => dafKey(d) === n);
+      if (!(p.g || []).length && pd && src[pd] && (src[pd].gemara || []).length) { p.g = src[pd].gemara; if (!(p.refs || []).length) p.refs = src[pd].refs || []; added.push(p.daf + ' (לשון חסרה בחבילה)'); }
+      all.push(p); continue; }
     if (have.has(n)) continue;
     const daf = Object.keys(src || {}).find((d) => dafKey(d) === n);
     if (daf && src[daf] && (src[daf].gemara || []).length) { all.push({ daf, g: src[daf].gemara, refs: src[daf].refs || [], filled: true }); added.push(daf); }

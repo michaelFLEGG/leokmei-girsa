@@ -479,6 +479,45 @@ def breaker(br, run, base, a):
         ctx.close()
     except Exception as e:
         run.res['errors'].append('breaker back: ' + str(e)[:150])
+    # 7. (השובר 1.12.2026) קישור עמוק פגום - מילה במקום דף, דף מעבר לסוף המסכת, יחידה שאינה קיימת: הדף נטען בלי שגיאה
+    for h in ('#daf=zzz', '#daf=' + quote('קנט.'), '#p=99999'):
+        try:
+            ctx, pg, errs = fresh()
+            pg.goto(url + h, wait_until='domcontentloaded', timeout=90000)
+            try:
+                pg.wait_for_selector('#flow .row', timeout=60000); ok = True
+            except Exception:
+                ok = False
+            pg.wait_for_timeout(1500)
+            if not ok:
+                v('X07-bad-deeplink', 'high', 'קישור עמוק פגום (%s%s) - הדף לא נטען' % (slug, h))
+            for e in errs:
+                v('X07-bad-deeplink', 'high', 'קישור עמוק פגום (%s%s): %s' % (slug, h, e))
+            ctx.close()
+        except Exception as e:
+            run.res['errors'].append('breaker baddeep: ' + str(e)[:150])
+    # 8. (השובר 1.12.2026) מפת האתר: 25 כתובות במדגם קבוע - כל אחת עונה 200 ו-canonical שלה מצביע על עצמה
+    try:
+        ctx, pg, errs = fresh()
+        rq = ctx.request
+        subs = re.findall(r'<loc>([^<]+)</loc>', rq.get(base.rstrip('/') + '/sitemap.xml').text())
+        urls = []
+        for sm in subs:
+            r_ = rq.get(sm)
+            if r_.status != 200:
+                v('X08-sitemap', 'med', 'מפת אתר משנית אינה נטענת (%d): %s' % (r_.status, sm)); continue
+            urls += re.findall(r'<loc>([^<]+)</loc>', r_.text())
+        for u in urls[::max(1, len(urls) // 25)][:25]:
+            r_ = rq.get(u)
+            if r_.status != 200:
+                v('X08-sitemap', 'med', 'כתובת במפת האתר עונה %d: %s' % (r_.status, u)); continue
+            c_ = re.search(r'<link rel="canonical" href="([^"]+)"', r_.text())
+            if c_ and c_.group(1) != u:
+                v('X08-sitemap', 'low', 'canonical שונה מן הכתובת שבמפת האתר: %s -> %s' % (u, c_.group(1)))
+        run.res.setdefault('breaker_metrics', {})['sitemap_urls'] = len(urls)
+        ctx.close()
+    except Exception as e:
+        run.res['errors'].append('breaker sitemap: ' + str(e)[:150])
     run.res['screens'].append({'site': 'leokmei', 'page': 'breaker', 'vp': 'mixed', 'mode': 'breaker', 'probe': {'v': V}, 'errors': []})
     log('breaker', len(V), 'violations')
 

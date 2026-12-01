@@ -1,6 +1,6 @@
 {
  "slug": "makkot",
- "made": "2026-12-01 17:44",
+ "made": "2026-12-01 18:37",
  "profile": "a4-large",
  "pages": {
   "a4": 20,
@@ -517,7 +517,7 @@
    "nA4": 2,
    "nLarge": 2,
    "missPx": 67.5,
-   "miss": 12,
+   "miss": 13,
    "long": true,
    "tail": true,
    "sug": [],

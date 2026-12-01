@@ -450,8 +450,9 @@ def breaker(br, run, base, a):
     # 5. דף שאינו קיים: דף 404 בעברית של האתר, לא דף ברירת המחדל באנגלית של GitHub
     try:
         ctx, pg, errs = fresh()
-        r = pg.goto(base.rstrip('/') + '/no-such-page-chokker.html', timeout=60000)
-        body = pg.evaluate("document.body?document.body.innerText.slice(0,300):''")
+        r = pg.goto(base.rstrip('/') + '/no-such-page-chokker.html', timeout=60000); pg.wait_for_timeout(1500)
+        # כוזב 1.12.2026: innerText מיד אחרי goto החזיר '' אף שהדף העברי הוגש; textContent אחרי המתנה
+        body = pg.evaluate("document.body?document.body.textContent.replace(/\\s+/g,' ').slice(0,300):''")
         if 'GitHub' in body or 'File not found' in body or not re.search('[א-ת]', body):
             v('X05-404', 'med', 'דף שאינו קיים מציג דף שגיאה באנגלית (%s): %s' % (r.status if r else '?', body[:60].replace('\n', ' ')))
         ctx.close()

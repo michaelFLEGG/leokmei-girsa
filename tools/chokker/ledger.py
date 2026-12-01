@@ -39,6 +39,9 @@ def collect(w):
             # החוקר 29.11.2026: 403 בממלכת הזוהר הוא הגנת הגירוד שחוסמת את הדפדפן של החוקר, לא תקלה של גולש (נספר ב-N03)
             if s['site'] == 'zohar' and 'status of 403' in e:
                 continue
+            # החוקר 1.12.2026: שפע יואל נעול בכוונה לעורכים ולמנהל (functions/api/_lib/sitelock.js) - דף הכניסה מוגש ב-401
+            if s['site'] == 'shefa' and 'status of 401' in e:
+                continue
             out.append(('E01-console', s['site'], s['page'], scope, e, {}))
         for v in (s.get('probe') or {}).get('v') or []:
             out.append((v['rule'], s['site'], s['page'], scope, v.get('text', ''), {k: v[k] for k in ('rect', 'daf', 'unit') if k in v}))
@@ -117,6 +120,15 @@ def main():
     F = db['findings']
     today = os.path.basename(run.rstrip('/'))[:10]  # runs/<תאריך>-push (סבב דחיפה) נרשם בתאריך עצמו
     raw = collect(w)
+    # החוקר 1.12.2026: לילה שדולג. התזמון של GitHub דילג כליל על 1.12 ואיחר 6-9 שעות בלילות הקודמים.
+    if not os.path.basename(run.rstrip('/')).endswith('-push'):
+        runs_dir = os.path.dirname(run.rstrip('/'))
+        prev = sorted(d_ for d_ in os.listdir(runs_dir) if re.match(r'^\d{4}-\d{2}-\d{2}$', d_) and d_ < today
+                      and os.path.exists(os.path.join(runs_dir, d_, 'summary.md')))
+        if prev:
+            gap = (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(prev[-1])).days
+            if gap > 1:
+                raw.append(('E03-night-skipped', '*', '*', 'net', 'ההליכה הלילית דולגה: בין %s ל-%s לא נרשמה הליכה מלאה (%d לילות)' % (prev[-1], today, gap - 1), {}))
     # החוקר 29.11.2026: קפיצות בציוני הדף - ממצא אחד לכל מסכת (עם הרשימה), לא אחד לכל קפיצה.
     # המקור המלא והשער הם tools/daf_check.py (data/daf-check/<מסכת>.json); כאן רק סימן שהגולש רואה את זה.
     jumps = collections.OrderedDict()

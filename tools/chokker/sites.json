@@ -88,6 +88,7 @@
   "known_foreign": {},
   "max_pages": 60,
   "seed": [],
-  "repo": "shefa-yoel"
+  "repo": "shefa-yoel",
+  "note": "האתר נעול לעורכים ולמנהל (sitelock): ההליכה רואה רק את דף הכניסה. 401 על הכתובת הראשית צפוי."
  }
 }

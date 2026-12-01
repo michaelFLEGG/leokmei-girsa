@@ -391,14 +391,15 @@
   "eruvin-p1": "69141d3918298189",
   "pesachim-p6": "8e10e684520d2f17",
   "eruvin-p2": "26a4b72c610c73a2",
-  "eruvin-p3": "3d85d3ee6b23aae1",
+  "eruvin-p3": "7bdc6e3e81fbb3f5",
   "pesachim-p7": "9a3a65b2ed1064a1",
   "pesachim-p8": "efe5432b32c3871a",
-  "eruvin-p4": "8a694e280c1e3714",
+  "eruvin-p4": "0d69c781cb2528d3",
   "pesachim-p9": "35fab943adfa996f",
   "eruvin-p5": "042c016ae88abd44",
   "pesachim-p10": "86401092577dd098",
-  "pesachim-p11": "2d1ff8f5b17e8ac4"
+  "pesachim-p11": "2d1ff8f5b17e8ac4",
+  "megillah-p1": "85e3fcdad303834b"
  },
  "jobsPut": {
   "shabbat-p1-round2.json": "shabbat-s1-mwev8jkj",

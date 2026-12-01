@@ -707,7 +707,7 @@ def apply_daffix(slug, m, work, rdoc, rec, log=print):
     return dst, edits, rek
 
 
-def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=''):
+def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag='', ktrans=None):
     import time
     t0 = time.time()
     PAD['on'] = False
@@ -728,6 +728,10 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
     docx0, dfix, dskip = docx, 0, []
     rep, doc, gone, raw = C.layer(slug, m, srv)
     raw, absorbed = pin_adjust(slug, docx, raw, log=log)
+    if ktrans is not None:
+        # פרומפט 110: חלק של מסכת מכמה קבצים - מפתחות היחידות עוברים למספור הקובץ הזמני (אחרי שהשכבה הורכבה
+        # במפתחות המקוריים, כדי שהארכיון וה-rekey יושוו כמו תמיד)
+        raw = dict(raw, edits=[ktrans(e) for e in raw['edits']])
     outside = []
     if efilter is not None:
         outside = [e for e in raw['edits'] if not efilter(e)]
@@ -1093,21 +1097,20 @@ def fold_parts(slugs, parts, dry=False, log=print):
             idx = parts[s].index(spec)
             st, en = starts_of(s)
             os_, oe_ = st[idx], en[idx]
-            # (1) מפתחות היחידות של החלק - למספור הקובץ הזמני (מצבות באותו מפתח עוברות יחד, כדי שהשכבה תתנהג כמו בשרת)
-            rev, srv_p = {}, srvs[s]
-            if os_:
-                ed = []
-                for e in srvs[s].get('edits') or []:
-                    nk = _shift_key(e, os_, 0, os_, oe_)
-                    if nk is None:
-                        ed.append(e)
-                    else:
-                        ne = dict(e, k=nk); rev[(nk, e.get('t'))] = e; ed.append(ne)
-                srv_p = dict(srvs[s], edits=ed)
-                log('%s: חלק %d מתחיל ביחידה %d בבנייה המאוחדת - %d מפתחות עברו למספור החלק' % (m, idx + 1, os_, len(rev)))
+            # (1) מפתחות היחידות של החלק - למספור הקובץ הזמני (בשכבה שהורכבה, ראו fold_one)
+            rev = {}
+
+            def ktrans(e, os_=os_, oe_=oe_, rev=rev):
+                nk = _shift_key(e, os_, 0, os_, oe_) if os_ else None
+                if nk is None:
+                    return e
+                ne = dict(e, k=nk); rev[(nk, e.get('t'))] = e
+                return ne
             try:
-                rec = fold_one(s, dry=True, log=log, srv=srv_p, docx=tmp,
+                rec = fold_one(s, dry=True, log=log, srv=srvs[s], docx=tmp, ktrans=ktrans,
                                efilter=(lambda e, spec=spec, m=m: edit_in(e, spec, m)), tag=' [%d-%d]' % (plo, phi))
+                if rev:
+                    log('%s: חלק %d מתחיל ביחידה %d בבנייה המאוחדת - %d מפתחות עברו למספור החלק' % (m, idx + 1, os_, len(rev)))
             except Exception as e:
                 import traceback; traceback.print_exc()
                 rec = {'when': now_iso(), 'slug': s, 'file': f, 'result': 'שגיאה', 'why': str(e)[:300]}

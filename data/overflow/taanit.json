@@ -1,6 +1,6 @@
 {
  "slug": "taanit",
- "made": "2026-12-01 16:42",
+ "made": "2026-12-01 17:26",
  "profile": "a4-large",
  "pages": {
   "a4": 21,
@@ -12,7 +12,8 @@
  },
  "count": 16,
  "firstTool": {
-  "5": 2
+  "5": 2,
+  "3": 1
  },
  "joinCands": 7,
  "mechSplitCands": 0,
@@ -292,8 +293,25 @@
    "miss": 5,
    "long": false,
    "tail": false,
-   "sug": [],
-   "tool6": true
+   "sug": [
+    {
+     "tool": 3,
+     "find": "אדם שראוי לעוה\"ב",
+     "replace": "בן עוה\"ב",
+     "why": "'בן עוה\"ב' כמטבע הלשון של חז\"ל",
+     "kind": "replace",
+     "html": "<i class=\"hs\">חוזאה,</i> שאל את אליהו: האם יש בשוק בן עוה\"ב? <i class=\"am\">א&quot;ל:</i> לא.",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u1365.2",

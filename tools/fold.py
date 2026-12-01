@@ -288,12 +288,60 @@ PAD = {'on': False}
 
 
 def markers(blocks):
-    # פרומפט 64: קובץ שעמודו הראשון אין לו ציון דף משלו (ע"ז: דף ב. מתחיל בראש הקובץ) - ציון מדומה לפני
-    # הפסקה הראשונה (-1), כדי שעמוד n יתאים לציון n כמו בשאר המסכתות
-    mk = [k for k, x in enumerate(blocks) if x['style'] == 'דף בצד' and x['text'].strip()]
+    """ציון הדף שפותח כל עמוד, כמו בבנייה (build_site): עמוד n כאן הוא עמוד n באתר.
+    פרומפט 108 (1.12.2026): הספירה הקודמת לא תאמה את הבנייה בשלושה מקרים, והשער עצר מסכתות שלמות בלי שום
+    טעות בספר: (א) שני ציונים רצופים שאין ביניהם טקסט (עמוד ריק, למשל "יג." ומיד "יג:" במגילה ובשבועות אחרי
+    תיקוני הדף של 24.11) - הבנייה מצרפת את הריק לבא אחריו כטווח, ולכן זה עמוד אחד; (ב) ציון דף שאין בו
+    טקסט - הבנייה פותחת לו עמוד (בנזיר וביבמות); (ג) שרשרת ארוכה של ציונים ריקים (אינדקס הדפים שבסוף יבמות)
+    או ציונים ריקים בסוף הקובץ - אינם עמודים כלל. מוחזר הציון הראשון שבכל שרשרת, כך שטווח העמוד מתחיל בו.
+    הבדיקה שהספירה תואמת את הבנייה תווית בתווית: fold_one (השער) ו-tools/fold_markers_test.py."""
+    import build_site as _B
+    dk = [k for k, x in enumerate(blocks) if SM.role_of(x) == 'daf']
     # ציון דף שנכתב פעמיים ברצף (סנהדרין לג.) - הבנייה רואה בו עמוד אחד, וכך גם כאן
-    mk = [k for j, k in enumerate(mk) if not (j and mk[j - 1] == k - 1 and blocks[k]['text'].strip() == blocks[k - 1]['text'].strip())]
+    dk = [k for j, k in enumerate(dk) if not (j and dk[j - 1] == k - 1 and blocks[k]['text'].strip() == blocks[k - 1]['text'].strip())]
+
+    def has_text(lo, hi):
+        for x in blocks[lo:hi]:
+            if x['text'].strip() and SM.role_of(x) not in ('skip', 'daf', 'anchor'):
+                return True
+        return False
+    mk, carry = [], []
+    for j, k in enumerate(dk):
+        hi = dk[j + 1] if j + 1 < len(dk) else len(blocks)
+        carry.append(k)
+        if not has_text(k + 1, hi):
+            continue
+        # שרשרת ריקה ארוכה (אינדקס דפים) אינה חלק מן העמוד: העמוד מתחיל בציון שלו
+        mk.append(carry[0] if len(carry) - 1 <= _B.DAF_RANGE_MAX else k)
+        carry = []
     return ([-1] + mk) if PAD['on'] else mk
+
+
+def marker_label(blocks, k):
+    """תווית העמוד שנפתח בציון k, כמו בבנייה: ציונים ריקים רצופים מצטרפים לציון האחרון שבשרשרת (פרומפט 108)."""
+    lab = blocks[k]['text'].strip()
+    for x in blocks[k + 1:]:
+        r = SM.role_of(x)
+        if r == 'daf':
+            lab = x['text'].strip(); continue
+        if x['text'].strip() and r not in ('skip', 'anchor'):
+            break
+    return lab
+
+
+def build_daf_fix():
+    """תיקוני התווית שהבנייה עושה בתצוגה בלבד (DAF_FIX שבתוך build_site.build), כדי שהשער לא יראה בהם אי-התאמה."""
+    import ast
+    src = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_site.py'), encoding='utf-8').read()
+    mm = re.search(r"DAF_FIX=(\{.*?\]\})\n", src, re.S)
+    return ast.literal_eval(mm.group(1)) if mm else {}
+
+
+def page_labels(blocks, mk, W0, masechet):
+    """תוויות העמודים לפי ציוני הדף שבספר, אחרי תיקוני התצוגה של הבנייה. פרומפט 108: השער משווה אותן לעמודי הבנייה."""
+    fx = {(a, b) for a, b, _t in build_daf_fix().get(masechet, [])}
+    ml = [(W0[0].get('daf') if W0 else '') if k == -1 else marker_label(blocks, k) for k in mk]
+    return [W0[n].get('daf') if n < len(W0) and (x, W0[n].get('daf')) in fx else x for n, x in enumerate(ml)]
 
 
 def revert_pages(src, dst, pages):
@@ -713,6 +761,15 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
         log('%s: לעמוד הראשון (%s) אין ציון דף בקובץ - מתחיל בראש הקובץ' % (m, W0[0].get('daf')))
     if len(A) != len(W0) or len(A) != len(mk):
         rec.update(result='נכשל', why='מספר העמודים שונה (מה שהמנהל רואה %d, הספר %d, ציוני דף %d)' % (len(A), len(W0), len(mk)))
+        log('%s: %s' % (m, rec['why']))
+        return rec
+    # פרומפט 108: לא רק מספר העמודים - כל ציון דף בספר פותח בדיוק את העמוד שהבנייה פותחת. אי-התאמה כאן היא
+    # הזזה אמיתית (סנכרון עמוד n היה נכתב על עמוד אחר), והמסכת נעצרת עם שם העמוד.
+    ml = page_labels(b0, mk, W0, m)
+    wl = [p.get('daf') for p in W0]
+    if ml != wl:
+        n = next(i for i in range(len(wl)) if ml[i] != wl[i])
+        rec.update(result='נכשל', why='ציון הדף בספר אינו פותח את עמוד הבנייה (עמוד %d: בנייה %s, ספר %s)' % (n, wl[n], ml[n]))
         log('%s: %s' % (m, rec['why']))
         return rec
     changed = [n for n in range(len(A)) if not same_page(A[n], W0[n])]

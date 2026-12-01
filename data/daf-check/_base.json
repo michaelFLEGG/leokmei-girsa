@@ -1,17 +1,13 @@
 {
  "berakhot": {
-  "missing": 8,
+  "missing": 5,
   "dup": 5,
-  "back": 1,
-  "sure": 3,
-  "doubt": 55
+  "back": 1
  },
  "shabbat": {
-  "missing": 120,
-  "dup": 51,
-  "back": 2,
-  "sure": 58,
-  "doubt": 163
+  "missing": 61,
+  "dup": 27,
+  "back": 2
  },
  "kiddushin": {
   "missing": 0,
@@ -19,102 +15,74 @@
   "back": 0
  },
  "eruvin": {
-  "missing": 48,
-  "dup": 38,
-  "back": 3,
-  "sure": 19,
-  "doubt": 112
+  "missing": 30,
+  "dup": 33,
+  "back": 3
  },
  "pesachim": {
-  "missing": 48,
-  "dup": 35,
-  "back": 1,
-  "sure": 15,
-  "doubt": 128
+  "missing": 36,
+  "dup": 33,
+  "back": 1
  },
  "yoma": {
-  "missing": 45,
-  "dup": 8,
-  "back": 0,
-  "sure": 6,
-  "doubt": 31
+  "missing": 39,
+  "dup": 6,
+  "back": 0
  },
  "beitzah": {
   "missing": 0,
   "dup": 0,
-  "back": 0,
-  "sure": 0,
-  "doubt": 27
+  "back": 0
  },
  "rosh-hashanah": {
-  "missing": 14,
+  "missing": 11,
   "dup": 3,
-  "back": 0,
-  "sure": 3,
-  "doubt": 33
+  "back": 0
  },
  "taanit": {
-  "missing": 12,
-  "dup": 4,
-  "back": 0,
-  "sure": 3,
-  "doubt": 38
+  "missing": 9,
+  "dup": 3,
+  "back": 0
  },
  "megillah": {
-  "missing": 16,
-  "dup": 2,
-  "back": 0,
-  "sure": 8,
-  "doubt": 27
+  "missing": 9,
+  "dup": 1,
+  "back": 0
  },
  "moed-katan": {
-  "missing": 16,
-  "dup": 3,
-  "back": 0,
-  "sure": 3,
-  "doubt": 31
+  "missing": 13,
+  "dup": 1,
+  "back": 0
  },
  "chagigah": {
-  "missing": 22,
+  "missing": 18,
   "dup": 0,
-  "back": 0,
-  "sure": 4,
-  "doubt": 32
+  "back": 0
  },
  "yevamot": {
-  "missing": 55,
-  "dup": 9,
-  "back": 1,
-  "sure": 11,
-  "doubt": 77
+  "missing": 51,
+  "dup": 8,
+  "back": 1
  },
  "nedarim": {
   "missing": 1,
   "dup": 0,
-  "back": 0,
-  "sure": 0,
-  "doubt": 33
+  "back": 0
  },
  "nazir": {
-  "missing": 4,
+  "missing": 3,
   "dup": 1,
-  "back": 0,
-  "sure": 1,
-  "doubt": 22
+  "back": 0
  },
  "sotah": {
-  "missing": 1,
-  "dup": 1,
-  "back": 0,
-  "sure": 1,
-  "doubt": 25
+  "missing": 0,
+  "dup": 0,
+  "back": 0
  },
  "gittin": {
-  "missing": 22,
-  "dup": 9,
-  "back": 1,
-  "sure": 6,
-  "doubt": 93
+  "missing": 17,
+  "dup": 8,
+  "back": 1
  },
  "bava-kamma": {
   "missing": 1,
@@ -122,129 +90,93 @@
   "back": 0
  },
  "bava-metzia": {
-  "missing": 18,
+  "missing": 11,
   "dup": 0,
-  "back": 0,
-  "sure": 7,
-  "doubt": 115
+  "back": 0
  },
  "makkot": {
   "missing": 2,
   "dup": 0,
-  "back": 0,
-  "sure": 0,
-  "doubt": 25
+  "back": 0
  },
  "shevuot": {
-  "missing": 9,
-  "dup": 5,
-  "back": 0,
-  "sure": 6,
-  "doubt": 15
+  "missing": 4,
+  "dup": 2,
+  "back": 0
  },
  "zevachim": {
-  "missing": 13,
-  "dup": 10,
-  "back": 0,
-  "sure": 8,
-  "doubt": 25
+  "missing": 6,
+  "dup": 4,
+  "back": 0
  },
  "menachot": {
-  "missing": 16,
-  "dup": 18,
-  "back": 5,
-  "sure": 7,
-  "doubt": 35
+  "missing": 10,
+  "dup": 13,
+  "back": 5
  },
  "chullin": {
-  "missing": 26,
-  "dup": 10,
-  "back": 1,
-  "sure": 7,
-  "doubt": 25
+  "missing": 19,
+  "dup": 5,
+  "back": 1
  },
  "arakhin": {
-  "missing": 4,
+  "missing": 3,
   "dup": 3,
-  "back": 0,
-  "sure": 1,
-  "doubt": 18
+  "back": 0
  },
  "temurah": {
   "missing": 3,
   "dup": 1,
-  "back": 0,
-  "sure": 0,
-  "doubt": 11
+  "back": 0
  },
  "keritot": {
-  "missing": 3,
-  "dup": 2,
-  "back": 0,
-  "sure": 1,
-  "doubt": 7
+  "missing": 2,
+  "dup": 1,
+  "back": 0
  },
  "meilah": {
-  "missing": 1,
-  "dup": 1,
-  "back": 0,
-  "sure": 1,
-  "doubt": 5
+  "missing": 0,
+  "dup": 0,
+  "back": 0
  },
  "niddah": {
-  "missing": 11,
-  "dup": 7,
-  "back": 1,
-  "sure": 4,
-  "doubt": 30
+  "missing": 8,
+  "dup": 6,
+  "back": 1
  },
  "bekhorot": {
   "missing": 0,
   "dup": 0,
-  "back": 0,
-  "sure": 0,
-  "doubt": 22
+  "back": 0
  },
  "bava-batra": {
-  "missing": 39,
-  "dup": 12,
-  "back": 1,
-  "sure": 6,
-  "doubt": 163
+  "missing": 33,
+  "dup": 11,
+  "back": 1
  },
  "sukkah": {
   "missing": 0,
   "dup": 0,
-  "back": 0,
-  "sure": 0,
-  "doubt": 30
+  "back": 0
  },
  "ketubot": {
-  "missing": 26,
+  "missing": 20,
   "dup": 2,
-  "back": 0,
-  "sure": 6,
-  "doubt": 87
+  "back": 0
  },
  "sanhedrin": {
   "missing": 48,
   "dup": 2,
-  "back": 2,
-  "sure": 12,
-  "doubt": 86
+  "back": 2
  },
  "avodah-zarah": {
   "missing": 8,
   "dup": 5,
-  "back": 0,
-  "sure": 3,
-  "doubt": 24
+  "back": 0
  },
  "horayot": {
   "missing": 2,
   "dup": 1,
-  "back": 0,
-  "sure": 1,
-  "doubt": 2
+  "back": 0
  }
 }

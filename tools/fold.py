@@ -762,8 +762,9 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
         # עריכה כזאת הוחלה כאן ונכנסה לספר, אף שהמנהל אינו רואה אותה (סנהדרין עב., 1.12.2026: "רבא" -> "רבא:").
         # xb - העריכות שהמסכת השלמה מדלגת עליהן. מה שהחלק לבדו היה מחיל מהן אינו מוחל כאן, ויוצא מן השכבה כמו כל
         # עריכה שכבר "בוורד" (לארכיון, לא נמחקת), כדי שמה שהמנהל רואה לא ישתנה אחרי הקיפול.
-        b_loc = set(ast.get('b') or [])
-        xret = [e for e in raw['edits'] if e.get('t') in xb and e.get('t') not in b_loc and not e.get('del')]
+        # מוחלת כאן = ברשימת b ונשארת בקובץ התיקונים (keep). "כבר בוורד" / הד = ב-b ויוצאת מן הקובץ.
+        app_loc = set(ast.get('b') or []) & {e.get('t') for e in ast.get('keep') or []}
+        xret = [e for e in raw['edits'] if e.get('t') in xb and e.get('t') in app_loc and not e.get('del')]
         if xret:
             log('%s: %d עריכות שהמסכת השלמה מדלגת עליהן (הד) אינן מוחלות בחלק: %s'
                 % (m, len(xret), ', '.join(sorted({str(e.get('daf')) for e in xret})[:12])))
@@ -1089,12 +1090,13 @@ def fold_parts(slugs, parts, dry=False, log=print):
     xbs = {}
 
     def skip_of(s):
-        """העריכות שהבנייה של המסכת השלמה (לפני הקיפול, עם כל השכבה) מדלגת עליהן - רשימת b, לפי זמן."""
+        """העריכות שהבנייה של המסכת השלמה (לפני הקיפול, עם כל השכבה) מונה "כבר בוורד" ואינה מחילה, לפי זמן."""
         if s not in xbs:
             m_ = C.masechet_of_slug(s)
             _r, _d, _g, raw_ = C.layer(s, m_, srvs[s])
             _A, ast_ = view(None, s, m_, raw_, blocks=whole_blocks(s, m_, parts[s], {}))
-            xbs[s] = set(ast_.get('b') or [])
+            # מה שהבנייה השלמה מונה "כבר בוורד" (כולל הד): ב-b ואינו נשאר בקובץ התיקונים
+            xbs[s] = set(ast_.get('b') or []) - {e.get('t') for e in ast_.get('keep') or []}
         return xbs[s]
 
     def starts_of(s):

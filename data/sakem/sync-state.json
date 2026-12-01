@@ -375,7 +375,7 @@
   "sanhedrin-p9": "14476d8c16e48215",
   "bava-metzia-s5596-mx3gio9d": "cfd7b017b6c446aa",
   "sanhedrin-s6815-mx3i576h": "4372cfde92c564f1",
-  "beitzah-p1": "b0203ff4a9300815"
+  "beitzah-p1": "f86d984578f29a22"
  },
  "jobsPut": {
   "shabbat-p1-round2.json": "shabbat-s1-mwev8jkj",
@@ -488,6 +488,10 @@
   "yoma-p5-p107.json": "yoma-p5",
   "yoma-p6-p107.json": "yoma-p6",
   "yoma-p7-p107.json": "yoma-p7",
-  "yoma-p8-p107.json": "yoma-p8"
+  "yoma-p8-p107.json": "yoma-p8",
+  "rosh-hashanah-p1-p107.json": "rosh-hashanah-p1",
+  "rosh-hashanah-p2-p107.json": "rosh-hashanah-p2",
+  "rosh-hashanah-p3-p107.json": "rosh-hashanah-p3",
+  "rosh-hashanah-p4-p107.json": "rosh-hashanah-p4"
  }
 }

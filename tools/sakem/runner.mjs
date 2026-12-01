@@ -611,9 +611,11 @@ if (cmd === 'status') {
     try {
       const dk = r.ids.map((id) => dafKey((pk.units.find((u) => u.id === id) || {}).daf || '')).filter((n) => n !== null);
       if (dk.length) {
-        const nx = Math.max(...dk) + 1, src = rd(path.join(ROOT, 'data', 'sources', pk.slug + '.json')).pages || {};
-        const d = Object.keys(src).find((x) => dafKey(x) === nx);
-        if (d && !(pk.pages || []).some((p) => dafKey(p.daf) === nx)) gem += ' ' + (src[d].gemara || []).map(strip).join(' ');
+        const src = rd(path.join(ROOT, 'data', 'sources', pk.slug + '.json')).pages || {};
+        for (let nx = Math.min(...dk); nx <= Math.max(...dk) + 1; nx++) {
+          const d = Object.keys(src).find((x) => dafKey(x) === nx);
+          if (d && !(pk.pages || []).some((p) => dafKey(p.daf) === nx)) gem += ' ' + (src[d].gemara || []).map(strip).join(' ');
+        }
       }
     } catch (e) {}
     /* הקשר המספור (6.11.2026): רשימה שהתחילה לפני הקטע או נמשכת אחריו. בקטע הראשון של הפרק - הרשימה עשויה

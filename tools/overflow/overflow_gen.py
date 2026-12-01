@@ -421,10 +421,19 @@ def head_items(rep, site, slug, tmp, abbr, wsug):
               'nA4': ax['n'], 'nLarge': x['n'], 'missPx': round(miss_px, 1), 'miss': int(math.ceil(miss_px / avg)),
               'long': False, 'sug': []}
         items.append(it)
-        cands.append({'id': key + '|ctl', 'k': x['k'], 'mc': x['mc'], 'h': x['a']})
+        # פרומפט 109 (1.12.2026): ד"ה שצורפה אליו כותרת (פרומפט 80 ב, ומ-30.11 עם מקף ביניהן, 106 ד) מודפס כשורה מאוחדת: הד"ה,
+        # המקף והכותרת. ההדפסה סופרת את שורות השורה המאוחדת, והבדיקה מדדה רק את מילות הד"ה - ולכן לא שחזרה. עכשיו הבדיקה
+        # מודדת בדיוק את מה שמודפס (jh, מן המנוע), והצעה לקיצור הד"ה נבדקת יחד עם הכותרת שאחריו
+        jt = ''
+        if x.get('j'):
+            if not x.get('jh') or '<span class="dhsp' not in x['jh']:
+                raise SystemExit('עצירה: ד"ה מאוחד %s בלי ה-HTML המודפס (jh) - מנוע ישן?' % key)
+            jt = x['jh'][x['jh'].index('<span class="dhsp'):]
+        hj = (lambda h: h.rstrip() + jt) if jt else (lambda h: h)
+        cands.append({'id': key + '|ctl', 'k': x['k'], 'mc': x['mc'], 'h': x['jh'] if jt else x['a']})
         for j, (hp, hd, why, kind) in enumerate(mech_variants(x['a'], x['a'], abbr)[:8]):
             cid = '%s|2|%d' % (key, j)
-            cands.append({'id': cid, 'k': x['k'], 'mc': x['mc'], 'h': hd})
+            cands.append({'id': cid, 'k': x['k'], 'mc': x['mc'], 'h': hj(hd)})
             meta[cid] = (it, {'tool': 2, 'kind': 'replace', 'html': hd, 'why': why, 'type': kind})
         ws = wsug.get(key) or {}
         if ws.get('orig') and NIK.sub('', _norm_needle(ws['orig'])).split() != NIK.sub('', it['text'].replace(' ', ' ')).split():
@@ -439,7 +448,7 @@ def head_items(rep, site, slug, tmp, abbr, wsug):
                 st['unplaced'].append('%s: %s' % (key, err))
                 continue
             cid = '%s|w|%d' % (key, j)
-            cands.append({'id': cid, 'k': x['k'], 'mc': x['mc'], 'h': s['html']})
+            cands.append({'id': cid, 'k': x['k'], 'mc': x['mc'], 'h': hj(s['html'])})
             meta[cid] = (it, s)
     if not items:
         return [], dict(st, count=0, ctlMismatch=[], rejected=0)

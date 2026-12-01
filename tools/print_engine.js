@@ -1165,7 +1165,7 @@
           var hb=[].slice.call(m.querySelectorAll('br.hbr')),ta=m.style.textWrap;hb.forEach(function(b){b.style.display='none'});m.style.textWrap='';
           var n=headNL(m),ws0=m.style.whiteSpace;m.style.whiteSpace='nowrap';var rg=document.createRange();rg.selectNodeContents(m);var nw=rg.getBoundingClientRect().width;m.style.whiteSpace=ws0;
           hb.forEach(function(b){b.style.display=''});m.style.textWrap=ta;
-          R.hlines.push({u:x.u.id,k:x.kind,daf:x.daf,n:n,nShown:headNL(m),text:m.textContent.replace(/\s+/g,' ').trim(),a:x.u.a||'',mc:m.className,W:+m.getBoundingClientRect().width.toFixed(1),nw:+nw.toFixed(1),sq:m.dataset.sq25||'',fs:+parseFloat(getComputedStyle(m).fontSize).toFixed(3)})})}
+          R.hlines.push({u:x.u.id,k:x.kind,daf:x.daf,n:n,nShown:headNL(m),text:m.textContent.replace(/\s+/g,' ').trim(),a:x.u.a||'',j:x.joined?1:0,jh:x.joined?m.innerHTML:'',mc:m.className,W:+m.getBoundingClientRect().width.toFixed(1),nw:+nw.toFixed(1),sq:m.dataset.sq25||'',fs:+parseFloat(getComputedStyle(m).fontSize).toFixed(3)})})}
       TA('loneGate');
       R.semicolons=(R.semicolons||0)+(f.textContent.split(';').length-1);
       /* כותרת צד ששום הקטנה לא מכניסה לצד ציון הדף: ציון הדף מועלה (dup) רק אם אינו נוחת על פריט מסילה של שורה שמעליו;

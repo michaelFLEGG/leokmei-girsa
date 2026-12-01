@@ -577,6 +577,7 @@ if (cmd === 'status') {
   const [jid, f] = A;
   const pk = pkOf(jid), o = outOf(jid), s = rd(f);
   if (!o) die('קודם plan.');
+  fillPages(pk); /* 1.12.2026: לשון הגמרא לשומר גם לדף שבחבילה בלי לשון (כמו ב-next) - אחרת פסוק מלשון הגמרא נדחה */
   const si = (+s.seg || 0) - 1, seg = o.plan[si];
   if (!seg) die('מספר קטע לא תקין (1 עד ' + o.plan.length + ')');
   const r = origOf(pk, seg.from, seg.to);

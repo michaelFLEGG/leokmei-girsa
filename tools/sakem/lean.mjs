@@ -34,6 +34,12 @@ export const LD = path.join(ROOT, 'docs', 'sakem-lean');
 /* הסימון בסוף החלק הקבוע של sakem-lessons.md: הכותרת הראשונה של לקחים שנלמדו מעריכות (מכאן - מזוקק) */
 const FIXED_END = /^## מעריכות המנהל אחרי סכם בשבת פרקים ב-ג/; /* גרסה 1 (פרומפט 70) */
 /* גרסה 2 (פרומפט 109): הכותרת הקבועה בסוף הספר. מה שמתחתיה - לקחים חדשים שטרם אוחדו */
+/* פרומפט 109: עותק בארכיון לעולם אינו נדרס - אם השם תפוס, מוסיפים מספר (-2, -3...) */
+function archPath(name, ext) {
+  let p = path.join(LD, 'archive', name + ext);
+  for (let i = 2; fs.existsSync(p); i++) p = path.join(LD, 'archive', name + '-' + i + ext);
+  return p;
+}
 export const BOOK_END = '## לקחים חדשים שטרם אוחדו';
 const BOOK_END_RE = /^## לקחים חדשים שטרם אוחדו/;
 export const FRESH_MAX = 30;
@@ -106,8 +112,8 @@ function build(files) {
   if (fresh.length) console.log('לקחים שנוספו אחרי צילום הזיקוק (' + fresh.length + ') - יודפסו כלשונם ב-rules --lean עד הדחיסה הבאה.');
   fs.mkdirSync(path.join(LD, 'archive'), { recursive: true });
   const stamp = new Date().toISOString().slice(0, 10);
-  fs.copyFileSync(LESS, path.join(LD, 'archive', 'sakem-lessons-' + stamp + '.md'));
-  fs.copyFileSync(LRULES, path.join(LD, 'archive', 'learn-rules-' + stamp + '.json'));
+  fs.copyFileSync(LESS, archPath('sakem-lessons-' + stamp, '.md'));
+  fs.copyFileSync(LRULES, archPath('learn-rules-' + stamp, '.json'));
   if (!snap) fs.writeFileSync(path.join(LD, 'units-snapshot.json'), JSON.stringify(U.map((u) => ({ id: u.id, line: u.line, ri: u.ri, sec: u.sec, text: u.text })), null, 0));
   fs.writeFileSync(path.join(LD, 'distilled.json'), JSON.stringify(rules, null, 1));
   fs.writeFileSync(path.join(LD, 'map.json'), JSON.stringify({ v: 1, built: new Date().toISOString(), units: U.length, map }, null, 0));
@@ -197,7 +203,7 @@ function book(opts) {
   if (o.dry) { console.log('הרצה יבשה: ' + base.size + ' לקחים מכוסים, ' + Buffer.byteLength(txt) + ' בתים (היה ' + fs.statSync(LESS).size + ')'); return; }
   fs.mkdirSync(path.join(LD, 'archive'), { recursive: true });
   const stamp = new Date().toISOString().slice(0, 10);
-  fs.copyFileSync(LESS, path.join(LD, 'archive', 'sakem-lessons-' + stamp + (cur.v === 1 ? '-v1' : '') + '.md'));
+  fs.copyFileSync(LESS, archPath('sakem-lessons-' + stamp + (cur.v === 1 ? '-v1' : ''), '.md'));
   fs.writeFileSync(LESS, txt);
   const snapOut = [...base.values()].map((u) => ({ id: u.id, line: u.line, ri: u.ri, sec: u.sec, text: u.text }));
   fs.writeFileSync(path.join(LD, 'units-snapshot.json'), JSON.stringify(snapOut, null, 0));

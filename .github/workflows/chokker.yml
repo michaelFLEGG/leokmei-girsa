@@ -128,12 +128,25 @@ jobs:
           echo "גיליונות המגע של החוקר - הלילה האחרון (latest). ההיסטוריה ב-git log." > README.md
           git add -A && git commit -qm "החוקר: גיליונות $D" && for i in 1 2 3; do git push -q origin chokker-sheets && break; sleep 5; done
       - name: יומן הממצאים והסיכום למאגר
+        # החוקר 1.12.2026: עד כאן התנגשות ב-findings.json (המוח רשם בו בזמן הריצה) הפילה את הרישום בשקט - הסבב אבד.
+        # עכשיו כל ניסיון מתחיל מן המאגר העדכני, מריץ את היומן מחדש על אותה הליכה, ונכשל בקול אם לא נדחף.
         run: |
           R=${{ steps.m.outputs.run }}
           rm -rf $R/shots $R/sheets
-          gzip -f $R/walk.json
-          git add data/chokker && git commit -qm "החוקר: סבב ${{ steps.m.outputs.day }} $(python -c "import json;s=json.load(open('$R/stats.json'));print('חדשים %d, נסיגות %d, אומתו %d' % (s['new'],s['regressed'],s['gone']))")" || exit 0
-          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i*7)); done
+          rm -f $R/summary.md $R/stats.json
+          mkdir -p /tmp/runbak && cp -r $R/. /tmp/runbak/
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p $R && cp -r /tmp/runbak/. $R/
+            python tools/chokker/ledger.py $R || exit 1
+            gzip -f $R/walk.json
+            git add data/chokker
+            git commit -qm "החוקר: סבב ${{ steps.m.outputs.day }} $(python -c "import json;s=json.load(open('$R/stats.json'));print('חדשים %d, נסיגות %d, אומתו %d' % (s['new'],s['regressed'],s['gone']))")" || { ok=1; break; }
+            if git push -q origin HEAD:main; then ok=1; break; fi
+            sleep $((i*9))
+          done
+          [ "$ok" = 1 ] || { echo "::error::יומן הממצאים לא נדחף אחרי שישה ניסיונות"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'chokker-full', path: 'work/', retention-days: 14, if-no-files-found: ignore }

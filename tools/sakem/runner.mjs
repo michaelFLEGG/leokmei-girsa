@@ -606,7 +606,16 @@ if (cmd === 'status') {
     /* פרומפט 28 (9.11.2026): כללי צורה של בעל הפרויקט, בקוד ולא רק בהנחיה - דובר בפתח שורה לכותרת צד, אות ומילה
        נסמכות לשם בסגנון האמורא, רווח לפני גופא / ת"ר / אמר מר. אינם משנים מילה בנוסח */
     { const ff = SKC.autofixForm(text, { orig: r.text }); if (ff.changed) { text = ff.text; s.changes = (s.changes || []).concat(ff.notes.map((x) => 'אוטומטי: ' + x)); } }
-    const gem = (pk.pages || []).filter((p) => r.ids.some((id) => (pk.units.find((u) => u.id === id) || {}).daf === p.daf)).map((p) => (p.g || []).map(strip).join(' ')).join(' ');
+    let gem = (pk.pages || []).filter((p) => r.ids.some((id) => (pk.units.find((u) => u.id === id) || {}).daf === p.daf)).map((p) => (p.g || []).map(strip).join(' ')).join(' ');
+    /* 1.12.2026 (פסחים מח:): עמוד שאין לו [דף:] בספר - יחידותיו רשומות בעמוד הקודם, ולשונו אינה בחבילה. לבדיקת השמות - גם העמוד הבא מ-data/sources */
+    try {
+      const dk = r.ids.map((id) => dafKey((pk.units.find((u) => u.id === id) || {}).daf || '')).filter((n) => n !== null);
+      if (dk.length) {
+        const nx = Math.max(...dk) + 1, src = rd(path.join(ROOT, 'data', 'sources', pk.slug + '.json')).pages || {};
+        const d = Object.keys(src).find((x) => dafKey(x) === nx);
+        if (d && !(pk.pages || []).some((p) => dafKey(p.daf) === nx)) gem += ' ' + (src[d].gemara || []).map(strip).join(' ');
+      }
+    } catch (e) {}
     /* הקשר המספור (6.11.2026): רשימה שהתחילה לפני הקטע או נמשכת אחריו. בקטע הראשון של הפרק - הרשימה עשויה
        להתחיל בפרק הקודם (סוכה ה, "ב. ג." אחרי "א." של פרק ד): אז ההקשר הוא המספר שהנוסח המקורי פותח בו */
     let before = SKC.toInter(pk.units.slice(Math.max(0, r.a - 3), r.a)).text;

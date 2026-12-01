@@ -586,11 +586,12 @@ if (cmd === 'status') {
   { const miss = SKC.selfCheckMissing(s.check);
     if (miss.length) die('רשימת הבדיקה העצמית לא אושרה (פרומפט 33). עבור על כל סעיף בקטע הזה, תקן מה שצריך, והוסף ל-seg.json:\n"check": {' + SKC.SELF_CHECK.map((x) => '"' + x[0] + '": true').join(', ') + '}\nהסעיפים שחסרים:\n' + miss.map((x) => '- ' + x[0] + ': ' + x[1]).join('\n')); }
   if (s.nochange) {
-    const q0 = SKC.quality(r.text, { mishna });
+    /* 1.12.2026 (הכרעת בעל הפרויקט): עבודת סיכום היא תוספת על הדף בלבד - הנוסח הקיים אינו נבדק ואינו חוסם; נבדקת רק פסקת הסיכום */
+    const q0 = pk.sikum ? [] : SKC.quality(r.text, { mishna });
     if (q0.length) die('אי אפשר "ללא שינוי": הנוסח הקיים פגום - ' + q0.slice(0, 6).join(' · ') + '\nתקן בהצעה.');
     /* פרומפט 28: גם "ללא שינוי" עובר את בודק הציות (משנה בלי הדגשת עיקר); פרומפט 29: במצב המשימה (עיטור, רווח, מקף) */
     const c0 = SKC.comply(r.text, r.text, Object.assign({ strict: true, keep: s.keep }, cx));
-    if (c0.errs.length) die('אי אפשר "ללא שינוי": ' + c0.errs.join(' · ') + '\nתקן בהצעה.');
+    if (c0.errs.length && !pk.sikum) die('אי אפשר "ללא שינוי": ' + c0.errs.join(' · ') + '\nתקן בהצעה.');
     if (DRY) { console.log('השומר: עבר (ללא שינוי). לא נשמר דבר (--dry).'); process.exit(0); }
     o.items.push({ iid: 's' + (si + 1), kind: 'seg', seg: si, sugya: seg.sugya, ids: r.ids, nochange: true, keep: s.keep || [], stat: c0.stat }); /* פרומפט 58: הנימוק נשמר, כדי ש-finish לא ייעצר על מה שכבר נומק */
   } else {
@@ -742,7 +743,7 @@ if (cmd === 'status') {
     const r = origOf(pk, pk.units.find((u) => u.id === x.ids[0]).id, x.ids[x.ids.length - 1]), cx = ctxOf(pk, r);
     const t = x.nochange ? r.text : x.text, hd = SKC.hatzDel(r.text, t);
     const c = SKC.comply(hd.orig, hd.text, Object.assign({}, cx, { strict: true, keep: x.keep, changes: x.changes, hatz: cx.hatz.filter((id) => !hd.ids.includes(id)), hatzDel: hd.ids.length }));
-    if (c.errs.length) blockers.push('קטע ' + (x.seg + 1) + ': ' + c.errs.join(' · '));
+    if (c.errs.length && !(pk.sikum && x.nochange)) blockers.push('קטע ' + (x.seg + 1) + ': ' + c.errs.join(' · '));
     x.stat = c.stat; x.abs = SKC.absStat(hd.text); });
   if (blockers.length && !process.argv.includes('--allow-old')) die('בפרק נשארו ' + blockers.length + ' קטעים עם ליקוי חוסם - put מחדש לכל אחד מהם:\n' + blockers.join('\n'));
   /* בודק הציות בסיום הפרק (פרומפט 28): פרק שלם בלי שום רווח - נעצר ומבקש סבב רווחים; ושורת סיכום לראש הסקירה */

@@ -384,10 +384,11 @@
   "beitzah-p4": "2d52d00221b040fb",
   "beitzah-p5": "c2b15ad5b4f75220",
   "chagigah-p1": "f86f279cf1c76bf6",
-  "chagigah-p2": "c7d87a067ec710f3",
+  "chagigah-p2": "7f5c150bc30783dd",
   "chagigah-p3": "4a4fd2707a36faa4",
   "pesachim-p4": "05a5f2be40c00808",
-  "pesachim-p5": "8ba392ebd7c4af22"
+  "pesachim-p5": "449dcbac0a6f7ffd",
+  "eruvin-p1": "cbbe460af2b7bcaf"
  },
  "jobsPut": {
   "shabbat-p1-round2.json": "shabbat-s1-mwev8jkj",

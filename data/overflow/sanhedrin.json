@@ -1,6 +1,6 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-01 17:53",
+ "made": "2026-12-01 18:47",
  "profile": "a4-large",
  "pages": {
   "a4": 107,
@@ -1696,8 +1696,8 @@
    "over": "מיתה יפה.",
    "nA4": 1,
    "nLarge": 2,
-   "missPx": 48.1,
-   "miss": 10,
+   "missPx": 53.8,
+   "miss": 11,
    "long": false,
    "tail": false,
    "sug": [],

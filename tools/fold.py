@@ -707,7 +707,7 @@ def apply_daffix(slug, m, work, rdoc, rec, log=print):
     return dst, edits, rek
 
 
-def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag='', ktrans=None):
+def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag='', ktrans=None, xb=None):
     import time
     t0 = time.time()
     PAD['on'] = False
@@ -755,6 +755,22 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
                 save_one(slug, rec)
         return rec
     A, ast = view(docx, slug, m, raw)
+    raw_full, xret = raw, []
+    if xb:
+        # פרומפט 110: חלק של מסכת מכמה קבצים. הבנייה מדלגת על עריכה שנראית "הד" לפי ההיסטוריה של כל המסכת
+        # (build_site._echo), והדפדפן מדלג עליה גם הוא (רשימת b). בקובץ הזמני ההיסטוריה היא של החלק בלבד, ולכן
+        # עריכה כזאת הוחלה כאן ונכנסה לספר, אף שהמנהל אינו רואה אותה (סנהדרין עב., 1.12.2026: "רבא" -> "רבא:").
+        # xb - העריכות שהמסכת השלמה מדלגת עליהן. מה שהחלק לבדו היה מחיל מהן אינו מוחל כאן, ויוצא מן השכבה כמו כל
+        # עריכה שכבר "בוורד" (לארכיון, לא נמחקת), כדי שמה שהמנהל רואה לא ישתנה אחרי הקיפול.
+        b_loc = set(ast.get('b') or [])
+        xret = [e for e in raw['edits'] if e.get('t') in xb and e.get('t') not in b_loc and not e.get('del')]
+        if xret:
+            log('%s: %d עריכות שהמסכת השלמה מדלגת עליהן (הד) אינן מוחלות בחלק: %s'
+                % (m, len(xret), ', '.join(sorted({str(e.get('daf')) for e in xret})[:12])))
+            xt = {e.get('t') for e in xret}
+            raw = dict(raw, edits=[e for e in raw['edits'] if e.get('t') not in xt])
+            A, ast = view(docx, slug, m, raw)
+            rec['xret'] = len(xret)
     W0, _ = view(docx, slug, m, None)
     b0 = convert(docx)
     PAD['on'] = False
@@ -940,9 +956,9 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
                dups=[d0, d1], secs=int(time.time() - t0))
     log('%s: השער עבר. %d עמודים נכנסו לספר, %d חזרו, %d עריכות יצאו מן השכבה, %d נשארו, %d תלושות נשארות בשכבה ולעיון'
         % (m, len(changed) - len(reverted), len(reverted), len(retired), len(remain), len(lost)))
-    retired = retired + list(absorbed)
+    retired = retired + list(absorbed) + xret
     rec['retired'] = len(retired)
-    rec['_art'].update(work=work, remain=remain + lost_keep, retired=retired, lost=lost, rekeyed=rekeyed)
+    rec['_art'].update(work=work, remain=remain + lost_keep, retired=retired, lost=lost, rekeyed=rekeyed, raw=raw_full)
     if dry:
         rec['dry'] = True
         return rec
@@ -1070,6 +1086,17 @@ def fold_parts(slugs, parts, dry=False, log=print):
     srvs, done, spliced = {}, {}, {}
     old_st = {}
 
+    xbs = {}
+
+    def skip_of(s):
+        """העריכות שהבנייה של המסכת השלמה (לפני הקיפול, עם כל השכבה) מדלגת עליהן - רשימת b, לפי זמן."""
+        if s not in xbs:
+            m_ = C.masechet_of_slug(s)
+            _r, _d, _g, raw_ = C.layer(s, m_, srvs[s])
+            _A, ast_ = view(None, s, m_, raw_, blocks=whole_blocks(s, m_, parts[s], {}))
+            xbs[s] = set(ast_.get('b') or [])
+        return xbs[s]
+
     def starts_of(s):
         if s not in old_st:
             m_ = C.masechet_of_slug(s)
@@ -1107,7 +1134,7 @@ def fold_parts(slugs, parts, dry=False, log=print):
                 ne = dict(e, k=nk); rev[(nk, e.get('t'))] = e
                 return ne
             try:
-                rec = fold_one(s, dry=True, log=log, srv=srvs[s], docx=tmp, ktrans=ktrans,
+                rec = fold_one(s, dry=True, log=log, srv=srvs[s], docx=tmp, ktrans=ktrans, xb=skip_of(s),
                                efilter=(lambda e, spec=spec, m=m: edit_in(e, spec, m)), tag=' [%d-%d]' % (plo, phi))
                 if rev:
                     log('%s: חלק %d מתחיל ביחידה %d בבנייה המאוחדת - %d מפתחות עברו למספור החלק' % (m, idx + 1, os_, len(rev)))

@@ -472,6 +472,24 @@ def head_items(rep, site, slug, tmp, abbr, wsug):
     return items, dict(st, count=len(items), ctlMismatch=ctl_bad, rejected=bad)
 
 
+# פרומפט 109 (1.12.2026): שומר סדר במנוע. ההדפסה מכריעה על ההזחה התלויה (p.hg) לפני ריווח הפסוק ולפני רישום השורות
+# (lines=1). אם הסדר יתהפך שוב - ריווח הפסוק וההזחה מוסיפים שורה יחד, הרישום קורא פסקה עם הזחה שתוסר, ובדיקת ההצעות
+# אינה משחזרת את ההדפסה (העצירה של 30.11). עדיף לעצור כאן בקול ובסיבה המדויקת
+def engine_order_guard():
+    t = io.open(os.path.join(ROOT, 'tools', 'print_engine.js'), encoding='utf-8').read()
+    marks = [('ההכרעה על ההזחה', "b.classList.remove('hg');R.hangOff"), ('ריווח הפסוק', 'var psSt=psSpace(f)'), ('רישום השורות', 'R.plines=R.plines||[]')]
+    pos = []
+    for name, m in marks:
+        if t.count(m) != 1:
+            raise SystemExit('עצירה: שומר הסדר במנוע לא מצא את "%s" בדיוק פעם אחת (%s)' % (name, m))
+        pos.append(t.index(m))
+    # וההכרעה שופטת את הפסקה בלי ההזחה אחרי אותה הצרה ואותו טיפול ביתומה כמו בהדפסה (squeeze25/loneFix על הסרגל)
+    if 'squeeze25(pp,GM,GP,W25h)' not in t:
+        raise SystemExit('עצירה: ההכרעה על ההזחה התלויה במנוע אינה מנסה הצרה בסרגל בלי ההזחה (פרומפט 109)')
+    if not pos[0] < pos[1] < pos[2]:
+        raise SystemExit('עצירה: במנוע ההדפסה ההכרעה על ההזחה התלויה חייבת לבוא לפני ריווח הפסוק ולפני רישום השורות (פרומפט 109)')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--slug', default='berakhot')
@@ -480,6 +498,7 @@ def main():
     ap.add_argument('--reuse', action='store_true')
     ap.add_argument('--out', default='')
     a = ap.parse_args()
+    engine_order_guard()
     os.makedirs(a.tmp, exist_ok=True)
     t0 = time.time()
     rep = {}
@@ -632,6 +651,9 @@ def main():
     bad = 0
     ctl_bad = [it['key'] for it in items if res.get(it['key'] + '|ctl', {}).get('a4-large', [0])[0] != it['nLarge']
                or res.get(it['key'] + '|ctl', {}).get('a4', [0])[0] != it['nA4']]
+    # פרומפט 109: אבחון - OVDBG=<קובץ> כותב לכל שורה שלא שוחזרה את ההדפסה ואת מה שנבדק (לא משנה דבר)
+    if os.environ.get('OVDBG'):
+        json.dump({'bad':ctl_bad,'items':[dict(it,res=res.get(it['key']+'|ctl'),probe=lg_look(it['ph'])) for it in items if it['key'] in ctl_bad]},io.open(os.environ['OVDBG'],'w',encoding='utf-8'),ensure_ascii=False,indent=1)
     if len(ctl_bad) > max(3, len(items) // 20):
         raise SystemExit('עצירה: בדיקת ההצעות אינה משחזרת את ההדפסה ב-%d מתוך %d שורות: %s' % (len(ctl_bad), len(items), ', '.join(ctl_bad[:12])))
     for it in items:

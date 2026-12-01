@@ -1112,6 +1112,35 @@
       sqMs+=performance.now()-tSq;TA('lone');
       if(todo.length&&typeof fitAnchors==='function'){fitAnchors();labelWrap(f);railNoGap(f)}
       TA('refit');
+      /* פרומפט 109 (1.12.2026): ההכרעה על ההזחה התלויה באה לפני ריווח הפסוק ולפני רישום השורות (lines=1). עד כאן היא באה
+         אחריהם: ריווח הפסוק נשפט מול גובה שכבר כלל את השורה שההזחה הוסיפה, וההזחה נשפטה מול פסקה שכבר כללה את ריווח הפסוק,
+         וכך כל אחד מהם 'לא הוסיף שורה' בעיני עצמו אבל שניהם יחד הוסיפו. ורישום השורות קרא את הפסקה עוד עם ההזחה שתוסר.
+         מכאן ש'שורה שהתארכה' ראתה שורה גולשת שבדיקת ההצעות (בלי הזחה) לא שחזרה, והמחולל עצר מאז 30.11 */
+      /* פרומפט 104 ט (מיכאל, 29.11.2026): הזחה שמוסיפה שורה לפסקה - מתבטלת באותה פסקה. מדידה אחת בבת אחת לפני מדידת השורות:
+         כל פסקה מוזחת (p.hg) בגובהה הנוכחי, ומולה אותה פסקה בסרגל בלי ההזחה. אם בלי ההזחה היא נמוכה בשורה - ההזחה מוסרת */
+      (function(){if(!HANG)return;var HG=[];
+        crecs.forEach(function(x){var m=x.el&&x.el.querySelector(':scope > .main');if(!m)return;
+          [].slice.call(m.querySelectorAll(':scope > p.hg')).forEach(function(b){HG.push([b,m])})});
+        if(!HG.length)return;
+        var fr0=document.createDocumentFragment(),RW=[];
+        HG.forEach(function(z){var b=z[0],rw=document.createElement('div');rw.className='row';rw.innerHTML='<div class="rail"></div><div class="main"><p></p></div>';
+          var mm=rw.lastChild,pp=mm.firstChild;mm.className=z[1].className;pp.className=b.className.replace(/\b(hg|rag)\b/g,'');pp.setAttribute('style',b.getAttribute('style')||'');pp.innerHTML=b.innerHTML;
+          RW.push(pp);fr0.appendChild(rw)});
+        sq.appendChild(fr0);
+        var H1=HG.map(function(z){return [z[0].offsetHeight,parseFloat(getComputedStyle(z[0]).lineHeight)||0]}),H0=RW.map(function(pp){return pp.offsetHeight});
+        /* פרומפט 109 (1.12.2026): ההצרה (כלי 1) והטיפול ביתומה כבר נשפטו כשההזחה במקומה. פסקה שבלי ההזחה הייתה נכנסת בהצרה
+           בשורה אחת פחות - ההזחה היא שמנעה את ההצרה, ולכן גם היא "מוסיפה שורה". בסרגל: אותה פסקה בלי ההזחה, נקייה מן ההצרה
+           שנשפטה עם ההזחה, ועליה אותה הצרה ואותו טיפול ביתומה כמו בהדפסה. עד כאן הושוו שתיהן בלי הצרה, ההזחה נשארה, והשורה
+           הודפסה ארוכה בשורה מכפי שהייתה בלי ההזחה (ובדיקת ההצעות של "שורה שהתארכה" לא שחזרה אותה) */
+        var SQON=QS.get('sq25')!=='0',W25h=P_MEAS_PX(),REDO={};
+        HG.forEach(function(z,i){var lh=H1[i][1],pp=RW[i];if(!lh||H1[i][0]-H0[i]>lh*0.5||H1[i][0]<lh*1.6||pp.textContent.trim().length<12)return;
+          pp.style.wordSpacing='';pp.style.letterSpacing='';delete pp.dataset.sq25;delete pp.dataset.og;delete pp.dataset.sq;ogSet(pp,null);
+          var a=SQON&&squeeze25(pp,GM,GP,W25h),b2=!a&&loneFix(pp,GM,GP);
+          if((a||b2)&&H1[i][0]-pp.offsetHeight>lh*0.5){H0[i]=pp.offsetHeight;REDO[i]=a?1:2}});
+        RW.forEach(function(pp){pp.parentNode.parentNode.remove()});
+        HG.forEach(function(z,i){var lh=H1[i][1];if(lh&&H1[i][0]-H0[i]>lh*0.5){var b=z[0];b.classList.remove('hg');R.hangOff=(R.hangOff||0)+1;
+          if(REDO[i]){b.style.wordSpacing='';b.style.letterSpacing='';delete b.dataset.sq25;delete b.dataset.og;delete b.dataset.sq;ogSet(b,null);
+            if(REDO[i]===1){if(squeeze25(b,GM,GP,W25h))R.hangSq=(R.hangSq||0)+1}else if(loneFix(b,GM,GP))R.hangSq=(R.hangSq||0)+1}}})})();
       /* פרומפט 56 א8: ריווח הפסוק בא אחרי כל תיקוני השורה (הצרה, יתומה), ותופס רק מקום פנוי */
       var psSt=psSpace(f);if(psSt)R.psSpace=psSt;
       TA('psSpace');
@@ -1191,20 +1220,6 @@
       crecs.forEach(function(x){if(!x.joined||!x.el)return;var m=x.el.querySelector(':scope > .main');if(!m)return;
         R.dhJoin=R.dhJoin||{pairs:0,one:0,two:0,list:[]};R.dhJoin.pairs++;
         var n=headNL(m);if(n<=1){R.dhJoin.one++;if(R.dhJoin.list.length<40)R.dhJoin.list.push({daf:x.daf,u:x.u.id,t:m.textContent.trim().slice(0,70)})}else R.dhJoin.two++});
-      /* פרומפט 104 ט (מיכאל, 29.11.2026): הזחה שמוסיפה שורה לפסקה - מתבטלת באותה פסקה. מדידה אחת בבת אחת לפני מדידת השורות:
-         כל פסקה מוזחת (p.hg) בגובהה הנוכחי, ומולה אותה פסקה בסרגל בלי ההזחה. אם בלי ההזחה היא נמוכה בשורה - ההזחה מוסרת */
-      (function(){if(!HANG)return;var HG=[];
-        crecs.forEach(function(x){var m=x.el&&x.el.querySelector(':scope > .main');if(!m)return;
-          [].slice.call(m.querySelectorAll(':scope > p.hg')).forEach(function(b){HG.push([b,m])})});
-        if(!HG.length)return;
-        var fr0=document.createDocumentFragment(),RW=[];
-        HG.forEach(function(z){var b=z[0],rw=document.createElement('div');rw.className='row';rw.innerHTML='<div class="rail"></div><div class="main"><p></p></div>';
-          var mm=rw.lastChild,pp=mm.firstChild;mm.className=z[1].className;pp.className=b.className.replace(/\b(hg|rag)\b/g,'');pp.setAttribute('style',b.getAttribute('style')||'');pp.innerHTML=b.innerHTML;
-          RW.push(pp);fr0.appendChild(rw)});
-        sq.appendChild(fr0);
-        var H1=HG.map(function(z){return [z[0].offsetHeight,parseFloat(getComputedStyle(z[0]).lineHeight)||0]}),H0=RW.map(function(pp){return pp.offsetHeight});
-        RW.forEach(function(pp){pp.parentNode.parentNode.remove()});
-        HG.forEach(function(z,i){var lh=H1[i][1];if(lh&&H1[i][0]-H0[i]>lh*0.5){z[0].classList.remove('hg');R.hangOff=(R.hangOff||0)+1}})})();
       /* ---- מדידת שורות הנתח ---- */
       var fr=f.getBoundingClientRect(),Lc0=L.length,LDEF=[];
       crecs.forEach(function(x,i){

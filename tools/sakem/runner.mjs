@@ -623,6 +623,11 @@ if (cmd === 'status') {
           const d = Object.keys(src).find((x) => dafKey(x) === nx);
           if (d && !(pk.pages || []).some((p) => dafKey(p.daf) === nx)) gem += ' ' + (src[d].gemara || []).map(strip).join(' ');
         }
+        /* 1.12.2026 (עירובין נז.): [דף:] שעומד בספר מוקדם מדי - יחידות שתוכנן מן העמוד הקודם רשומות בעמוד הבא,
+           ולשון העמוד הקודם (פסוק, שם) לא הגיעה לשומר. מוסיפים גם את לשון העמוד שלפני הראשון */
+        const pv = Math.min(...dk) - 1, pp = (pk.pages || []).find((p) => dafKey(p.daf) === pv);
+        if (pp) gem += ' ' + (pp.g || []).map(strip).join(' ');
+        else { const d = Object.keys(src).find((x) => dafKey(x) === pv); if (d) gem += ' ' + (src[d].gemara || []).map(strip).join(' '); }
       }
     } catch (e) {}
     /* הקשר המספור (6.11.2026): רשימה שהתחילה לפני הקטע או נמשכת אחריו. בקטע הראשון של הפרק - הרשימה עשויה

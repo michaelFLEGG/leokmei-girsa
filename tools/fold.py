@@ -1149,10 +1149,7 @@ def fold_parts(slugs, parts, dry=False, log=print):
             retired += [untr(rev, e) for e in a['retired']]
             pair = {id(b_): a_ for a_, b_ in a['rekeyed']}
             for e in a['remain']:
-                if e.get('tlusha'):
-                    # תלושה אינה מוחלת בבנייה: נשארת במפתח שבשרת
-                    o = untr(rev, e)
-                    remain.append(dict(e, k=o.get('k'))); continue
+                # גם תלושה עוברת עם החלק: מפתחה הישן מצביע עכשיו על יחידה אחרת, והבנייה מאתרת לפי המפתח קודם
                 if id(e) in pair:
                     a_ = pair[id(e)]
                     o = untr(rev, a_)

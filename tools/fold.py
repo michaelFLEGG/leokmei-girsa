@@ -1011,16 +1011,68 @@ def whole_blocks(slug, m, specs, override):
     return blocks
 
 
+_UK = re.compile(r'^u(\d+)(\..*)$')
+
+
+def part_starts(slug, m, specs, override):
+    """פרומפט 110: מספר היחידה (b['i']) שבו כל חלק מתחיל בבנייה המאוחדת. במסכת מכמה קבצים (סנהדרין)
+    build_all.merge_masechet ממספר ברצף על פני הקבצים, ולכן תחילת חלק ב' היא מספר הבלוקים של החלקים שלפניו.
+    קובץ משותף (cut) - כל מסכת נבנית מן החלק שלה לבדו, ומתחילה ב-0."""
+    if 'cut' in specs[0]:
+        return [0] * len(specs)
+    out = []
+    for k in range(len(specs)):
+        out.append(len(whole_blocks(slug, m, specs[:k], override)) if k else 0)
+    return out
+
+
+def _shift_key(e, frm, to, lo, hi):
+    """המפתח של העריכה (uNNNN.x) אם יחידתה בטווח [lo, hi) של מספור frm: עובר למספור to (to - frm נוסף).
+    מחזיר את המפתח החדש, או None כשהעריכה אינה בטווח / אינה במפתח יחידה."""
+    mm = _UK.match(e.get('k') or '')
+    if not mm:
+        return None
+    n = int(mm.group(1))
+    if not (lo <= n < hi):
+        return None
+    return 'u%d%s' % (n - frm + to, mm.group(2))
+
+
+def _frozen(k, t):
+    """פרומפט 86: מפתח שעבר נעשה קפוא (~<זמן>), כדי שלא יתנגש במפתח של פסקה אחרת בארכיון."""
+    mm = _UK.match(k or '')
+    if not mm or '~' in mm.group(2):
+        return k
+    return 'u%s%s~%s' % (mm.group(1), mm.group(2), t)
+
+
 def fold_parts(slugs, parts, dry=False, log=print):
     """מסכת מכמה קבצים (סנהדרין) וקובץ אחד לכמה מסכתות (ע"ז והוריות). כל חלק מקופל לבדו: הטווח שלו
     בקובץ (בדיוק כמו בבנייה) נחתך לקובץ זמני, השכבה של החלק (לפי ציון הדף) מקופלת עליו באותו שער,
-    והחלק שעבר חוזר אל הקובץ במקומו. מבנה הקבצים אינו משתנה. מחזיר רשימת רשומות לכל מסכת."""
+    והחלק שעבר חוזר אל הקובץ במקומו. מבנה הקבצים אינו משתנה. מחזיר רשימת רשומות לכל מסכת.
+
+    פרומפט 110 (1.12.2026): מספרי היחידות (b['i'], מפתח העריכה uNNNN) רציפים על פני כל קובצי המסכת. בקובץ הזמני
+    של חלק ב' הם מתחילים מ-0, ולכן מפתחות העריכות של חלק ב' לא התאימו ליחידות בקיפול החלק (אותרו רק בטקסט), וכשחלק
+    א' שינה את מספר הבלוקים שלו, כל מפתחות חלק ב' שנשארו בשכבה הצביעו בבנייה המאוחדת על יחידה אחרת (סנהדרין,
+    1.12.2026: 9 עמודים). עכשיו: (1) לפני קיפול חלק, מפתחות העריכות של יחידות החלק עוברים למספור של הקובץ הזמני;
+    (2) אחרי ההדבקה, כל עריכה שנשארת (של חלק שעבר, או של חלק שלא קופל) עוברת למספור החדש של המסכת המאוחדת, במפתח
+    קפוא (~<זמן>), נרשמת ב-rekeyed כדי שתעלה לשרת במפתח החדש לפני המצבות, ובדיקת המסכת השלמה רצה עליה.
+    עריכה שעברה מפתח בקיפול החלק שלה ממופה פעם אחת בלבד (מן המספר המקומי החדש שלה)."""
     ddir = os.path.join(HERE, 'input', 'docx')
     byfile = {}
     for s in slugs:
         for spec in parts.get(s) or []:
             byfile.setdefault(spec['file'], []).append((s, spec))
     srvs, done, spliced = {}, {}, {}
+    old_st = {}
+
+    def starts_of(s):
+        if s not in old_st:
+            m_ = C.masechet_of_slug(s)
+            st = part_starts(s, m_, parts[s], {})
+            old_st[s] = (st, st[1:] + [len(whole_blocks(s, m_, parts[s], {}))])
+        return old_st[s]
+
     for f, items in byfile.items():
         path = os.path.join(ddir, f)
         rngs = []
@@ -1038,13 +1090,29 @@ def fold_parts(slugs, parts, dry=False, log=print):
             tmp = os.path.join(C.WORK, 'part-%s-%d.docx' % (s, plo))
             extract_part(path, plo, phi, tmp)
             m = C.masechet_of_slug(s)
+            idx = parts[s].index(spec)
+            st, en = starts_of(s)
+            os_, oe_ = st[idx], en[idx]
+            # (1) מפתחות היחידות של החלק - למספור הקובץ הזמני (מצבות באותו מפתח עוברות יחד, כדי שהשכבה תתנהג כמו בשרת)
+            rev, srv_p = {}, srvs[s]
+            if os_:
+                ed = []
+                for e in srvs[s].get('edits') or []:
+                    nk = _shift_key(e, os_, 0, os_, oe_)
+                    if nk is None:
+                        ed.append(e)
+                    else:
+                        ne = dict(e, k=nk); rev[(nk, e.get('t'))] = e; ed.append(ne)
+                srv_p = dict(srvs[s], edits=ed)
+                log('%s: חלק %d מתחיל ביחידה %d בבנייה המאוחדת - %d מפתחות עברו למספור החלק' % (m, idx + 1, os_, len(rev)))
             try:
-                rec = fold_one(s, dry=True, log=log, srv=srvs[s], docx=tmp,
+                rec = fold_one(s, dry=True, log=log, srv=srv_p, docx=tmp,
                                efilter=(lambda e, spec=spec, m=m: edit_in(e, spec, m)), tag=' [%d-%d]' % (plo, phi))
             except Exception as e:
                 import traceback; traceback.print_exc()
                 rec = {'when': now_iso(), 'slug': s, 'file': f, 'result': 'שגיאה', 'why': str(e)[:300]}
             rec['range'] = [plo, phi]
+            rec['_p110'] = {'idx': idx, 'rev': rev}
             done.setdefault(s, []).append(rec)
             if rec.get('result') == 'עבר' and rec.get('_art', {}).get('work'):
                 passed.append((plo, phi, rec))
@@ -1054,28 +1122,96 @@ def fold_parts(slugs, parts, dry=False, log=print):
             for plo, phi, rec in sorted(passed, key=lambda x: -x[0]):
                 splice_part(cur, plo, phi, rec['_art']['work'], cur)
             spliced[f] = (path, cur, passed)
-    # בדיקת המסכת השלמה, כמו שהאתר בונה אותה (איחוד הקבצים / חיתוך הקובץ המשותף): הספר החדש עם מה
-    # שנשאר בשכבה זהה בכל עמוד לספר הקודם עם כל השכבה. נכשל - הקבצים של המסכת אינם נכתבים.
-    bad_files = set()
+
+    def untr(rev, e):
+        return rev.get((e.get('k'), e.get('t')), e)
+
+    # (2) המספור החדש של המסכת המאוחדת, ומיפוי כל מה שנשאר בשכבה אליו
+    X = {}
     for s, recs in done.items():
         ok = [r for r in recs if r.get('result') == 'עבר' and r.get('_art', {}).get('work')]
         if not ok:
             continue
-        a0 = ok[0]['_art']
-        allx = list(a0['raw']['edits']) + list(a0['outside'])
-        taken = {(C.ekey(e), e.get('t')) for r in ok for e in r['_art']['raw']['edits']}
-        rem = [e for r in ok for e in r['_art']['remain']] + [e for e in allx if (C.ekey(e), e.get('t')) not in taken]
-        m = a0['m']
+        m = ok[0]['_art']['m']
         files = sorted({spec['file'] for spec in parts[s]})
-        A, _ = view(None, s, m, dict(a0['raw'], edits=sorted(allx, key=lambda e: e.get('t') or 0)), blocks=whole_blocks(s, m, parts[s], {}))
+        ovr = {f: spliced[f][1] for f in files if f in spliced}
+        st, en = starts_of(s)
+        nst = part_starts(s, m, parts[s], ovr)
+        rv0 = ok[0].get('_p110', {}).get('rev') or {}
+        a0 = ok[0]['_art']
+        allx = [untr(rv0, e) for e in list(a0['raw']['edits']) + list(a0['outside'])]
+        remain, retired, lost, rekeyed, taken = [], [], [], [], set()
+        for r in ok:
+            a, p = r['_art'], r.get('_p110') or {}
+            rev, idx = p.get('rev') or {}, p.get('idx', 0)
+            taken |= {(C.ekey(untr(rev, e)), e.get('t')) for e in a['raw']['edits']}
+            lost += [untr(rev, e) for e in a['lost']]
+            retired += [untr(rev, e) for e in a['retired']]
+            pair = {id(b_): a_ for a_, b_ in a['rekeyed']}
+            for e in a['remain']:
+                if e.get('tlusha'):
+                    # תלושה אינה מוחלת בבנייה: נשארת במפתח שבשרת
+                    o = untr(rev, e)
+                    remain.append(dict(e, k=o.get('k'))); continue
+                if id(e) in pair:
+                    a_ = pair[id(e)]
+                    o = untr(rev, a_)
+                    # מפתח שעבר בקיפול החלק נגזר ממספור הקובץ הזמני. אם העריכה לא הועברה אליו (מפתחה מחוץ לחלק),
+                    # המיפוי המקומי אינו שלה - נשארת במפתחה
+                    trans = (a_.get('k'), a_.get('t')) in rev or not st[idx]
+                    if not trans:
+                        e = o
+                else:
+                    o = untr(rev, e)
+                    trans = o is not e
+                mm = _UK.match(e.get('k') or '') if trans else None
+                nk = ('u%d%s' % (int(mm.group(1)) + nst[idx], mm.group(2))) if mm else e.get('k')
+                if nk == o.get('k'):
+                    remain.append(o)
+                else:
+                    ne = dict(e, k=_frozen(nk, e.get('t')))
+                    remain.append(ne); rekeyed.append((o, ne))
+        # עריכות של חלק שלא קופל: היחידות שלהן זזו אם חלק שלפניהן השתנה
+        outside, shifted = [], 0
+        for e in allx:
+            if (C.ekey(e), e.get('t')) in taken:
+                continue
+            nk = None
+            for k in range(len(st)):
+                if nst[k] != st[k]:
+                    nk = _shift_key(e, st[k], nst[k], st[k], en[k])
+                    if nk is not None:
+                        break
+            if nk is None or e.get('del'):
+                outside.append(e)
+            else:
+                ne = dict(e, k=_frozen(nk, e.get('t'))); outside.append(ne); rekeyed.append((e, ne)); shifted += 1
+        have = {(C.ekey(e), e.get('t')) for e in retired}
+        for o, _ne in rekeyed:
+            if (C.ekey(o), o.get('t')) not in have:
+                retired.append(o); have.add((C.ekey(o), o.get('t')))
+        if st != nst:
+            log('%s: תחילת החלקים בבנייה המאוחדת %s -> %s. %d עריכות שנשארות עברו למפתח החדש (מהן %d של חלק שלא קופל)'
+                % (m, st, nst, len(rekeyed), shifted))
+        X[s] = dict(allx=allx, remain=remain, retired=retired, lost=lost, rekeyed=rekeyed, outside=outside, ovr=ovr, files=files)
+
+    # בדיקת המסכת השלמה, כמו שהאתר בונה אותה (איחוד הקבצים / חיתוך הקובץ המשותף): הספר החדש עם מה
+    # שנשאר בשכבה זהה בכל עמוד לספר הקודם עם כל השכבה. נכשל - הקבצים של המסכת אינם נכתבים.
+    bad_files = set()
+    for s, x in X.items():
+        ok = [r for r in done[s] if r.get('result') == 'עבר' and r.get('_art', {}).get('work')]
+        a0 = ok[0]['_art']; m = a0['m']
+        rem = x['remain'] + x['outside']
+        A, _ = view(None, s, m, dict(a0['raw'], edits=sorted(x['allx'], key=lambda e: e.get('t') or 0)), blocks=whole_blocks(s, m, parts[s], {}))
         V, _ = view(None, s, m, dict(a0['raw'], edits=sorted(rem, key=lambda e: e.get('t') or 0)),
-                    blocks=whole_blocks(s, m, parts[s], {f: spliced[f][1] for f in files if f in spliced}))
+                    blocks=whole_blocks(s, m, parts[s], x['ovr']))
         diff = ['מספר העמודים'] if len(A) != len(V) else [A[n]['daf'] for n in range(len(A)) if not same_page(A[n], V[n])]
         log('%s: בדיקת המסכת השלמה: %s' % (m, ('%d עמודים שונים (%s)' % (len(diff), ', '.join(diff[:12]))) if diff else 'זהה בכל %d העמודים' % len(A)))
+        DEBUG.setdefault('whole', {})[s] = {'A': A, 'V': V, 'x': x}
         if diff:
             for r in ok:
                 r['result'] = 'נכשל'; r['why'] = 'בדיקת המסכת השלמה: %s' % ', '.join(diff[:12])
-            bad_files |= set(files)
+            bad_files |= set(x['files'])
     if not dry:
         for f, (path, cur, passed) in spliced.items():
             if f not in bad_files:
@@ -1084,19 +1220,14 @@ def fold_parts(slugs, parts, dry=False, log=print):
     for s, recs in done.items():
         ok = [r for r in recs if r.get('result') == 'עבר' and r.get('_art', {}).get('work')]
         bad = [r for r in recs if r not in ok]
-        summ = {'when': now_iso(), 'slug': s, 'parts': [{k: v for k, v in r.items() if k != '_art'} for r in recs]}
+        summ = {'when': now_iso(), 'slug': s, 'parts': [{k: v for k, v in r.items() if k not in ('_art', '_p110')} for r in recs]}
         summ['result'] = 'עבר' if ok and not bad else ('חלקי' if ok else (recs[0].get('result') or 'נכשל'))
         if ok:
-            a0 = ok[0]['_art']
-            allx = list(a0['raw']['edits']) + list(a0['outside'])
-            taken = {(C.ekey(e), e.get('t')) for r in ok for e in r['_art']['raw']['edits']}
-            art = dict(a0, work=None,
-                       remain=[e for r in ok for e in r['_art']['remain']],
-                       retired=[e for r in ok for e in r['_art']['retired']],
-                       lost=[e for r in ok for e in r['_art']['lost']],
-                       rekeyed=[x for r in ok for x in r['_art']['rekeyed']],
-                       outside=[e for e in allx if (C.ekey(e), e.get('t')) not in taken])
-            summ.update(remain=len(art['remain']) + len(art['outside']), retired=len(art['retired']), tlushot=len(art['lost']))
+            x = X[s]
+            art = dict(ok[0]['_art'], work=None, remain=x['remain'], retired=x['retired'], lost=x['lost'],
+                       rekeyed=x['rekeyed'], outside=x['outside'])
+            summ.update(remain=len(art['remain']) + len(art['outside']), retired=len(art['retired']), tlushot=len(art['lost']),
+                        rekeyed=len(art['rekeyed']))
             if not dry:
                 save_one(s, {'_art': art}, write_book=False)
             else:

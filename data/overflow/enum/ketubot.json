@@ -1,8 +1,21 @@
 {
  "slug": "ketubot",
- "made": "2026-11-22 18:10",
- "found": 0,
- "applied": 0,
+ "made": "2026-12-01 13:56",
+ "found": 2,
+ "applied": 2,
  "liveSkipped": 0,
- "examples": []
+ "examples": [
+  {
+   "daf": "י:",
+   "key": "u475.1",
+   "before": "א. מועילים, <i class=\"b\">ולפי שעה טורדים</i>, <i class=\"hs\">כרביעית יין.</i>",
+   "after": "<i class=\"am\">א.</i> מועילים, <i class=\"b\">ולפי שעה טורדים</i>, <i class=\"hs\">כרביעית יין.</i>"
+  },
+  {
+   "daf": "י:",
+   "key": "u475.2",
+   "before": "ב. <i class=\"b\">קודם לחם</i> <i class=\"hs\">טורדים</i> - כגרזן לדקל, <i class=\"b\">אחר הלחם</i> - כבריח לדלת.",
+   "after": "<i class=\"am\">ב.</i> <i class=\"b\">קודם לחם</i> <i class=\"hs\">טורדים</i> - כגרזן לדקל, <i class=\"b\">אחר הלחם</i> - כבריח לדלת."
+  }
+ ]
 }

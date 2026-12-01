@@ -1,6 +1,6 @@
 {
  "slug": "pesachim",
- "made": "2026-12-01 16:16",
+ "made": "2026-12-01 16:55",
  "profile": "a4-large",
  "pages": {
   "a4": 94,
@@ -13,7 +13,7 @@
  "count": 240,
  "firstTool": {
   "5": 114,
-  "3": 4,
+  "3": 5,
   "2": 1
  },
  "joinCands": 205,
@@ -3575,8 +3575,25 @@
    "miss": 5,
    "long": false,
    "tail": false,
-   "sug": [],
-   "tool6": true
+   "sug": [
+    {
+     "tool": 3,
+     "find": "יצטרך להתחייב",
+     "replace": "יתחייב",
+     "why": "מילה אחת במקום שתיים, אותו מובן",
+     "kind": "replace",
+     "html": "- דאי <i class=\"am\">ר&quot;א</i> יתחייב חטאת דס\"ל <i class=\"am\">לר&quot;א</i> טועה בדבר מצוה פטור.",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u4060.4",

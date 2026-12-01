@@ -409,7 +409,7 @@ if (cmd === 'status') {
     const b = pk.units.findIndex((u) => u.id === String(o.plan[e1].to) || +u.id === +o.plan[e1].to);
     const dk = new Set(pk.units.slice(a, b + 1).map((u) => dafKey(u.daf)).filter((n) => n !== null));
     /* דף אחד לפני ואחרי - הגמרא של קצה הסוגיה יושבת לעתים בדף הסמוך */
-    const ks = [...dk]; if (ks.length) { dk.add(Math.min(...ks) - 1); dk.add(Math.max(...ks) + 1); }
+    const ks = [...dk]; if (ks.length) { for (let n = Math.min(...ks) - 1; n <= Math.max(...ks) + 1; n++) dk.add(n); } /* 1.12.2026: כל העמודים שבטווח - עמוד בלי [דף:] ביחידות (חגיגה ט:, י:) נשמט קודם */
     part = { p, n: B.length - 1, s0, s1, e0, e1, a, b, dafs: dk };
     pk.pages = (pk.pages || []).filter((pg) => dk.has(dafKey(pg.daf)));
     Object.keys(prv.hv).forEach((d) => { if (!dk.has(dafKey(d))) delete prv.hv[d]; });

@@ -72,7 +72,7 @@ function build(files) {
   (snap || U).forEach((u) => { byOld[u.ri !== undefined ? 'R' + u.ri : 'L' + u.line] = u.id; });
   const D = []; files.forEach((f) => { D.push(...JSON.parse(fs.readFileSync(f, 'utf8'))); });
   const map = {}, dup = [], unknown = [];
-  const put = (old, dest) => { const id = byOld[old] || (U.some((u) => u.id === old) ? old : null); if (!id) { unknown.push(old); return null; } if (map[id]) dup.push(old); map[id] = dest; return id; };
+  const put = (old, dest) => { const id = byOld[old] || (U.some((u) => u.id === old) || (snap || []).some((u) => u.id === old) ? old : null); if (!id) { unknown.push(old); return null; } if (map[id]) dup.push(old); map[id] = dest; return id; };
   const rules = [];
   D.forEach((x) => {
     if (x.cancelled) { const by = byOld[x.by] || x.by; (x.cancelled || []).forEach((o) => put(o, { to: 'cancelled', by, why: x.why || '' })); return; }

@@ -1,0 +1,555 @@
+{
+ "slugs": {
+  "arakhin": {
+   "slug": "arakhin",
+   "jobs": [
+    {
+     "jid": "arakhin-s995-mx4kywjo",
+     "before": 1,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 1,
+     "after": 1,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-01 20:23",
+   "all": [
+    "arakhin-s2557-mwmkig63:done:1/1",
+    "arakhin-s2630-mwmkih2x:done:1/1",
+    "arakhin-s2665-mwmkihyw:done:1/1",
+    "arakhin-s2296-mwmkiivp:done:2/2",
+    "arakhin-s2327-mwmkmeqr:done:1/1",
+    "arakhin-s2483-mwmkmfk6:done:1/1",
+    "arakhin-s0-mwucp9ip:done:30/30",
+    "arakhin-s464-mwuctev4:done:26/26",
+    "arakhin-s464-mwucvmrc:done:26/26",
+    "arakhin-s845-mx1o5f4z:done:2/2",
+    "arakhin-s869-mx1o5nn2:done:2/2",
+    "arakhin-s995-mx4kywjo:ready:0/1"
+   ],
+   "after": [
+    "arakhin-s2557-mwmkig63:done:1/1",
+    "arakhin-s2630-mwmkih2x:done:1/1",
+    "arakhin-s2665-mwmkihyw:done:1/1",
+    "arakhin-s2296-mwmkiivp:done:2/2",
+    "arakhin-s2327-mwmkmeqr:done:1/1",
+    "arakhin-s2483-mwmkmfk6:done:1/1",
+    "arakhin-s0-mwucp9ip:done:30/30",
+    "arakhin-s464-mwuctev4:done:26/26",
+    "arakhin-s464-mwucvmrc:done:26/26",
+    "arakhin-s845-mx1o5f4z:done:2/2",
+    "arakhin-s869-mx1o5nn2:done:2/2",
+    "arakhin-s995-mx4kywjo:ready:0/1"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "arakhin-s995-mx4kywjo"
+   ],
+   "errors": []
+  },
+  "beitzah": {
+   "slug": "beitzah",
+   "jobs": [
+    {
+     "jid": "beitzah-p1",
+     "before": 37,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 37,
+     "after": 37,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-p2",
+     "before": 40,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 40,
+     "after": 40,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-p3",
+     "before": 28,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 28,
+     "after": 28,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-p4",
+     "before": 23,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 23,
+     "after": 23,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-p5",
+     "before": 22,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 22,
+     "after": 22,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-01 20:23",
+   "all": [
+    "beitzah-p1:ready:1/38",
+    "beitzah-p2:ready:1/41",
+    "beitzah-p3:ready:0/28",
+    "beitzah-p4:ready:0/23",
+    "beitzah-p5:ready:0/22"
+   ],
+   "after": [
+    "beitzah-p1:ready:1/38",
+    "beitzah-p2:ready:1/41",
+    "beitzah-p3:ready:0/28",
+    "beitzah-p4:ready:0/23",
+    "beitzah-p5:ready:0/22"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "beitzah-p1",
+    "beitzah-p2",
+    "beitzah-p3",
+    "beitzah-p4",
+    "beitzah-p5"
+   ],
+   "errors": []
+  },
+  "chagigah": {
+   "slug": "chagigah",
+   "jobs": [
+    {
+     "jid": "chagigah-p1",
+     "before": 35,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 35,
+     "after": 35,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "chagigah-p2",
+     "before": 36,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 36,
+     "after": 36,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "chagigah-p3",
+     "before": 28,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 28,
+     "after": 28,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-01 20:23",
+   "all": [
+    "chagigah-p1:ready:0/35",
+    "chagigah-p2:ready:1/37",
+    "chagigah-p3:ready:0/28"
+   ],
+   "after": [
+    "chagigah-p1:ready:0/35",
+    "chagigah-p2:ready:1/37",
+    "chagigah-p3:ready:0/28"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "chagigah-p1",
+    "chagigah-p2",
+    "chagigah-p3"
+   ],
+   "errors": []
+  },
+  "eruvin": {
+   "slug": "eruvin",
+   "jobs": [
+    {
+     "jid": "eruvin-p1",
+     "before": 54,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 54,
+     "after": 54,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "eruvin-p2",
+     "before": 36,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 36,
+     "after": 36,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "eruvin-p3",
+     "before": 43,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 43,
+     "after": 43,
+     "st": "work",
+     "pending_after": 0
+    },
+    {
+     "jid": "eruvin-p4",
+     "before": 26,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 26,
+     "after": 26,
+     "st": "work",
+     "pending_after": 0
+    },
+    {
+     "jid": "eruvin-p5",
+     "before": 29,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 29,
+     "after": 29,
+     "st": "work",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-01 20:23",
+   "all": [
+    "eruvin-p1:ready:1/55",
+    "eruvin-p2:ready:2/38",
+    "eruvin-p3:work:0/43",
+    "eruvin-p4:work:1/27",
+    "eruvin-p5:work:2/32",
+    "eruvin-p6:sent:0/0",
+    "eruvin-p7:sent:0/0",
+    "eruvin-p8:sent:0/0",
+    "eruvin-p9:sent:0/0"
+   ],
+   "after": [
+    "eruvin-p1:ready:1/55",
+    "eruvin-p2:ready:2/38",
+    "eruvin-p3:work:0/43",
+    "eruvin-p4:work:1/27",
+    "eruvin-p5:work:2/32",
+    "eruvin-p6:sent:0/0",
+    "eruvin-p7:sent:0/0",
+    "eruvin-p8:sent:0/0",
+    "eruvin-p9:sent:0/0"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "eruvin-p1",
+    "eruvin-p2"
+   ],
+   "errors": []
+  },
+  "pesachim": {
+   "slug": "pesachim",
+   "jobs": [
+    {
+     "jid": "pesachim-p10",
+     "before": 18,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 18,
+     "after": 18,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "pesachim-p2",
+     "before": 40,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 40,
+     "after": 40,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "pesachim-p3",
+     "before": 62,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 62,
+     "after": 62,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "pesachim-p4",
+     "before": 30,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 30,
+     "after": 30,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "pesachim-p5",
+     "before": 17,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 17,
+     "after": 17,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "pesachim-p6",
+     "before": 19,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 19,
+     "after": 19,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "pesachim-p7",
+     "before": 19,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 19,
+     "after": 19,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "pesachim-p8",
+     "before": 45,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 45,
+     "after": 45,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "pesachim-p9",
+     "before": 22,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 22,
+     "after": 22,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-01 20:23",
+   "all": [
+    "pesachim-p10:ready:1/19",
+    "pesachim-p11:work:0/0",
+    "pesachim-p2:ready:2/43",
+    "pesachim-p3:ready:1/66",
+    "pesachim-p4:ready:0/32",
+    "pesachim-p5:ready:0/17",
+    "pesachim-p6:ready:0/20",
+    "pesachim-p7:ready:0/20",
+    "pesachim-p8:ready:1/50",
+    "pesachim-p9:ready:2/24"
+   ],
+   "after": [
+    "pesachim-p10:ready:1/19",
+    "pesachim-p11:work:0/0",
+    "pesachim-p2:ready:2/43",
+    "pesachim-p3:ready:1/66",
+    "pesachim-p4:ready:0/32",
+    "pesachim-p5:ready:0/17",
+    "pesachim-p6:ready:0/20",
+    "pesachim-p7:ready:0/20",
+    "pesachim-p8:ready:1/50",
+    "pesachim-p9:ready:2/24"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "pesachim-p10",
+    "pesachim-p2",
+    "pesachim-p3",
+    "pesachim-p4",
+    "pesachim-p5",
+    "pesachim-p6",
+    "pesachim-p7",
+    "pesachim-p8",
+    "pesachim-p9"
+   ],
+   "errors": []
+  },
+  "sanhedrin": {
+   "slug": "sanhedrin",
+   "jobs": [
+    {
+     "jid": "sanhedrin-p11",
+     "before": 9,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 9,
+     "after": 9,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "sanhedrin-p7",
+     "before": 41,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 41,
+     "after": 41,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "sanhedrin-s6815-mx3i576h",
+     "before": 2,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 2,
+     "after": 2,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-01 20:23",
+   "all": [
+    "sanhedrin-p1:done:56/56",
+    "sanhedrin-p10:done:28/28",
+    "sanhedrin-p11:ready:64/73",
+    "sanhedrin-p2:done:26/26",
+    "sanhedrin-p3:done:26/26",
+    "sanhedrin-p4:done:24/24",
+    "sanhedrin-p5:done:14/14",
+    "sanhedrin-p6:done:22/22",
+    "sanhedrin-p7:ready:6/47",
+    "sanhedrin-p8:done:27/27",
+    "sanhedrin-p9:done:25/25",
+    "sanhedrin-s6815-mx3i576h:ready:4/6",
+    "sanhedrin-s6926-mx4u7htw:sent:0/0"
+   ],
+   "after": [
+    "sanhedrin-p1:done:56/56",
+    "sanhedrin-p10:done:28/28",
+    "sanhedrin-p11:ready:64/73",
+    "sanhedrin-p2:done:26/26",
+    "sanhedrin-p3:done:26/26",
+    "sanhedrin-p4:done:24/24",
+    "sanhedrin-p5:done:14/14",
+    "sanhedrin-p6:done:22/22",
+    "sanhedrin-p7:ready:6/47",
+    "sanhedrin-p8:done:27/27",
+    "sanhedrin-p9:done:25/25",
+    "sanhedrin-s6815-mx3i576h:ready:4/6",
+    "sanhedrin-s6926-mx4u7htw:sent:0/0"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "sanhedrin-p11",
+    "sanhedrin-p7",
+    "sanhedrin-s6815-mx3i576h"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-01 20:23",
+ "reconcile": true
+}

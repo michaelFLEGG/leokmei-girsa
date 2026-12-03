@@ -1,0 +1,56 @@
+{
+ "slugs": {
+  "megillah": {
+   "slug": "megillah",
+   "jobs": [
+    {
+     "jid": "megillah-p1",
+     "before": 42,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 42,
+     "after": 42,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "megillah-p3",
+     "before": 18,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 18,
+     "after": 18,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-03 11:45",
+   "all": [
+    "megillah-p1:ready:3/45",
+    "megillah-p2:done:13/13",
+    "megillah-p3:ready:0/18",
+    "megillah-p4:sent:0/0"
+   ],
+   "after": [
+    "megillah-p1:ready:3/45",
+    "megillah-p2:done:13/13",
+    "megillah-p3:ready:0/18",
+    "megillah-p4:sent:0/0"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "megillah-p1",
+    "megillah-p3"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-03 11:45",
+ "reconcile": true
+}

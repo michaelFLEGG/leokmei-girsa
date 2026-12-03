@@ -1,6 +1,6 @@
 {
  "slug": "nazir",
- "made": "2026-12-03 09:00",
+ "made": "2026-12-03 09:48",
  "profile": "a4-large",
  "pages": {
   "a4": 45,
@@ -10,14 +10,13 @@
   "a4": 57,
   "a4-large": 136
  },
- "count": 60,
+ "count": 59,
  "firstTool": {
   "5": 16,
-  "4": 1,
   "2": 1
  },
  "joinCands": 34,
- "mechSplitCands": 1,
+ "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 42,
  "stale": [],
@@ -760,50 +759,6 @@
    "sug": [],
    "tool6": true,
    "leave": true
-  },
-  {
-   "key": "u1662.1",
-   "id": "5c1decb7b4e73819",
-   "u": 1662,
-   "li": 1,
-   "daf": "מד.",
-   "cls": "b0 a0",
-   "mc": "main",
-   "html": "וטומאה שסותרת לא תותר מכללה, <i class=\"am\">ק&quot;ו מיין: </i>שאינו סותר לא הותר מכללו, ",
-   "ph": "וטומאה שסותרת לא תותר מכללה, <i class=\"am\">ק&quot;ו מיין: </i>שאינו סותר לא הותר מכללו, ",
-   "text": "וטומאה שסותרת לא תותר מכללה, ק\"ו מיין: שאינו סותר לא הותר מכללו,",
-   "over": "הותר מכללו,",
-   "nA4": 1,
-   "nLarge": 2,
-   "missPx": 53.2,
-   "miss": 10,
-   "long": false,
-   "tail": false,
-   "sug": [
-    {
-     "tool": 4,
-     "split_before": "ק\"ו מי",
-     "side": "",
-     "kind": "split",
-     "parts": [
-      "וטומאה שסותרת לא תותר מכללה,",
-      "<i class=\"am\">ק&quot;ו מיין: </i>שאינו סותר לא הותר מכללו,"
-     ],
-     "why": "חיתוך אחרי סימן פיסוק",
-     "src": "mech",
-     "ok": {
-      "large": [
-       1,
-       1
-      ],
-      "a4": [
-       1,
-       1
-      ]
-     }
-    }
-   ],
-   "tool6": false
   },
   {
    "key": "u1679.1",

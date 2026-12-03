@@ -1,0 +1,40 @@
+{
+ "slugs": {
+  "moed-katan": {
+   "slug": "moed-katan",
+   "jobs": [
+    {
+     "jid": "moed-katan-p1",
+     "before": 25,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 25,
+     "after": 25,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-03 12:42",
+   "all": [
+    "moed-katan-p1:ready:2/27",
+    "moed-katan-p2:sent:0/0",
+    "moed-katan-p3:sent:0/0"
+   ],
+   "after": [
+    "moed-katan-p1:ready:2/27",
+    "moed-katan-p2:sent:0/0",
+    "moed-katan-p3:sent:0/0"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "moed-katan-p1"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-03 12:42",
+ "reconcile": true
+}

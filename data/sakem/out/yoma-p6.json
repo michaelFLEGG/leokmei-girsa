@@ -3,7 +3,7 @@
  "jid": "yoma-p6",
  "slug": "yoma",
  "title": "יומא פרק שישי - שני שעירי · סכם מלא (פרומפט 107)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 1109,
@@ -143,7 +143,15 @@
     "ציות: הדגשה מן המקור שנוסחה מחדש בלי הדגשה: אלא רבי יוסי דפסח"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 6,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -181,7 +189,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 12,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -243,7 +259,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 8,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -294,7 +318,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 6,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -367,7 +399,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 4,
+    "side": 16,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -429,7 +469,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 16,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -494,7 +542,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 5,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "m7-1",
@@ -585,7 +641,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -668,7 +732,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 3,
+    "side": 14,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -709,7 +781,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -779,7 +859,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 17,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s12",
@@ -819,7 +907,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 8,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -911,7 +1007,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 19,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s14",
@@ -951,7 +1055,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s15",
@@ -1039,8 +1151,70 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 10,
+    "nose": 0,
+    "widow": 0
+   }
   }
  ],
- "t": 1796342307505
+ "t": 1796342316650,
+ "summary": "בפרק: 28 הדגשות במשנה, 7 רווחים, 15 מקפי תירוץ, 125 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 28,
+  "space": 7,
+  "dash": 15,
+  "side": 125,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 15,
+  "perSeg": {
+   "bold": 1.87,
+   "space": 0.47,
+   "dash": 1,
+   "side": 8.4,
+   "nose": 0.6,
+   "widow": 0
+  },
+  "bold": 28,
+  "space": 7,
+  "dash": 15,
+  "side": 125,
+  "nose": 9,
+  "hatz": 0,
+  "abbr": 6,
+  "warnLeft": 44,
+  "block": 0,
+  "lenPct": 133.9,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 9,
+   "coins": 0,
+   "overLeft": 112
+  }
+ },
+ "counts": {
+  "shown": 16,
+  "spatial": 3,
+  "adds": 63,
+  "missing": 1
+ }
 }

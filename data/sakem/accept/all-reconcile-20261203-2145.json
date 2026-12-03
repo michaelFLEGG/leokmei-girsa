@@ -1,0 +1,125 @@
+{
+ "slugs": {
+  "moed-katan": {
+   "slug": "moed-katan",
+   "jobs": [
+    {
+     "jid": "moed-katan-p1",
+     "before": 25,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 25,
+     "after": 25,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "moed-katan-p3",
+     "before": 45,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 45,
+     "after": 45,
+     "st": "work",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-03 19:45",
+   "all": [
+    "moed-katan-p1:ready:2/27",
+    "moed-katan-p2:sent:0/0",
+    "moed-katan-p3:work:0/45"
+   ],
+   "after": [
+    "moed-katan-p1:ready:2/27",
+    "moed-katan-p2:sent:0/0",
+    "moed-katan-p3:work:0/45"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "moed-katan-p1"
+   ],
+   "errors": []
+  },
+  "yoma": {
+   "slug": "yoma",
+   "jobs": [
+    {
+     "jid": "yoma-p1",
+     "before": 29,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 29,
+     "after": 29,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "yoma-p3",
+     "before": 21,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 21,
+     "after": 21,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "yoma-p4",
+     "before": 17,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 17,
+     "after": 17,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-03 19:45",
+   "all": [
+    "yoma-p1:ready:0/29",
+    "yoma-p2:sent:0/0",
+    "yoma-p3:ready:0/21",
+    "yoma-p4:ready:0/17",
+    "yoma-p5:sent:0/0",
+    "yoma-p6:sent:0/0",
+    "yoma-p7:sent:0/0",
+    "yoma-p8:sent:0/0"
+   ],
+   "after": [
+    "yoma-p1:ready:0/29",
+    "yoma-p2:sent:0/0",
+    "yoma-p3:ready:0/21",
+    "yoma-p4:ready:0/17",
+    "yoma-p5:sent:0/0",
+    "yoma-p6:sent:0/0",
+    "yoma-p7:sent:0/0",
+    "yoma-p8:sent:0/0"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "yoma-p1",
+    "yoma-p3",
+    "yoma-p4"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-03 19:45",
+ "reconcile": true
+}

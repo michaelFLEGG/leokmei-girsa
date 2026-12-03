@@ -1,0 +1,28 @@
+{
+ "slugs": {
+  "megillah": {
+   "slug": "megillah",
+   "jobs": [],
+   "started": "2026-12-03 12:02",
+   "all": [
+    "megillah-p1:done:45/45",
+    "megillah-p2:done:13/13",
+    "megillah-p3:done:18/18",
+    "megillah-p4:sent:0/0",
+    "megillah-s1050-mx7i874k:wait:0/0"
+   ],
+   "after": [
+    "megillah-p1:done:45/45",
+    "megillah-p2:done:13/13",
+    "megillah-p3:done:18/18",
+    "megillah-p4:sent:0/0",
+    "megillah-s1050-mx7i874k:wait:0/0"
+   ],
+   "emptied": [],
+   "ready_after": [],
+   "errors": []
+  }
+ },
+ "started": "2026-12-03 12:02",
+ "reconcile": true
+}

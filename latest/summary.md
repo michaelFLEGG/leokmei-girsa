@@ -1,18 +1,18 @@
-# החוקר - סיכום הלילה 2026-12-03
+# החוקר - סיכום הלילה 2026-12-04
 
-מסכים: 930 · הדפסות: 640 · כפתורים: 1191 · ממצאים ייחודיים: 443 · חדשים: 48 · נסיגות: 0 · נעלמו/אומתו: 98
+מסכים: 930 · הדפסות: 640 · כפתורים: 1192 · ממצאים ייחודיים: 431 · חדשים: 16 · נסיגות: 0 · נעלמו/אומתו: 26
 
 ## לפי כלל (פתוחים הלילה)
 
-- L13-side-long (133) - כותרת צד עד שתי מילים, שלוש רק בחריג
+- L13-side-long (132) - כותרת צד עד שתי מילים, שלוש רק בחריג
 - P07-engine-warn (36) - מנוע ההדפסה אינו מתריע
 - L05-peliga (32) - "חלקו/חולק" במקום פליגא/פלגו/פליג
-- L18-heading-no-space (30) - כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0
 - P04-white-gap (29) - אין חללים לבנים גדולים בהדפסה
 - T08-space-before-punct (24) - רווח לפני סימן פיסוק
 - P05-unbalanced-end (24) - כל סוף פרק מאוזן בין שני הטורים ולא "צולע"
-- T11-final-letter-mid (23) - אות סופית באמצע מילה
-- L23-heading-orphan (18) - לעולם אין להפריד כותרת מהילדים שלה
+- T11-final-letter-mid (22) - אות סופית באמצע מילה
+- L18-heading-no-space (20) - כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0
+- L23-heading-orphan (15) - לעולם אין להפריד כותרת מהילדים שלה
 - L03-yesh-beineihem (12) - "נפק"מ" ולא "יש ביניהם"
 - G04-tap-small (12) - כפתורים נוחים למגע בטאבלט ובטלפון
 - T14-stuck-key (11) - מקש תקוע: אות שחוזרת 4 פעמים, הברה שחוזרת 4 פעמים, נקודתיים משולשות או סימן רשימה כפול
@@ -29,11 +29,10 @@
 - T03-latin (1) - אותיות לועזיות בגוף הטקסט (מותר רק leokmei.com, PDF, QR, A4, B5)
 - L19-side-dup (1) - כותרת צד משוכפלת: "איבעיא · איבעיא", כותרת שחוזרת על עצמה, או אותו דובר בשורת הכותרת ובשורה שאחריה - שם הדובר פעם אחת
 - N03-bot-block (1) - הגנת הגירוד של ממלכת הזוהר חוסמת את החוקר (403) - הליכה חלקית, לא תקלת גולש
-- E03-night-skipped (1) - ההליכה הלילית המלאה רצה כל לילה. לילה שדולג (התזמון של GitHub איחר או דילג) - ממצא
+- P06-print-slow (1) - ההדפסה מהירה גם למבקר
 
 ## דוגמאות (עד 5 לכל כלל)
 
-- `1a092b057570` [פתוח] E03-night-skipped * · net · ההליכה הלילית דולגה: בין 2026-12-01 ל-2026-12-03 לא נרשמה הליכה מלאה (1 לילות)
 - `767254c33b97` [פתוח] G05-font-fallback * · desktop/page https://xn--8dbacdxfna0hp.com/,phone/page https://xn--8dbacdxfna0hp.com/,tablet-l/page https://xn--8dbacdxfna0hp.com/ · גופן לא נטען: Heebo (2 רכיבים)
 - `60ef09587fcd` [פתוח] G05-font-fallback * · desktop/page %94%D7%A8-%D7%90%D7%95%D7%93%D7%99%D7%95,desktop/page %94%D7%A8-%D7%91%D7%92%D7%A8%D7%A1%D7%90,desktop/page %96%D7%95%D7%94%D7%A8-%D7%A8%D7%91%D7%90 · גופן לא נטען: Frank Ruhl Libre (4 רכיבים)
 - `9412a56d01ac` [פתוח] G05-font-fallback * · desktop/page %94%D7%9C%D7%99%D7%9D/%D7%A7%D7%9B%D7%90,desktop/page %94%D7%9C%D7%99%D7%9D/%D7%A7%D7%9E%D7%90,desktop/page %97%D7%96%D7%A7%D7%90%D7%9C/%D7%9B%D7%96 · גופן לא נטען: BA Vilna (36 רכיבים)
@@ -75,9 +74,9 @@
 - `e70f206bd328` [פתוח] T01-em-dash * · desktop/page %90%D7%95%D7%A8-%D7%94%D7%97%D7%9E%D7%94,desktop/page %90-%D7%93%D7%A4%D7%A8%D7%A9%D7%AA%D7%90,desktop/page %93%D7%A3-%D7%94%D7%96%D7%95%D7%94%D7%A8 · מקף ארוך אסור בכל מקום: …או הפצה? אין כאן סירוב עקרוני — פנה אלינו ונשמח לסייע בדרך ה…
 - `cb851854eaa4` [פתוח] T14-stuck-key beitzah · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ג. ג. רב יוסף: גזרה משום פירות…
 - `84b9144cf577` [פתוח] T14-stuck-key sukkah · desktop/flow,wide/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …, ד. לא ישן בביהמ"ד אפי' ארעי, ה. ה. לא הרהר במבואות המטונפו…
-- `e0ace2c44ca3` [פתוח] T14-stuck-key megillah · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ג. ג. רי"ר ורחב"א: תרגום תורה …
 - `48f54d0dd7af` [פתוח] T14-stuck-key gittin · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ה. ה. תנן: המביא גט ממדה"י, וא…
 - `7d7276a27e53` [פתוח] T14-stuck-key menachot · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ו. ו. רשבדר"א: דיש לומר שיחזור…
+- `9f1ec41bf1d0` [פתוח] T14-stuck-key bekhorot · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ת"ש: א. א. והמוכר לו אף שאינו רשאי…
 - `a35b35cd8234` [פתוח] L02-shone-kan bekhorot · desktop/book,desktop/flow,phone/flow · "שאני כאן" ולא "שונה כאן": … לאכלה אמרה התורה ולא לשריפה! שונה כאן, שכתוב לדורותיכם.…
 - `00da2539fc8b` [פתוח] L03-yesh-beineihem shabbat · desktop/book,desktop/flow,phone/flow · "נפק"מ" ולא "יש ביניהם": …יאמרו טבילה בת יומא עולה לה. ויש ביניהם: כשריסקם לגמרי.…
 - `914b8407f582` [פתוח] L03-yesh-beineihem eruvin · desktop/book,desktop/flow,phone/flow · "נפק"מ" ולא "יש ביניהם": …• ולא כת"ק ויש ביניהם דרב אחלי דבעי ארבעה …
@@ -102,6 +101,7 @@
 - `b819e7975065` [פתוח] L18-heading-no-space sukkah · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: סוכה רבים דיניה, ולכן פסק ושנה פסולה בכו
 - `4a0e3ad16747` [פתוח] L18-heading-no-space sukkah · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: בניה ישבו אצלה, ואפ"ה לא אמרו לה דבר. שי
 - `2f694c750ae3` [פתוח] L18-heading-no-space makkot · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: אזהרה: 'עֶרְוַת אֲחוֹתְךָ בַת אָבִיךָ או
+- `29177fccb0db` [פתוח] P06-print-slow chullin · print/a4lg/פרק שלישי|אלו טריפות,print/b5lg/פרק שלישי|אלו טריפות · העימוד נמשך 70.5 שניות
 - `73e81a9e41c8` [פתוח] P07-engine-warn berakhot · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 13 אזהרות
 - `6f900e952815` [פתוח] P07-engine-warn beitzah · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 5 אזהרות
 - `774cc3a774ff` [פתוח] P07-engine-warn yevamot · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 36 אזהרות

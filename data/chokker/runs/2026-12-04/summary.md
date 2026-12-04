@@ -1,0 +1,126 @@
+# החוקר - סיכום הלילה 2026-12-04
+
+מסכים: 930 · הדפסות: 640 · כפתורים: 1192 · ממצאים ייחודיים: 431 · חדשים: 16 · נסיגות: 0 · נעלמו/אומתו: 26
+
+## לפי כלל (פתוחים הלילה)
+
+- L13-side-long (132) - כותרת צד עד שתי מילים, שלוש רק בחריג
+- P07-engine-warn (36) - מנוע ההדפסה אינו מתריע
+- L05-peliga (32) - "חלקו/חולק" במקום פליגא/פלגו/פליג
+- P04-white-gap (29) - אין חללים לבנים גדולים בהדפסה
+- T08-space-before-punct (24) - רווח לפני סימן פיסוק
+- P05-unbalanced-end (24) - כל סוף פרק מאוזן בין שני הטורים ולא "צולע"
+- T11-final-letter-mid (22) - אות סופית באמצע מילה
+- L18-heading-no-space (20) - כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0
+- L23-heading-orphan (15) - לעולם אין להפריד כותרת מהילדים שלה
+- L03-yesh-beineihem (12) - "נפק"מ" ולא "יש ביניהם"
+- G04-tap-small (12) - כפתורים נוחים למגע בטאבלט ובטלפון
+- T14-stuck-key (11) - מקש תקוע: אות שחוזרת 4 פעמים, הברה שחוזרת 4 פעמים, נקודתיים משולשות או סימן רשימה כפול
+- L21-daf-jump (9) - כל דף ועמוד מסומן במקומו, ברצף בלי קפיצות
+- T01-em-dash (6) - מקף ארוך אסור בכל מקום (תצוגה, הדפסה, ייצוא, ממשק)
+- G05-font-fallback (4) - כל גופן שהדף מבקש נטען (לא גופן מערכת חלופי)
+- N01-foreign-domain (3) - נטפרי: הכל תחת דומיין האתר, בלי סקריפטים, גופנים או שרתים חיצוניים
+- L25-hadran-dup (3) - 'הדרן עלך' פעם אחת בסוף כל פרק - לא שורה כפולה, לא ד"ה שהוא הדרן
+- L11-dup-row (2) - שורה כפולה - "ודאי טעות", להסיר בלי לשאול
+- L16-side-repeat (2) - אחרי כותרת אין לכפול בשורה שאחריה את מה שכבר כתוב בה
+- L04-shaninu-sham (1) - "תנן שם"/"תנא שם" ולא "שנינו שם"
+- L19-sliku (1) - "סליקו תוספות"/"כאן נשלמו דברי התוס'" ו"הדרן" אינם תוס' - לא להציג ולא למספר
+- L02-shone-kan (1) - "שאני כאן" ולא "שונה כאן"
+- T03-latin (1) - אותיות לועזיות בגוף הטקסט (מותר רק leokmei.com, PDF, QR, A4, B5)
+- L19-side-dup (1) - כותרת צד משוכפלת: "איבעיא · איבעיא", כותרת שחוזרת על עצמה, או אותו דובר בשורת הכותרת ובשורה שאחריה - שם הדובר פעם אחת
+- N03-bot-block (1) - הגנת הגירוד של ממלכת הזוהר חוסמת את החוקר (403) - הליכה חלקית, לא תקלת גולש
+- P06-print-slow (1) - ההדפסה מהירה גם למבקר
+
+## דוגמאות (עד 5 לכל כלל)
+
+- `767254c33b97` [פתוח] G05-font-fallback * · desktop/page https://xn--8dbacdxfna0hp.com/,phone/page https://xn--8dbacdxfna0hp.com/,tablet-l/page https://xn--8dbacdxfna0hp.com/ · גופן לא נטען: Heebo (2 רכיבים)
+- `60ef09587fcd` [פתוח] G05-font-fallback * · desktop/page %94%D7%A8-%D7%90%D7%95%D7%93%D7%99%D7%95,desktop/page %94%D7%A8-%D7%91%D7%92%D7%A8%D7%A1%D7%90,desktop/page %96%D7%95%D7%94%D7%A8-%D7%A8%D7%91%D7%90 · גופן לא נטען: Frank Ruhl Libre (4 רכיבים)
+- `9412a56d01ac` [פתוח] G05-font-fallback * · desktop/page %94%D7%9C%D7%99%D7%9D/%D7%A7%D7%9B%D7%90,desktop/page %94%D7%9C%D7%99%D7%9D/%D7%A7%D7%9E%D7%90,desktop/page %97%D7%96%D7%A7%D7%90%D7%9C/%D7%9B%D7%96 · גופן לא נטען: BA Vilna (36 רכיבים)
+- `afb5d1af77a4` [פתוח] G05-font-fallback * · phone/btn:הש"ס arakhin,phone/btn:הש"ס avodah-zarah,phone/btn:הש"ס bava-batra · גופן לא נטען: Vilna (4 רכיבים)
+- `b032248141ca` [פתוח] L11-dup-row sukkah · desktop/book,desktop/flow,phone/flow · שורה כפולה: היכן מעמיד את הטפח
+- `5630864048d6` [פתוח] L11-dup-row sukkah · desktop/book,desktop/flow,phone/flow · שורה כפולה: שלוש לשונות ברבא
+- `66fce903c3a3` [פתוח] L19-side-dup bava-metzia · desktop/book,desktop/flow,phone/flow · אותו דובר בשורת הכותרת ובשורה שאחריה: את"ל:
+- `2bee5d806e91` [פתוח] L19-sliku makkot · desktop/flow,wide/flow · "סליקו/כאן נשלמו" מוצג: כגון 'סליקום' ו'אקרא דסליקום'. [והיינו כפר הסמוך ל
+- `fc3cd37241a3` [פתוח] L21-daf-jump berakhot · flow · רצף ציוני הדף נשבר ב-2 מקומות (פירוט: data/daf-check/berakhot.json): יא. ← יג. ; יב: ← יא.
+- `1bdce624263c` [פתוח] L21-daf-jump yevamot · flow · רצף ציוני הדף נשבר ב-2 מקומות (פירוט: data/daf-check/yevamot.json): יא. ← יב: ; יד. ← טו:
+- `364db02a8dd2` [פתוח] L21-daf-jump taanit · flow · רצף ציוני הדף נשבר ב-1 מקומות (פירוט: data/daf-check/taanit.json): יז. ← יח:
+- `b3d94a25e19d` [פתוח] L21-daf-jump ketubot · flow · רצף ציוני הדף נשבר ב-1 מקומות (פירוט: data/daf-check/ketubot.json): טו: ← יז.
+- `8056f2cfd6ac` [פתוח] L21-daf-jump megillah · flow · רצף ציוני הדף נשבר ב-2 מקומות (פירוט: data/daf-check/megillah.json): יב: ← יג.-יג: ; יג.-יג: ← יד.
+- `5e7bfd7be442` [פתוח] L23-heading-orphan ketubot · desktop/book,tablet-p/book,wide/book · כותרת נותקה מילדיה בסוף טור: פחות מִבְּנוֹת שָׁלֹשׁ שָׁנִים וְיוֹם אֶ
+- `974004f27954` [פתוח] L23-heading-orphan ketubot · tablet-l/book,tablet-l/flow,tablet-p/book · כותרת נותקה מילדיה בסוף טור: הגדול שבא על הקטנה, וקטן שבא על הגדולה, 
+- `0ead780601b6` [פתוח] L23-heading-orphan berakhot · desktop/book,wide/book · כותרת נותקה מילדיה בסוף טור: מֵאֵמָתַי זמן קר"ש שחרית? לת"ק: מִשֶּׁיּ
+- `927eb8b39829` [פתוח] L23-heading-orphan sukkah · tablet-p/book · כותרת נותקה מילדיה בסוף טור: סוּכָּה יְשָׁנָה קוֹדֶם לֶחָג ל' יוֹם: ב
+- `9ea9cd69fbbb` [פתוח] L23-heading-orphan bekhorot · desktop/book,wide/book · כותרת נותקה מילדיה בסוף טור: דָּג טָמֵא שֶׁבָּלַע דָּג טָהוֹר - מוּתָ
+- `bfe795350d52` [חזר] L25-hadran-dup gittin · desktop/flow,wide/flow · "הדרן" כפול: הדרן עלך המביא גט
+- `c1551068c5b1` [חזר] L25-hadran-dup bava-kamma · desktop/flow,wide/flow · "הדרן" כפול: הדרן עלך ארבעה אבות
+- `0d3edb5a6f30` [פתוח] L25-hadran-dup bava-batra · desktop/flow,wide/flow · "הדרן" כפול: הדרן עלך השותפין
+- `f92bdde0130c` [פתוח] N01-foreign-domain * · net · leokmei-suggest.m7654301.workers.dev (42 בקשות) שרת ההצעות וההדפסה - לבדוק שנטפרי אינו חוסם (רצוי להעביר תחת leokmei.com)
+- `9272812950f3` [פתוח] N01-foreign-domain * · net · leokmei.com (3 בקשות) 
+- `a48576293f4a` [פתוח] N01-foreign-domain * · net · pages.dev (1 בקשות) 
+- `745fdd11b25b` [פתוח] P04-white-gap berakhot · print/a4lg/פרק חמישי|אין עומדין,print/a4lg/פרק ראשון|מאמתי,print/a4lg/פרק רביעי|תפלת השחר · חלל לבן של 65.5 מ"מ בעמוד 1
+- `95a2cb2bced2` [פתוח] P04-white-gap yevamot · print/a4lg/פרק  תשיעי|יש מותרות,print/a4lg/פרק אחד עשר|נושאין על האנוסה,print/a4lg/פרק ארבעה עשר|חרש שנשא · חלל לבן של 249.9 מ"מ בעמוד 1
+- `42796e5ecc9b` [פתוח] P04-white-gap shabbat · print/a4lg/פרק אחד ועשרים|נוטל,print/a4lg/פרק אחד עשר|הזורק,print/a4lg/פרק ארבעה ועשרים|מי שהחשיך · חלל לבן של 164.6 מ"מ בעמוד 1
+- `a5c2f644e07b` [פתוח] P04-white-gap rosh-hashanah · print/a4lg/פרק ראשון|ארבעה ראשי שנים,print/a4lg/פרק רביעי|יום טוב,print/a4lg/פרק שלישי|ראוהו ב"ד · חלל לבן של 74.7 מ"מ בעמוד 1
+- `fc9585633328` [פתוח] P04-white-gap nedarim · print/a4lg/פרק עשירי|נערה המאורסה,print/a4lg/פרק ראשון|כל כינויי,print/a4lg/פרק רביעי|אין בין המודר · חלל לבן של 62.0 מ"מ בעמוד 1
+- `574f324d5abf` [פתוח] P05-unbalanced-end shabbat · print/a4lg/פרק אחד ועשרים|נוטל,print/a4lg/פרק אחד עשר|הזורק,print/a4lg/פרק ארבעה עשר|שמונה שרצים · סוף הפרק צולע: הפרש 12.2 מ"מ בין הטורים
+- `d418b668f3ab` [פתוח] P05-unbalanced-end taanit · print/a4lg/פרק ראשון|מאימתי,print/a4lg/פרק רביעי|בשלושה פרקים,print/b5lg/פרק רביעי|בשלושה פרקים · סוף הפרק צולע: הפרש 11.2 מ"מ בין הטורים
+- `5099c261d166` [פתוח] P05-unbalanced-end keritot · print/a4lg/פרק ראשון|שלושים ושש,print/a4lg/פרק רביעי|ספק אכל חלב,print/a4lg/פרק שישי|המביא אשם · סוף הפרק צולע: הפרש 13.2 מ"מ בין הטורים
+- `01a0871ae0c2` [פתוח] P05-unbalanced-end yoma · print/a4lg/פרק חמישי|הוציאו לו,print/a4lg/פרק ראשון:|,print/a4lg/פרק רביעי|טרף בקלפי · סוף הפרק צולע: הפרש 11.2 מ"מ בין הטורים
+- `0c22a01d4242` [פתוח] P05-unbalanced-end bava-kamma · print/a4lg/פרק חמישי|,print/a4lg/פרק עשירי|הגוזל+ ומאכיל+,print/a4lg/פרק ראשון|אר+בעה אבות+ · סוף הפרק צולע: הפרש 14.2 מ"מ בין הטורים
+- `64213a934f7b` [פתוח] T01-em-dash * · desktop/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D,phone/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D,tablet-l/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D · מקף ארוך אסור בכל מקום: …ופדיית הנושאים של הזוהר הקדוש — כל ערך: הגדרה, כינוייו בזוהר…
+- `08290d38e0e9` [פתוח] T01-em-dash * · desktop/page %9B%D7%AA-%D7%94%D7%96%D7%95%D7%94%D7%A8,phone/page %9B%D7%AA-%D7%94%D7%96%D7%95%D7%94%D7%A8,tablet-l/page %9B%D7%AA-%D7%94%D7%96%D7%95%D7%94%D7%A8 · מקף ארוך אסור בכל מקום: …הר שמצטרפים לממלכת הזוהר בקרוב— לפי קטגוריה. לחצו על קטגוריה…
+- `5c25854a75ac` [פתוח] T01-em-dash * · desktop/page %9B%D7%AA-%D7%94%D7%96%D7%95%D7%94%D7%A8,phone/page %9B%D7%AA-%D7%94%D7%96%D7%95%D7%94%D7%A8,tablet-l/page %9B%D7%AA-%D7%94%D7%96%D7%95%D7%94%D7%A8 · מקף ארוך אסור בכל מקום: …לעורכים: כל שם ברשימה — מיקום להכנסת המפרש בפועל . ע…
+- `4767b776b766` [פתוח] T01-em-dash * · desktop/page %90%D7%95%D7%A8-%D7%94%D7%97%D7%9E%D7%94,desktop/page %90-%D7%93%D7%A4%D7%A8%D7%A9%D7%AA%D7%90,desktop/page %93%D7%A3-%D7%94%D7%96%D7%95%D7%94%D7%A8 · מקף ארוך אסור בכל מקום: …הטקסטים שבאתר — ההגהה, הניקוד, הפיסוק, התרגו…
+- `e70f206bd328` [פתוח] T01-em-dash * · desktop/page %90%D7%95%D7%A8-%D7%94%D7%97%D7%9E%D7%94,desktop/page %90-%D7%93%D7%A4%D7%A8%D7%A9%D7%AA%D7%90,desktop/page %93%D7%A3-%D7%94%D7%96%D7%95%D7%94%D7%A8 · מקף ארוך אסור בכל מקום: …או הפצה? אין כאן סירוב עקרוני — פנה אלינו ונשמח לסייע בדרך ה…
+- `cb851854eaa4` [פתוח] T14-stuck-key beitzah · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ג. ג. רב יוסף: גזרה משום פירות…
+- `84b9144cf577` [פתוח] T14-stuck-key sukkah · desktop/flow,wide/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …, ד. לא ישן בביהמ"ד אפי' ארעי, ה. ה. לא הרהר במבואות המטונפו…
+- `48f54d0dd7af` [פתוח] T14-stuck-key gittin · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ה. ה. תנן: המביא גט ממדה"י, וא…
+- `7d7276a27e53` [פתוח] T14-stuck-key menachot · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ו. ו. רשבדר"א: דיש לומר שיחזור…
+- `9f1ec41bf1d0` [פתוח] T14-stuck-key bekhorot · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ת"ש: א. א. והמוכר לו אף שאינו רשאי…
+- `a35b35cd8234` [פתוח] L02-shone-kan bekhorot · desktop/book,desktop/flow,phone/flow · "שאני כאן" ולא "שונה כאן": … לאכלה אמרה התורה ולא לשריפה! שונה כאן, שכתוב לדורותיכם.…
+- `00da2539fc8b` [פתוח] L03-yesh-beineihem shabbat · desktop/book,desktop/flow,phone/flow · "נפק"מ" ולא "יש ביניהם": …יאמרו טבילה בת יומא עולה לה. ויש ביניהם: כשריסקם לגמרי.…
+- `914b8407f582` [פתוח] L03-yesh-beineihem eruvin · desktop/book,desktop/flow,phone/flow · "נפק"מ" ולא "יש ביניהם": …• ולא כת"ק ויש ביניהם דרב אחלי דבעי ארבעה …
+- `eae31393e4ec` [פתוח] L03-yesh-beineihem zevachim · desktop/flow,wide/flow · "נפק"מ" ולא "יש ביניהם": …י יוסף דאפשר אם חבירו מסייעו ויש ביניהם עמידה מן הצד…
+- `66081f1692a0` [פתוח] L03-yesh-beineihem zevachim · desktop/flow,wide/flow · "נפק"מ" ולא "יש ביניהם": …כא: ויש ביניהם: גזירת שיקוע.…
+- `d316d6dac056` [פתוח] L03-yesh-beineihem zevachim · desktop/flow,wide/flow · "נפק"מ" ולא "יש ביניהם": …ין לראות חזי, היינו דרב חסדא! יש ביניהם: מצות שיקוע.…
+- `fcd1daa4d071` [פתוח] L04-shaninu-sham shabbat · desktop/book,desktop/flow,phone/flow · "תנן שם"/"תנא שם" ולא "שנינו שם": …ששנינו שם: 'שבועות שתים שהן ארב…
+- `179fc28ebba7` [פתוח] L05-peliga temurah · desktop/book,desktop/flow,phone/flow · "חלקו/חולק" במקום פליגא/פלגו: …ך וחלל שלה נבילה רבא כר"א ור"ש פליג…
+- `6c266c892ba4` [פתוח] L05-peliga temurah · desktop/flow,wide/flow · "חלקו/חולק" במקום פליגא/פלגו: … והא יוסף בן יועזר גופו מיפליג פליג בסמיכה! כי איפליג בה - ב…
+- `113e64f782db` [פתוח] L05-peliga keritot · desktop/book,desktop/flow,phone/flow · "חלקו/חולק" במקום פליגא/פלגו: … ואפי' רבי יוסי דאין תנאי שהרי פליג אר"ש וסבר דאין שניהן מבי…
+- `6a052f24b1f2` [פתוח] L05-peliga zevachim · desktop/book,desktop/flow,phone/flow · "חלקו/חולק" במקום פליגא/פלגו: …בי זירא: כשרין ואין מרצין, וכי פליג - באחת פליג, או"ד כשרין …
+- `73c53ca1feb3` [פתוח] L05-peliga zevachim · desktop/flow,wide/flow · "חלקו/חולק" במקום פליגא/פלגו: … מכאן אינן חוצצות. אדרי"ו ודאי פליגא, אדריבדר"ח מי לימא דפלי…
+- `71713f4ad0ad` [פתוח] L13-side-long bava-metzia · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: • מ''ק בר''ח לרב אשי
+- `039f7b3cefa0` [פתוח] L13-side-long bava-metzia · desktop/flow,wide/flow · כותרת צד ארוכה מ-3 מילים: -א. דחה ר"ז מרבא
+- `7c737937e1d5` [פתוח] L13-side-long bava-metzia · desktop/flow,wide/flow · כותרת צד ארוכה מ-3 מילים: -ב. אלא ר"ז מרבא
+- `5db75cd7d844` [פתוח] L13-side-long arakhin · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: ר"י ור' יוסי ור"ש
+- `ecf0db33c84b` [פתוח] L13-side-long rosh-hashanah · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: עד שבא ר"ע ולימד
+- `25aa9cf2fc1b` [פתוח] L16-side-repeat sukkah · desktop/flow,wide/flow · הטקסט חוזר על כותרת הצד: ת"ר
+- `1e5b87e34f27` [פתוח] L16-side-repeat pesachim · desktop/flow,wide/flow · הטקסט חוזר על כותרת הצד: א
+- `e6ffc48c1ece` [פתוח] L18-heading-no-space berakhot · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: אמר שלמה כנגד דוד אביו, שדר בחמשה עולמים
+- `8540cefcd2ed` [פתוח] L18-heading-no-space shabbat · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: וטעם הגזירה:
+- `b819e7975065` [פתוח] L18-heading-no-space sukkah · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: סוכה רבים דיניה, ולכן פסק ושנה פסולה בכו
+- `4a0e3ad16747` [פתוח] L18-heading-no-space sukkah · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: בניה ישבו אצלה, ואפ"ה לא אמרו לה דבר. שי
+- `2f694c750ae3` [פתוח] L18-heading-no-space makkot · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: אזהרה: 'עֶרְוַת אֲחוֹתְךָ בַת אָבִיךָ או
+- `29177fccb0db` [פתוח] P06-print-slow chullin · print/a4lg/פרק שלישי|אלו טריפות,print/b5lg/פרק שלישי|אלו טריפות · העימוד נמשך 70.5 שניות
+- `73e81a9e41c8` [פתוח] P07-engine-warn berakhot · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 13 אזהרות
+- `6f900e952815` [פתוח] P07-engine-warn beitzah · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 5 אזהרות
+- `774cc3a774ff` [פתוח] P07-engine-warn yevamot · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 36 אזהרות
+- `36d99ea23266` [פתוח] P07-engine-warn bava-metzia · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 11 אזהרות
+- `03d363101caf` [פתוח] P07-engine-warn arakhin · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 14 אזהרות
+- `1c1493af50c1` [פתוח] T03-latin https://nach.leokmei.com/about · desktop/page,phone/page,tablet-l/page · אותיות לועזיות בגוף הטקסט: …י, נשמח לשמוע ולתקן: M7654301@gmail.com.…
+- `9d35fd605c47` [פתוח] T11-final-letter-mid sukkah · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …שוי וכן תל אן ולא פסקן, רב עמרםחסיד אבשם רחב"א בשם רב פסיקתן…
+- `71a6b08159de` [פתוח] T11-final-letter-mid sukkah · desktop/flow,wide/flow · אות סופית באמצע מילה: …אביי:תשבוכעיןתדורו, רב:א:פרצהקוראתלגנב, ונ…
+- `d52bd8c38f7a` [פתוח] T11-final-letter-mid kiddushin · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…
+- `f781f7eafb6d` [פתוח] T11-final-letter-mid avodah-zarah · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …ין להם חרב, ואין מוכרין להן סדןלרגליים ולא קולרין תלייה, ולא…
+- `230a21661fb4` [פתוח] T11-final-letter-mid yoma · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …דם לבניו, באבנט פליגי מקראי, אםאבנט דכה"ג זה אבנט דכהן הדיוט…
+- `5f59f235f149` [פתוח] G04-tap-small * · phone/page 7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D,tablet-l/page 7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D,tablet-p/page 7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D · כפתור קטן מדי למגע (88x22): הזדהות לעריכה
+- `afc004f00ad4` [פתוח] G04-tap-small * · phone/page %94%D7%A8-%D7%90%D7%95%D7%93%D7%99%D7%95,phone/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D,phone/page 7%94%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D · כפתור קטן מדי למגע (13x13): 
+- `398080aaa239` [פתוח] G04-tap-small * · phone/page https://xn--8dbacdxfna0hp.com/,tablet-p/page https://xn--8dbacdxfna0hp.com/ · כפתור קטן מדי למגע (22x23): ×
+- `01882874b4a0` [פתוח] G04-tap-small * · phone/page %94%D7%9C%D7%99%D7%9D/%D7%A7%D7%9B%D7%90,phone/page %94%D7%9C%D7%99%D7%9D/%D7%A7%D7%9E%D7%90,phone/page %97%D7%96%D7%A7%D7%90%D7%9C/%D7%9B%D7%96 · כפתור קטן מדי למגע (18x18): כתיבה במחברת על פסוק ג
+- `d7e0b6f9667f` [פתוח] G04-tap-small * · phone/page %94%D7%9C%D7%99%D7%9D/%D7%A7%D7%9B%D7%90,phone/page %94%D7%9C%D7%99%D7%9D/%D7%A7%D7%9E%D7%90,phone/page %97%D7%96%D7%A7%D7%90%D7%9C/%D7%9B%D7%96 · כפתור קטן מדי למגע (18x18): כתיבה במחברת על פסוק ה
+- `dd7dbec83a28` [פתוח] N03-bot-block * · net · הגנת הגירוד חסמה את החוקר ב-45 כתובות (403). דוגמה: https://xn--8dbacdxfna0hp.com/d/bk/girsa/_index.js?v=72c8c5a35a
+- `3ae636150f74` [פתוח] T08-space-before-punct berakhot · desktop/flow,wide/flow · רווח לפני סימן פיסוק: …ש צריכה כוונה, ד'שמע' - כ'הסכת' , ובראש האילן אינו מכוון!…
+- `d67b8fc3bb3d` [פתוח] T08-space-before-punct temurah · desktop/book,desktop/flow,phone/flow · רווח לפני סימן פיסוק: …אמר מר : מריב"י- אף קבלת הדם. טעמא …
+- `759abfa700e1` [פתוח] T08-space-before-punct nazir · desktop/flow,wide/flow · רווח לפני סימן פיסוק: …ב"ש ס"ל כר"מ : דאין אדם מוציא דבריו לבטלה…
+- `50b7157ac33e` [פתוח] T08-space-before-punct nazir · desktop/flow,wide/flow · רווח לפני סימן פיסוק: …דאלת"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…
+- `ad483320a5bc` [פתוח] T08-space-before-punct nazir · desktop/flow,wide/flow · רווח לפני סימן פיסוק: …יב: אלא ה"ק : אי אמצא שהוא נזיר אגלחו וא…

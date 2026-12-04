@@ -1,0 +1,241 @@
+{
+ "slugs": {
+  "megillah": {
+   "slug": "megillah",
+   "jobs": [
+    {
+     "jid": "megillah-s1050-mx7i874k",
+     "before": 1,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 1,
+     "after": 1,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-04 00:50",
+   "all": [
+    "megillah-p1:done:45/45",
+    "megillah-p2:done:13/13",
+    "megillah-p3:done:18/18",
+    "megillah-p4:sent:0/0",
+    "megillah-s1050-mx7i874k:ready:0/1"
+   ],
+   "after": [
+    "megillah-p1:done:45/45",
+    "megillah-p2:done:13/13",
+    "megillah-p3:done:18/18",
+    "megillah-p4:sent:0/0",
+    "megillah-s1050-mx7i874k:ready:0/1"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "megillah-s1050-mx7i874k"
+   ],
+   "errors": []
+  },
+  "moed-katan": {
+   "slug": "moed-katan",
+   "jobs": [
+    {
+     "jid": "moed-katan-p1",
+     "before": 25,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 25,
+     "after": 25,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "moed-katan-p3",
+     "before": 49,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 49,
+     "after": 49,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-04 00:50",
+   "all": [
+    "moed-katan-p1:ready:2/27",
+    "moed-katan-p2:sent:0/0",
+    "moed-katan-p3:ready:0/49"
+   ],
+   "after": [
+    "moed-katan-p1:ready:2/27",
+    "moed-katan-p2:sent:0/0",
+    "moed-katan-p3:ready:0/49"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "moed-katan-p1",
+    "moed-katan-p3"
+   ],
+   "errors": []
+  },
+  "rosh-hashanah": {
+   "slug": "rosh-hashanah",
+   "jobs": [
+    {
+     "jid": "rosh-hashanah-p2",
+     "before": 21,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 21,
+     "after": 21,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "rosh-hashanah-p3",
+     "before": 21,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 21,
+     "after": 21,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-04 00:50",
+   "all": [
+    "rosh-hashanah-p1:sent:0/0",
+    "rosh-hashanah-p2:ready:0/21",
+    "rosh-hashanah-p3:ready:2/23",
+    "rosh-hashanah-p4:sent:0/0"
+   ],
+   "after": [
+    "rosh-hashanah-p1:sent:0/0",
+    "rosh-hashanah-p2:ready:0/21",
+    "rosh-hashanah-p3:ready:2/23",
+    "rosh-hashanah-p4:sent:0/0"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "rosh-hashanah-p2",
+    "rosh-hashanah-p3"
+   ],
+   "errors": []
+  },
+  "yoma": {
+   "slug": "yoma",
+   "jobs": [
+    {
+     "jid": "yoma-p1",
+     "before": 29,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 29,
+     "after": 29,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "yoma-p3",
+     "before": 21,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 21,
+     "after": 21,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "yoma-p4",
+     "before": 17,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 17,
+     "after": 17,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "yoma-p6",
+     "before": 16,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 16,
+     "after": 16,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "yoma-p8",
+     "before": 7,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 7,
+     "after": 7,
+     "st": "work",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-04 00:50",
+   "all": [
+    "yoma-p1:ready:0/29",
+    "yoma-p2:sent:0/0",
+    "yoma-p3:ready:0/21",
+    "yoma-p4:ready:0/17",
+    "yoma-p5:sent:0/0",
+    "yoma-p6:ready:0/16",
+    "yoma-p7:sent:0/0",
+    "yoma-p8:work:0/7"
+   ],
+   "after": [
+    "yoma-p1:ready:0/29",
+    "yoma-p2:sent:0/0",
+    "yoma-p3:ready:0/21",
+    "yoma-p4:ready:0/17",
+    "yoma-p5:sent:0/0",
+    "yoma-p6:ready:0/16",
+    "yoma-p7:sent:0/0",
+    "yoma-p8:work:0/7"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "yoma-p1",
+    "yoma-p3",
+    "yoma-p4",
+    "yoma-p6"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-04 00:50",
+ "reconcile": true
+}

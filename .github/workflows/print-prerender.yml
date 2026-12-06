@@ -181,19 +181,29 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      # האתר האחרון שהשומר בנה (אותה טביעת מקורות). אין כזה - השומר בונה מחדש, וגם הוא מכניס את הקבצים המוכנים
+      # האתר האחרון שהשומר בנה ושמר (מפתח site-*, ממש לפני הפרסום שלו). טביעת המקורות שבמפתח כוללת קבצים שנוצרים בבנייה
+      # (__pycache__), ולכן לוקחים את האחרון בכל טביעה, ומוודאים שהוא האתר החי עצמו: דפי מסכתות זהים בתו לדפים שבאתר.
+      # לא זהה או לא נמצא - השומר בונה ומפרסם מחדש, וגם הוא מכניס את הקבצים המוכנים
       - name: האתר שנבנה
-        id: site
         uses: actions/cache/restore@v4
         with:
           path: site
-          key: site-${{ hashFiles('input/docx/**', 'tools/**', 'data/sources/**') }}-
-          restore-keys: site-${{ hashFiles('input/docx/**', 'tools/**', 'data/sources/**') }}-
-      - name: אין אתר שמור - השומר יבנה ויפרסם
-        if: steps.site.outputs.cache-matched-key == ''
+          key: site-none
+          restore-keys: site-
+      - name: האם זה האתר החי
+        id: site
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run watch.yml --ref main && echo "הופעל השומר"
+        run: |
+          ok=1
+          for s in berakhot shabbat sukkah niddah; do
+            [ -f "site/$s.html" ] || { ok=0; break; }
+            a=$(sha256sum "site/$s.html" | cut -c1-16)
+            b=$(curl -s -A "Mozilla/5.0 (compatible; leokmei-prerender)" "https://leokmei.com/$s.html?_=$(date +%s)" | sha256sum | cut -c1-16)
+            echo "$s $a $b"; [ "$a" = "$b" ] || { ok=0; break; }
+          done
+          if [ "$ok" = 1 ]; then echo "cache-matched-key=ok" >> $GITHUB_OUTPUT
+          else echo "cache-matched-key=" >> $GITHUB_OUTPUT; gh workflow run watch.yml --ref main && echo "האתר השמור אינו האתר החי - הופעל השומר"; fi
       - uses: actions/cache/restore@v4
         if: steps.site.outputs.cache-matched-key != ''
         with:

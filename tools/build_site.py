@@ -1511,6 +1511,13 @@ def _apply_site_edits(pages, slug, qa):
         # פרומפט 43: מפתח קפוא (u12.3~<זמן>) נבדק קודם במקומו המקורי, כמו בדפדפן (locate)
         if s is None and '~' in str(e.get('k') or ''):
             s = by_key.get(str(e.get('k')).split('~')[0])
+        # פרומפט 112 (6.12.2026): מפתח שמצביע לדף רחוק (יותר משני דפים, ארבעה עמודים) אינו מקומה של העריכה. בסנהדרין
+        # צג. מפתח קפוא ישן הוזז בקיפול אל שורה "אמר להם:" בדף צ:, והעריכה נחשבה "כבר בספר" ונעלמה מצג.
+        # (ציון הדף של עריכה סוטה לפעמים בעמוד או שניים - שם המפתח הוא שמאתר נכון, ולכן הגבול רחב)
+        if s is not None and e.get('daf') and s.get('daf'):
+            _k0, _k1 = _daf_key(e.get('daf')), _daf_key(s.get('daf'))
+            if _k0 is not None and _k1 is not None and abs(_k0 - _k1) > 4:
+                s = None
         if s is None or not (_teq(s['t'], was) or _teq(s['t'], now)):
             k0 = _daf_key(e.get('daf'))
             win = [x for x in slots
@@ -4978,7 +4985,9 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
        ואחרי שינוי מבנה נשארה כותרת ישנה כשורה ונעלמה השורה שאושרה */
     const bk=String(e.k||'').split('~')[0];
     const byKey=slotIdx().get(e.k)||(bk!==e.k?slotIdx().get(bk):null);
-    if(byKey&&wants.indexOf(byKey.t)>-1)return byKey.k;
+    /* פרומפט 112 (6.12.2026): מפתח שמצביע לדף רחוק (יותר משני דפים) אינו מקומה של העריכה - כמו בבנייה */
+    const kd0=dafKey(e.daf),kd1=byKey?dafKey(byKey.daf):null;
+    if(byKey&&wants.indexOf(byKey.t)>-1&&(kd0===null||kd1===null||Math.abs(kd0-kd1)<=4))return byKey.k;
     const win=slotWin(e.daf);
     for(const want of wants){
       let hits=win.filter(s=>s.t===want);

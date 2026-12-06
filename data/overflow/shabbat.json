@@ -1,6 +1,6 @@
 {
  "slug": "shabbat",
- "made": "2026-12-06 12:09",
+ "made": "2026-12-06 13:47",
  "profile": "a4-large",
  "pages": {
   "a4": 137,
@@ -17,6 +17,10 @@
   "3": 15
  },
  "joinCands": 49,
+ "halfJoin": {
+  "n": 0,
+  "stale": 0
+ },
  "mechSplitCands": 0,
  "ctlMismatch": [
   "u845.1",

@@ -236,13 +236,23 @@
     if(m.hs.size){let k=-1;h=h.replace(/<i class="hs">/g,t=>(++k,m.hs.has(k)?'<i class="hs" data-skm="new">':t))}
     if(m.num)h=h.replace(/^([א-י]\.)/,'<span data-skm="num">$1</span>');
     return h}
+  const SKM_JSEP='<span class="skmjsep" contenteditable="false"> - </span>';
+  function skmJoinOk(dh,nose){const t=x=>SKC.plainI(x||'').replace(/\s+/g,' ').trim();return !!t(dh)&&!!t(nose)&&!/מכאן כתוב|כתוב כאן/.test(t(nose))}
+  function skmJoinRows(L){const out=[];L.forEach(l=>{const pv=out[out.length-1];
+      if(pv&&!pv.src&&pv.sty==='dh'&&!pv.jn&&l.sty==='nose'&&skmJoinOk(pv.v,l.v)){pv.jn=l;return}
+      out.push(Object.assign({},l))});return out}
   function skmGhostBody(text,orig){
     const toks=SKC.parse(text);let h='',row=null,ri=0;
     const MK=skmMarks(text,orig);
     const flush=()=>{if(!row)return;
       h+='<div class="skmrow"><div class="skmrail">'+row.t.map(t=>'<span class="skmanc"'+(t.m&&t.m.mv?' data-skm="moved"':'')+'>'+skmMarkH(SKC.i2h(t.v,true),t.m)+'</span>').join('')+'</div>'+
-         '<div class="skmmain">'+row.l.map(l=>l.src?'<p class="skmsrc" contenteditable="false" data-tok="'+esc(l.src).replace(/"/g,'&quot;')+'"></p>':
-           '<p data-sty="'+(l.sty||'')+'" class="'+(l.sty||'')+'">'+(skmMarkH(SKC.i2h(l.v,true),l.m).replace(/<i class="am">/,x=>l.m&&l.m.mv?'<i class="am" data-skm="moved">':x)||'<br>')+'</p>').join('')+'</div></div>';row=null};
+         '<div class="skmmain">'+skmJoinRows(row.l).map(l=>l.src?'<p class="skmsrc" contenteditable="false" data-tok="'+esc(l.src).replace(/"/g,'&quot;')+'"></p>':
+           '<p data-sty="'+(l.sty||'')+'" class="'+(l.sty||'')+(l.jn?' skmjp':'')+'">'+(skmMarkH(SKC.i2h(l.v,true),l.m).replace(/<i class="am">/,x=>l.m&&l.m.mv?'<i class="am" data-skm="moved">':x)||'<br>')+
+           (l.jn?SKM_JSEP+'<span class="skmjn" data-sty="nose">'+skmMarkH(SKC.i2h(l.jn.v,true),l.jn.m)+'</span>':'')+'</p>').join('')+'</div></div>';row=null};
+    /* פרומפט 113 ו2 (6.12.2026): ד"ה משנה ומיד אחריו כותרת נושא - שורה אחת עם מקף, בדיוק כמו בדף ובהדפסה (dhJoinable
+       ב-build_site.py). הכותרת היא תיבה אחת (inline-block): אם אינה נכנסת היא יורדת כולה לשורה הבאה. בנתונים - שתי יחידות:
+       הקריאה חזרה (skmReadBack) מפצלת אותן שוב. בדיקה: tools/sakem_tests/review_join_p113.mjs */
+    let lastDh=-1,dhVal='';
     const LAB={'דף':v=>'דף '+v,'משנה':v=>v?'משנה '+v:'משנה','גמרא':()=>'גמרא','קבוע':()=>'(עיטור / פתיחה)','מקור':()=>''};
     toks.forEach(k=>{
       if(k.t==='lock'){
@@ -250,13 +260,17 @@
         /* הפניה לגמרא אינה מפרידה בין שורות: נשמרת במקומה בתוך השורה, נסתרת */
         if(k.kind==='מקור'&&row){row.l.push({src:raw});return}
         flush();
+        if(k.kind==='כותרת-נושא'&&lastDh>=0&&skmJoinOk(dhVal,k.val)){
+          h=h.slice(0,lastDh)+SKM_JSEP+'<span class="skmjn" data-kind="כותרת-נושא">'+SKC.i2h(k.val,true)+'</span>'+h.slice(lastDh);lastDh=-1;return}
         if(k.kind==='כותרת-נושא'||k.kind==='כותרת-דה'){
-          h+='<div class="skmhead '+(k.kind==='כותרת-נושא'?'nose':'dh')+'" data-kind="'+k.kind+'">'+SKC.i2h(k.val,true)+'</div>';return}
-        const lab=(LAB[k.kind]||(()=>''))(k.val);
+          h+='<div class="skmhead '+(k.kind==='כותרת-נושא'?'nose':'dh')+'" data-kind="'+k.kind+'">'+SKC.i2h(k.val,true)+'</div>';
+          lastDh=k.kind==='כותרת-דה'?h.length-6:-1;dhVal=k.val;return}
+        const lab=(LAB[k.kind]||(()=>''))(k.val);if(lab)lastDh=-1;
         h+='<div class="skmlock'+(lab?'':' skmhid')+'" contenteditable="false" data-tok="'+esc(raw).replace(/"/g,'&quot;')+'">'+esc(lab)+'</div>';return}
       /* פרומפט 27: עיטור שנמחק ליד כותרת - בקו חוצה, ונשמר כאסימון בקריאה חזרה */
       if(k.t==='line'&&/^\[מחק-עיטור:\d+\]$/.test(k.v.trim())){flush();
         h+='<div class="skmlock skphdel" contenteditable="false" data-tok="'+esc(k.v.trim())+'" title="העיטור נמחק: הכותרת עצמה היא החציצה"><del>***</del> עיטור נמחק</div>';return}
+      lastDh=-1;
       if(k.t==='title'){if(row&&row.l.length)flush();if(!row)row={t:[],l:[]};row.t.push({v:k.v,m:MK[ri++]});return}
       if(!row)row={t:[],l:[]};row.l.push(Object.assign({},k,{m:MK[ri++]}))});
     flush();return h}
@@ -267,15 +281,18 @@
     const L=[];
     g.querySelectorAll('.skmbody > *').forEach(n=>{
       if(n.classList.contains('skmlock')){L.push(n.dataset.tok);return}
-      if(n.classList.contains('skmhead')){L.push('['+n.dataset.kind+':'+SKC.h2i(n.innerHTML).replace(/\s+/g,' ').trim()+']');return}
+      if(n.classList.contains('skmhead')){const c=n.cloneNode(true),jn=c.querySelector('.skmjn');c.querySelectorAll('.skmjsep,.skmjn').forEach(x=>x.remove());
+        L.push('['+n.dataset.kind+':'+SKC.h2i(c.innerHTML).replace(/\s+/g,' ').trim()+']');
+        if(jn)L.push('['+jn.dataset.kind+':'+SKC.h2i(jn.innerHTML).replace(/\s+/g,' ').trim()+']');return}
       if(!n.classList.contains('skmrow'))return;
       n.querySelectorAll('.skmanc').forEach(a=>{const t=SKC.h2i(a.innerHTML).replace(/\s+/g,' ').trim();if(t)L.push('[צד:'+t+']')});
       const m=n.querySelector('.skmmain');
       [...(m?m.children:[])].forEach(p=>{
         if(p.dataset.tok){L.push(p.dataset.tok);return}
-        const sty=p.dataset.sty||'';const t=SKC.h2i(p.innerHTML).replace(/\s+/g,' ').trim();
-        if(!t)return;
-        L.push((sty&&SKC.P2T[sty]?'('+SKC.P2T[sty]+') ':'')+t)})});
+        let q=p,jn=null;if(p.querySelector('.skmjn')){q=p.cloneNode(true);jn=q.querySelector('.skmjn');q.querySelectorAll('.skmjsep,.skmjn').forEach(x=>x.remove())}
+        const sty=p.dataset.sty||'';const t=SKC.h2i(q.innerHTML).replace(/\s+/g,' ').trim();
+        if(t)L.push((sty&&SKC.P2T[sty]?'('+SKC.P2T[sty]+') ':'')+t);
+        if(jn){const t2=SKC.h2i(jn.innerHTML).replace(/\s+/g,' ').trim();if(t2)L.push('(נושא) '+t2)}})});
     return L.join('\n')}
   function skmShow(p){
     const rows=p.ids.map(id=>document.getElementById('u'+id)).filter(Boolean);
@@ -946,7 +963,7 @@
     '.skmrow{display:flex;gap:10px;margin:2px 0}.skmrail{flex:0 0 auto;min-width:3.4em;max-width:8em;text-align:left;font-size:.82em;color:#2e5d3a;font-weight:700;display:flex;flex-direction:column}'+
     '.skmmain{flex:1}.skmmain p{margin:0 0 2px;color:#1f4d2a}.skmmain p.in{padding-right:1.2em}.skmmain p.sp{margin-top:.6em}.skmmain p.mu::before{content:"\\25C6";color:#4a4a4a;font-size:.6em;margin-left:.4em;vertical-align:.2em}.skmmain p.nose,.skmhead{text-align:center;font-weight:700}'+
     '.skmbad{outline:1.5px solid #b0574c;outline-offset:3px;border-radius:3px}'+
-    '.skmhead{margin:4px 0;color:#1f4d2a}.skmlock{font-size:12px;color:#7a6a45;background:#f4ecd8;border-radius:4px;display:inline-block;padding:0 6px;margin:2px 0}.skmlock.skmhid,.skmsrc{display:none}'+
+    '.skmhead{margin:4px 0;color:#1f4d2a}.skmjn{display:inline-block;font-weight:700}.skmjsep{font-weight:400}.skmmain p.skmjp{text-align:center}.skmlock{font-size:12px;color:#7a6a45;background:#f4ecd8;border-radius:4px;display:inline-block;padding:0 6px;margin:2px 0}.skmlock.skmhid,.skmsrc{display:none}'+
     '.skmghost i.am{font-weight:700}.skmghost i.hs{color:#5a6b78;font-size:.92em}.skmghost i.ps{font-style:italic}.skmghost i.b{font-weight:700}'+
     '.skmghost ins.skmadd,.skmghost ins.skmfix{text-decoration:underline;text-decoration-color:#e08a2c;text-decoration-thickness:2px;text-underline-offset:3px;background:rgba(224,138,44,.08)}'+
     '.skmghost i.tzc{font-style:normal;font-size:9px;line-height:1;vertical-align:super;color:#8a6d2b;background:#f6efdc;border-radius:6px;padding:0 3px;margin:0 1px;user-select:none;cursor:default}'+

@@ -1431,7 +1431,99 @@
         for(var i=0;i+4<=w.length;i++){var g=w.slice(i,i+4).join(' ');if(seen[g]&&seen[g]!==k)rep[g]=1;seen[g]=seen[g]||k}});
       var rk=Object.keys(rep);if(rk.length)out.push('צירוף שחוזר בקטע: "'+rk.slice(0,2).join('", "')+'"');
       return out}
-    return {dupFlags:dupFlags,acceptSafe:acceptSafe,acceptWhy:acceptWhy,fixLocks:fixLocks,acceptPrep:acceptPrep,acceptErrs:acceptErrs,obey:obey,tannaScan:tannaScan,mishDinNoBold:mishDinNoBold,tagRuns:tagRuns,stackAt:stackAt,SELF_CHECK:SELF_CHECK,selfCheckMissing:selfCheckMissing,OBEY_ARAM:OBEY_ARAM,absStat:absStat,absAvg:absAvg,widows:widows,abbrOpen:abbrOpen,wordy:wordy,keepOk:keepOk,wrapW:wrapW,isDashTitle:isDashTitle,dashTitles:dashTitles,dashLost:dashLost,isKushTitle:isKushTitle,amAttach:amAttach,speakerOut:speakerOut,isNameW:isNameW,isTransW:isTransW,spaceFix:spaceFix,autofixForm:autofixForm,comply:comply,mishnaBlocks:mishnaBlocks,boldBag:boldBag,hatzDel:hatzDel,hatzNearHead:hatzNearHead,isHeadLine:isHeadLine,h2i:h2i,i2h:i2h,bare:bare,plainI:plainI,toInter:toInter,parse:parse,locks:locks,segments:segments,guard:guard,check:check,autofixTitles:autofixTitles,titleIssues:titleIssues,titleLen:titleLen,splitTitle:splitTitle,shortSide:shortSide,speakerTitle:speakerTitle,overlapN:overlapN,fixInline:fixInline,T2C_OK:function(t){return !!T2C[t]||t==='+'||t==='!'},
+    /* =========== פרומפט 113 (6.12.2026): השכבה המכנית - מנוע יחיד, דטרמיניסטי, בלי מודל ===========
+       מיכאל: "פתור מהשורש. אין דבר יותר קל ופשוט מאשר להריץ פקודה של הקטנת סוגריים מרובעים עם בקרה מינימלית".
+       רץ על נוסח הביניים: ב-put לפני השומר (הצעה חדשה יוצאת מתוקנת), ובכלי tools/mech_rules.py על הצעות שבתור הסקירה.
+       הספר החי (HTML של היחידות) - אותם כללים בדיוק ב-tools/mech_rules.py, דרך שכבת העריכות והקיפול.
+       א. סוגריים מרובעים: כל טווח "[...]" בגוף שורה (כולל הסוגריים) - {הס:}. סימני מערכת ([תוס':], [מס:], [מקור:] וכו')
+          אינם סוגריים. בתוך {פס:} (פסוק) ו-{כב:} (לשון הגמרא) - לא נוגעים. הדגשה {ב:} או סגנון שעוטף את הסוגר כולו
+          (אמורא, תנא, ד"ה) נבלע בטווח. סגנון שנפתח בתוך הסוגר (שם אמורא) נשאר, והטקסט שסביבו בהסבר (פיצול לריצות).
+          סוגר שלא נסגר באותה שורה - לא נוגעים, ומדווח.
+       ב. עיטור צמוד לכותרת (hatzNearHead, כלל ב27/ב12): [קבוע:N] של עיטור -> [מחק-עיטור:N].
+       ג. ד"ה וכותרת בסדר הפוך: שורת (נושא) ומיד אחריה שורת (דה) - מתחלפות, כדי שהתצוגה תאחד אותן לשורה אחת (כלל ב28).
+          כותרות במקום נעול ([כותרת-נושא:] ואז [כותרת-דה:]) - הסדר נעול בהצעה, ונרשמות בלבד.
+       הטקסט הנקי (plainI) אינו משתנה באות אחת - נבדק בסוף, ואם השתנה - המנוע מחזיר את המקור ומדווח. */
+    var MECH_KEEP={'אם':1,'פס':1,'מש':1,'דה':1,'נש':1,'מפ':1,'כב':1,'אות':1};
+    var MECH_SKIP={'פס':1,'כב':1};
+    function mechToks(s){var out=[],st=[],i=0;s=String(s||'');
+      while(i<s.length){var c=s[i];
+        if(c==='{'){if(s.substr(i,5)==='{טאב}'||s.substr(i,5)==='{ריק}'){out.push({c:s.substr(i,5),st:st.slice(),atom:1});i+=5;continue}
+          var m=/^\{([^{}:\s]{1,4}):/.exec(s.slice(i,i+8));if(m){st.push(m[1]);i+=m[0].length;continue}}
+        if(c==='}'&&st.length){st.pop();i++;continue}
+        if(c==='['){var mm=/^\[(?:תוס'|מס):[^\]]{1,12}\]/.exec(s.slice(i,i+20));if(mm){out.push({c:mm[0],st:st.slice(),atom:1});i+=mm[0].length;continue}}
+        out.push({c:c,st:st.slice()});i++}
+      return out}
+    function mechSer(T){var out='',cur=[];
+      T.forEach(function(t){var k=0;while(k<cur.length&&k<t.st.length&&cur[k]===t.st[k])k++;
+        while(cur.length>k){out+='}';cur.pop()}
+        while(cur.length<t.st.length){var x=t.st[cur.length];out+='{'+x+':';cur.push(x)}
+        out+=t.c});
+      while(cur.length){out+='}';cur.pop()}
+      return out}
+    /* שורה אחת (בלי סגנון הפסקה שבראשה). מחזיר {v, n: טווחים שהוקטנו, open: סוגר שלא נסגר בשורה, list} */
+    function mechBrkLine(body){
+      var T=mechToks(body),n=0,open=0,list=[],i,j,q;
+      for(i=0;i<T.length;i++){if(T[i].atom||T[i].c!=='[')continue;
+        var outer=T[i].st;
+        var d=0;for(j=i+1;j<T.length;j++){if(T[j].atom)continue;if(T[j].c==='[')d++;else if(T[j].c===']'){if(!d)break;d--}}
+        if(j>=T.length){if(outer.indexOf('הס')<0)open++;continue}
+        if(outer.some(function(x){return MECH_SKIP[x]})){i=j;continue}
+        var ok=function(st){return st.filter(function(x){return x!=='ב'&&!(MECH_KEEP[x]&&outer.indexOf(x)>-1)})};
+        var need=false;for(q=i;q<=j;q++){var s0=ok(T[q].st);if(!T[q].atom&&/\S/.test(T[q].c)&&s0.indexOf('הס')<0&&!s0.some(function(x){return MECH_KEEP[x]}))need=true}
+        if(!need){i=j;continue}
+        for(q=i;q<=j;q++){var s1=ok(T[q].st);
+          T[q].st=(s1.indexOf('הס')>-1||s1.some(function(x){return MECH_KEEP[x]}))?s1:s1.concat(['הס'])}
+        list.push(T.slice(i,j+1).map(function(t){return t.atom?'':t.c}).join(''));
+        n++;i=j}
+      return {v:n?mechSer(T):body,n:n,open:open,list:list}}
+    var MECH_PRE=/^(\((?:תשובה|רווח|מעוין|נושא|דה|רקע|נקודה|משנה)\)\s*)/;
+    function mechBrk(text){var n=0,open=[],list=[];
+      var L=String(text||'').split('\n').map(function(raw){var s=raw.trim();
+        if(!s||/^\[/.test(s))return raw;   /* נעול, כותרת צד, מחק-עיטור */
+        var pm=MECH_PRE.exec(s),pre=pm?pm[1]:'',body=s.slice(pre.length);
+        if(/^\{נושא:.*\}$/.test(body))return raw;
+        var r=mechBrkLine(body);if(r.open)open.push(plainI(body).slice(0,60));
+        if(!r.n)return raw;
+        if(plainI(r.v)!==plainI(body)){open.push('(לא שונה - הטקסט היה משתנה) '+plainI(body).slice(0,50));return raw}
+        n+=r.n;list=list.concat(r.list);return pre+r.v});
+      return {text:L.join('\n'),n:n,open:open,list:list}}
+    /* ב. עיטור צמוד לכותרת. o: {hatz:[מזהי עיטור בקטע], heads:[פתיחת פרק], before, after} */
+    function mechHatz(text,o){o=o||{};var L=String(text||'').split('\n'),ids=[];
+      var hz=(o.hatz||[]).map(Number);
+      L.forEach(function(s,k){var m=/^\s*\[קבוע:(\d+)\]\s*$/.exec(s);if(!m||hz.indexOf(+m[1])<0)return;
+        var cur=L.join('\n');
+        if(hatzNearHead([o.before||'',cur,o.after||''].join('\n'),+m[1],{heads:o.heads,hatz:hz})){L[k]='[מחק-עיטור:'+m[1]+']';ids.push(+m[1])}});
+      return {text:L.join('\n'),ids:ids}}
+    /* ג. (נושא) ואחריו מיד (דה) - החלפה. ונעולים בסדר הפוך - רשימה בלבד */
+    function mechDh(text){var L=String(text||'').split('\n'),n=0,locked=[],pairs=[];
+      for(var k=0;k+1<L.length;k++){var a=L[k].trim(),b=L[k+1].trim();
+        if(/^\(נושא\)/.test(a)&&/^\(דה\)/.test(b)){var t=L[k];L[k]=L[k+1];L[k+1]=t;n++;pairs.push(plainI(b.replace(MECH_PRE,'')).slice(0,40));k++;continue}
+        if(/^\[כותרת-נושא:/.test(a)){var j=k+1;while(j<L.length&&/^\s*\[(?:מקור|דף):/.test(L[j]))j++;
+          if(j<L.length&&/^\[כותרת-דה:/.test(L[j].trim()))locked.push(plainI(a.replace(/^\[כותרת-נושא:|\]$/g,'')).slice(0,40))}}
+      return {text:L.join('\n'),n:n,locked:locked,pairs:pairs}}
+    /* זוגות ד"ה וכותרת (בכל צורה) שהכותרת אינה נכנסת בשורת הד"ה (LINE תווים, מקף ביניהן) - לדיווח */
+    function mechDhLong(text){var R=String(text||'').split('\n').map(function(s){return s.trim()}).filter(function(s){return s&&!/^\[(?:מקור|דף):/.test(s)}),out=[];
+      var hv=function(s){var m=/^\(דה\)\s*(.*)$/.exec(s)||/^\[כותרת-דה:(.*)\]$/.exec(s);return m?m[1]:null},
+          nv=function(s){var m=/^\(נושא\)\s*(.*)$/.exec(s)||/^\[כותרת-נושא:(.*)\]$/.exec(s);return m?m[1]:null};
+      for(var k=0;k+1<R.length;k++){var d=hv(R[k]),t=nv(R[k+1]);if(d===null||t===null)continue;
+        var n=lineLen(d)+3+lineLen(t);if(n>LINE)out.push({n:n,dh:plainI(d).slice(0,40),nose:plainI(t).slice(0,60)})}
+      return out}
+    /* המנוע: א + ב + ג. מחזיר {text, changed, notes (לשדה changes, "מכני: ..."), n, open} */
+    function mechFix(text,o){o=o||{};var t0=String(text||''),notes=[],open={};
+      var b=mechBrk(t0);if(b.n)notes.push('מכני: הקטנת סוגריים מרובעים ('+b.n+') - '+b.list.slice(0,4).join(' ').slice(0,120));
+      if(b.open.length)open.brk=b.open;
+      var h=mechHatz(b.text,o);if(h.ids.length)notes.push('מכני: מחיקת עיטור צמוד לכותרת ('+h.ids.join(', ')+')');
+      var d=mechDh(h.text);if(d.n)notes.push('מכני: ד"ה לפני הכותרת, לאיחוד בשורה אחת ('+d.pairs.join(' / ')+')');
+      if(d.locked.length)open.dhLocked=d.locked;
+      var lg=mechDhLong(d.text);if(lg.length)open.dhLong=lg;
+      return {text:d.text,changed:d.text!==t0,notes:notes,n:{brk:b.n,hatz:h.ids.length,dh:d.n},open:open}}
+    /* לשומר: מה שהמנוע היה מתקן ולא תוקן - שגיאה קשה (פרומפט 113 ג2) */
+    function mechIssues(text,o){var r=mechFix(text,o),E=[];
+      if(r.n.brk)E.push('מכני: '+r.n.brk+' סוגריים מרובעים בלי {הס:} - המנוע המכני מתקן אותם (mechFix)');
+      if(r.n.hatz)E.push('מכני: עיטור צמוד לכותרת שלא נמחק - [מחק-עיטור:N]');
+      if(r.n.dh)E.push('מכני: (נושא) ומיד אחריה (דה) - הד"ה לפני הכותרת');
+      return E}
+    return {mechFix:mechFix,mechIssues:mechIssues,mechBrkLine:mechBrkLine,mechBrk:mechBrk,mechHatz:mechHatz,mechDh:mechDh,mechDhLong:mechDhLong,dupFlags:dupFlags,acceptSafe:acceptSafe,acceptWhy:acceptWhy,fixLocks:fixLocks,acceptPrep:acceptPrep,acceptErrs:acceptErrs,obey:obey,tannaScan:tannaScan,mishDinNoBold:mishDinNoBold,tagRuns:tagRuns,stackAt:stackAt,SELF_CHECK:SELF_CHECK,selfCheckMissing:selfCheckMissing,OBEY_ARAM:OBEY_ARAM,absStat:absStat,absAvg:absAvg,widows:widows,abbrOpen:abbrOpen,wordy:wordy,keepOk:keepOk,wrapW:wrapW,isDashTitle:isDashTitle,dashTitles:dashTitles,dashLost:dashLost,isKushTitle:isKushTitle,amAttach:amAttach,speakerOut:speakerOut,isNameW:isNameW,isTransW:isTransW,spaceFix:spaceFix,autofixForm:autofixForm,comply:comply,mishnaBlocks:mishnaBlocks,boldBag:boldBag,hatzDel:hatzDel,hatzNearHead:hatzNearHead,isHeadLine:isHeadLine,h2i:h2i,i2h:i2h,bare:bare,plainI:plainI,toInter:toInter,parse:parse,locks:locks,segments:segments,guard:guard,check:check,autofixTitles:autofixTitles,titleIssues:titleIssues,titleLen:titleLen,splitTitle:splitTitle,shortSide:shortSide,speakerTitle:speakerTitle,overlapN:overlapN,fixInline:fixInline,T2C_OK:function(t){return !!T2C[t]||t==='+'||t==='!'},
             quality:quality,qnorm:qnorm,aramNew:aramNew,aramWords:aramWords,squeeze:squeeze,SQ:{SEG:SQ_SEG,LINE:SQ_LINE,MIN:SQ_MIN},C2T:C2T,P2T:P2T,T2P:T2P,LINE:LINE,LINE_BIG:LINE_BIG,MU_MAX:MU_MAX,meuyanFix:meuyanFix,mergedLong:mergedLong,spans:spans,rows:rows,numOf:numOf,nums:nums,newHs:newHs,movedNames:movedNames,diffKinds:diffKinds,nbase:nbase,pnorm:pnorm}
   })();
   if(typeof module!=='undefined'&&module.exports)module.exports=SKC;

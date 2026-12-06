@@ -638,6 +638,13 @@ if (cmd === 'status') {
     const after = SKC.toInter(pk.units.slice(r.b + 1, r.b + 4)).text;
     const n0 = (SKC.nums(r.text) || [])[0] || 0;
     if (r.a === 0 && n0 > 1) before = 'אבגדהוזחטי'[n0 - 2] + '. ';
+    /* פרומפט 113 (6.12.2026): השכבה המכנית (SKC.mechFix) - סוגריים מרובעים ל-{הס:}, עיטור צמוד לכותרת נמחק, (נושא) ואחריה (דה)
+       מתחלפות. רץ על כל הצעה לפני השומר, ומה שנשאר אחריו (mechIssues) - שגיאה קשה. הכותב אינו צריך לטפל בזה בעצמו */
+    { const mf = SKC.mechFix(text, { hatz: cx.hatz, heads: cx.heads, before, after });
+      if (mf.changed) { text = mf.text; s.changes = (s.changes || []).filter((c) => !/^מכני:/.test(c)).concat(mf.notes); s._mech = mf.n; }
+      const mi = SKC.mechIssues(text, { hatz: cx.hatz, heads: cx.heads, before, after });
+      if (mi.length) die('השומר דחה: ' + mi.join(' · ') + '\nתקן והרץ שוב.');
+      if (mf.open && mf.open.brk) s._mechWarn = mf.open.brk.map((x) => 'סוגר מרובע שלא נסגר בשורה (לא תוקן): ' + x); }
     /* פרומפט 27 (8.11.2026): עיטור צמוד לכותרת נמחק - [מחק-עיטור:<מזהה>] במקום [קבוע:<מזהה>]. רק עיטור, ורק ליד כותרת */
     const hd = SKC.hatzDel(r.text, text);
     if (hd.bad.length) die('עיטור למחיקה שאינו בקטע: ' + hd.bad.join(', '));
@@ -704,7 +711,8 @@ if (cmd === 'status') {
     if (s.skipped) layers.push('קיצור מרחבי');
     if (adds.length) layers.push('השלמה');
     o.items.push({ iid: 's' + (si + 1), kind: 'seg', seg: si, sugya: seg.sugya, ids: r.ids, orig: r.text, text, point: String(s.point || ''),
-                   changes: (s.changes || []).map(String).slice(0, 24), layers, stat: cp.stat, skipped: String(s.skipped || ''), adds, warn: ck.warns || [], read,
+                   changes: (s.changes || []).map(String).slice(0, 24), layers, stat: cp.stat, skipped: String(s.skipped || ''), adds, warn: (ck.warns || []).concat(s._mechWarn || []), read,
+                   ...(s._mech && (s._mech.brk || s._mech.hatz || s._mech.dh) ? { mech: Object.assign({ t: Date.now() }, s._mech) } : {}),
                    keep: (Array.isArray(s.keep) ? s.keep : s.keep ? [s.keep] : []).map((x) => (typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 300)) });
   }
   /* פרומפט 99 (29.11.2026): עבודת סיכום (pk.sikum) - רק פסקה אחת "לסיכום:" אחרי היחידה האחרונה של הסוגיה, והקטע עצמו בלי שינוי.

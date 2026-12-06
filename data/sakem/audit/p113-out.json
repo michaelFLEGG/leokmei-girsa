@@ -1,0 +1,398 @@
+{
+ "when": "2026-12-06T13:24:04.232Z",
+ "apply": false,
+ "jobs": [
+  {
+   "jid": "bava-batra-p5",
+   "items": 48,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "bava-batra-p8",
+   "items": 1,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "bekhorot-s3318-mvt5yme2",
+   "items": 1,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "bekhorot-s4185-mwi1ixta",
+   "items": 7,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "berakhot-p2",
+   "items": 34,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "eruvin-p9",
+   "items": 30,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "megillah-p4",
+   "items": 28,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "moed-katan-p2",
+   "items": 13,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "pesachim-p11",
+   "items": 65,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "rosh-hashanah-p1",
+   "items": 52,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "rosh-hashanah-p4",
+   "items": 27,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "sanhedrin-s7084-mx7wthzd",
+   "items": 7,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "shabbat-p3",
+   "items": 34,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "shabbat-s3559-mwkr9i0c",
+   "items": 41,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "shabbat-s4064-mwkr9isa",
+   "items": 25,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "shabbat-s7519-mwpmxtlc",
+   "items": 1,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "yoma-p1",
+   "items": 29,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "yoma-p2",
+   "items": 11,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "yoma-p3",
+   "items": 21,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "yoma-p4",
+   "items": 17,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "yoma-p5",
+   "items": 24,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "yoma-p6",
+   "items": 16,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "yoma-p7",
+   "items": 11,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  },
+  {
+   "jid": "yoma-p8",
+   "items": 28,
+   "fixed": 0,
+   "brk": 0,
+   "hatz": 0,
+   "dh": 0,
+   "refused": []
+  }
+ ],
+ "tot": {
+  "items": 571,
+  "fixed": 0,
+  "brk": 0,
+  "hatz": 0,
+  "dh": 0,
+  "refused": 0,
+  "decidedSame": 6685
+ },
+ "open": [
+  {
+   "jid": "eruvin-p9",
+   "iid": "s1",
+   "open": {
+    "dhLong": [
+     {
+      "n": 62,
+      "dh": "הבונה עלייה על גבי",
+      "nose": "עלייה על שני בתים - פי תקרה או שתי מחיצות"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "eruvin-p9",
+   "iid": "s14",
+   "open": {
+    "dhLong": [
+     {
+      "n": 66,
+      "dh": "שרשיו גבוהין מן הארץ וכו'",
+      "nose": "שרשי אילן הבאין מלמעלה משלשה לתוך שלשה"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "megillah-p4",
+   "iid": "s9",
+   "open": {
+    "dhLong": [
+     {
+      "n": 73,
+      "dh": "אבל מכרו תורה לא יקחו ספרים וכו'.",
+      "nose": "מכירת ס\"ת ישן ליקח בו חדש - האם מותרת"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "megillah-p4",
+   "iid": "s12",
+   "open": {
+    "dhLong": [
+     {
+      "n": 73,
+      "dh": "ר\"י: מוכרים לשם חצר, והלוקח מה שירצה יעש",
+      "nose": "ד' אמות של תפלה - האם קדושות"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "moed-katan-p2",
+   "iid": "s11",
+   "open": {
+    "dhLong": [
+     {
+      "n": 78,
+      "dh": "וכולן, אם כוונו מלאכתן במועד - יאבדו",
+      "nose": "כיון מלאכתו במועד ומת - האם קונסים בניו"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "rosh-hashanah-p1",
+   "iid": "s8",
+   "open": {
+    "brk": [
+     "[ולא תמימים - שקרבים, ולא חטאת - שלמיתה הולכת,"
+    ]
+   }
+  },
+  {
+   "jid": "rosh-hashanah-p4",
+   "iid": "s10",
+   "open": {
+    "dhLong": [
+     {
+      "n": 65,
+      "dh": "שלא יהו העדים הולכין אלא למקום הוועד",
+      "nose": "הזמנה לדין שלא במקום הוועד"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "sanhedrin-s7084-mx7wthzd",
+   "iid": "s19",
+   "open": {
+    "dhLong": [
+     {
+      "n": 60,
+      "dh": "א. שלשה בתי דינין וכו'",
+      "nose": "הוא מפי השמועה והם מדעתם - האם נהרג"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "shabbat-p3",
+   "iid": "s1",
+   "open": {
+    "dhLong": [
+     {
+      "n": 65,
+      "dh": "כירה שהסיקוה בקש ובגבבא",
+      "nose": "'לא יתן' - לא יחזיר בלבד, או אף לא ישהה"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "shabbat-p3",
+   "iid": "s20",
+   "open": {
+    "dhLong": [
+     {
+      "n": 60,
+      "dh": "מוליאר הגרוף שותין הימנו",
+      "nose": "מוליאר ואנטיכי - שתיה מכלי המתחמם"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "shabbat-p3",
+   "iid": "s25",
+   "open": {
+    "dhLong": [
+     {
+      "n": 65,
+      "dh": "ואם נתנוה מבעוד יום",
+      "nose": "כפיית כלי על ביצה - הצלה מצויה ושאינה מצויה"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "shabbat-p3",
+   "iid": "s31",
+   "open": {
+    "dhLong": [
+     {
+      "n": 66,
+      "dh": "מטלטלין נר חדש אבל",
+      "nose": "נר חדש ונר ישן - מוקצה מחמת מיאוס ומחמת איסור"
+     }
+    ]
+   }
+  },
+  {
+   "jid": "shabbat-s3559-mwkr9i0c",
+   "iid": "s53",
+   "open": {
+    "dhLong": [
+     {
+      "n": 66,
+      "dh": "יוצאין בביצת החרגול",
+      "nose": "ביצת חרגול, שן שועל ומסמר הצלוב - לאיזה צורך"
+     }
+    ]
+   }
+  }
+ ]
+}

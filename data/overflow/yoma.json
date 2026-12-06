@@ -1,6 +1,6 @@
 {
  "slug": "yoma",
- "made": "2026-12-06 12:09",
+ "made": "2026-12-06 13:41",
  "profile": "a4-large",
  "pages": {
   "a4": 36,
@@ -15,6 +15,10 @@
   "5": 40
  },
  "joinCands": 73,
+ "halfJoin": {
+  "n": 0,
+  "stale": 0
+ },
  "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 24,

@@ -1,0 +1,48 @@
+{
+ "_הערה": "פרומפט 116: נוסחת הנראות ואיחוד חצאי שורות. נכתב בידי tools/overflow/vis_formula.py (backtest/relearn). safe_ok=true רק כש-precision של ההצעות הבטוחות, בשני הגדלים, עובר 85%. אחרת כל ההצעות הן הצעות למנהל בלבד.",
+ "made": "2026-12-06 15:28",
+ "n_decisions": 3031,
+ "score": {
+  "line": 1.0,
+  "half": 0.6,
+  "tail": 0.6,
+  "var": 0.3,
+  "ptail": 0.4,
+  "half_t": 0.4,
+  "tail_t": 0.25
+ },
+ "join": {
+  "safe_x": 0.2,
+  "sugg_x": 0.6,
+  "new_tail": 0.15,
+  "max_lines": 3
+ },
+ "backtest": {
+  "n_pos": 482,
+  "n_neg": 1186,
+  "pick": {
+   "P": 0.91,
+   "R": 0.168,
+   "tp": 81,
+   "fp": 8,
+   "th": {
+    "safe_x": 0.2,
+    "sugg_x": 0.6,
+    "new_tail": 0.15,
+    "max_lines": 3
+   }
+  },
+  "pick_all_profiles": {
+   "P": 0.91,
+   "R": 0.168,
+   "tp": 81,
+   "fp": 8
+  }
+ },
+ "safe_ok": true,
+ "apply_slugs": [
+  "eruvin",
+  "berakhot"
+ ],
+ "_הערה_החלה": "apply_slugs: המסכתות שבהן auto.py מחיל לבד את האיחודים הבטוחים (פרומפט 116 ד4: עירובין ומסכת נוספת תחילה, אחר כך \"all\"). בשאר - הצעה במצב דפוס בלבד."
+}

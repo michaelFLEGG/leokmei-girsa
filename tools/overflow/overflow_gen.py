@@ -655,6 +655,43 @@ def main():
             meta[cid] = (it, {'tool': 5, 'kind': 'join', 'target': tgt, 'html': merged, 'targetOrig': nl[1],
                               'targetLines': na['n'], 'why': 'איחוי עם השורה ה%s' % ('קודמת' if tgt == 'prev' else 'באה')})
             joins += 1
+    # ---- פרומפט 116 (6.12.2026): איחוד חצי שורה - הכיוון ההפוך מגלישה ----
+    # מיכאל: "הרבה מאוד חצאי שורות שיכלו להיכנס ברווח לשורות שלפניהם". הזוגות נמצאו ונמדדו ב-vis_formula.py scan
+    # (data/overflow/join/<מסכת>.json, לפי הספים של formula.json). כאן כל אחד נכנס לרשימה כהצעת איחוי עם השורה הקודמת
+    # (כלי 5), נבדק שוב באותה בדיקה של כל ההצעות, ועובר רק אם בגודל המוגדל חוסך שורה ובקטן אינו מוסיף. השורה המסומנת
+    # היא חצי השורה עצמה. מסודר לפי התועלת. ההחלה האוטומטית (auto.py) - רק כש-formula.json אומר safe_ok
+    half = {'n': 0, 'stale': 0}
+    jp = os.path.join(ODIR, 'join', a.slug + '.json')
+    BM = {(x['u'], x['li']): x for x in B}
+    have = {it['key'] for it in items}
+
+    def _nn(t):
+        return re.sub(r'[^\u05d0-\u05ea]', '', NIK.sub('', t or ''))
+    if os.path.exists(jp):
+        for j in sorted(json.load(io.open(jp, encoding='utf-8')).get('items') or [], key=lambda j: -j.get('save', 0)):
+            u, li = j['u'], j['li']
+            kb = 'u%d.%d' % (u, li + 1)
+            x, ax, xa, na = BM.get((u, li + 1)), A.get((u, li + 1)), BM.get((u, li)), A.get((u, li))
+            lb, la = data.get((u, li + 1)), data.get((u, li))
+            if kb in have or not (x and ax and xa and na and lb and la):
+                continue
+            if _nn(plain(la[1])) != _nn(j['a']) or _nn(plain(lb[1])) != _nn(j['b']) or la[0] != lb[0]:
+                half['stale'] += 1
+                continue
+            vis = len(NIK.sub('', x['text']).replace(' ', '')) or 1
+            it = {'key': kb, 'id': key_id(kb), 'u': u, 'li': li + 1, 'daf': x['daf'], 'cls': lb[0], 'mc': x.get('mc') or 'main',
+                  'html': lb[1], 'ph': lb[1], 'text': re.sub(r'\s+', ' ', plain(lb[1])).strip(),
+                  'over': re.sub(r'\u2060\d+', '', x['text'][x['start']:]).strip(), 'nA4': ax['n'], 'nLarge': x['n'],
+                  'missPx': 0, 'miss': 0, 'long': False, 'tail': False, 'half': True, 'level': j.get('level'), 'save': j.get('save', 1), 'sug': []}
+            items.append(it)
+            have.add(kb)
+            cands.append({'id': kb + '|ctl', 'mc': it['mc'], 'pc': it['cls'], 'parts': [lg_look(it['ph'])]})
+            merged = la[1].rstrip() + ('' if la[1].rstrip().endswith(':') else ' ') + lb[1].strip()
+            cid = kb + '|5|half'
+            cands.append({'id': cid, 'mc': it['mc'], 'pc': it['cls'], 'parts': [lg_look(merged)]})
+            meta[cid] = (it, {'tool': 5, 'kind': 'join', 'target': 'prev', 'html': merged, 'targetOrig': la[1], 'targetLines': na['n'],
+                              'targetLarge': xa['n'], 'level': j.get('level'), 'why': 'איחוד חצי שורה לשורה שלפניה (חוסך %d)' % j.get('save', 1)})
+            half['n'] += 1
     frm = items[0]['daf'] if items else None
     res = verify(a.site, a.slug, 'ב.', cands, a.tmp) if cands else {}
     bad = 0
@@ -680,7 +717,10 @@ def main():
             need = [it['nA4'] + s.get('targetLines', 1)]
         else:
             need = [it['nA4']]
-        if it.get('tail'):
+        if it.get('half'):
+            # פרומפט 116: איחוד חצי שורה - חייב לחסוך שורה בגודל המוגדל, ואינו מוסיף שורה בקטן
+            ok = r['a4-large'][0] <= it['nLarge'] + s.get('targetLarge', 1) - 1 and r['a4'][0] <= need[0]
+        elif it.get('tail'):
             # זנב קצר: ההצעה עוברת רק אם חסכה שורה בגודל הרגיל (המוגדל), ואינה מוסיפה שורה בקטן
             if s.get('kind') in ('split', 'move', 'join'):
                 bad += 1
@@ -706,6 +746,7 @@ def main():
         it['tool6'] = not it['sug']
         if it['long'] and not it['sug']:
             it['leave'] = True
+    items = [it for it in items if not (it.get('half') and not it['sug'])]   # פרומפט 116: חצי שורה בלי איחוי שעבר - אינה פריט
     by_tool = {}
     for it in items:
         if it['sug']:
@@ -715,7 +756,7 @@ def main():
     doc = {'slug': a.slug, 'made': time.strftime('%Y-%m-%d %H:%M'), 'profile': 'a4-large',
            'pages': {'a4': len(rep['a4']['pages']), 'a4-large': len(rep['a4-large']['pages'])},
            'sq25': {'a4': rep['a4'].get('sq25', 0), 'a4-large': rep['a4-large'].get('sq25', 0)},
-           'count': len(items), 'firstTool': by_tool, 'joinCands': joins, 'mechSplitCands': msplit, 'ctlMismatch': ctl_bad, 'rejected': bad, 'stale': neighbor.get('stale', []), 'unplaced': neighbor.get('unplaced', []),
+           'count': len(items), 'firstTool': by_tool, 'joinCands': joins, 'halfJoin': half, 'mechSplitCands': msplit, 'ctlMismatch': ctl_bad, 'rejected': bad, 'stale': neighbor.get('stale', []), 'unplaced': neighbor.get('unplaced', []),
            'heads': {'count': hst['count'], 'withSug': sum(1 for x in hitems if x['sug']), 'rejected': hst['rejected'], 'ctlMismatch': hst['ctlMismatch'],
                      'stale': hst['stale'], 'unplaced': hst['unplaced'], 'engine': {p: {k: v for k, v in hmulti[p].items() if k != 'list'} for p in hmulti}},
            'items': items + hitems}

@@ -94,6 +94,13 @@ jobs:
           git pull -q || true
           python tools/overflow/mirror_site.py --slug $s --out _work/mirror-$s
           python tools/overflow/overflow_gen.py --slug $s --site _work/mirror-$s --tmp _work/overflow-$s
+          # פרומפט 116: איחוד חצאי שורות - הזוגות שאפשר לאחד (נמדדים בשני הגדלים לפי data/overflow/formula.json), ואז המחולל
+          # שוב על אותם דוחות (--reuse) כדי שההצעות ייכנסו לרשימה של מצב הדפוס ולהחלה האוטומטית של הבטוחות
+          if python tools/overflow/vis_formula.py scan --slug $s --site _work/mirror-$s --eng _work/overflow-$s; then
+            python tools/overflow/overflow_gen.py --slug $s --site _work/mirror-$s --tmp _work/overflow-$s --reuse
+          else echo "::warning::איחוד חצאי שורות נכשל ב-$s"; fi
+          # פרומפט 116 ה: כשנצברו 20 הכרעות חדשות של מיכאל - בדיקת אמת מחדש ועדכון הספים (פעם אחת, בעבודת ברכות)
+          if [ "$s" = "berakhot" ]; then python tools/overflow/vis_formula.py relearn --site _work/mirror-$s --slug $s --mirrors _work || echo "::warning::בדיקת האמת של נוסחת הנראות נכשלה"; fi
       # פרומפט 53: הנעילה (כל שורה שבשני הגדלים בשורה אחת) והבודק - שורה נעולה שנשברה עוצרת בקול
       - name: נעילה אוטומטית
         run: |

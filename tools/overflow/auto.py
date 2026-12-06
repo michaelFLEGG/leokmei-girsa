@@ -271,8 +271,25 @@ def minimal3(it, s):
     return True, '%s -> %s' % (w, db[0] if db else '(הושמט)')
 
 
-def choose(it, skip_ids):
+def formula_safe(slug):
+    """פרומפט 116: האם נוסחת האיחוד עברה את בדיקת האמת (precision מעל 85% בשני הגדלים) - data/overflow/formula.json -
+    והמסכת ברשימת ההחלה (מתחילים בעירובין ובמסכת אחת נוספת, ומרחיבים אחרי מדידה), ואין עליה נעילה חיה של עבודה אחרת"""
+    fj = jload(os.path.join(ODIR, 'formula.json'), {})
+    ap = fj.get('apply_slugs') or []
+    return bool(fj.get('safe_ok')) and (ap == 'all' or slug in ap) and not locked_slug(slug)
+
+
+def choose(it, skip_ids, slug=''):
     """הקטן ביותר שמספיק. מחזיר (הצעה, סיבה) או (None, סיבה)"""
+    if it.get('half'):
+        # פרומפט 116: איחוד חצי שורה לשורה שלפניה. רק "בטוח" (זנב עד הסף של formula.json, בשני הגדלים, נבדק שוב במחולל),
+        # ורק כשהנוסחה עברה את בדיקת האמת. השאר - הצעה בלחיצה אחת במצב דפוס
+        if it['id'] in skip_ids:
+            return None, 'מיכאל השאיר או ביטל'
+        if it.get('level') != 'safe' or not formula_safe(slug):
+            return None, 'איחוד חצי שורה: הצעה למנהל'
+        j = [s for s in it.get('sug') or [] if s['tool'] == 5 and s.get('kind') == 'join' and s.get('target') == 'prev' and s.get('ok')]
+        return (j[0], 'איחוד חצי שורה') if j else (None, 'איחוד חצי שורה שלא עבר בדיקה')
     if it.get('head'):
         return None, 'כותרת: נשארת הצעה'
     if it.get('nA4') != 1 and not it.get('tail'):
@@ -341,6 +358,14 @@ def records(it, s, lines, order, pcls, t):
         raise ValueError('הנוסח השתנה מאז המחולל: ' + it['key'])
     cls = cur[0]
     wasP = ' '.join(c for c in str(cls or '').split() if c in pcls)
+    if s['kind'] == 'join' and s.get('target') == 'prev':
+        # פרומפט 116: איחוד חצי שורה - כמו מחיקת השבירה בעורך (op=struct, kind=merge)
+        prev = lines.get((it['u'], it['li'] - 1))
+        if not prev or KEEP.norm(prev[1]) != KEEP.norm(s.get('targetOrig') or ''):
+            raise ValueError('השורה הקודמת השתנתה מאז המחולל: ' + it['key'])
+        m = domh(s['html'])
+        return [{'op': 'struct', 'kind': 'merge', 'texts': [plain(prev[1]), plain(cur[1])], 'res': [[prev[0], m]],
+                 'resT': [plain(m)], 'daf': it.get('daf') or '', 't': t, 'by': BY}]
     if s['kind'] == 'split':
         p1, p2 = domh(s['parts'][0]), domh(s['parts'][1])
         return [{'op': 'struct', 'kind': 'split', 'texts': [plain(cur[1])], 'res': [[cls, p1], [cls, p2]],
@@ -366,7 +391,7 @@ def pick(slug, gen, site, apply_file):
         if it['id'] in done:
             why['כבר הוחל'] = why.get('כבר הוחל', 0) + 1
             continue
-        s, r = choose(it, sk)
+        s, r = choose(it, sk, slug)
         if s and it['u'] in units:
             # שינוי אחד ליחידה בכל סבב: פיצול מזיז את מספרי השורות שאחריו. השאר בסבב הבא
             s, r = None, 'יחידה שכבר שונתה בסבב הזה (בסבב הבא)'
@@ -386,11 +411,11 @@ def pick(slug, gen, site, apply_file):
                        'why': s.get('why3') or s.get('why') or '', 'before': plain(it['html']), 'after': after,
                        'kind': s['kind'], 'beforeH': it['html'],
                        'afterH': [domh(x) for x in s['parts']] if s['kind'] == 'split' else domh(s['html']), 'cls': lines[(it['u'], it['li'])][0],
-                       'recs': recs, 'at': now_s(), 'tail': bool(it.get('tail'))})
+                       'recs': recs, 'at': now_s(), 'tail': bool(it.get('tail') or it.get('half'))})
         apply_items.append(dict(it, sug=[s]))
     if apply_file:
         jsave(apply_file, {'items': apply_items})
-    print('החלה אוטומטית (%s): %d שורות נבחרו %s' % (slug, len(chosen), {k: sum(1 for c in chosen if c['tool'] == k) for k in (2, 3, 4)}))
+    print('החלה אוטומטית (%s): %d שורות נבחרו %s' % (slug, len(chosen), {k: sum(1 for c in chosen if c['tool'] == k) for k in (2, 3, 4, 5)}))
     for k, v in sorted(why.items(), key=lambda x: -x[1]):
         print('  לא הוחל: %s - %d' % (k, v))
     return chosen

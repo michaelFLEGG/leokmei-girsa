@@ -1,6 +1,6 @@
 {
  "slug": "keritot",
- "made": "2026-12-06 15:17",
+ "made": "2026-12-06 16:21",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -24,14 +24,14 @@
  "perek": {
   "פרק ראשון": {
    "lines": 747,
-   "half": 110,
-   "tail": 30,
-   "ptail": 23,
-   "paras": 494,
+   "half": 109,
+   "tail": 29,
+   "ptail": 22,
+   "paras": 495,
    "lines2": 747,
-   "half2": 110,
-   "tail2": 30,
-   "ptail2": 23,
+   "half2": 109,
+   "tail2": 29,
+   "ptail2": 22,
    "safe": 0,
    "sugg": 54
   },
@@ -49,15 +49,15 @@
    "sugg": 14
   },
   "פרק שלישי": {
-   "lines": 504,
-   "half": 84,
-   "tail": 29,
-   "ptail": 25,
+   "lines": 503,
+   "half": 83,
+   "tail": 28,
+   "ptail": 24,
    "paras": 335,
-   "lines2": 504,
-   "half2": 84,
-   "tail2": 29,
-   "ptail2": 25,
+   "lines2": 503,
+   "half2": 83,
+   "tail2": 28,
+   "ptail2": 24,
    "safe": 0,
    "sugg": 30
   },

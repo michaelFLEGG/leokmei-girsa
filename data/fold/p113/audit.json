@@ -1,5 +1,5 @@
 {
- "when": "2026-12-06T13:42:46Z",
+ "when": "2026-12-06T14:21:34Z",
  "masechtot": {
   "berakhot": {
    "before": {
@@ -85,8 +85,8 @@
    "after": {
     "brk": 8,
     "brk_open": 0,
-    "hatz": 92,
-    "hatz_head": 8,
+    "hatz": 91,
+    "hatz_head": 7,
     "dh_nose": 3,
     "nose_dh": 8
    }
@@ -211,8 +211,8 @@
    "after": {
     "brk": 0,
     "brk_open": 0,
-    "hatz": 9,
-    "hatz_head": 1,
+    "hatz": 7,
+    "hatz_head": 0,
     "dh_nose": 0,
     "nose_dh": 0
    }
@@ -265,8 +265,8 @@
    "after": {
     "brk": 0,
     "brk_open": 0,
-    "hatz": 15,
-    "hatz_head": 10,
+    "hatz": 5,
+    "hatz_head": 0,
     "dh_nose": 10,
     "nose_dh": 0
    }
@@ -283,8 +283,8 @@
    "after": {
     "brk": 0,
     "brk_open": 0,
-    "hatz": 89,
-    "hatz_head": 7,
+    "hatz": 82,
+    "hatz_head": 0,
     "dh_nose": 6,
     "nose_dh": 0
    }
@@ -301,8 +301,8 @@
    "after": {
     "brk": 0,
     "brk_open": 2,
-    "hatz": 80,
-    "hatz_head": 15,
+    "hatz": 64,
+    "hatz_head": 0,
     "dh_nose": 4,
     "nose_dh": 3
    }
@@ -373,8 +373,8 @@
    "after": {
     "brk": 0,
     "brk_open": 0,
-    "hatz": 19,
-    "hatz_head": 3,
+    "hatz": 16,
+    "hatz_head": 0,
     "dh_nose": 4,
     "nose_dh": 0
    }
@@ -391,8 +391,8 @@
    "after": {
     "brk": 1,
     "brk_open": 3,
-    "hatz": 12,
-    "hatz_head": 1,
+    "hatz": 11,
+    "hatz_head": 0,
     "dh_nose": 0,
     "nose_dh": 0
    }
@@ -427,8 +427,8 @@
    "after": {
     "brk": 1,
     "brk_open": 2,
-    "hatz": 31,
-    "hatz_head": 1,
+    "hatz": 30,
+    "hatz_head": 0,
     "dh_nose": 0,
     "nose_dh": 0
    }
@@ -625,8 +625,8 @@
    "after": {
     "brk": 2,
     "brk_open": 3,
-    "hatz": 33,
-    "hatz_head": 2,
+    "hatz": 31,
+    "hatz_head": 0,
     "dh_nose": 1,
     "nose_dh": 0
    }

@@ -17,7 +17,7 @@ function tok(h){const R=dec(h).replace(/^\s*המשך:/,'').split(/\s+/).filter(B
   R.forEach((w,i)=>{w=w.replace(/[֑-ׇ]/g,'');if(i===0&&R.length>1&&/^\(?[א-ת]{1,2}[.)]$/.test(w))return;
     w.split(/[^א-ת]+/).forEach(x=>{if(x&&!STOP[x])o.push(x)})});return o}
 const eq=(x,y)=>{if(x===y)return true;const s=x.length<y.length?x:y,l=x.length<y.length?y:x;return (s.length===1&&l.length>1&&l[0]===s)||(l.length===s.length+1&&(l[0]==='ו'||l[0]==='ה')&&l.slice(1)===s)};
-const eqIn=(a,b)=>a===b||(a.length===1&&b.length>1&&b[0]===a)||(a.length!==1&&b.length!==1&&eq(a,b));
+const eqIn=(a,b)=>a===b||(a.length===1&&b.length>1&&b[0]===a)||(b==='ר'&&(a==='רבי'||a==='רב'))||(a.length!==1&&b.length!==1&&eq(a,b));
 function within(s,l){if(!s.length||s.length>l.length)return false;let j=0;for(let i=0;i<l.length&&j<s.length;i++)if(eqIn(s[j],l[i]))j++;return j===s.length}
 const contained=(x,y)=>{const X=tok(x),Y=tok(y);return X.length&&Y.length&&(within(X,Y)||within(Y,X))};
 function seq(d){const s=[];d.pre.forEach(it=>s.push({t:it.k,h:it.h}));

@@ -396,7 +396,7 @@
       return (s.length===1&&l.length>1&&l[0]===s)||(l.length===s.length+1&&(l[0]==='ו'||l[0]==='ה')&&l.slice(1)===s)};
     /* כל מילות s ב-l לפי הסדר */
     /* בהכלה: הקיצור רק בקצר ("ר' יוסי" בתוך "רבי יוסי" - כן; "מקום" בתוך "ר"מ" - לא) */
-    var eqIn=function(a,b){return a===b||(a.length===1&&b.length>1&&b[0]===a)||(a.length!==1&&b.length!==1&&eq(a,b))};
+    var eqIn=function(a,b){return a===b||(a.length===1&&b.length>1&&b[0]===a)||(b==='ר'&&(a==='רבי'||a==='רב'))||(a.length!==1&&b.length!==1&&eq(a,b))};
     var within=function(s,l){if(!s.length||s.length>l.length)return false;var j=0;
       for(var i=0;i<l.length&&j<s.length;i++)if(eqIn(s[j],l[i]))j++;return j===s.length};
     var rel=function(a,b){var A=tok(a),B=tok(b);if(!A.length||!B.length)return 0;if(within(B,A))return 1;if(within(A,B))return 2;return 0};

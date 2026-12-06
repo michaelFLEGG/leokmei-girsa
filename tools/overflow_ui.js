@@ -373,6 +373,8 @@
       const parts=String(e.after).split(' / '),i1=all.findIndex(p=>ovNorm(ovPText(p))===ovNorm(parts[0]));
       if(i1<0||!all[i1+1]||ovNorm(ovPText(all[i1+1]))!==ovNorm(parts[1]))throw new Error('שני החלקים אינם עוד זה אחר זה');
       ovApply({u,li:i1+1,html:ge(parts[0])},{kind:'join',target:'next',html:e.beforeH,targetOrig:ge(parts[1])})}
+    /* פרומפט 116: איחוד חצי שורה שהוחל לבד - בטל מפצל את הפסקה המאוחדת בחזרה לשתי השורות שהיו */
+    else if(e.kind==='join'&&e.prevH){const i1=all.indexOf(ps[0]);ovApply({u,li:i1+1,html:e.afterH},{kind:'split',parts:[e.prevH,e.beforeH]})}
     else{const i1=all.indexOf(ps[0]);ovApply({u,li:i1+1,html:e.afterH},{kind:'replace',html:e.beforeH})}
     OVA.undone.add(e.id);
     const rec={id:e.id,d:'no',rs:'undo',txt:String(e.before).slice(0,1000),det:'auto',kind:'ov'+e.tool+':undo',sug:String(e.after).slice(0,1000),t:Date.now()};

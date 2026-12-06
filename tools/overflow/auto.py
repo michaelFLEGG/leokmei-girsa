@@ -411,7 +411,8 @@ def pick(slug, gen, site, apply_file):
                        'why': s.get('why3') or s.get('why') or '', 'before': plain(it['html']), 'after': after,
                        'kind': s['kind'], 'beforeH': it['html'],
                        'afterH': [domh(x) for x in s['parts']] if s['kind'] == 'split' else domh(s['html']), 'cls': lines[(it['u'], it['li'])][0],
-                       'recs': recs, 'at': now_s(), 'tail': bool(it.get('tail') or it.get('half'))})
+                       'recs': recs, 'at': now_s(), 'tail': bool(it.get('tail') or it.get('half')),
+                       **({'prevH': domh(s.get('targetOrig') or '')} if s['kind'] == 'join' else {})})
         apply_items.append(dict(it, sug=[s]))
     if apply_file:
         jsave(apply_file, {'items': apply_items})

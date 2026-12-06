@@ -222,11 +222,21 @@ def guard(pa, pb, unit_k, cls_a, cls_b):
         return 'דעה/חלופה/קושיה חדשה'
     if COLON_SPEAKER.match(tb) and not ta.endswith(':'):
         return 'דובר חדש'
+    if '<i class=' in (pa or '') and not re.sub(r'[\s.:,\-]', '', plain(re.sub(r'<i class="(?:dm|b|kt|bk)">.*?</i>|<b>.*?</b>', '', pa or ''))):
+        return 'דיבור מודגש לבדו (כעין כותרת)'
     if VERD.match(tb):
         return 'הכרעה (תיקו, קשיא) בשורה משלה'
     if len(ta.split()) == 1 and not ta.endswith(':') and len(tb.split()) >= 3:
         return 'מילת מפתח לבדה (כעין כותרת)'
     return None
+
+
+def is_label(pa, pb):
+    """תווית דובר לבדה בשורה ("רבה:", "ולר"י:", "א"ל:") והמימרא בשורה הבאה - האיחוי שמיכאל עושה בעקביות (96% בבדיקת האמת).
+    שאר האיחויים (שתי שורות של טקסט) מדויקים פחות (74%), ולכן הם הצעה בלבד"""
+    ta, tb = plain(pa), plain(pb)
+    # תווית ממוספרת ("א. אביי:", "ב. רבא:") היא צלע ברשימת דעות - מיכאל מחזיק אותה כשורה של רשימה (שלוש מחמש השגיאות)
+    return ta.endswith(':') and len(ta.split()) <= 3 and not tb.startswith('ש') and not ENUM.match(ta)
 
 
 def join_html(pa, pb):
@@ -251,16 +261,17 @@ def decide(ft, th):
     if ft['lab'] < th['new_tail']:
         return None                       # האיחוי יוצר זנב חדש
     short = min(ft['la'], ft['lb']) if ft['nb'] == 1 or ft['na'] == 1 else ft['lb']
-    if ft['nb'] == 1 and ft['lb'] <= th['safe_x'] and ft['nab'] <= th['max_lines']:
+    lbl = ft.get('islab', True) or not th.get('label_only')
+    if ft['nb'] == 1 and ft['lb'] <= th['safe_x'] and ft['nab'] <= th['max_lines'] and lbl:
         return 'safe'
-    if ft['na'] == 1 and ft['la'] <= th['safe_x'] and ft['nab'] <= th['max_lines']:
+    if ft['na'] == 1 and ft['la'] <= th['safe_x'] and ft['nab'] <= th['max_lines'] and lbl:
         return 'safe'
     if short <= th['sugg_x']:
         return 'sugg'
     return None
 
 
-TH0 = {'safe_x': 0.40, 'sugg_x': 0.60, 'new_tail': 0.25, 'max_lines': 3}
+TH0 = {'safe_x': 0.40, 'sugg_x': 0.60, 'new_tail': 0.25, 'max_lines': 3, 'label_only': True}
 
 
 # ---------- backtest ----------
@@ -311,8 +322,8 @@ def grid(rows, profs):
     best = []
     for sx in (0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5):
         for nt in (0.15, 0.25, 0.35, 0.5):
-            for ml in (2, 3, 4):
-                th = {'safe_x': sx, 'sugg_x': 0.6, 'new_tail': nt, 'max_lines': ml}
+            for ml, lo in [(m, l) for m in (2, 3, 4) for l in (False, True)]:
+                th = {'safe_x': sx, 'sugg_x': 0.6, 'new_tail': nt, 'max_lines': ml, 'label_only': lo}
                 tp = fp = fn = 0
                 for r in rows:
                     d = (not r['why']) and all(decide(r['ft'][p], th) == 'safe' for p in profs)
@@ -359,12 +370,24 @@ def report_bt(rows, a):
     prof = profs[0]
     for r in rows:      # הכללים עשויים להשתנות אחרי המדידה
         r['why'] = guard(r['a'], r['b'], r['k'], r['ca'], r['cb'])
+        for p in r['ft']:
+            r['ft'][p]['islab'] = is_label(r['a'], r['b'])
     # האוכלוסייה ההוגנת: רק מסכתות שיש בהן גם שליליים (מראה של האתר), אחרת החיוביים מנפחים את הדיוק
     fair = {r['slug'] for r in rows if not r['y']}
     allrows, rows = rows, [r for r in rows if r['slug'] in fair]
     g = grid(rows, profs)
     # מרווח ביטחון: היעד 85%, ובוחרים את הסף הקטן ביותר שעובר 88% (המדגם קטן), אחרת הטוב ביותר מעל 85%
-    ok = [x for x in g if x[0] >= 0.88 and x[2] >= 20] or [x for x in g if x[0] >= 0.85 and x[2] >= 20]
+    # ובנוסף: גם תת-הקבוצה שאינה תווית חייבת לעבור 85% כשהיא נכללת בבטוחות (אחרת הממוצע מסתיר אותה)
+    def sub_ok(th):
+        t = f = 0
+        for r in rows:
+            if r['why'] or r['ft'][prof].get('islab'):
+                continue
+            if all(decide(r['ft'][p], th) == 'safe' for p in profs):
+                t += r['y']
+                f += 1 - r['y']
+        return (t + f) == 0 or t / (t + f) >= 0.85
+    ok = [x for x in g if x[0] >= 0.88 and x[2] >= 20 and sub_ok(x[4])] or [x for x in g if x[0] >= 0.85 and x[2] >= 20 and sub_ok(x[4])]
     ok.sort(key=lambda x: (-x[1], -x[0]))
     allg = sorted(g, key=lambda x: (-(x[0] if x[2] >= 5 else 0), -x[1]))
     pick = ok[0] if ok else allg[0]
@@ -512,6 +535,7 @@ def cmd_scan(a):
         for prof in M:
             fa, fb, fab = (M[prof]['%d|%s' % (i, s)]['f'] for s in ('a', 'b', 'ab'))
             fts[prof] = features(fa, fb, fab)
+            fts[prof]['islab'] = is_label(m['ha'], m['hb'])
             ds[prof] = decide(fts[prof], th)
             m.setdefault('fab', {})[prof] = fab
             m['fa'][prof], m['fb'][prof] = fa, fb

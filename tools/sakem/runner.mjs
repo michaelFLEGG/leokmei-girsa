@@ -21,6 +21,7 @@ import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as COST from './cost.mjs';
+import { isPrintLayer } from './learn.mjs';   /* פרומפט 116: שכבת הדפוס אינה כלל לשון */
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -872,6 +873,14 @@ if (cmd === 'status') {
     if (r.kind === 'split' || r.kind === 'hsplit') return ' ' + (r.ins ? 'שורה חדשה' : 'פיצול שורה') + ': ' + q(R[0]) + ' | ' + q(R[1]);
     if (r.kind === 'merge' || r.kind === 'hmerge' || r.kind === 'unside-merge') return ' איחוי שורות: ' + t.map(q).join(' + ');
     return ' מבנה: ' + (r.kind || '') + ' ' + t.map(q).join(' | '); };
+  /* פרומפט 116 (6.12.2026): איחוי וחיתוך שורות וקיצור בראשי תיבות הם שכבת הדפוס (נראות הדף לפני ההדפסה) - מוצגים לחוד,
+     ואסור ללמוד מהם כלל לשון (לא "מיכאל מעדיף ניסוח קצר" כשהוא רק חסך שורה). הם נלמדים ל-docs/כללי-עימוד-נלמדים.md בלבד */
+  const PRN = ER.filter(isPrintLayer);
+  if (PRN.length) {
+    for (let i = ER.length - 1; i >= 0; i--) if (isPrintLayer(ER[i])) ER.splice(i, 1);
+    const pb = {}; PRN.forEach((r) => { const k = r.op === 'struct' ? r.kind : 'ראשי תיבות'; pb[k] = (pb[k] || 0) + 1; });
+    console.log('\n######## שכבת הדפוס (' + PRN.length + ': ' + Object.entries(pb).map(([k, v]) => k + ' ' + v).join(', ') + ') - כלל עימוד ונראות, לא כלל לשון.\nאל תכתוב מהן כלל ל-docs/sakem-lessons.md. הן נלמדות לשכבת הדפוס בלבד (tools/overflow/vis_formula.py, docs/כללי-עימוד-נלמדים.md).');
+  }
   if (ER.length) {
     ER.sort((a, b) => a.t - b.t);
     const by = {}; ER.forEach((r) => { by[r.slug] = (by[r.slug] || 0) + 1; });

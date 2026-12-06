@@ -81,6 +81,22 @@ function wordDiff(a, b) {
   flush();
   return runs.map((r) => ({ was: r.was.join(' '), now: r.now.join(' ') }));
 }
+/* פרומפט 116 (6.12.2026): שכבת הדפוס. איחוי וחיתוך שורות, וקיצור בראשי תיבות, נעשים בידי מיכאל לשם נראות הדף לפני
+   ההדפסה ("שלא יהיו מלא שורות מקוטעות"). הם כלל עימוד ולא כלל לשון: אינם נעשים כלל החלפה לסכם, ובשלב הלקחים מוצגים
+   בנפרד, עם ההוראה לא ללמוד מהם ניסוח. הלמידה שלהם: tools/overflow/vis_formula.py ו-docs/כללי-עימוד-נלמדים.md */
+const PRINT_KINDS = new Set(['merge', 'split', 'hmerge', 'hsplit', 'unside-merge']);
+export function isAbbrPair(was, now) {
+  const a = String(was || '').trim().split(/\s+/), b = String(now || '').trim().split(/\s+/);
+  if (!a[0] || !b[0] || b.length >= a.length) return false;
+  const ini = a.map((w) => w[0]).join(''), nb = b.join('').replace(/["'״׳]/g, '');
+  /* ראשי תיבות: אות לכל מילה (או אות נוספת לסיומת), ולא הדבקה של שתי מילים ('ר עהו' > 'רעהו' אינו קיצור) */
+  return nb.length >= 2 && nb.length <= a.length + 1 && nb.length < a.join('').length - 1 && nb[0] === ini[0] && (ini === nb || nb.startsWith(ini.slice(0, 2)));
+}
+export function isPrintLayer(r) {
+  if (!r) return false;
+  if (r.op === 'struct') return PRINT_KINDS.has(r.kind || '');
+  return !!(r.pairs && r.pairs.length && r.pairs.every((p) => isAbbrPair(p.was, p.now)));
+}
 function classify(e) {
   if (e.op === 'struct') return { cls: 'צורה', sub: 'מבנה:' + (e.kind || '?') };
   const was = String(e.was || ''), now = String(e.now || '');
@@ -213,6 +229,8 @@ function patterns() {
     if (outs[p.was].size > 1 || p.was.replace(/ /g, '').length <= 2 || p.now.replace(/ /g, '').length <= 1) continue;
     /* פרומפט 109: זוג שסותר כלל קבוע של בעל הפרויקט (מטבעות 26-29, "והך" רק בצורת הגדרה 37) אינו נקלט אוטומטית - docs/sakem-סתירות.md ס3, ס17 */
     if (CANCELLED_PAIRS.has(p.was + '>' + p.now)) continue;
+    /* פרומפט 116: קיצור בראשי תיבות (שכבת הדפוס - חוסך שורה) אינו כלל לשון לסכם. כלי 2 של "שורה שהתארכה" לומד אותו לחוד */
+    if (isAbbrPair(p.was, p.now)) continue;
     /* קבלה אוטומטית: שלושה משפטים שונים ומעלה, או שניים כשאחד מהם אחרי סכם (משקל כפול) */
     if (!(p.units.size >= 3 || (p.units.size >= 2 && p.post))) continue;
     const id = 'pair:' + p.was + '>' + p.now;

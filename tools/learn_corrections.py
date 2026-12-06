@@ -188,6 +188,16 @@ def fragments(was, now):
     return out, sm.ratio()
 
 
+def _abbr(a, b):
+    """האם b ראשי תיבות של a (שכבת הדפוס, פרומפט 116)"""
+    A, B = a.split(), b.split()
+    if len(A) < 2 or len(B) != 1 or not re.search('["\'\u05f3\u05f4]', b):
+        return False
+    nb = re.sub('["\'\u05f3\u05f4]', '', b)
+    ini = ''.join(w[0] for w in A)
+    return 2 <= len(nb) <= len(A) + 1 and nb[0] == ini[0] and (nb == ini or nb.startswith(ini[:2]))
+
+
 def classify(e):
     """שכבה לתיקון אחד: (שכבה, זוגות מכניים)."""
     if e.get('kind') in ('split', 'merge', 'side', 'unside', 'unside-merge'):
@@ -200,6 +210,9 @@ def classify(e):
         return 'once', []
     frs, ratio = fragments(was, now)
     if not frs:
+        return 'once', []
+    # פרומפט 116: קיצור בראשי תיבות (כמה מילים > מילה אחת בגרשיים) הוא שכבת הדפוס - חוסך שורה לנראות הדף, ואינו כלל לשון
+    if all(_abbr(a, b) for a, b, _, _ in frs):
         return 'once', []
     if len(was) > 60 and ratio < 0.6:
         return 'deep', []

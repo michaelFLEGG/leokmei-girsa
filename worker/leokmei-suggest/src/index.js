@@ -2084,11 +2084,11 @@ async function prnLog(req, env) {
   const db = env.LSTATS;
   await prnEnsure(db);
   /* שורה אחת לכל הדפסה: "start" יוצר אותה, "done"/"cancel"/"error" מעדכנים את מצבה ואת משך העימוד (מצב סופי אינו חוזר ל-start,
-     וביטול אינו דורס הדפסה שהושלמה) */
+     וביטול אינו דורס הדפסה שהושלמה; קובץ מוכן - "start" נרשם כ-browser ו-"done" מעדכן ל-ready, פרומפט 117) */
   await db.prepare(
     'INSERT INTO prn_log (id, t, day, slug, rng, pk, tos, paper, adm, kind, dev, city, country, did, state, secs, err) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17) ' +
     "ON CONFLICT(id) DO UPDATE SET state = CASE WHEN prn_log.state = 'done' THEN 'done' WHEN prn_log.state IN ('cancel','error') AND ?15 = 'start' THEN prn_log.state ELSE ?15 END, " +
-    "secs = CASE WHEN ?16 > 0 THEN ?16 ELSE prn_log.secs END, err = CASE WHEN ?17 != '' THEN ?17 ELSE prn_log.err END"
+    "secs = CASE WHEN ?16 > 0 THEN ?16 ELSE prn_log.secs END, kind = CASE WHEN ?10 = 'ready' THEN 'ready' ELSE prn_log.kind END, err =CASE WHEN ?17 != '' THEN ?17 ELSE prn_log.err END"
   ).bind(id, now, ilDay(now), slug, rng, str(String(b.pk == null ? '' : b.pk), 60), b.tos ? 1 : 0, /^(a4|b5|book|2up)$/.test(b.paper || '') ? b.paper : '', adm,
     (b.kind === 'server' || b.kind === 'ready') ? b.kind : 'browser', prnDev(b.dev), g.city, g.country, prnDid(b.did), state, secs, str(String(b.err || ''), 160)).run();
   return json({ ok: true });

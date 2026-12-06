@@ -1,6 +1,6 @@
 {
  "slug": "pesachim",
- "made": "2026-12-06 12:13",
+ "made": "2026-12-06 13:48",
  "profile": "a4-large",
  "pages": {
   "a4": 93,
@@ -16,6 +16,10 @@
   "5": 44
  },
  "joinCands": 75,
+ "halfJoin": {
+  "n": 0,
+  "stale": 0
+ },
  "mechSplitCands": 0,
  "ctlMismatch": [
   "u1796227177120.1"

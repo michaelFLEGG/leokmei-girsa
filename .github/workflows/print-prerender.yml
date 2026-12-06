@@ -19,7 +19,7 @@ on:
       max:
         description: 'מספר משימות עימוד מרבי בסבב'
         required: false
-        default: '600'
+        default: '1300'
 permissions:
   contents: write
   pages: write
@@ -29,7 +29,7 @@ concurrency:
   group: print-prerender
   cancel-in-progress: false
 env:
-  SHARDS: '10'
+  SHARDS: '12'
 jobs:
   plan:
     # אחרי בנייה של השומר - רק כשהצליחה (בנייה שבוטלה או נכשלה לא שינתה את האתר)
@@ -66,7 +66,7 @@ jobs:
       - name: תור
         id: plan
         if: steps.gate.outputs.go == '1'
-        run: python tools/print/ready.py plan --store _print_meta --scans _print_scans --out _print_scans/tasks.json --max "${{ github.event.inputs.max || '600' }}" --shards "$SHARDS"
+        run: python tools/print/ready.py plan --store _print_meta --scans _print_scans --out _print_scans/tasks.json --max "${{ github.event.inputs.max || '1300' }}" --shards "$SHARDS"
       - if: steps.gate.outputs.go == '1'
         uses: actions/upload-artifact@v4
         with:

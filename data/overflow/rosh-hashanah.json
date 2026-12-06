@@ -1,6 +1,6 @@
 {
  "slug": "rosh-hashanah",
- "made": "2026-12-06 13:38",
+ "made": "2026-12-06 14:42",
  "profile": "a4-large",
  "pages": {
   "a4": 24,
@@ -8,18 +8,18 @@
  },
  "sq25": {
   "a4": 22,
-  "a4-large": 72
+  "a4-large": 71
  },
- "count": 11,
+ "count": 35,
  "firstTool": {
-  "5": 3,
+  "5": 27,
   "3": 1,
   "2": 1
  },
  "joinCands": 6,
  "halfJoin": {
-  "n": 0,
-  "stale": 0
+  "n": 24,
+  "stale": 1
  },
  "mechSplitCands": 0,
  "ctlMismatch": [],
@@ -371,6 +371,1062 @@
    "sug": [],
    "tool6": true,
    "leave": true
+  },
+  {
+   "key": "u146.6",
+   "id": "7a37ab86066c1f5e",
+   "u": 146,
+   "li": 6,
+   "daf": "ה:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">&#x27;מעמך&#x27; </i>- זה לקט שכחה ופאה,",
+   "ph": "<i class=\"ps\">&#x27;מעמך&#x27; </i>- זה לקט שכחה ופאה,",
+   "text": "'מעמך' - זה לקט שכחה ופאה,",
+   "over": "'מֵעִמָּךְ' - זה לקט שכחה ופאה,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"ps\">&#x27;ה&#x27; אלהיך&#x27;</i> - אלו צדקות ומעשרות, <i class=\"ps\">&#x27;מעמך&#x27; </i>- זה לקט שכחה ופאה,",
+     "targetOrig": "<i class=\"ps\">&#x27;ה&#x27; אלהיך&#x27;</i> - אלו צדקות ומעשרות,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u174.2",
+   "id": "7c8704b8a1832b92",
+   "u": 174,
+   "li": 2,
+   "daf": "ו.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">&#x27;תשמר&#x27; </i>- זו מצות לא תעשה,",
+   "ph": "<i class=\"ps\">&#x27;תשמר&#x27; </i>- זו מצות לא תעשה,",
+   "text": "'תשמר' - זו מצות לא תעשה,",
+   "over": "'תִּשְׁמֹר' - זו מצות לא תעשה,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"ps\">&#x27;מוצא שפתיך&#x27; </i> זו מצות עשה, <i class=\"ps\">&#x27;תשמר&#x27; </i>- זו מצות לא תעשה,",
+     "targetOrig": "<i class=\"ps\">&#x27;מוצא שפתיך&#x27; </i> זו מצות עשה,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u174.4",
+   "id": "0f02724b7233fb38",
+   "u": 174,
+   "li": 4,
+   "daf": "ו.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">&#x27;כאשר נדרת&#x27; </i>- זה נדר,",
+   "ph": "<i class=\"ps\">&#x27;כאשר נדרת&#x27; </i>- זה נדר,",
+   "text": "'כאשר נדרת' - זה נדר,",
+   "over": "'כַּאֲשֶׁר נָדַרְתָּ' - זה נדר,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"ps\">&#x27;ועשית&#x27; </i>- אזהרה לב&quot;ד, <i class=\"ps\">&#x27;כאשר נדרת&#x27; </i>- זה נדר,",
+     "targetOrig": "<i class=\"ps\">&#x27;ועשית&#x27; </i>- אזהרה לב&quot;ד,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u174.6",
+   "id": "e1c85ae02884760f",
+   "u": 174,
+   "li": 6,
+   "daf": "ו.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">&#x27;נדבה&#x27; </i>- כמשמעו,",
+   "ph": "<i class=\"ps\">&#x27;נדבה&#x27; </i>- כמשמעו,",
+   "text": "'נדבה' - כמשמעו,",
+   "over": "'נְדָבָה' - כמשמעו,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"ps\">&#x27;לה&#x27; אלהיך&#x27;</i> אלו חטאות ואשמות עולות ושלמים, <i class=\"ps\">&#x27;נדבה&#x27; </i>- כמשמעו,",
+     "targetOrig": "<i class=\"ps\">&#x27;לה&#x27; אלהיך&#x27;</i> אלו חטאות ואשמות עולות ושלמים,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u174.8",
+   "id": "82f491a82eb5a10c",
+   "u": 174,
+   "li": 8,
+   "daf": "ו.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">&#x27;בפיך&#x27; </i>- זו צדקה.",
+   "ph": "<i class=\"ps\">&#x27;בפיך&#x27; </i>- זו צדקה.",
+   "text": "'בפיך' - זו צדקה.",
+   "over": "'בְּפִיךְ' - זו צדקה.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"ps\">&#x27;אשר דברת&#x27; </i>- אלו קדשי בדק הבית, <i class=\"ps\">&#x27;בפיך&#x27; </i>- זו צדקה.",
+     "targetOrig": "<i class=\"ps\">&#x27;אשר דברת&#x27; </i>- אלו קדשי בדק הבית,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u330.2",
+   "id": "8585bb109d89755d",
+   "u": 330,
+   "li": 2,
+   "daf": "ז:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">והך</i> דאחד בניסן- היינו למלכי ישראל.",
+   "ph": "<i class=\"b\">והך</i> דאחד בניסן- היינו למלכי ישראל.",
+   "text": "והך דאחד בניסן- היינו למלכי ישראל.",
+   "over": "והך דאחד בניסן- היינו למלכי ישראל.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "לשטרות למלכי אומה&quot;ע. <i class=\"b\">והך</i> דאחד בניסן- היינו למלכי ישראל.",
+     "targetOrig": "לשטרות למלכי אומה&quot;ע.",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u337.5",
+   "id": "233a67927762a69d",
+   "u": 337,
+   "li": 5,
+   "daf": "ז:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">וכתיב</i><i class=\"ps\"> כי חק לישראל הוא משפט לאלהי יעקב.</i>",
+   "ph": "<i class=\"am\">וכתיב</i><i class=\"ps\"> כי חק לישראל הוא משפט לאלהי יעקב.</i>",
+   "text": "וכתיב כי חק לישראל הוא משפט לאלהי יעקב.",
+   "over": "וכתיב כִּי חֹק לְיִשְׂרָאֵל הוּא מִשְׁפָּט לֵאלֹהֵי יַעֲקֹב.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "חג שהחודש מתכסה בו, <i class=\"am\">וכתיב</i><i class=\"ps\"> כי חק לישראל הוא משפט לאלהי יעקב.</i>",
+     "targetOrig": "חג שהחודש מתכסה בו,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u454.2",
+   "id": "114fd19f64c31f08",
+   "u": 454,
+   "li": 2,
+   "daf": "יא.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">בפסח</i> נולד יצחק,",
+   "ph": "<i class=\"b\">בפסח</i> נולד יצחק,",
+   "text": "בפסח נולד יצחק,",
+   "over": "בפסח נולד יצחק,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">בתשרי</i> נברא העולם, נולדו ומתו אבות, <i class=\"b\">בפסח</i> נולד יצחק,",
+     "targetOrig": "<i class=\"b\">בתשרי</i> נברא העולם, נולדו ומתו אבות,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u528.3",
+   "id": "2111161cf4a16ca3",
+   "u": 528,
+   "li": 3,
+   "daf": "יב.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">ולמעשרות</i> - מעשר דגן",
+   "ph": "<i class=\"b\">ולמעשרות</i> - מעשר דגן",
+   "text": "ולמעשרות - מעשר דגן",
+   "over": "ולמעשרות - מעשר דגן",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">לירקות</i> מעשר ירק, דרבנן דחביבה קודם. <i class=\"b\">ולמעשרות</i> - מעשר דגן",
+     "targetOrig": "<i class=\"b\">לירקות</i> מעשר ירק, דרבנן דחביבה קודם.",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u541.4",
+   "id": "db7832e5664c297f",
+   "u": 541,
+   "li": 4,
+   "daf": "יב:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">שניה</i> מעשר ראשון ומעשר שני,",
+   "ph": "<i class=\"b\">שניה</i> מעשר ראשון ומעשר שני,",
+   "text": "שניה מעשר ראשון ומעשר שני,",
+   "over": "שניה מעשר ראשון ומעשר שני,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "אם היתה שניה נכנסת לשלישית, <i class=\"b\">שניה</i> מעשר ראשון ומעשר שני,",
+     "targetOrig": "אם היתה שניה נכנסת לשלישית,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u655.2",
+   "id": "b15d601b57402885",
+   "u": 655,
+   "li": 2,
+   "daf": "טו.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "ונקט שלישית ולא שניה, שאינו טוען פירות מפני המשמוש שקשה לאתרוג בשמיטה",
+   "ph": "ונקט שלישית ולא שניה, שאינו טוען פירות מפני המשמוש שקשה לאתרוג בשמיטה",
+   "text": "ונקט שלישית ולא שניה, שאינו טוען פירות מפני המשמוש שקשה לאתרוג בשמיטה",
+   "over": "שקשה לאתרוג בשמיטה",
+   "nA4": 2,
+   "nLarge": 2,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">דאר&#x27;&#x27;ג:</i> אתרוג אחר לקיטה כירק <i class=\"am\">ר&quot;ה</i> שלו <i class=\"b\">שבט</i>. ונקט שלישית ולא שניה, שאינו טוען פירות מפני המשמוש שקשה לאתרוג בשמיטה",
+     "targetOrig": "<i class=\"am\">דאר&#x27;&#x27;ג:</i> אתרוג אחר לקיטה כירק <i class=\"am\">ר&quot;ה</i> שלו <i class=\"b\">שבט</i>.",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u787.2",
+   "id": "698036f7f2429d68",
+   "u": 787,
+   "li": 2,
+   "daf": "טז:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">חיים</i> - זה ספרן של צדיקים,",
+   "ph": "<i class=\"ps\">חיים</i> - זה ספרן של צדיקים,",
+   "text": "חיים - זה ספרן של צדיקים,",
+   "over": "חַיִּים - זה ספרן של צדיקים,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"ps\">ימחו מספר</i> - זה ספרן של רשעים גמורין, <i class=\"ps\">חיים</i> - זה ספרן של צדיקים,",
+     "targetOrig": "<i class=\"ps\">ימחו מספר</i> - זה ספרן של רשעים גמורין,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u791.2",
+   "id": "0771352194e3fc12",
+   "u": 791,
+   "li": 2,
+   "daf": "טז:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">מספרך</i> - זה ספרן של צדיקים,",
+   "ph": "<i class=\"ps\">מספרך</i> - זה ספרן של צדיקים,",
+   "text": "מספרך - זה ספרן של צדיקים,",
+   "over": "מִסִּפְרְךָ - זה ספרן של צדיקים,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"ps\">ואם אין מחני נא </i> - זה ספרן של רשעים, <i class=\"ps\">מספרך</i> - זה ספרן של צדיקים,",
+     "targetOrig": "<i class=\"ps\">ואם אין מחני נא </i> - זה ספרן של רשעים,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1213.2",
+   "id": "20c307edc322fec0",
+   "u": 1213,
+   "li": 2,
+   "daf": "כג.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">&#x27;ארז&#x27;</i>, <i class=\"ps\">&#x27;שטה&#x27;</i> - אורן, <i class=\"ps\">&#x27;הדס&#x27;</i>, <i class=\"ps\">&#x27;עץ שמן&#x27;</i> - אפרסמון,",
+   "ph": "<i class=\"ps\">&#x27;ארז&#x27;</i>, <i class=\"ps\">&#x27;שטה&#x27;</i> - אורן, <i class=\"ps\">&#x27;הדס&#x27;</i>, <i class=\"ps\">&#x27;עץ שמן&#x27;</i> - אפרסמון,",
+   "text": "'ארז', 'שטה' - אורן, 'הדס', 'עץ שמן' - אפרסמון,",
+   "over": "'ארז', 'שטה' - אורן, 'הדס', 'עץ שֶׁמֶן' - אפרסמון,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">מבי רב:</i> ד<i class=\"ps\">&#x27;אתן במדבר ארז שטה והדס ועץ שמן אשים בערבה ברוש תדהר ותאשור&#x27;</i>:<i class=\"ps\">&#x27;ארז&#x27;</i>, <i class=\"ps\">&#x27;שטה&#x27;</i> - אורן, <i class=\"ps\">&#x27;הדס&#x27;</i>, <i class=\"ps\">&#x27;עץ שמן&#x27;</i> - אפרסמון,",
+     "targetOrig": "<i class=\"am\">מבי רב:</i> ד<i class=\"ps\">&#x27;אתן במדבר ארז שטה והדס ועץ שמן אשים בערבה ברוש תדהר ותאשור&#x27;</i>:",
+     "targetLines": 1,
+     "targetLarge": 2,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1661.2",
+   "id": "6dcea26fe0860b44",
+   "u": 1661,
+   "li": 2,
+   "daf": "כח.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">המודר הנאה ממעין</i> - טובל בו טבילת מצוה בימות הגשמים, אבל לא בימות החמה <i class=\"hs\">[שנהנה גופו]</i>.",
+   "ph": "<i class=\"b\">המודר הנאה ממעין</i> - טובל בו טבילת מצוה בימות הגשמים, אבל לא בימות החמה <i class=\"hs\">[שנהנה גופו]</i>.",
+   "text": "המודר הנאה ממעין - טובל בו טבילת מצוה בימות הגשמים, אבל לא בימות החמה [שנהנה גופו].",
+   "over": "אבל לא בימות החמה [שנהנה גופו].",
+   "nA4": 2,
+   "nLarge": 2,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">המודר הנאה מחבירו</i> - מזה עליו מי חטאת בימות הגשמים, אבל לא בימות החמה, <i class=\"b\">המודר הנאה ממעין</i> - טובל בו טבילת מצוה בימות הגשמים, אבל לא בימות החמה <i class=\"hs\">[שנהנה גופו]</i>.",
+     "targetOrig": "<i class=\"b\">המודר הנאה מחבירו</i> - מזה עליו מי חטאת בימות הגשמים, אבל לא בימות החמה,",
+     "targetLines": 2,
+     "targetLarge": 2,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       3
+      ],
+      "a4": [
+       3
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1704.2",
+   "id": "061396f86197d6a9",
+   "u": 1704,
+   "li": 2,
+   "daf": "כט.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "התכוון <i class=\"hs\">[להוציאני]</i> ותקע לי - <i class=\"hs\">אלמא</i> <i class=\"b\">משמיע צריך כוונה</i>.",
+   "ph": "התכוון <i class=\"hs\">[להוציאני]</i> ותקע לי - <i class=\"hs\">אלמא</i> <i class=\"b\">משמיע צריך כוונה</i>.",
+   "text": "התכוון [להוציאני] ותקע לי - אלמא משמיע צריך כוונה.",
+   "over": "התכוון [להוציאני] ותקע לי - אלמא משמיע צריך כוונה.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "safe",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"hs\">לשמשו:</i> התכוון <i class=\"hs\">[להוציאני]</i> ותקע לי - <i class=\"hs\">אלמא</i> <i class=\"b\">משמיע צריך כוונה</i>.",
+     "targetOrig": "<i class=\"hs\">לשמשו:</i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "safe",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1816.3",
+   "id": "658c0b1cd221df9e",
+   "u": 1816,
+   "li": 3,
+   "daf": "ל.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "במנחה -<i class=\"ps\"> &#x27;קול ה&#x27; יחיל מדבר&#x27;.</i>",
+   "ph": "במנחה -<i class=\"ps\"> &#x27;קול ה&#x27; יחיל מדבר&#x27;.</i>",
+   "text": "במנחה - 'קול ה' יחיל מדבר'.",
+   "over": "במנחה - 'קול ה' יחיל מדבר'.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "במוסף -<i class=\"ps\"> &#x27;הרנינו לאלהים עוזנו&#x27;.</i> במנחה -<i class=\"ps\"> &#x27;קול ה&#x27; יחיל מדבר&#x27;.</i>",
+     "targetOrig": "במוסף -<i class=\"ps\"> &#x27;הרנינו לאלהים עוזנו&#x27;.</i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1826.9",
+   "id": "b1d13b7ee3d63d2d",
+   "u": 1826,
+   "li": 9,
+   "daf": "לא.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">לר&quot;י מר&#x27;&#x27;ע- </i><i class=\"b\">ליום</i> שכולו שבת.",
+   "ph": "<i class=\"am\">לר&quot;י מר&#x27;&#x27;ע- </i><i class=\"b\">ליום</i> שכולו שבת.",
+   "text": "לר\"י מר''ע- ליום שכולו שבת.",
+   "over": "לר\"י מר''ע- ליום שכולו שבת.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">בשביעי</i> <i class=\"ps\"> &#x27;מזמור שיר ליום השבת&#x27;</i> <i class=\"am\">לר&quot;י מר&#x27;&#x27;ע- </i><i class=\"b\">ליום</i> שכולו שבת.",
+     "targetOrig": "<i class=\"b\">בשביעי</i> <i class=\"ps\"> &#x27;מזמור שיר ליום השבת&#x27;</i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1878.2",
+   "id": "92ff48043afdbb8b",
+   "u": 1878,
+   "li": 2,
+   "daf": "לב.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">גבורות</i> - <i class=\"ps\">&#x27;הבו לה&#x27; כבוד ועז&#x27;,</i>",
+   "ph": "<i class=\"b\">גבורות</i> - <i class=\"ps\">&#x27;הבו לה&#x27; כבוד ועז&#x27;,</i>",
+   "text": "גבורות - 'הבו לה' כבוד ועז',",
+   "over": "גבורות - 'הָבוּ לַה' כָּבוֹד וָעֹז',",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">אבות</i> - <i class=\"ps\">&#x27;הבו לה&#x27; בני אלים&#x27;.</i> <i class=\"b\">גבורות</i> - <i class=\"ps\">&#x27;הבו לה&#x27; כבוד ועז&#x27;,</i>",
+     "targetOrig": "<i class=\"b\">אבות</i> - <i class=\"ps\">&#x27;הבו לה&#x27; בני אלים&#x27;.</i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1882.2",
+   "id": "38e17e28b14f25f8",
+   "u": 1882,
+   "li": 2,
+   "daf": "לב.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">&#x27;זכרון&#x27; </i>- אלו זכרונות,",
+   "ph": "<i class=\"ps\">&#x27;זכרון&#x27; </i>- אלו זכרונות,",
+   "text": "'זכרון' - אלו זכרונות,",
+   "over": "'זִכְרוֹן' - אלו זכרונות,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"ps\">&#x27;שבתון&#x27; </i>- זה קדושת היום, <i class=\"ps\">&#x27;זכרון&#x27; </i>- אלו זכרונות,",
+     "targetOrig": "<i class=\"ps\">&#x27;שבתון&#x27; </i>- זה קדושת היום,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1882.4",
+   "id": "6f167ef9ba1a866d",
+   "u": 1882,
+   "li": 4,
+   "daf": "לב.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">מקרא קדש </i>- שלא לעשות מלאכה.",
+   "ph": "<i class=\"ps\">מקרא קדש </i>- שלא לעשות מלאכה.",
+   "text": "מקרא קדש - שלא לעשות מלאכה.",
+   "over": "מִקְרָא קֹדֶשׁ - שלא לעשות מלאכה.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"ps\">&#x27;תרועה&#x27; </i>- אלו שופרות, <i class=\"ps\">מקרא קדש </i>- שלא לעשות מלאכה.",
+     "targetOrig": "<i class=\"ps\">&#x27;תרועה&#x27; </i>- אלו שופרות,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1887.2",
+   "id": "7edcb689b864da30",
+   "u": 1887,
+   "li": 2,
+   "daf": "לב.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"ps\">&#x27;מקרא קדש&#x27; </i>- זו קדושת היום.",
+   "ph": "<i class=\"ps\">&#x27;מקרא קדש&#x27; </i>- זו קדושת היום.",
+   "text": "'מקרא קדש' - זו קדושת היום.",
+   "over": "'מִקְרָא קֹדֶשׁ' - זו קדושת היום.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"ps\">&#x27;שבתון&#x27; </i>- שלא לעשות מלאכה. <i class=\"ps\">&#x27;מקרא קדש&#x27; </i>- זו קדושת היום.",
+     "targetOrig": "<i class=\"ps\">&#x27;שבתון&#x27; </i>- שלא לעשות מלאכה.",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1923.3",
+   "id": "3f77e82ba5bc2d11",
+   "u": 1923,
+   "li": 3,
+   "daf": "לב:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">שופר </i>- כ&#x27;<i class=\"ps\">תקעו שופר בגבעה וגו&#x27;.</i>",
+   "ph": "<i class=\"b\">שופר </i>- כ&#x27;<i class=\"ps\">תקעו שופר בגבעה וגו&#x27;.</i>",
+   "text": "שופר - כ'תקעו שופר בגבעה וגו'.",
+   "over": "שופר - כ'תִּקְעוּ שׁוֹפָר בַּגִּבְעָה וְגוֹ'.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">זכרון </i>- כ<i class=\"ps\">&#x27;ויזכר כי בשר המה וגו&#x27;.</i> <i class=\"b\">שופר </i>- כ&#x27;<i class=\"ps\">תקעו שופר בגבעה וגו&#x27;.</i>",
+     "targetOrig": "<i class=\"b\">זכרון </i>- כ<i class=\"ps\">&#x27;ויזכר כי בשר המה וגו&#x27;.</i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u2031.2",
+   "id": "08b4d6219ff4f19f",
+   "u": 2031,
+   "li": 2,
+   "daf": "לד.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "שלמד ר&#x27;&#x27;ה ממדבר בגז&#x27;&#x27;ש תרועה.",
+   "ph": "שלמד ר&#x27;&#x27;ה ממדבר בגז&#x27;&#x27;ש תרועה.",
+   "text": "שלמד ר''ה ממדבר בגז''ש תרועה.",
+   "over": "שלמד ר''ה ממדבר בגז''ש תרועה.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "א&quot;צ <i class=\"ps\">ד&#x27;ותקעתם תרועה שנית&#x27;,</i> שלמד ר&#x27;&#x27;ה ממדבר בגז&#x27;&#x27;ש תרועה.",
+     "targetOrig": "א&quot;צ <i class=\"ps\">ד&#x27;ותקעתם תרועה שנית&#x27;,</i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "h231",

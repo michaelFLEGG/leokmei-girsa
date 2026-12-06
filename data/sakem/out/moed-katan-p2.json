@@ -3,7 +3,7 @@
  "jid": "moed-katan-p2",
  "slug": "moed-katan",
  "title": "מועד קטן פרק שני : - מי שהפך · סכם מלא (פרומפט 107)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 492,
@@ -139,7 +139,15 @@
     "ציות: הדגשה מן המקור שנוסחה מחדש בלי הדגשה: ובדבר, האבד"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 8,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -182,7 +190,15 @@
     "שורה אלמנה (במחלצים.) - להדק או לשבור מוקדם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 9,
+    "space": 0,
+    "dash": 0,
+    "side": 1,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -229,7 +245,15 @@
     "ציות: הדגשה מן המקור שנוסחה מחדש בלי הדגשה: במגל, בגרזן, קודם גזירה, בלא שינוי"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 5,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -277,7 +301,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 6,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -333,7 +365,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 2,
+    "dash": 1,
+    "side": 10,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -381,7 +421,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 8,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -433,7 +481,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 7,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -485,7 +541,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 1,
+    "side": 6,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -535,7 +599,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 9,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -591,7 +663,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 2,
+    "dash": 1,
+    "side": 12,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -640,7 +720,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 0,
+    "side": 6,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s12",
@@ -691,7 +779,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 1,
+    "side": 8,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -745,8 +841,70 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 0,
+    "side": 6,
+    "nose": 0,
+    "widow": 0
+   }
   }
  ],
- "t": 1796533637432
+ "t": 1796533640048,
+ "summary": "בפרק: 23 הדגשות במשנה, 7 רווחים, 9 מקפי תירוץ, 81 כותרות צד חדשות, 2 עיטורים נמחקו",
+ "compliance": {
+  "bold": 23,
+  "space": 7,
+  "dash": 9,
+  "side": 81,
+  "hatz": 2
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 13,
+  "perSeg": {
+   "bold": 1.77,
+   "space": 0.54,
+   "dash": 0.69,
+   "side": 7.08,
+   "nose": 0.77,
+   "widow": 0
+  },
+  "bold": 23,
+  "space": 7,
+  "dash": 9,
+  "side": 81,
+  "nose": 6,
+  "hatz": 2,
+  "abbr": 18,
+  "warnLeft": 36,
+  "block": 0,
+  "lenPct": 39.1,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 6,
+   "coins": 0,
+   "overLeft": 68
+  }
+ },
+ "counts": {
+  "shown": 13,
+  "spatial": 1,
+  "adds": 2,
+  "missing": 0
+ }
 }

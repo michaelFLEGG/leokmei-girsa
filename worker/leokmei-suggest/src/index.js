@@ -1999,7 +1999,7 @@ async function triApi(req, env, url, method) {
    ב. מונה הדפסות: כל הדפסה (בדפדפן, או "הפק קובץ PDF בשרת") נרשמת שורה אחת: מתי, מה, איך, איפה (עיר ומדינה מכותרות
       Cloudflare, בלי כתובת), האם הושלמה, וכמה שניות לקח העימוד. הקריאה - למנהל בלבד, בדף admin-prints.html.
    POST /prn/allow  {slug, pk, did, dev}            -> {ok, allowed, msg}
-   POST /prn/log    {id, slug, from, to, pk, tos, paper, kind, dev, did, state, secs, err}
+   POST /prn/log    {id, slug, from, to, pk, tos, paper, kind, dev, did, state, secs, err}   (kind: browser / server / ready - פרומפט 115: קובץ מוכן)
    GET  /prn/stats  ?days=30 (מנהל) */
 const PRN_IP_CAP = 30;
 const PRN_MSG = 'ניתן להדפיס פרק אחד ביום. מחר אפשר להדפיס פרק נוסף.';
@@ -2090,7 +2090,7 @@ async function prnLog(req, env) {
     "ON CONFLICT(id) DO UPDATE SET state = CASE WHEN prn_log.state = 'done' THEN 'done' WHEN prn_log.state IN ('cancel','error') AND ?15 = 'start' THEN prn_log.state ELSE ?15 END, " +
     "secs = CASE WHEN ?16 > 0 THEN ?16 ELSE prn_log.secs END, err = CASE WHEN ?17 != '' THEN ?17 ELSE prn_log.err END"
   ).bind(id, now, ilDay(now), slug, rng, str(String(b.pk == null ? '' : b.pk), 60), b.tos ? 1 : 0, /^(a4|b5|book|2up)$/.test(b.paper || '') ? b.paper : '', adm,
-    b.kind === 'server' ? 'server' : 'browser', prnDev(b.dev), g.city, g.country, prnDid(b.did), state, secs, str(String(b.err || ''), 160)).run();
+    (b.kind === 'server' || b.kind === 'ready') ? b.kind : 'browser', prnDev(b.dev), g.city, g.country, prnDid(b.did), state, secs, str(String(b.err || ''), 160)).run();
   return json({ ok: true });
 }
 async function prnStats(req, env, url) {
@@ -2103,7 +2103,7 @@ async function prnStats(req, env, url) {
   const q = (sql) => db.prepare(sql).bind(since).all().then((x) => x.results || []);
   const P = "state != 'blocked'";
   const [tot, bySlug, byDay, byCity, recent, blocked] = await Promise.all([
-    q("SELECT COUNT(*) AS n, SUM(CASE WHEN state='done' THEN 1 ELSE 0 END) AS done, SUM(CASE WHEN state='cancel' THEN 1 ELSE 0 END) AS cancel, SUM(CASE WHEN state='error' THEN 1 ELSE 0 END) AS err, SUM(adm) AS adm, SUM(tos) AS tos, COUNT(DISTINCT did) AS devices, AVG(CASE WHEN state='done' AND secs > 0 THEN secs END) AS avgSecs, SUM(CASE WHEN kind='server' THEN 1 ELSE 0 END) AS server FROM prn_log WHERE t >= ?1 AND " + P),
+    q("SELECT COUNT(*) AS n, SUM(CASE WHEN state='done' THEN 1 ELSE 0 END) AS done, SUM(CASE WHEN state='cancel' THEN 1 ELSE 0 END) AS cancel, SUM(CASE WHEN state='error' THEN 1 ELSE 0 END) AS err, SUM(adm) AS adm, SUM(tos) AS tos, COUNT(DISTINCT did) AS devices, AVG(CASE WHEN state='done' AND secs > 0 THEN secs END) AS avgSecs, SUM(CASE WHEN kind='server' THEN 1 ELSE 0 END) AS server, SUM(CASE WHEN kind='ready' THEN 1 ELSE 0 END) AS ready FROM prn_log WHERE t >= ?1 AND " + P),
     q("SELECT slug, pk, COUNT(*) AS n, SUM(CASE WHEN state='done' THEN 1 ELSE 0 END) AS done, SUM(tos) AS tos FROM prn_log WHERE t >= ?1 AND " + P + ' GROUP BY slug, pk ORDER BY n DESC LIMIT 200'),
     q("SELECT day, COUNT(*) AS n, SUM(CASE WHEN state='done' THEN 1 ELSE 0 END) AS done FROM prn_log WHERE t >= ?1 AND " + P + ' GROUP BY day ORDER BY day'),
     q("SELECT country, city, COUNT(*) AS n FROM prn_log WHERE t >= ?1 AND " + P + ' GROUP BY country, city ORDER BY n DESC LIMIT 60'),

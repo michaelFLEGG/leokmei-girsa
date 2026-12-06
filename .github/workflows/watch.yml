@@ -109,6 +109,18 @@ jobs:
         with:
           path: site
           key: site-${{ hashFiles('input/docx/**', 'tools/**', 'data/sources/**') }}-${{ github.run_id }}
+      # פרומפט 115 (6.12.2026): ההדפסה המוכנה מראש. הקבצים במטמון print-ready-* (print-prerender.yml), ונכנסים לאתר כאן -
+      # אחרי שמירת האתר במטמון, כדי שעותק האתר השמור לא יכפיל אותם. אין עדיין קבצים, או תקלה - האתר עולה בלעדיהם (עימוד חי)
+      - name: הדפסה מוכנה - המאגר
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: _print_store
+          key: print-ready-none
+          restore-keys: print-ready-
+      - name: הדפסה מוכנה - לאתר
+        continue-on-error: true
+        run: if [ -d _print_store ]; then python tools/print/ready.py site --store _print_store --site site; else echo "אין עדיין קבצים מוכנים"; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

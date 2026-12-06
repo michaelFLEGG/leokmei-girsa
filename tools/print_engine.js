@@ -47,6 +47,118 @@
       return o.map(function(sd){return sd.map(function(p){return p<=n?p:0})})}
     for(s=0;s<n;s+=2)o.push([s+2<=n?s+2:0,s+1]);
     return o}
+  /* ---------- פרומפט 115 (6.12.2026): הדפסה מוכנה מראש ----------
+     כל פרק מעומד מראש בענן (.github/workflows/print-prerender.yml) בארבעה וריאנטים: A4/B5 x עם תוס'/בלי. הקבצים יושבים באתר עצמו
+     (leokmei.com/print/<מסכת>/...), והמניפסט print/<מסכת>.json אומר לכל פרק ווריאנט מה החתימה של הקובץ.
+     החתימה (prnSig) מחושבת כאן, בדף ההדפסה עצמו, באותה נקודה בדיוק גם בענן (כשהקובץ מעומד) וגם אצל הגולש (כשהוא לוחץ "הדפס"):
+     גרסת הקוד (כתובות הקוד והעיצוב של הדף, בגרסתן, וגיליון העיצוב שבתוך הדף), הפרופיל, ונתוני הפרק כפי שהם עכשיו - אחרי
+     העריכות החיות - ותוס' הפרק עם הנוסחים שנבחרו. קובץ מוגש רק כשהחתימה שלו זהה לחתימה שחושבה עכשיו; אחרת - עימוד חי כמו תמיד.
+     כך אין קובץ ישן שנראה כחדש. שם הקובץ כולל את החתימה, ולכן גם מטמון של דפדפן או של Cloudflare אינו יכול להגיש קובץ אחר. */
+  var PRN_SIGV='p115v1';
+  function prnSha256(str){
+    var u=unescape(encodeURIComponent(str)),n=u.length,i,j;
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,
+      0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,
+      0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,
+      0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var nb=((n+9+63)>>6)<<6,B=new Uint8Array(nb);for(i=0;i<n;i++)B[i]=u.charCodeAt(i);B[n]=0x80;
+    var bits=n*8;B[nb-4]=(bits>>>24)&255;B[nb-3]=(bits>>>16)&255;B[nb-2]=(bits>>>8)&255;B[nb-1]=bits&255;
+    B[nb-5]=Math.floor(n/0x20000000)&255;
+    var W=new Array(64);
+    for(var o=0;o<nb;o+=64){
+      for(i=0;i<16;i++)W[i]=(B[o+4*i]<<24)|(B[o+4*i+1]<<16)|(B[o+4*i+2]<<8)|B[o+4*i+3];
+      for(i=16;i<64;i++){var x=W[i-15],y=W[i-2];
+        var s0=((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3),s1=((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10);
+        W[i]=(W[i-16]+s0+W[i-7]+s1)|0}
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(j=0;j<64;j++){
+        var S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[j]+W[j])|0;
+        var S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)),mj=(a&b)^(a&c)^(b&c),t2=(S0+mj)|0;
+        h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+      H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
+    return H.map(function(v){return ('00000000'+(v>>>0).toString(16)).slice(-8)}).join('')}
+  /* גרסת הקוד: מן הדף כפי שהוא בשרת (לא מן הדף אחרי שהקוד שינה אותו). כתובות יחסיות בלבד, בלי נתוני המסכת (data.js, x.js),
+     שהשינוי שלהם נמדד בנתוני הפרק עצמם. ועוד גיליון העיצוב שבתוך הדף */
+  var PRN_CV=null;
+  function prnCodeVer(){
+    if(PRN_CV)return PRN_CV;
+    PRN_CV=fetch(location.pathname,{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('html '+r.status);return r.text()}).then(function(h){
+      var urls=[],st=[],m,re=/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"[^>]*>/g,rs=/<style\b[^>]*>([\s\S]*?)<\/style>/g;
+      while((m=re.exec(h))){var u=m[1];if(/^(?:[a-z]+:)?\/\//i.test(u)||/^data:/.test(u))continue;
+        var base=u.replace(/^\//,'').split('?')[0];if(base===SLUG+'.data.js'||base===SLUG+'.x.js'||/\.html$/.test(base))continue;
+        if(!/\.(?:js|css)$/.test(base))continue;urls.push(u.replace(/^\//,''))}
+      while((m=rs.exec(h)))st.push(m[1]);
+      urls.sort();
+      return prnSha256(JSON.stringify([urls,prnSha256(st.join('\n'))])).slice(0,24)});
+    PRN_CV.catch(function(){PRN_CV=null});
+    return PRN_CV}
+  function prnProfCanon(name){
+    return prnProfText(name).then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}
+      return (j&&j.from)?prnProfText(j.from).then(function(t2){return [name,t,t2]}):[name,t]})}
+  function prnVarOf(pname,tos){return (pname==='b5-large'?'b5':'a4')+(tos?'t1':'t0')}
+  function prnUnitsOf(n){
+    var M=perekMap(),out=[];
+    D.pages.forEach(function(p){var us=[];(p.units||[]).forEach(function(u){if(M.upk[u.id]===n)us.push(u)});
+      if(us.length)out.push([p.daf||'',p.perek||'',p.perekName||'',us])});
+    return out}
+  function prnSigRepl(k,v){return (k&&k.charAt(0)==='_')?undefined:v}
+  /* n = מספר הפרק (perekMap), tos = האם עם תוס', pname = שם הפרופיל המלא (a4-large / b5-large), picks = הנוסחים שנבחרו (PUBN) */
+  function prnSig(n,tos,pname,picks){
+    return Promise.all([prnCodeVer(),prnProfCanon(pname)]).then(function(cp){
+      var ctx={chap:D.chap,mbt:D.mbt,mnseg:D.mnseg,masechet:D.masechet,sty:D.sty,am:D.am,ed:D.ed,nk:D.nk};
+      var T=0;if(tos){T=tosItems().filter(function(it){return +it.perek===n}).map(function(it){return [it,(picks&&picks[it.n])||'']})}
+      return prnSha256(JSON.stringify([PRN_SIGV,cp[0],cp[1],n,tos?1:0,ctx,prnUnitsOf(n),T],prnSigRepl)).slice(0,32)})}
+  /* סריקה (?print=1&prnsigs=1&dry=1): החתימות של כל הפרקים בכל הוריאנטים, בלי עימוד. כך התור בענן יודע מה השתנה */
+  async function prnSigScan(){
+    var picks={};
+    try{var r=await fetch(SUGGEST_API+'/tos?slug='+encodeURIComponent(SLUG),{cache:'no-store'});var j=await r.json();
+      if(j&&j.ok&&j.pub)Object.keys(j.pub).forEach(function(k){if(j.pub[k]&&j.pub[k].t)picks[k]=j.pub[k].t});
+      if(!j||!j.ok)throw new Error('tos')}catch(e){return {error:'לא נמשכו הנוסחים שנבחרו'}}
+    var M=perekMap(),keys={},out={code:await prnCodeVer(),np:M.np,ch:{}};
+    D.pages.forEach(function(p,q){if(!(p.perek||p.perekName)||!(p.units&&p.units.length))return;var k=perekKey(p);
+      if(!keys[k])keys[k]={k:k,a:q,b:q};else keys[k].b=q});
+    var byN={};Object.keys(keys).forEach(function(k){var n=perekNum(k);if(n&&!byN[n])byN[n]=keys[k]});
+    var hasTos=tosItems().length>0;
+    for(var n=1;n<=M.np;n++){var e=byN[n],tc=tosItems().filter(function(it){return +it.perek===n}).length;
+      var c={pk:e?e.k:'#'+n,from:e?D.pages[e.a].daf:'',to:e?D.pages[e.b].daf:'',tc:tc,units:prnUnitsOf(n).reduce(function(s,x){return s+x[3].length},0),sig:{}};
+      if(!c.from){var s0=M.flat[M.starts[n-1]];if(s0){c.from=c.to=D.pages[s0.q].daf}}
+      var vs=[['a4-large',0],['b5-large',0]];if(hasTos&&tc)vs.push(['a4-large',1],['b5-large',1]);
+      for(var i=0;i<vs.length;i++)c.sig[prnVarOf(vs[i][0],vs[i][1])]=await prnSig(n,!!vs[i][1],vs[i][0],picks);
+      out.ch[n]=c}
+    return out}
+  function prnPdfLib(){
+    if(window.PDFLib)return Promise.resolve(window.PDFLib);
+    return new Promise(function(ok,no){var sc=document.createElement('script');sc.src='pdf-lib.min.js';
+      sc.onload=function(){window.PDFLib?ok(window.PDFLib):no(new Error('pdf-lib'))};sc.onerror=function(){no(new Error('pdf-lib'))};document.head.appendChild(sc)})}
+  async function prnImposeReady(bytes,mode){
+    var L=await prnPdfLib(),src=await L.PDFDocument.load(bytes),out=await L.PDFDocument.create();
+    var emb=await out.embedPages(src.getPages()),SW=841.89,SH=595.28,HW=SW/2;
+    prnImpOrder(emb.length,mode).forEach(function(sd){var pg=out.addPage([SW,SH]);
+      sd.forEach(function(p,side){if(!p)return;var e=emb[p-1],sc=Math.min(HW/e.width,SH/e.height),w=e.width*sc,h=e.height*sc;
+        pg.drawPage(e,{x:side*HW+(HW-w)/2,y:(SH-h)/2,width:w,height:h})})});
+    return await out.save()}
+  function prnFetchT(u,ms,opt){var ctl=null;try{ctl=new AbortController()}catch(e){}
+    var tm=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},ms);
+    return fetch(u,Object.assign({signal:ctl?ctl.signal:undefined},opt||{})).then(function(r){clearTimeout(tm);return r},function(e){clearTimeout(tm);throw e})}
+  /* האם יש קובץ מוכן לחתימה הזאת. מחזיר {url, e} או {stale:1} (יש קובץ, אבל של נוסח קודם) או null */
+  function prnReadyFind(n,vr,sig){
+    return prnFetchT('print/'+SLUG+'.json',5000,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(m){
+      var e=m&&m.ch&&m.ch[n]&&m.ch[n][vr];if(!e)return null;
+      if(e.sig===sig&&e.f)return {url:'print/'+SLUG+'/'+e.f,e:e};
+      return {stale:1,e:e}}).catch(function(){return null})}
+  /* הורדת הקובץ המוכן בחלון ההדפסה. נכשל - מחזיר false, והעימוד החי ממשיך */
+  async function prnReadyGet(hit,fname,lay){
+    var r=await prnFetchT(hit.url,60000,{cache:'force-cache'});if(!r.ok)throw new Error('קוד '+r.status);
+    var buf=await r.arrayBuffer();
+    if(buf.byteLength<2000||String.fromCharCode.apply(null,new Uint8Array(buf.slice(0,5)))!=='%PDF-')throw new Error('הקובץ פגום');
+    if(lay==='book'||lay==='2up'){buf=await prnImposeReady(buf,lay);fname=fname.replace(/\.pdf$/,lay==='book'?' - חוברת A5.pdf':' - שניים בעמוד.pdf')}
+    var blob=new Blob([buf],{type:'application/pdf'}),u=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();
+    return {u:u,fname:fname,bytes:blob.size}}
+  /* ---------- סוף פרומפט 115 ---------- */
   var PRN_MSG='ניתן להדפיס פרק אחד ביום. מחר אפשר להדפיס פרק נוסף.';
   /* הרשאת הדפסה למבקר (פרק n של המסכת הזאת). שתי שכבות: המכשיר (lg-prn-day) והשרת. אחת מהן חוסמת - חסום.
      השרת אינו זמין - לפי המכשיר בלבד (לא חוסמים לומד בגלל תקלה). הדפסה חוזרת של אותו פרק באותו יום - מותרת */
@@ -756,6 +868,8 @@
       if(PMS&&PMS.length===D.pages.length){for(var pmi=0;pmi<PMS.length;pmi++)D.pages[pmi].units=PMS[pmi];R.pmData=1}
       else if(PMS)W('מצב דפוס: מבנה הנתונים בדף המנהל שונה ממבנה הדף. מוצג הנוסח שפורסם')}catch(e){W('מצב דפוס: '+e)}}
     tosReset();   /* מפת הפרקים נבנית מחדש מן הנתונים כפי שהם עכשיו (אחרי העריכות החיות) */
+    /* פרומפט 115: סריקת החתימות של כל הפרקים (התור בענן), בלי עימוד */
+    if(QS.get('prnsigs')==='1'){var SGS=await prnSigScan();R.sigs=SGS;window.__PRN={state:SGS&&!SGS.error?'done':'error',error:SGS&&SGS.error,sigs:SGS,report:R};prnProgHide();return}
     function W(m){R.warn.push(m);try{console.warn('[print] '+m)}catch(e){}}
     /* 7.11.2026: לשם הפרופיל עשויה להיצמד גרסת העריכות (a4v...), ראה prnGo. הקובץ הוא שם הפרופיל בלעדיה */
     /* פרומפט 41: שירות ההפקה מקבל שם פרופיל של עד 8 תווים, אותיות קטנות וספרות. "A4 מוגדל" עובר בשם הקצר a4lg */
@@ -902,6 +1016,8 @@
         if(j&&j.ok&&j.pub)Object.keys(j.pub).forEach(function(n){if(j.pub[n]&&j.pub[n].t)PUBN[n]=j.pub[n].t});
       }catch(e){W('לא נמשכו הנוסחים שנבחרו מנקודת הקליטה: מודפס נוסח ברירת המחדל')}}
     TM('picks');
+    /* פרומפט 115: חתימת הפרק (פרק שלם, לא דו-צדדי, לא חוברת כיס) - לפני כל עבודה על היחידות, כדי שתהיה זהה בענן ואצל הגולש */
+    if(PKS&&PKS.whole&&QS.get('all')!=='1'&&!BOOK&&!duplex){try{R.sigN=PKS.n;R.sigVar=prnVarOf(PNAME,withTos);R.sig=await prnSig(PKS.n,withTos,PNAME,PUBN)}catch(e){R.sig='';W('חתימת הפרק לא חושבה: '+e)}}
     /* ---- יחידות ---- */
     var recs=[],groups=[];
     var firstUnit=null,chapOpen=false;
@@ -989,6 +1105,29 @@
       /* החלון נסגר לפני שהעימוד הסתיים - "בוטל" (sendBeacon: נשלח גם כשהדף נסגר) */
       addEventListener('pagehide',function(){if(PLOG.state!=='start')return;PLOG.state='cancel';PLOG.secs=Math.round(performance.now()/100)/10;
         try{navigator.sendBeacon(prnApiUrl()+'/prn/log',new Blob([JSON.stringify(PLOG)],{type:'text/plain'}))}catch(e){}})}
+    /* פרומפט 115: יש קובץ מוכן לפרק הזה בדיוק (אותה חתימה) - מורידים אותו, בלי עימוד. אחרת - עימוד חי כמו תמיד */
+    if(R.sig&&QS.get('noready')!=='1'&&QS.get('dry')!=='1'&&QS.get('pm')!=='1'&&!prnSvc()&&
+      Array.from(QS.keys()).every(function(k){return /^(print|from|to|pk|tos|duplex|profile|autoprint|lay|et)$/.test(k)})){
+      prnProg('בודק אם יש קובץ מוכן...',0.1);
+      var RH=await prnReadyFind(PKS.n,R.sigVar,R.sig);
+      if(RH&&RH.url){
+        var RLY=QS.get('lay'),RPL=(D.pages[PKS.p0]&&D.pages[PKS.p0].perek)||'',RPC=(D.chap&&D.chap[RPL])||{};
+        var RFN=('לאוקמי גירסא - מסכת '+(D.masechet||SLUG)+' - '+RPL+(RPC.full?' '+RPC.full:'')+' - '+(SHRINK?'B5':'A4')+(withTos?" - עם תוס'":'')+'.pdf').replace(/:/g,'꞉');
+        try{prnProg('מוריד את הקובץ המוכן...',0.5);
+          var RG=await prnReadyGet(RH,RFN,SHRINK?'':RLY);
+          R.ready={f:RH.e.f,bytes:RG.bytes,secs:Math.round(performance.now()/100)/10};
+          window.__PRN={state:'done',ready:R.ready,report:R};
+          if(window.__prnLog&&window.__prnLog.state==='start'){var RLG=window.__prnLog;RLG.state='done';RLG.kind='ready';RLG.secs=R.ready.secs;RLG.pages=RH.e.pages||0;prnPost('/prn/log',RLG,6000)}
+          try{document.title=RFN.replace(/\.pdf$/,'')}catch(e){}
+          prnProgEnd('הקובץ מוכן','הקובץ ירד למכשיר ("'+RG.fname+'"). אפשר לפתוח אותו ולהדפיס.',false);
+          var RPE=document.getElementById('prnpe');
+          if(RPE){var ra=document.createElement('div');ra.style.cssText='margin-top:.8em;display:flex;gap:1.2em;justify-content:center;flex-wrap:wrap;font-size:19px';
+            var q2=new URLSearchParams(location.search);q2.set('noready','1');
+            ra.innerHTML='<a href="'+RG.u+'" target="_blank" rel="noopener">פתח את הקובץ</a><a href="'+location.pathname+'?'+ge(q2.toString())+'">עימוד חי במקום זאת</a>';
+            RPE.appendChild(ra)}
+          return}
+        catch(e){R.readyErr=String(e&&e.message||e);W('הקובץ המוכן לא ירד ('+R.readyErr+'): עימוד חי')}}
+      else if(RH&&RH.stale){R.readyStale=1;prnProg('הקובץ המוכן מתעדכן אחרי עריכה (מוכן בעוד כמה דקות). מעמד עכשיו...',0.1);await new Promise(function(r){setTimeout(r,1200)})}}
     prnProg('מכין את הטקסט...',0.1);await yieldUI();
     /* פתיחת הטווח באמצע פרק: שורה קטנה "המשך פרק", כדי שהדף לא ייפתח יתום */
     /* 13.11.2026: הדפסת פרק שלם נפתחת תמיד בראש הפרק - לעולם לא "המשך פרק" */

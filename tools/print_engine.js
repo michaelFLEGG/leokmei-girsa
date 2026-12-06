@@ -226,14 +226,21 @@
     var M=perekMap(),mb={};(D.mbt||[]).forEach(function(m){mb[m.id]=m});
     var out={n:n,lab:M.lab[n-1]||{},pre:[],ms:[]},cur=null;
     var okL=function(u){return u.lv&&u.l&&u.lv.length===u.l.length&&!(typeof EDIT!=='undefined'&&EDIT)};
-    function sub(k,h,daf){var t=qrTxt(h);if(!qrPlain(t))return;var it={k:k,h:t,daf:daf};(cur?cur.subs:out.pre).push(it)}
+    /* פרומפט 114: uid - היחידה שממנה הפריט; jw - כותרת נושא שבדף מאוחדת עם הד"ה שלפניה (dhJoinable), לאיחוד גם כאן */
+    function sub(k,h,daf,u){var t=qrTxt(h).replace(/#[\u05D0-\u05EA\u0591-\u05C7]{1,6}#\s*/g,'');if(!qrPlain(t))return;var it={k:k,h:t,daf:daf};
+      if(u){it.uid=u.id;if(k==='nose'&&typeof dhJoinable==='function'){var pv=M.flat[M.pos[u.id]-1];
+        try{if(pv&&pv.u.k==='dh'&&dhJoinable(pv.u,u))it.jw=pv.u.id}catch(e){}}}
+      (cur?cur.subs:out.pre).push(it)}
     D.pages.forEach(function(p){p.units.forEach(function(u){
       if(M.upk[u.id]!==n)return;
       if(u.k==='m'){var L=okL(u)?u.lv:(u.l||[]);
         var ns=[];L.forEach(function(l){String(l[1]||'').replace(/<i class="ns">([^]*?)<\/i>/g,function(_,x){var t=qrTxt(x);if(qrPlain(t))ns.push(t);return _})});
         var m=mb[u.id];
         if(m||!cur){
-          var first=L.length?qrPlain(qrTxt(L[0][1])):'';
+          /* פרומפט 114: "מתני'." / "משנה." / "#ב#" בראש המשנה אינם שמה - מדלגים עליהם (ואם השורה כולה כזאת - השורה הבאה) */
+          var JUNK=function(w){return /^\/?(מתני'?|מתניתין|משנה)\/?[.:]?$|^#[\u05D0-\u05EA]*#$/.test(w.replace(/[\u0591-\u05C7]/g,''))};
+          var first='';for(var li=0;li<L.length&&li<3;li++){var ww=qrPlain(qrTxt(L[li][1])).split(/\s+/).filter(Boolean);
+            while(ww.length&&JUNK(ww[0]))ww.shift();if(ww.length){first=ww.join(' ');break}}
           /* עד הפיסוק הראשון שאחרי שלוש מילים לפחות ("ב"ש: בערב כל אדם יטה" - לא נעצר אחרי "ב"ש") */
           var cut=-1,rp=/[.,:;?!]/g,mt;while((mt=rp.exec(first))){if(first.slice(0,mt.index).split(/\s+/).filter(Boolean).length>=3){cut=mt.index;break}}
           var w=(cut>-1?first.slice(0,cut):first).split(/\s+/).filter(Boolean);
@@ -246,12 +253,92 @@
         /* כותרת שהיא פסקה בתוך המשנה (p.nose) */
         (u.l||[]).forEach(function(l){if(/(^|\s)(nose|dh)(\s|$)/.test(l[0]||''))sub(/nose/.test(l[0])?'nose':'dh',l[1],p.daf)});
         return}
-      if(u.k==='dh'){if(!qrPlain(u.a))return;sub('dh',(typeof avOk==='function'&&avOk(u)&&!(typeof EDIT!=='undefined'&&EDIT))?u.av:u.a,p.daf);return}
-      if(u.k==='nose'){sub('nose',u.a,p.daf);return}
+      if(u.k==='dh'){if(!qrPlain(u.a))return;sub('dh',(typeof avOk==='function'&&avOk(u)&&!(typeof EDIT!=='undefined'&&EDIT))?u.av:u.a,p.daf,u);return}
+      if(u.k==='nose'){sub('nose',u.a,p.daf,u);return}
       if(u.k==='u')(u.l||[]).forEach(function(l){if(/(^|\s)(nose|dh)(\s|$)/.test(l[0]||''))sub(/nose/.test(l[0])?'nose':'dh',l[1],p.daf)})})});
     /* ניקוי: נושא שחוזר על עצמו (ns שנמשך בשתי פסקאות) */
     out.ms.forEach(function(m){var seen={};m.ns=m.ns.filter(function(x){var k=qrPlain(x);if(seen[k])return false;seen[k]=1;return true})});
+    return qrDedupe(out)}
+  /*QRDEDUPE-START*/
+  /* פרומפט 114 (6.12.2026): בלי כותרת כפולה ברצף. מיכאל: "פעמים רבות יש פעמיים כותרת מסוימת ברציפות. זה לא לעניין".
+     על בסיס מילים (בלי ניקוד, בלי פיסוק, "וכו'" אינה מילה; ר' = רבי). "מוכל" = כל מילות הקצר בארוך, לפי הסדר.
+     1. שם המשנה (משנה ד ופתיחתה) נשאר תמיד.
+     2. נושא משנה (ns) שמוכל בשם המשנה, או שחוזר כפריט נושא בסוגיות, או שמוכל בפריט שמיד אחריו - יורד.
+     3. הפריט הראשון בסוגיות, ד"ה שמוכל בשם המשנה - יורד. שם המשנה פותח אותו ויש בו עוד מילים - נשאר רק ההמשך ("המשך: ...").
+     4. שני פריטים עוקבים שאחד מוכל בשני - נשאר אחד: הנושא (תיאור התוכן) על פני הד"ה, אלא אם הנושא קצר משתי מילים;
+        בשני פריטים מאותו סוג - הארוך. הנשאר עומד במקום הראשון ועם ציון הדף שלו.
+     5. ד"ה וכותרת נושא שבדף מאוחדים לשורה אחת (dhJoinable) - כאן שורה אחת עם מקף, כמו בדף.
+     פונקציה טהורה (בלי DOM), נבדקת ב-tools/print/qr_dedupe_test.js */
+  function qrDedupe(out){
+    var STOP={'וכו':1,'כו':1,'וגו':1,'וכולי':1};
+    var dec=function(s){return String(s||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;|\u00a0/g,' ').replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')};
+    var raw=function(h){return dec(h).split(/\s+/).filter(Boolean)};
+    /* תווית מספור בראש ד"ה ("ד.", "(א)") אינה מילה */
+    var LBL=/^\(?[\u05D0-\u05EA]{1,2}[.)]$/;
+    var isLbl=function(w){return LBL.test(w.replace(/[\u0591-\u05C7]/g,''))};
+    /* מילים של מילה אחת בטקסט: ב"ש - ב ש, ר' - ר */
+    var parts=function(w){return w.replace(/[\u0591-\u05C7]/g,'').split(/[^\u05D0-\u05EA]+/).filter(function(x){return x&&!STOP[x]})};
+    var tok=function(h){var R=raw(h),o=[];R.forEach(function(w,i){if(i===0&&R.length>1&&isLbl(w))return;o.push.apply(o,parts(w))});return o};
+    var eq=function(a,b){if(a===b)return true;var s=a.length<b.length?a:b,l=a.length<b.length?b:a;
+      /* ר' = רבי, ב"ש = ב ש, והכל = הכל, התמיד = תמיד */
+      return (s.length===1&&l.length>1&&l[0]===s)||(l.length===s.length+1&&(l[0]==='ו'||l[0]==='ה')&&l.slice(1)===s)};
+    /* כל מילות s ב-l לפי הסדר */
+    /* בהכלה: הקיצור רק בקצר ("ר' יוסי" בתוך "רבי יוסי" - כן; "מקום" בתוך "ר"מ" - לא) */
+    var eqIn=function(a,b){return a===b||(a.length===1&&b.length>1&&b[0]===a)||(a.length!==1&&b.length!==1&&eq(a,b))};
+    var within=function(s,l){if(!s.length||s.length>l.length)return false;var j=0;
+      for(var i=0;i<l.length&&j<s.length;i++)if(eqIn(s[j],l[i]))j++;return j===s.length};
+    var rel=function(a,b){var A=tok(a),B=tok(b);if(!A.length||!B.length)return 0;if(within(B,A))return 1;if(within(A,B))return 2;return 0};
+    /* מספר המילים (לפי רווחים) בפתיחת html שתואמות את המילים H, ברצף מן ההתחלה; 0 - אינן פותחות אותו */
+    var prefixLen=function(H,h){var R=raw(h),j=0,i=0;if(R.length>1&&isLbl(R[0]))i=1;
+      for(;i<R.length;i++){var P=parts(R[i]);
+        for(var q=0;q<P.length;q++){if(j>=H.length||!eq(H[j],P[q]))return 0;j++}
+        if(j===H.length)return i+1}
+      return 0};
+    /* html בלי n המילים הראשונות (התגיות נשמרות) */
+    var dropWords=function(h,n){var o='',c=0,inW=false,i=0;
+      while(i<h.length){var ch=h[i];
+        if(ch==='<'){var e=h.indexOf('>',i);if(e<0)e=h.length-1;o+=h.slice(i,e+1);i=e+1;continue}
+        var ent=null;if(ch==='&'){var m=/^&[#a-zA-Z0-9]+;/.exec(h.slice(i));if(m)ent=m[0]}
+        var t=ent||ch,sp=/^\s$/.test(t)||ent==='&nbsp;';
+        if(c<n){if(sp){if(inW){inW=false;c++}}else inW=true}
+        else if(!(sp&&!o.replace(/<[^>]*>/g,'').trim()))o+=t;
+        i+=t.length}
+      return o};
+    var nW=function(h){return tok(h).length};
+    /* מי נשאר מזוג מוכל: 1 - הראשון, 2 - השני */
+    var keep=function(a,b){
+      if(a.k!==b.k){var nose=a.k==='nose'?a:b,other=nose===a?b:a;return (nW(nose.h)>=2?nose:other)===a?1:2}
+      return nW(b.h)>nW(a.h)?2:1};
+    var pass=function(L){var o=[];
+      L.forEach(function(it){var pv=o[o.length-1];
+        if(pv&&rel(pv.h,it.h)){var w=keep(pv,it);
+          if(w===2){var keepDaf=pv.daf||it.daf;o[o.length-1]=it;if(keepDaf)it.daf=keepDaf;it.dd=(pv.dd||0)+1}else pv.dd=(pv.dd||0)+1;
+          return}
+        o.push(it)});
+      return o};
+    var join=function(L){var o=[];
+      L.forEach(function(it){var pv=o[o.length-1];
+        if(pv&&pv.k==='dh'&&it.k==='nose'&&it.jw&&pv.uid===it.jw&&!pv.jn){pv.h=pv.h+'<span class="qrjs"> - </span><span class="qrjn">'+it.h+'</span>';pv.jn=1;return}
+        o.push(it)});
+      return o};
+    out.pre=join(pass(out.pre));
+    out.ms.forEach(function(m){
+      var H=tok(m.dh),subs=pass(m.subs);
+      /* 3: הפריט הראשון בסוגיות מול שם המשנה (שוב ושוב: אחרי שירד, הבא אחריו הוא הראשון) */
+      var cont=function(h){var k=prefixLen(H,h);if(!k)return '';var rest=dropWords(h,k);return tok(rest).length?'<span class="qrcont">המשך: </span>'+rest:''};
+      /* ד"ה שכל שם המשנה בתוכו ועוד מילה אחת לכל היותר שאינה המשך ("הרי אלו...", "איתמר מי ש...") - אותו טקסט */
+      var same=function(it){var F=tok(it.h);return F.length&&(within(F,H)||(it.k==='dh'&&F.length<=H.length+1&&within(H,F)&&!prefixLen(H,it.h)))};
+      while(subs.length&&H.length&&same(subs[0])){subs.shift();m.cut=(m.cut||0)+1}
+      /* 2: נושאי המשנה */
+      var noses=subs.filter(function(x){return x.k==='nose'}).map(function(x){return tok(x.h).join(' ')});
+      var ns=m.ns.filter(function(x){var X=tok(x);return X.length&&!within(X,H)&&noses.indexOf(X.join(' '))<0});
+      ns=ns.filter(function(x,i){return !ns.some(function(y,j){if(j===i)return false;var r=rel(y,x);return r===1&&(tok(y).length>tok(x).length||j<i)})});
+      if(ns.length&&subs.length&&within(tok(ns[ns.length-1]),tok(subs[0].h)))ns.pop();
+      if(ns.length&&H.length){var c0=cont(ns[0]);if(c0)ns[0]=c0}
+      if(subs.length&&H.length){var c=cont(subs[0].h);if(c){subs[0].h=c;subs[0].cont=1}}
+      m.ns=ns;m.subs=join(subs)});
     return out}
+  /*QRDEDUPE-END*/
   /* הפריטים של פרק כרצף בלוקים (HTML), לעימוד בשני טורים */
   function qrBlocks(d){
     var b=[],lastDaf='';
@@ -259,7 +346,8 @@
       return '<div class="qri qr-'+it.k+'"><span class="qrt">'+it.h+'</span><span class="qrf">'+(df?ge(df):'')+'</span></div>'}
     d.pre.forEach(function(it){b.push(item(it))});
     d.ms.forEach(function(m){lastDaf='';
-      b.push('<div class="qrm"><div class="qrmh"><span class="qrn">משנה '+qrHeb(+m.num||0)+'</span> <span class="qrd">'+m.dh+'</span><span class="qrf">'+ge(m.daf||'')+'</span></div>'+
+      /* פרומפט 114 ד1: משנה שלא נשאר תחתיה דבר - שורה אחת, בלי קו תחתון */
+      b.push('<div class="qrm'+(!m.ns.length&&!m.subs.length?' qrm1':'')+'"><div class="qrmh"><span class="qrn">משנה '+qrHeb(+m.num||0)+'</span> <span class="qrd">'+m.dh+'</span><span class="qrf">'+ge(m.daf||'')+'</span></div>'+
         (m.ns.length?'<div class="qrns">'+m.ns.join('<span class="qrsep"> · </span>')+'</div>':'')+'</div>');
       lastDaf=m.daf;
       m.subs.forEach(function(it){b.push(item(it))})});
@@ -279,6 +367,7 @@
     '.qri .qrt{flex:1}.qrf{font-family:Vilna,serif;font-weight:700;font-size:8pt;color:#4d4d4d;white-space:nowrap;min-width:6mm;text-align:left}'+
     '.qr-dh{font-family:Vilna,serif;font-weight:700;font-size:9.2pt;margin-top:0.9mm}'+
     '.qr-nose{font-family:Frank,serif;font-weight:700;font-size:8.8pt;padding-right:3.5mm}'+
+    '.qrm1 .qrmh{border-bottom:0}.qrcont{font-family:Frank,serif;font-weight:400;font-size:.85em;color:#555}.qrjs{font-weight:400}.qrjn{font-family:Frank,serif;font-size:.95em}'+
     '.qrp i.ns,.qrp i.am,.qrp i.tn,.qrp i.dm{font-style:normal}.qrp i{font-style:normal}'+
     '.qrw{font-family:Frank,serif;direction:rtl;max-width:46em;margin:0 auto;padding:16px}'+
     '.qrw .qrc{column-count:2;column-gap:2em;column-rule:1px solid #ccc}.qrw h2{font-family:Vilna,serif;text-align:center;margin:1.4em 0 .6em}'+

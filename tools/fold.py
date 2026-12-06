@@ -1237,6 +1237,33 @@ def fold_parts(slugs, parts, dry=False, log=print):
         diff = ['מספר העמודים'] if len(A) != len(V) else [A[n]['daf'] for n in range(len(A)) if not same_page(A[n], V[n])]
         log('%s: בדיקת המסכת השלמה: %s' % (m, ('%d עמודים שונים (%s)' % (len(diff), ', '.join(diff[:12]))) if diff else 'זהה בכל %d העמודים' % len(A)))
         DEBUG.setdefault('whole', {})[s] = {'A': A, 'V': V, 'x': x}
+        # פרומפט 112 (6.12.2026): הכרעת מיכאל מ-18.11 (CLAUDE.md סעיף ג) גם בבדיקת המסכת השלמה של מסכת מפוצלת.
+        # עמוד שחזר לנוסחו בחלק שלו (הספר שם כמו אתמול, וכל עריכותיו נשארות בשכבה) ובכל זאת שונה - ההבדל בא
+        # מהחלה חוזרת של השכבה (סנהדרין צג., 6.12: שתי שורות "אמר להו:" באותו עמוד, מפתחות ישנים, והאיתור לפי
+        # הטקסט הכריע אחרת כשקבוצת העריכות שנשארו שונה). עד 3 עמודים כאלה אינם עוצרים, ונרשמים לעיונו
+        # ב-data/fold/gate-diff. מספר עמודים שונה, יותר מ-3, או עמוד שלא חזר בחלק שלו - נכשל כמו קודם.
+        rev_all = {d for r in ok for d in (r.get('reverted') or [])}
+        if diff and len(A) == len(V) and len(diff) <= 3 and all(d in rev_all for d in diff):
+            gdiff = []
+            for n in [n for n in range(len(A)) if A[n]['daf'] in diff]:
+                a_, b_ = json.loads(page_sig(A[n])), json.loads(page_sig(V[n]))
+                for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [json.dumps(y, ensure_ascii=False) for y in a_], [json.dumps(y, ensure_ascii=False) for y in b_], autojunk=False).get_opcodes():
+                    if op != 'equal':
+                        log('   %s %s | המנהל רואה: %s | הספר נותן: %s' % (A[n]['daf'], op, json.dumps(a_[i1:i2][:2], ensure_ascii=False)[:300], json.dumps(b_[j1:j2][:2], ensure_ascii=False)[:300]))
+                        gdiff.append({'daf': A[n]['daf'], 'op': op, 'admin': a_[i1:i2][:3], 'book': b_[j1:j2][:3], 'whole': True})
+                        break
+            for r in ok:
+                r['whole_gate_diff'] = diff[:]
+            if not dry:
+                gp = os.path.join(FOLD, 'gate-diff', s + '.json')
+                old = C.rjson(gp) or {'v': 1, 'slug': s, 'masechet': m, 'items': []}
+                for g in gdiff:
+                    old['items'].append(dict(g, when=now_iso()))
+                os.makedirs(os.path.dirname(gp), exist_ok=True)
+                C.wjson(gp, old)
+            log('%s: בדיקת המסכת השלמה: %d עמודים שחזרו לנוסחם נשארו שונים (%s) - נרשמו לעיון, והקיפול ממשיך'
+                % (m, len(diff), ', '.join(diff)))
+            diff = []
         if diff:
             for r in ok:
                 r['result'] = 'נכשל'; r['why'] = 'בדיקת המסכת השלמה: %s' % ', '.join(diff[:12])

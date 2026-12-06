@@ -1,6 +1,6 @@
 {
  "slug": "shabbat",
- "made": "2026-12-06 14:53",
+ "made": "2026-12-06 15:57",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -183,15 +183,15 @@
    "sugg": 8
   },
   "פרק שלשה עשר": {
-   "lines": 134,
-   "half": 14,
-   "tail": 2,
-   "ptail": 1,
+   "lines": 133,
+   "half": 13,
+   "tail": 1,
+   "ptail": 0,
    "paras": 118,
-   "lines2": 134,
-   "half2": 14,
-   "tail2": 2,
-   "ptail2": 1,
+   "lines2": 133,
+   "half2": 13,
+   "tail2": 1,
+   "ptail2": 0,
    "safe": 0,
    "sugg": 1
   },
@@ -274,15 +274,15 @@
    "sugg": 10
   },
   "פרק עשרים": {
-   "lines": 337,
-   "half": 58,
-   "tail": 16,
-   "ptail": 15,
+   "lines": 335,
+   "half": 56,
+   "tail": 14,
+   "ptail": 13,
    "paras": 228,
-   "lines2": 337,
-   "half2": 58,
-   "tail2": 16,
-   "ptail2": 15,
+   "lines2": 335,
+   "half2": 56,
+   "tail2": 14,
+   "ptail2": 13,
    "safe": 0,
    "sugg": 18
   },

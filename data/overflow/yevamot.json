@@ -1,20 +1,24 @@
 {
  "slug": "yevamot",
- "made": "2026-12-06 12:12",
+ "made": "2026-12-06 15:00",
  "profile": "a4-large",
  "pages": {
   "a4": 76,
   "a4-large": 83
  },
  "sq25": {
-  "a4": 25,
-  "a4-large": 295
+  "a4": 24,
+  "a4-large": 288
  },
- "count": 9,
+ "count": 32,
  "firstTool": {
-  "5": 5
+  "5": 29
  },
  "joinCands": 8,
+ "halfJoin": {
+  "n": 24,
+  "stale": 1
+ },
  "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 6,
@@ -244,27 +248,6 @@
    "leave": true
   },
   {
-   "key": "u2372.4",
-   "id": "a84db96f0f85fd72",
-   "u": 2372,
-   "li": 4,
-   "daf": "סד:",
-   "cls": "hr b0 a0",
-   "mc": "main",
-   "html": " <i class=\"am\">[רבא: </i>כיון ש&#x27;אחיות מחזקות&#x27; - לא ישא ממשפחת נכפין או מצורעים, <i class=\"b\">בהוחזק ג&#x27; זימני</i>].",
-   "ph": " <i class=\"am\">[רבא: </i>כיון ש&#x27;אחיות מחזקות&#x27; - לא ישא ממשפחת נכפין או מצורעים, <i class=\"b\">בהוחזק ג&#x27; זימני</i>].",
-   "text": "[רבא: כיון ש'אחיות מחזקות' - לא ישא ממשפחת נכפין או מצורעים, בהוחזק ג' זימני].",
-   "over": "בהוחזק ג' זימני].",
-   "nA4": 1,
-   "nLarge": 2,
-   "missPx": 39.0,
-   "miss": 9,
-   "long": false,
-   "tail": false,
-   "sug": [],
-   "tool6": true
-  },
-  {
    "key": "u3843.2",
    "id": "c136737ce679b313",
    "u": 3843,
@@ -339,6 +322,1062 @@
    "sug": [],
    "tool6": true,
    "leave": true
+  },
+  {
+   "key": "u51.9",
+   "id": "188ef09b34da342c",
+   "u": 51,
+   "li": 9,
+   "daf": "ג:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">אבל שש עריות </i><i class=\"hs\">חמורות מאלו</i> צרותיהן מותרות,",
+   "ph": "<i class=\"b\">אבל שש עריות </i><i class=\"hs\">חמורות מאלו</i> צרותיהן מותרות,",
+   "text": "אבל שש עריות חמורות מאלו צרותיהן מותרות,",
+   "over": "אבל שש עריות חמורות מאלו צרותיהן מותרות,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">מכאן אמרו: </i><i class=\"b\">ט&quot;ו נשים</i> פוטרות צרותיהן וצרות צרותיהן, מחליצה וייבום <i class=\"b\">אבל שש עריות </i><i class=\"hs\">חמורות מאלו</i> צרותיהן מותרות,",
+     "targetOrig": "<i class=\"am\">מכאן אמרו: </i><i class=\"b\">ט&quot;ו נשים</i> פוטרות צרותיהן וצרות צרותיהן, מחליצה וייבום",
+     "targetLines": 1,
+     "targetLarge": 2,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u251.11",
+   "id": "ebe0eb3c52456455",
+   "u": 251,
+   "li": 11,
+   "daf": "יא.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">ומשמיע</i> לא ישפוך מימיו כשאחרים צריכים.",
+   "ph": "<i class=\"am\">ומשמיע</i> לא ישפוך מימיו כשאחרים צריכים.",
+   "text": "ומשמיע לא ישפוך מימיו כשאחרים צריכים.",
+   "over": "ומשמיע לא ישפוך מימיו כשאחרים צריכים.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">ודחינו:</i> פסולה <i class=\"b\">לעלמא</i>, <i class=\"am\">ומשמיע</i> לא ישפוך מימיו כשאחרים צריכים.",
+     "targetOrig": "<i class=\"am\">ודחינו:</i> פסולה <i class=\"b\">לעלמא</i>,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u346.4",
+   "id": "83ef38c148283932",
+   "u": 346,
+   "li": 4,
+   "daf": "יד.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">לא עשו</i> - ב&quot;ק <i class=\"am\">כב&quot;ה</i>, <i class=\"b\"> עשו</i>- לא משגיחין <i class=\"am\">כרי&quot;ה</i>.",
+   "ph": "<i class=\"b\">לא עשו</i> - ב&quot;ק <i class=\"am\">כב&quot;ה</i>, <i class=\"b\"> עשו</i>- לא משגיחין <i class=\"am\">כרי&quot;ה</i>.",
+   "text": "לא עשו - ב\"ק כב\"ה, עשו- לא משגיחין כרי\"ה.",
+   "over": "לא עשו - ב\"ק כב\"ה,  עשו- לא משגיחין כרי\"ה.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">ב. </i>אחר בת קול, <i class=\"b\">לא עשו</i> - ב&quot;ק <i class=\"am\">כב&quot;ה</i>, <i class=\"b\"> עשו</i>- לא משגיחין <i class=\"am\">כרי&quot;ה</i>.",
+     "targetOrig": "<i class=\"am\">ב. </i>אחר בת קול, ",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u390.16",
+   "id": "2685f3d04e4fdbd7",
+   "u": 390,
+   "li": 16,
+   "daf": "טו:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "בני צרות - אני מעיד<i class=\"hs\"> שכשרים אף לב&quot;ש.</i>",
+   "ph": "בני צרות - אני מעיד<i class=\"hs\"> שכשרים אף לב&quot;ש.</i>",
+   "text": "בני צרות - אני מעיד שכשרים אף לב\"ש.",
+   "over": "בני צרות - אני מעיד שכשרים אף לב\"ש.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">וענה </i><i class=\"am\">א.</i> צרות - מתיירא אני, <i class=\"am\">ב.</i> בני צרות - אני מעיד<i class=\"hs\"> שכשרים אף לב&quot;ש.</i>",
+     "targetOrig": "<i class=\"b\">וענה </i><i class=\"am\">א.</i> צרות - מתיירא אני, <i class=\"am\">ב.</i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u508.2",
+   "id": "1553721f739078e4",
+   "u": 508,
+   "li": 2,
+   "daf": "יח:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "בשנים ולא יבם ולא מת <i class=\"hs\">ונולד אח,</i>",
+   "ph": "בשנים ולא יבם ולא מת <i class=\"hs\">ונולד אח,</i>",
+   "text": "בשנים ולא יבם ולא מת ונולד אח,",
+   "over": "בשנים ולא יבם ולא מת ונולד אח, 17",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">א. </i>באח אחד שמת ונולד אח,<i class=\"am\"> ב. </i> בשנים ולא יבם ולא מת <i class=\"hs\">ונולד אח,</i>",
+     "targetOrig": "<i class=\"am\">א. </i>באח אחד שמת ונולד אח,<i class=\"am\"> ב. </i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u533.5",
+   "id": "ed8faaa4c39fd3d1",
+   "u": 533,
+   "li": 5,
+   "daf": "יט:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">כנסה ונולד לו אח ומת,</i>",
+   "ph": "<i class=\"b\">כנסה ונולד לו אח ומת,</i>",
+   "text": "כנסה ונולד לו אח ומת,",
+   "over": "כנסה ונולד לו אח ומת,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "פטורות מהחליצה והייבום, <i class=\"b\">כנסה ונולד לו אח ומת,</i>",
+     "targetOrig": "פטורות מהחליצה והייבום,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u607.4",
+   "id": "99bad7d8630e699e",
+   "u": 607,
+   "li": 4,
+   "daf": "כא.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">ומותר</i> באשת חמיו, אשת חורגו<i class=\"hs\"> [בן אשתו],</i>",
+   "ph": "<i class=\"b\">ומותר</i> באשת חמיו, אשת חורגו<i class=\"hs\"> [בן אשתו],</i>",
+   "text": "ומותר באשת חמיו, אשת חורגו [בן אשתו],",
+   "over": "ומותר באשת חמיו, אשת חורגו [בן אשתו],",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "כלת בנו <i class=\"hs\">[</i><i class=\"ps\">כלתו</i><i class=\"hs\">]</i>, וכלת בתו. <i class=\"b\">ומותר</i> באשת חמיו, אשת חורגו<i class=\"hs\"> [בן אשתו],</i>",
+     "targetOrig": "כלת בנו <i class=\"hs\">[</i><i class=\"ps\">כלתו</i><i class=\"hs\">]</i>, וכלת בתו.",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u607.6",
+   "id": "b2c89fb211c8f909",
+   "u": 607,
+   "li": 6,
+   "daf": "כא.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "וחורגו <i class=\"b\">מותר</i> באשתו ובתו,",
+   "ph": "וחורגו <i class=\"b\">מותר</i> באשתו ובתו,",
+   "text": "וחורגו מותר באשתו ובתו,",
+   "over": "וחורגו מותר באשתו ובתו,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">ואסור</i> בבת חורגו<i class=\"hs\"> [</i><i class=\"ps\">דאורייתא</i><i class=\"hs\">],</i> וחורגו <i class=\"b\">מותר</i> באשתו ובתו,",
+     "targetOrig": "<i class=\"b\">ואסור</i> בבת חורגו<i class=\"hs\"> [</i><i class=\"ps\">דאורייתא</i><i class=\"hs\">],</i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1235.5",
+   "id": "9b907efe5ecbfec1",
+   "u": 1235,
+   "li": 5,
+   "daf": "לז.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">מעשה ואמר רפרם</i> בריחתו מספיקה לו.",
+   "ph": "<i class=\"am\">מעשה ואמר רפרם</i> בריחתו מספיקה לו.",
+   "text": "מעשה ואמר רפרם בריחתו מספיקה לו.",
+   "over": "מעשה ואמר רפרם בריחתו מספיקה לו.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">חלקו: </i>אם מנדים שיכתוב גט, <i class=\"am\">מעשה ואמר רפרם</i> בריחתו מספיקה לו.",
+     "targetOrig": "<i class=\"am\">חלקו: </i>אם מנדים שיכתוב גט,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1265.13",
+   "id": "aa0e09aa8d714377",
+   "u": 1265,
+   "li": 13,
+   "daf": "לז:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">לאדמון</i> ממה נפשך, <i class=\"am\">לרבנן </i>אחזיר השטר.",
+   "ph": "<i class=\"am\">לאדמון</i> ממה נפשך, <i class=\"am\">לרבנן </i>אחזיר השטר.",
+   "text": "לאדמון ממה נפשך, לרבנן אחזיר השטר.",
+   "over": "לאדמון ממה נפשך, לרבנן אחזיר השטר.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">וחלקו</i> בא' שקנה מד', <i class=\"am\">לאדמון</i> ממה נפשך, <i class=\"am\">לרבנן </i>אחזיר השטר.",
+     "targetOrig": "<i class=\"b\">וחלקו</i> בא' שקנה מד',",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1492.3",
+   "id": "99212b747c295e25",
+   "u": 1492,
+   "li": 3,
+   "daf": "מב.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">להיפך</i> - אין הלכה כסתם.",
+   "ph": "<i class=\"b\">להיפך</i> - אין הלכה כסתם.",
+   "text": "להיפך - אין הלכה כסתם.",
+   "over": "להיפך - אין הלכה כסתם.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "מחלוקת ואח&quot;כ סתם - הלכה כסתם, <i class=\"b\">להיפך</i> - אין הלכה כסתם.",
+     "targetOrig": "מחלוקת ואח&quot;כ סתם - הלכה כסתם,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1615.3",
+   "id": "b39fd16e8f166668",
+   "u": 1615,
+   "li": 3,
+   "daf": "מה:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "כיון שאמו מישראל קרי <i class=\"ps\">מקרב אחיך.</i>",
+   "ph": "כיון שאמו מישראל קרי <i class=\"ps\">מקרב אחיך.</i>",
+   "text": "כיון שאמו מישראל קרי מקרב אחיך.",
+   "over": "כיון שאמו מישראל קרי מִקֶּרֶב אַחֶיךָ. 111 113",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">רבא:</i> הכשיר <i class=\"am\">לרמב&quot;ח</i> ומנהו גבאי, כיון שאמו מישראל קרי <i class=\"ps\">מקרב אחיך.</i>",
+     "targetOrig": "<i class=\"am\">רבא:</i> הכשיר <i class=\"am\">לרמב&quot;ח</i> ומנהו גבאי,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u2318.19",
+   "id": "0efb089dccac6b18",
+   "u": 2318,
+   "li": 19,
+   "daf": "סג.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "רבים פצעי רוכל המרגילים לערוה, כניצוץ מבעיר גחלת, ככלוב מלא עוף..",
+   "ph": "רבים פצעי רוכל המרגילים לערוה, כניצוץ מבעיר גחלת, ככלוב מלא עוף..",
+   "text": "רבים פצעי רוכל המרגילים לערוה, כניצוץ מבעיר גחלת, ככלוב מלא עוף..",
+   "over": "ככלוב מלא עוף..",
+   "nA4": 2,
+   "nLarge": 2,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "העלם עיניך מאשת חן, פן תלכד במצודתה, אל תט אצל בעלה למסוך עמו יין ושכר, כי בתואר אשה יפה רבים הושחתו, ועצומים כל הרוגיה. רבים פצעי רוכל המרגילים לערוה, כניצוץ מבעיר גחלת, ככלוב מלא עוף..",
+     "targetOrig": "העלם עיניך מאשת חן, פן תלכד במצודתה, אל תט אצל בעלה למסוך עמו יין ושכר, כי בתואר אשה יפה רבים הושחתו, ועצומים כל הרוגיה.",
+     "targetLines": 3,
+     "targetLarge": 3,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       4
+      ],
+      "a4": [
+       4
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u2496.7",
+   "id": "5bb4e0e049bbd54a",
+   "u": 2496,
+   "li": 7,
+   "daf": "סו:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "ואם זכר - אין לבנות כלום, ופוסלם.",
+   "ph": "ואם זכר - אין לבנות כלום, ופוסלם.",
+   "text": "ואם זכר - אין לבנות כלום, ופוסלם.",
+   "over": "ואם זכר - אין לבנות כלום, ופוסלם.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">א. </i>שאם היא נקבה - פוסלתם,<i class=\"am\"> </i> ואם זכר - אין לבנות כלום, ופוסלם.",
+     "targetOrig": "<i class=\"am\">א. </i>שאם היא נקבה - פוסלתם,<i class=\"am\"> </i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u2642.6",
+   "id": "7ec2cd5961ea84be",
+   "u": 2642,
+   "li": 6,
+   "daf": "ע:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "אנשים ונשים,<i class=\"am\"> ג. </i>אין בידו לתקן<i class=\"am\">.</i>",
+   "ph": "אנשים ונשים,<i class=\"am\"> ג. </i>אין בידו לתקן<i class=\"am\">.</i>",
+   "text": "אנשים ונשים, ג. אין בידו לתקן.",
+   "over": "אנשים ונשים, ג. אין בידו לתקן 10 11.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">מאנינות דמועט</i><i class=\"am\"> א. </i>כל שעה,<i class=\"am\"> ב. </i> אנשים ונשים,<i class=\"am\"> ג. </i>אין בידו לתקן<i class=\"am\">.</i>",
+     "targetOrig": "<i class=\"b\">מאנינות דמועט</i><i class=\"am\"> א. </i>כל שעה,<i class=\"am\"> ב. </i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u2886.2",
+   "id": "85550a31caeb7c5f",
+   "u": 2886,
+   "li": 2,
+   "daf": "עז.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">רות המואביה ונעמה העמונית</i>.",
+   "ph": "<i class=\"am\">רות המואביה ונעמה העמונית</i>.",
+   "text": "רות המואביה ונעמה העמונית.",
+   "over": "רות המואביה ונעמה העמונית.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">א.</i><i class=\"ps\"> 'פתחת </i><i class=\"ps\">למוסרי</i><i class=\"ps\">' </i>ב' מוסרות שעלי פתחתם, <i class=\"am\">רות המואביה ונעמה העמונית</i>.",
+     "targetOrig": "<i class=\"am\">א.</i><i class=\"ps\"> 'פתחת </i><i class=\"ps\">למוסרי</i><i class=\"ps\">' </i>ב' מוסרות שעלי פתחתם,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u3017.3",
+   "id": "9a4e25087cf29a66",
+   "u": 3017,
+   "li": 3,
+   "daf": "פ:",
+   "cls": "hr b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">אבל אם הביא סימנים</i> - ספק חי הוא-",
+   "ph": "<i class=\"b\">אבל אם הביא סימנים</i> - ספק חי הוא-",
+   "text": "אבל אם הביא סימנים - ספק חי הוא-",
+   "over": "אבל אם הביא סימנים - ספק חי הוא-",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "דבן שמנה - כאבן ואסור לטלטלו בשבת,<i class=\"am\"> </i> <i class=\"b\">אבל אם הביא סימנים</i> - ספק חי הוא-",
+     "targetOrig": "דבן שמנה - כאבן ואסור לטלטלו בשבת,<i class=\"am\"> </i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u3177.6",
+   "id": "34a126e9c92ab6b5",
+   "u": 3177,
+   "li": 6,
+   "daf": "פד:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "ששייר פצוע דכא <i class=\"hs\">ששייך בו כל האופנים.</i>",
+   "ph": "ששייר פצוע דכא <i class=\"hs\">ששייך בו כל האופנים.</i>",
+   "text": "ששייר פצוע דכא ששייך בו כל האופנים.",
+   "over": "ששייר פצוע דכא ששייך בו כל האופנים.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">ותירץ</i>: תנא ושייר - ששייר פצוע דכא <i class=\"hs\">ששייך בו כל האופנים.</i>",
+     "targetOrig": "<i class=\"am\">ותירץ</i>: תנא ושייר -",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u3346.4",
+   "id": "3fbd352de3733931",
+   "u": 3346,
+   "li": 4,
+   "daf": "פח:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">כעולא</i> כשהאמינה תורה אחד הרי כאן שנים!",
+   "ph": "<i class=\"am\">כעולא</i> כשהאמינה תורה אחד הרי כאן שנים!",
+   "text": "כעולא כשהאמינה תורה אחד הרי כאן שנים!",
+   "over": "כעולא כשהאמינה תורה אחד הרי כאן שנים!",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "אף שתקה לא תצא, <i class=\"am\">כעולא</i> כשהאמינה תורה אחד הרי כאן שנים!",
+     "targetOrig": "אף שתקה לא תצא,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u3388.9",
+   "id": "981b2d3255438f7b",
+   "u": 3388,
+   "li": 9,
+   "daf": "צ:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">מדרבנן </i>לא, <i class=\"b\">ומעייל חולין לעזרה</i>!",
+   "ph": "<i class=\"am\">מדרבנן </i>לא, <i class=\"b\">ומעייל חולין לעזרה</i>!",
+   "text": "מדרבנן לא, ומעייל חולין לעזרה!",
+   "over": "מדרבנן לא, ומעייל חולין לעזרה!",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "ואף שמדאורייתא מרצה תמיד, <i class=\"am\">מדרבנן </i>לא, <i class=\"b\">ומעייל חולין לעזרה</i>!",
+     "targetOrig": "ואף שמדאורייתא מרצה תמיד,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u3539.2",
+   "id": "994afc90d8b57d97",
+   "u": 3539,
+   "li": 2,
+   "daf": "צד.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">ולא</i> תרי ותרי - <i class=\"hs\">כנ&quot;ל.</i> ",
+   "ph": "<i class=\"am\">ולא</i> תרי ותרי - <i class=\"hs\">כנ&quot;ל.</i> ",
+   "text": "ולא תרי ותרי - כנ\"ל.",
+   "over": "ולא תרי ותרי - כנ\"ל.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">ופשט ממשנתינו:</i> &#x27;מת בעלך ואח&quot;כ בנך&#x27; <i class=\"b\">ונשאת</i>, <i class=\"am\">ולא</i> תרי ותרי - <i class=\"hs\">כנ&quot;ל.</i>",
+     "targetOrig": "<i class=\"am\">ופשט ממשנתינו:</i> &#x27;מת בעלך ואח&quot;כ בנך&#x27; <i class=\"b\">ונשאת</i>,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u4191.3",
+   "id": "c571b03a2d5f7675",
+   "u": 4191,
+   "li": 3,
+   "daf": "קז:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "אבל ג' כן, <i class=\"am\">ותנ\"ה,</i>",
+   "ph": "אבל ג' כן, <i class=\"am\">ותנ\"ה,</i>",
+   "text": "אבל ג' כן, ותנ\"ה,",
+   "over": "אבל ג' כן,   ותנ\"ה,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">רבה: ב\"ש היא</i>,<i class=\"am\"> אביי: אף ב\"ה</i> לא הצריכו מומחין, אבל ג' כן, <i class=\"am\">ותנ\"ה,</i>",
+     "targetOrig": "<i class=\"am\">רבה: ב\"ש היא</i>,<i class=\"am\"> אביי: אף ב\"ה</i> לא הצריכו מומחין,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u4733.7",
+   "id": "0b8666ee91a7730a",
+   "u": 4733,
+   "li": 7,
+   "daf": "קיח:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "טוב גוף שנים מאלמנה,<i class=\"am\"> ב.</i> כסאה בין חשובות,",
+   "ph": "טוב גוף שנים מאלמנה,<i class=\"am\"> ב.</i> כסאה בין חשובות,",
+   "text": "טוב גוף שנים מאלמנה, ב. כסאה בין חשובות,",
+   "over": "טוב גוף שנים מאלמנה, ב. כסאה בין חשובות,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">פשט: </i>חוב לה,<i class=\"am\"> א.</i> טוב גוף שנים מאלמנה,<i class=\"am\"> ב.</i> כסאה בין חשובות,",
+     "targetOrig": "<i class=\"am\">פשט: </i>חוב לה,<i class=\"am\"> א.</i>",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u4845.3",
+   "id": "a1fdd4d31e5b5e3e",
+   "u": 4845,
+   "li": 3,
+   "daf": "קכא.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">ושאלוהו </i>שהתיר,<i class=\"am\"> והשיב </i>שטעה -",
+   "ph": "<i class=\"am\">ושאלוהו </i>שהתיר,<i class=\"am\"> והשיב </i>שטעה -",
+   "text": "ושאלוהו שהתיר, והשיב שטעה -",
+   "over": "ושאלוהו שהתיר, והשיב שטעה -",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">וכן</i> &#x27;אגמא.. כמים שאין סוף&#x27;, <i class=\"am\">ושאלוהו </i>שהתיר,<i class=\"am\"> והשיב </i>שטעה -",
+     "targetOrig": "<i class=\"am\">וכן</i> &#x27;אגמא.. כמים שאין סוף&#x27;,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "h624",

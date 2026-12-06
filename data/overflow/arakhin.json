@@ -1,6 +1,6 @@
 {
  "slug": "arakhin",
- "made": "2026-12-06 10:45",
+ "made": "2026-12-06 13:43",
  "profile": "a4-large",
  "pages": {
   "a4": 36,
@@ -8,15 +8,19 @@
  },
  "sq25": {
   "a4": 44,
-  "a4-large": 105
+  "a4-large": 106
  },
  "count": 46,
  "firstTool": {
-  "5": 11,
+  "5": 10,
   "2": 5,
   "3": 10
  },
- "joinCands": 17,
+ "joinCands": 16,
+ "halfJoin": {
+  "n": 0,
+  "stale": 0
+ },
  "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 48,
@@ -788,26 +792,9 @@
    "miss": 7,
    "long": true,
    "tail": false,
-   "sug": [
-    {
-     "tool": 5,
-     "kind": "join",
-     "target": "next",
-     "html": "אמר דמי עלי ולא אמדוהו וחזר ואמר דמי עלי, מהו? כאן ודאי בחד פעם אומדים לו, <i class=\"b\">או</i>&quot;ד כיון דבזה אחר זה נדר, שני זימני אומדים <i class=\"b\">ואת&quot;ל</i>: כיון דבזה אחר זה נדר, שני זימני אומדים, אמר שני דמי עלי בבת אחת, מהו?",
-     "targetOrig": "<i class=\"b\">ואת&quot;ל</i>: כיון דבזה אחר זה נדר, שני זימני אומדים, אמר שני דמי עלי בבת אחת, מהו? ",
-     "targetLines": 2,
-     "why": "איחוי עם השורה הבאה",
-     "ok": {
-      "large": [
-       4
-      ],
-      "a4": [
-       4
-      ]
-     }
-    }
-   ],
-   "tool6": false
+   "sug": [],
+   "tool6": true,
+   "leave": true
   },
   {
    "key": "u1971.1",

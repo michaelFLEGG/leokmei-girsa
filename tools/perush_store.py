@@ -20,6 +20,7 @@ import io, json, os, time, urllib.error, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'data', 'perush')
 SETTINGS = os.path.join(ROOT, 'tools', 'site_settings.json')
+NOT_IN_STORE = {'shekalim'}   # פרומפט 107: מסכת שהפירוש שלה טרם הועלה למחסן (ראה load)
 API = os.environ.get('LG_API') or 'https://leokmei-suggest.m7654301.workers.dev'
 KEY_FILE = r'C:\Users\Owner\Documents\לאוקמי-מפתח-מנהל.txt'
 _mem = {}
@@ -89,6 +90,12 @@ def load(slug, strict=True):
     except PerushUnavailable:
         if strict:
             raise
+        return {}
+    if code == 404 and slug in NOT_IN_STORE:
+        # פרומפט 107 (6.12.2026): שקלים נכתבה מאפס, והפירוש שלה נמצא בריפו הפרטי (perush-store) אבל טרם
+        # הועלה למחסן (ההעלאה דורשת את מפתח המנהל, perush_store.save). עד ההעלאה - נבנית בלי פירוש,
+        # ואינה עוצרת את בניית האתר כולו. אחרי ההעלאה אפשר להסיר אותה מן הרשימה.
+        print('אזהרה: הפירוש של %s עדיין אינו במחסן - נבנית בלי פירוש' % slug)
         return {}
     if code != 200:
         if strict:

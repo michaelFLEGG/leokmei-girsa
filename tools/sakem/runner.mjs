@@ -101,7 +101,8 @@ function chavCtx(pk) {
 function fillPages(pk) {
   const pages = pk.pages || [];
   /* 1.12.2026: שם דף פגום בחבילה (עירובין "מו:-") - מנרמלים, אחרת הפירוש לא נמצא לפי המפתח */
-  pages.forEach((p) => { if (typeof p.daf === 'string') p.daf = p.daf.replace(/[^א-ת.:]+$/, ''); });
+  pages.forEach((p) => { if (typeof p.daf === 'string') p.daf = p.daf.replace(/[^א-ת.:]+$/, ''); if (/^[א-ת]+$/.test(p.daf)) p.daf += '.'; });
+  /* 6.12.2026: שם דף בלי סימן עמוד (ראש השנה "יט") - עמוד א, אחרת הפירוש לא נמצא לפי המפתח */
   const keys = pages.map((p) => dafKey(p.daf)).filter((n) => n !== null);
   if (!keys.length) return [];
   let src = null;

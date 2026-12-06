@@ -1,6 +1,6 @@
 {
  "slug": "bava-batra",
- "made": "2026-12-06 10:22",
+ "made": "2026-12-06 10:55",
  "profile": "a4-large",
  "pages": {
   "a4": 104,
@@ -21,7 +21,7 @@
  "ctlMismatch": [
   "u1742.1"
  ],
- "rejected": 157,
+ "rejected": 158,
  "stale": [
   "u6564.1",
   "u6740.1"

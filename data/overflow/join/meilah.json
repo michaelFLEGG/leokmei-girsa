@@ -1,6 +1,6 @@
 {
  "slug": "meilah",
- "made": "2026-12-06 15:17",
+ "made": "2026-12-06 16:19",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -89,12 +89,12 @@
   },
   "פרק שישי": {
    "lines": 118,
-   "half": 15,
+   "half": 14,
    "tail": 7,
    "ptail": 6,
-   "paras": 80,
+   "paras": 81,
    "lines2": 118,
-   "half2": 15,
+   "half2": 14,
    "tail2": 7,
    "ptail2": 6,
    "safe": 0,

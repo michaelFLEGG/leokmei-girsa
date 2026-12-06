@@ -1,6 +1,6 @@
 {
  "slug": "rosh-hashanah",
- "made": "2026-12-06 12:02",
+ "made": "2026-12-06 13:38",
  "profile": "a4-large",
  "pages": {
   "a4": 24,
@@ -17,6 +17,10 @@
   "2": 1
  },
  "joinCands": 6,
+ "halfJoin": {
+  "n": 0,
+  "stale": 0
+ },
  "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 11,

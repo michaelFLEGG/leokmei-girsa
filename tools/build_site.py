@@ -754,6 +754,17 @@ def _ctx_exact(e, slots):
         if cx.get('a') and (n is None or n['t'][:40] != _wn(cx['a'])):
             continue
         hits.append(i)
+    if not hits and cx.get('b'):
+        # פרומפט 112 (6.12.2026): השורה שאחרי כבר תוקנה (עריכה מאוחרת שנאפתה), ולכן ההקשר שלאחריה אינו תואם -
+        # השורה שלפניה (בלי הבדלי רווח) מכריעה, אם היא מצביעה על מקום יחיד. סנהדרין צג.: שתי שורות "אמר להו:"
+        for i, x in enumerate(slots):
+            if not _teq(x['t'], was):
+                continue
+            if k0 is not None and _daf_key(x['daf']) is not None and abs(_daf_key(x['daf']) - k0) > 1:
+                continue
+            p = slots[i - 1] if i > 0 else None
+            if p is not None and _wn(p['t'][-40:]) == _wn(cx['b']):
+                hits.append(i)
     if len(hits) != 1:
         return False
     i = hits[0]

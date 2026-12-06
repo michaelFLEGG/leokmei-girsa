@@ -1300,6 +1300,66 @@
    "src": "השובר 1.12.2026",
    "check": "walk.breaker",
    "fix": "קוד"
+  },
+  {
+   "id": "X09-robots",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "med",
+   "text": "robots.txt קיים, מפנה למפת האתר ואינו חוסם הכל",
+   "src": "השובר 6.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X10-head",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "med",
+   "text": "בראש כל דף: title, description, canonical, og:title, viewport, lang=he ו-dir=rtl",
+   "src": "השובר 6.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X11-compress",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "med",
+   "text": "קובץ טקסט מעל 100KB נמסר דחוס",
+   "src": "השובר 6.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X12-mixed",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "high",
+   "text": "אין משאב http לא מוצפן בדף",
+   "src": "השובר 6.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X13-link",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "high",
+   "text": "כל קישור בדף הבית (פנימי ולאתר אחות) עונה 200",
+   "src": "השובר 6.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X14-cache",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "נכס בלי ?v= אינו נמסר עם מטמון של יותר מיומיים (גולש חוזר לא יקבל תיקון)",
+   "src": "השובר 6.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
   }
  ]
 }

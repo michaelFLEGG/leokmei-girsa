@@ -23,6 +23,9 @@
   function vis(el) { var s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') return false; var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
   function txt(el) { return (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim(); }
   var site = opts.site || 'leokmei';
+  /* החוקר 6.12.2026: דף החסימה של הגנת הגירוד בממלכת הזוהר (403 לחוקר) אינו דף של גולש - אין בודקים בו טקסט (111 מקפים "ארוכים" כוזבים).
+     נמנה פעם אחת ב-N03 */
+  if (/קראת בידי אדם, ואם היא מוצדקת/.test((document.body && document.body.innerText) || '')) return { v: [], counts: {}, rows: 0, fonts: {}, url: location.href, w: innerWidth, h: innerHeight, blocked: true };
   var flow = document.querySelector('#flow') || document.querySelector('main') || document.body;
   var rows = [].slice.call(document.querySelectorAll('#flow .row')).filter(vis);
 

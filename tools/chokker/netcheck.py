@@ -1,0 +1,107 @@
+# -*- coding: utf-8 -*-
+"""החוקר - בדיקות רשת זולות של השובר (6.12.2026), בלי דפדפן. לא נוגע בממלכת הזוהר (שם רק דפדפן).
+
+  X09  robots.txt: קיים, מפנה למפת האתר, ואינו חוסם הכל
+  X10  ראש הדף: title, description, canonical, og:title, viewport, lang=he dir=rtl - בדף הבית ובמסכתות לדוגמה
+  X11  דחיסה: קובץ טקסט מעל 100KB (js, css, json, html) חייב להימסר דחוס (gzip או br)
+  X12  תוכן מעורב: כל משאב http:// (לא https) בדף
+  X13  קישורים יוצאים מדף הבית: כל קישור פנימי או לאתר אחות עונה 200 (בלי הזוהר)
+  X14  כותרות מטמון: סקריפט/עיצוב בלי ?v= לא יימסר עם מטמון של יותר מיומיים (גולש חוזר לא יקבל תיקון)
+
+  python tools/chokker/netcheck.py data/chokker/runs/<תאריך>   -> <run>/netcheck.json  (רשימת {rule,site,page,text})
+"""
+import sys, os, io, re, json, urllib.request, urllib.parse, random, datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITES = {'leokmei': 'https://leokmei.com', 'nach': 'https://nach.leokmei.com'}
+CFG = json.load(io.open(os.path.join(HERE, 'sites.json'), encoding='utf-8'))
+
+
+def get(url, enc=True, method='GET'):
+    rq = urllib.request.Request(url, method=method, headers={'User-Agent': 'LeokmeiChokker/1.0', 'Accept-Encoding': 'gzip' if enc else 'identity'})
+    try:
+        r = urllib.request.urlopen(rq, timeout=30)
+        hd = dict((k.lower(), v) for k, v in r.headers.items()); body = r.read()
+        if hd.get('content-encoding') == 'gzip':
+            import gzip; body = gzip.decompress(body)
+        return r.status, hd, body
+    except urllib.error.HTTPError as e:
+        return e.code, dict((k.lower(), v) for k, v in e.headers.items()), b''
+    except Exception as e:
+        return 0, {}, str(e).encode()
+
+
+def main(run):
+    out = []
+
+    def v(rule, site, page, text):
+        out.append({'rule': rule, 'site': site, 'page': page, 'text': text})
+    pages = {'leokmei': ['/'] + ['/%s.html' % m for m in random.Random(datetime.date.today().toordinal()).sample(CFG['leokmei']['masechtot'], 3)], 'nach': ['/']}
+    for site, base in SITES.items():
+        # X09
+        st, h, b = get(base + '/robots.txt')
+        t = b.decode('utf-8', 'replace')
+        if st != 200:
+            v('X09-robots', site, '/robots.txt', 'robots.txt עונה %d' % st)
+        else:
+            if not re.search(r'(?im)^\s*sitemap:', t):
+                v('X09-robots', site, '/robots.txt', 'robots.txt אינו מפנה למפת האתר')
+            if re.search(r'(?im)^\s*disallow:\s*/\s*$', t) and re.search(r'(?im)^\s*user-agent:\s*\*', t):
+                v('X09-robots', site, '/robots.txt', 'robots.txt חוסם את כל האתר לכולם')
+        seen_assets = {}
+        for pg in pages[site]:
+            url = base + pg
+            st, h, b = get(url)
+            if st != 200:
+                v('X10-head', site, pg, 'הדף עונה %d' % st); continue
+            t = b.decode('utf-8', 'replace')
+            for name, rx in (('title', r'<title>[^<]{3,}</title>'), ('meta description', r'<meta name="description" content="[^"]{10,}"'), ('canonical', r'<link rel="canonical" href="https?://[^"]+"'),
+                             ('og:title', r'<meta property="og:title" content="[^"]+"'), ('viewport', r'<meta name="viewport"'), ('lang=he', r'<html[^>]*lang="he"'), ('dir=rtl', r'<html[^>]*dir="rtl"')):
+                if not re.search(rx, t):
+                    v('X10-head', site, pg, 'חסר בראש הדף: ' + name)
+            # X12
+            for m in re.finditer(r'(?:src|href)=["\'](http://[^"\']+)', t):
+                v('X12-mixed', site, pg, 'משאב http (לא מוצפן): ' + m.group(1)[:100])
+            for m in re.finditer(r'(?:src|href)=["\']([^"\']+\.(?:js|css)(?:\?[^"\']*)?)["\']', t):
+                a = urllib.parse.urljoin(url, m.group(1))
+                if a.startswith(base) and a not in seen_assets:
+                    seen_assets[a] = pg
+            # X13 (רק מדף הבית)
+            if pg == '/':
+                hs = set(re.findall(r'<a[^>]+href="([^"#]+)"', t))
+                for hh in sorted(hs):
+                    a = urllib.parse.urljoin(url, hh)
+                    if urllib.parse.urlparse(a).scheme not in ('http', 'https'):
+                        continue
+                    host = urllib.parse.urlparse(a).netloc
+                    if not host.endswith('leokmei.com') or 'xn--' in host:
+                        continue
+                    s2, _, _ = get(a, method='HEAD')
+                    if s2 == 405 or s2 == 0:
+                        s2, _, _ = get(a)
+                    if s2 != 200:
+                        v('X13-link', site, pg, 'קישור בדף הבית עונה %d: %s' % (s2, a))
+        # X11 + X14
+        for a, pg in list(seen_assets.items())[:40]:
+            st, h, b = get(a)
+            if st != 200:
+                v('X11-compress', site, pg, 'נכס עונה %d: %s' % (st, a)); continue
+            st2, h2, b2 = get(a, enc=False)
+            raw = len(b)
+            if raw > 100 * 1024 and not h.get('content-encoding'):
+                v('X11-compress', site, pg, 'קובץ %dKB נמסר בלי דחיסה: %s' % (raw // 1024, a.replace(base, '')))
+            cc = h.get('cache-control', '')
+            ma = re.search(r'max-age=(\d+)', cc)
+            age = int(ma.group(1)) if ma else 0
+            # נכס עם גרסה ומטמון של ארבע שעות אינו תקלה: הכתובת משתנה עם התוכן, והכותרת נקבעת בידי השרת המארח (נבדק 6.12.2026)
+            if '?v=' not in a and age > 86400 * 2 and 'immutable' not in cc:
+                v('X14-cache', site, pg, 'נכס בלי גרסה ומטמון ארוך (%s) - גולש חוזר לא יקבל תיקון: %s' % (cc, a.replace(base, '')))
+    os.makedirs(run, exist_ok=True)
+    json.dump({'date': datetime.date.today().isoformat(), 'hits': out}, io.open(os.path.join(run, 'netcheck.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    for o in out:
+        print(o['rule'], o['site'], o['page'], o['text'])
+    print('נבדקו %d ממצאים' % len(out))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'data', 'chokker', 'runs', datetime.date.today().isoformat()))

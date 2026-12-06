@@ -155,6 +155,10 @@ def main():
         src = json.load(io.open(os.path.join(run, 'srcscan.json'), encoding='utf-8'))
         for h in src.get('hits', []):
             raw.append((h['rule'], 'leokmei', h['page'], 'src', h['text'], {}))
+    # בדיקות הרשת של השובר (netcheck.py, 6.12.2026): robots, ראש הדף, דחיסה, תוכן מעורב, קישורי דף הבית, מטמון
+    if os.path.exists(os.path.join(run, 'netcheck.json')):
+        for h in json.load(io.open(os.path.join(run, 'netcheck.json'), encoding='utf-8')).get('hits', []):
+            raw.append((h['rule'], h['site'], h['page'], 'net', h['text'], {}))
     seen = set()
     scope_pages = {(s['site'], s['page']) for s in w['screens']} | {(p['site'], p['page']) for p in w.get('print', [])}
     # ממצא כלל-אתרי (page='*') נבדק בכל הליכה על האתר; ממצא רשת ('*','*') רק בהליכה שעברה על כל האתרים
@@ -173,6 +177,10 @@ def main():
     def _big(r_, t_):
         m_ = re.search(r'\((\d+)x(\d+)\)', t_ or '')
         return r_ == 'G04-tap-small' and m_ and min(int(m_.group(1)), int(m_.group(2))) >= 24
+    # החוקר 6.12.2026: G04 - ממצא אחד לכל סוג כפתור קטן (גודל + שתי מילים ראשונות של התווית), לא אחד לכל פסוק ("כתיבה במחברת על פסוק א/ב/ג" = 89 ממצאים)
+    raw = [(r_, s_, p_, sc_, re.sub(r'\): (\S+(?: \S+)?).*', r'): \1', t_) if r_ == 'G04-tap-small' else t_, e_) for r_, s_, p_, sc_, t_, e_ in raw]
+    # וכל מה שנאסף מדף חסימה (נתונים ישנים של הליכה קודמת)
+    raw = [x for x in raw if not (x[0] == 'T01-em-dash' and x[1] == 'zohar' and re.search(r'הטקסטים שבאתר — ההגהה|סירוב עקרוני — פנה|מוצדקת — החסימה', x[4] or ''))]
     raw = [(r_, s_, '*' if _wide(r_, s_) else p_, sc_ + ' ' + str(p_)[-40:] if _wide(r_, s_) else sc_, t_, e_)
            for r_, s_, p_, sc_, t_, e_ in raw if not _big(r_, t_)]
     for rule, site, page, scope, text, ev in raw:

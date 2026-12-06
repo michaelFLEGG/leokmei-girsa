@@ -172,7 +172,7 @@ def main():
         page.on('console', lambda m: logs.append('%s: %s' % (m.type, m.text)))
         page.on('pageerror', lambda e: logs.append('pageerror: %s' % e))
         page.goto(url, wait_until='domcontentloaded', timeout=180000)
-        page.wait_for_function("window.__PRN && (window.__PRN.state==='done' || window.__PRN.state==='error' || window.__PRN.state==='blocked')", timeout=600000)
+        page.wait_for_function("window.__PRN && (window.__PRN.state==='done' || window.__PRN.state==='error' || window.__PRN.state==='blocked')", timeout=1200000)  # פרומפט 111 (190): חולין השלמה חורג לפעמים מעשר דקות
         st = page.evaluate('window.__PRN.state')
         rep = page.evaluate('window.__PRN.report')
         if st != 'done':

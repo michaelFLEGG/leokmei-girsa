@@ -228,3 +228,23 @@ jobs:
         if: steps.site.outputs.cache-matched-key != '' && steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
         with: { timeout: 2400000 }
+
+  # שעון התור: התזמון של GitHub (schedule) אינו אמין במאגר הזה (סבבים מתעכבים בשעות או אינם רצים), ועריכה חיה של המנהל
+  # אינה יוצרת שום אירוע ב-GitHub. לכן כל סבב מזמין את הבא אחריו, כעשר דקות מתחילתו. בכל רגע יש לכל היותר סבב אחד רץ ואחד
+  # ממתין (concurrency), ולכן השרשרת אינה מתרבה. בשבת השרשרת נעצרת, וחוזרת עם הבנייה הראשונה במוצ"ש (הקיפול) או בתזמון.
+  next:
+    needs: [plan, render, collect, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/print }
+      - name: הסבב הבא
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/print/ready.py gate || exit 0
+          sleep 420
+          python3 tools/print/ready.py gate || exit 0
+          gh workflow run print-prerender.yml --ref main && echo "הוזמן הסבב הבא"

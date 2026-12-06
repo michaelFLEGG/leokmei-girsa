@@ -1,0 +1,22 @@
+{
+ "when": "2026-12-06T13:40:16Z",
+ "slug": "temurah",
+ "stat": {
+  "lines": 19,
+  "spans": 20,
+  "open": 0,
+  "skip_layer": 0,
+  "skip_pending": 0,
+  "skip_perek": 0,
+  "skip_tags": 0,
+  "dropped": 0,
+  "apply": {
+   "n": 19,
+   "done": 19,
+   "taken": 0,
+   "lost": 0
+  }
+ },
+ "open": [],
+ "edits": 19
+}

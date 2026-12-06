@@ -1,0 +1,22 @@
+{
+ "when": "2026-12-06T13:40:11Z",
+ "slug": "chagigah",
+ "stat": {
+  "lines": 3,
+  "spans": 3,
+  "open": 0,
+  "skip_layer": 0,
+  "skip_pending": 0,
+  "skip_perek": 0,
+  "skip_tags": 0,
+  "dropped": 0,
+  "apply": {
+   "n": 3,
+   "done": 3,
+   "taken": 0,
+   "lost": 0
+  }
+ },
+ "open": [],
+ "edits": 3
+}

@@ -1,0 +1,29 @@
+{
+ "when": "2026-12-06T13:40:10Z",
+ "slug": "megillah",
+ "stat": {
+  "lines": 3,
+  "spans": 3,
+  "open": 0,
+  "skip_layer": 1,
+  "skip_pending": 0,
+  "skip_perek": 0,
+  "skip_tags": 0,
+  "dropped": 0,
+  "apply": {
+   "n": 3,
+   "done": 3,
+   "taken": 0,
+   "lost": 0
+  }
+ },
+ "open": [
+  {
+   "daf": "כח.",
+   "key": "u1795.2",
+   "text": "בשעת פטירתו בירך לרבי: יהי רצון שתגיע לחצי ימי [שגם בניך יוכלו להנהיג]. ",
+   "why": "skip_layer"
+  }
+ ],
+ "edits": 3
+}

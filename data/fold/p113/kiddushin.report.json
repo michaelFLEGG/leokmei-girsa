@@ -1,0 +1,22 @@
+{
+ "when": "2026-12-06T13:40:07Z",
+ "slug": "kiddushin",
+ "stat": {
+  "lines": 1,
+  "spans": 1,
+  "open": 0,
+  "skip_layer": 0,
+  "skip_pending": 0,
+  "skip_perek": 0,
+  "skip_tags": 0,
+  "dropped": 0,
+  "apply": {
+   "n": 1,
+   "done": 1,
+   "taken": 0,
+   "lost": 0
+  }
+ },
+ "open": [],
+ "edits": 1
+}

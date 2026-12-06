@@ -1,0 +1,22 @@
+{
+ "when": "2026-12-06T13:40:16Z",
+ "slug": "arakhin",
+ "stat": {
+  "lines": 37,
+  "spans": 42,
+  "open": 0,
+  "skip_layer": 0,
+  "skip_pending": 0,
+  "skip_perek": 0,
+  "skip_tags": 0,
+  "dropped": 0,
+  "apply": {
+   "n": 37,
+   "done": 37,
+   "taken": 0,
+   "lost": 0
+  }
+ },
+ "open": [],
+ "edits": 37
+}

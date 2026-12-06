@@ -1,0 +1,671 @@
+{
+ "when": "2026-12-06T13:42:46Z",
+ "masechtot": {
+  "berakhot": {
+   "before": {
+    "brk": 2,
+    "brk_open": 0,
+    "hatz": 0,
+    "hatz_head": 0,
+    "dh_nose": 7,
+    "nose_dh": 1
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 0,
+    "hatz_head": 0,
+    "dh_nose": 7,
+    "nose_dh": 1
+   }
+  },
+  "shabbat": {
+   "before": {
+    "brk": 86,
+    "brk_open": 1,
+    "hatz": 15,
+    "hatz_head": 0,
+    "dh_nose": 3,
+    "nose_dh": 2
+   },
+   "after": {
+    "brk": 10,
+    "brk_open": 1,
+    "hatz": 15,
+    "hatz_head": 0,
+    "dh_nose": 3,
+    "nose_dh": 2
+   }
+  },
+  "kiddushin": {
+   "before": {
+    "brk": 1,
+    "brk_open": 0,
+    "hatz": 1,
+    "hatz_head": 0,
+    "dh_nose": 7,
+    "nose_dh": 1
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 1,
+    "hatz_head": 0,
+    "dh_nose": 7,
+    "nose_dh": 1
+   }
+  },
+  "eruvin": {
+   "before": {
+    "brk": 99,
+    "brk_open": 5,
+    "hatz": 59,
+    "hatz_head": 0,
+    "dh_nose": 3,
+    "nose_dh": 9
+   },
+   "after": {
+    "brk": 3,
+    "brk_open": 5,
+    "hatz": 59,
+    "hatz_head": 0,
+    "dh_nose": 3,
+    "nose_dh": 9
+   }
+  },
+  "pesachim": {
+   "before": {
+    "brk": 43,
+    "brk_open": 0,
+    "hatz": 92,
+    "hatz_head": 8,
+    "dh_nose": 3,
+    "nose_dh": 8
+   },
+   "after": {
+    "brk": 8,
+    "brk_open": 0,
+    "hatz": 92,
+    "hatz_head": 8,
+    "dh_nose": 3,
+    "nose_dh": 8
+   }
+  },
+  "yoma": {
+   "before": {
+    "brk": 19,
+    "brk_open": 1,
+    "hatz": 4,
+    "hatz_head": 1,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 19,
+    "brk_open": 1,
+    "hatz": 4,
+    "hatz_head": 1,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "beitzah": {
+   "before": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 4,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 4,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "rosh-hashanah": {
+   "before": {
+    "brk": 6,
+    "brk_open": 2,
+    "hatz": 32,
+    "hatz_head": 6,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 4,
+    "brk_open": 2,
+    "hatz": 32,
+    "hatz_head": 6,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "taanit": {
+   "before": {
+    "brk": 1,
+    "brk_open": 0,
+    "hatz": 2,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 2,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "megillah": {
+   "before": {
+    "brk": 4,
+    "brk_open": 0,
+    "hatz": 96,
+    "hatz_head": 0,
+    "dh_nose": 4,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 1,
+    "brk_open": 0,
+    "hatz": 96,
+    "hatz_head": 0,
+    "dh_nose": 4,
+    "nose_dh": 0
+   }
+  },
+  "moed-katan": {
+   "before": {
+    "brk": 2,
+    "brk_open": 0,
+    "hatz": 5,
+    "hatz_head": 0,
+    "dh_nose": 1,
+    "nose_dh": 1
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 5,
+    "hatz_head": 0,
+    "dh_nose": 1,
+    "nose_dh": 1
+   }
+  },
+  "chagigah": {
+   "before": {
+    "brk": 3,
+    "brk_open": 0,
+    "hatz": 9,
+    "hatz_head": 1,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 9,
+    "hatz_head": 1,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "yevamot": {
+   "before": {
+    "brk": 89,
+    "brk_open": 6,
+    "hatz": 6,
+    "hatz_head": 0,
+    "dh_nose": 2,
+    "nose_dh": 4
+   },
+   "after": {
+    "brk": 13,
+    "brk_open": 6,
+    "hatz": 6,
+    "hatz_head": 0,
+    "dh_nose": 2,
+    "nose_dh": 4
+   }
+  },
+  "nedarim": {
+   "before": {
+    "brk": 13,
+    "brk_open": 1,
+    "hatz": 21,
+    "hatz_head": 0,
+    "dh_nose": 5,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 1,
+    "hatz": 21,
+    "hatz_head": 0,
+    "dh_nose": 5,
+    "nose_dh": 0
+   }
+  },
+  "nazir": {
+   "before": {
+    "brk": 2,
+    "brk_open": 0,
+    "hatz": 15,
+    "hatz_head": 10,
+    "dh_nose": 10,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 15,
+    "hatz_head": 10,
+    "dh_nose": 10,
+    "nose_dh": 0
+   }
+  },
+  "sotah": {
+   "before": {
+    "brk": 6,
+    "brk_open": 0,
+    "hatz": 89,
+    "hatz_head": 7,
+    "dh_nose": 6,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 89,
+    "hatz_head": 7,
+    "dh_nose": 6,
+    "nose_dh": 0
+   }
+  },
+  "gittin": {
+   "before": {
+    "brk": 14,
+    "brk_open": 2,
+    "hatz": 80,
+    "hatz_head": 15,
+    "dh_nose": 4,
+    "nose_dh": 3
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 2,
+    "hatz": 80,
+    "hatz_head": 15,
+    "dh_nose": 4,
+    "nose_dh": 3
+   }
+  },
+  "bava-kamma": {
+   "before": {
+    "brk": 6,
+    "brk_open": 0,
+    "hatz": 24,
+    "hatz_head": 0,
+    "dh_nose": 13,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 4,
+    "brk_open": 0,
+    "hatz": 24,
+    "hatz_head": 0,
+    "dh_nose": 13,
+    "nose_dh": 0
+   }
+  },
+  "bava-metzia": {
+   "before": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 78,
+    "hatz_head": 0,
+    "dh_nose": 8,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 78,
+    "hatz_head": 0,
+    "dh_nose": 8,
+    "nose_dh": 0
+   }
+  },
+  "makkot": {
+   "before": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 10,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 10,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "shevuot": {
+   "before": {
+    "brk": 10,
+    "brk_open": 0,
+    "hatz": 19,
+    "hatz_head": 3,
+    "dh_nose": 4,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 19,
+    "hatz_head": 3,
+    "dh_nose": 4,
+    "nose_dh": 0
+   }
+  },
+  "zevachim": {
+   "before": {
+    "brk": 62,
+    "brk_open": 3,
+    "hatz": 12,
+    "hatz_head": 1,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 1,
+    "brk_open": 3,
+    "hatz": 12,
+    "hatz_head": 1,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "menachot": {
+   "before": {
+    "brk": 82,
+    "brk_open": 2,
+    "hatz": 5,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 3,
+    "brk_open": 2,
+    "hatz": 5,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "chullin": {
+   "before": {
+    "brk": 115,
+    "brk_open": 2,
+    "hatz": 31,
+    "hatz_head": 1,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 1,
+    "brk_open": 2,
+    "hatz": 31,
+    "hatz_head": 1,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "arakhin": {
+   "before": {
+    "brk": 42,
+    "brk_open": 0,
+    "hatz": 1,
+    "hatz_head": 0,
+    "dh_nose": 3,
+    "nose_dh": 1
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 1,
+    "hatz_head": 0,
+    "dh_nose": 3,
+    "nose_dh": 1
+   }
+  },
+  "temurah": {
+   "before": {
+    "brk": 20,
+    "brk_open": 0,
+    "hatz": 2,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 2,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "keritot": {
+   "before": {
+    "brk": 39,
+    "brk_open": 1,
+    "hatz": 5,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 2,
+    "brk_open": 1,
+    "hatz": 5,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "meilah": {
+   "before": {
+    "brk": 12,
+    "brk_open": 0,
+    "hatz": 1,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 1,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "niddah": {
+   "before": {
+    "brk": 54,
+    "brk_open": 2,
+    "hatz": 6,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 1,
+    "brk_open": 2,
+    "hatz": 6,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "bekhorot": {
+   "before": {
+    "brk": 41,
+    "brk_open": 0,
+    "hatz": 1,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 13,
+    "brk_open": 0,
+    "hatz": 1,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "bava-batra": {
+   "before": {
+    "brk": 12,
+    "brk_open": 0,
+    "hatz": 82,
+    "hatz_head": 8,
+    "dh_nose": 8,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 12,
+    "brk_open": 0,
+    "hatz": 82,
+    "hatz_head": 8,
+    "dh_nose": 8,
+    "nose_dh": 0
+   }
+  },
+  "sukkah": {
+   "before": {
+    "brk": 3,
+    "brk_open": 0,
+    "hatz": 0,
+    "hatz_head": 0,
+    "dh_nose": 1,
+    "nose_dh": 1
+   },
+   "after": {
+    "brk": 2,
+    "brk_open": 0,
+    "hatz": 0,
+    "hatz_head": 0,
+    "dh_nose": 1,
+    "nose_dh": 1
+   }
+  },
+  "ketubot": {
+   "before": {
+    "brk": 50,
+    "brk_open": 0,
+    "hatz": 29,
+    "hatz_head": 0,
+    "dh_nose": 12,
+    "nose_dh": 1
+   },
+   "after": {
+    "brk": 19,
+    "brk_open": 0,
+    "hatz": 29,
+    "hatz_head": 0,
+    "dh_nose": 12,
+    "nose_dh": 1
+   }
+  },
+  "sanhedrin": {
+   "before": {
+    "brk": 16,
+    "brk_open": 0,
+    "hatz": 98,
+    "hatz_head": 0,
+    "dh_nose": 24,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 6,
+    "brk_open": 0,
+    "hatz": 98,
+    "hatz_head": 0,
+    "dh_nose": 24,
+    "nose_dh": 0
+   }
+  },
+  "avodah-zarah": {
+   "before": {
+    "brk": 114,
+    "brk_open": 3,
+    "hatz": 33,
+    "hatz_head": 2,
+    "dh_nose": 1,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 2,
+    "brk_open": 3,
+    "hatz": 33,
+    "hatz_head": 2,
+    "dh_nose": 1,
+    "nose_dh": 0
+   }
+  },
+  "horayot": {
+   "before": {
+    "brk": 27,
+    "brk_open": 0,
+    "hatz": 2,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 2,
+    "brk_open": 0,
+    "hatz": 2,
+    "hatz_head": 0,
+    "dh_nose": 0,
+    "nose_dh": 0
+   }
+  },
+  "shekalim": {
+   "before": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 0,
+    "hatz_head": 0,
+    "dh_nose": 9,
+    "nose_dh": 0
+   },
+   "after": {
+    "brk": 0,
+    "brk_open": 0,
+    "hatz": 0,
+    "hatz_head": 0,
+    "dh_nose": 9,
+    "nose_dh": 0
+   }
+  }
+ }
+}

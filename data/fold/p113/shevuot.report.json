@@ -1,0 +1,22 @@
+{
+ "when": "2026-12-06T13:40:14Z",
+ "slug": "shevuot",
+ "stat": {
+  "lines": 10,
+  "spans": 10,
+  "open": 0,
+  "skip_layer": 0,
+  "skip_pending": 0,
+  "skip_perek": 0,
+  "skip_tags": 0,
+  "dropped": 0,
+  "apply": {
+   "n": 10,
+   "done": 10,
+   "taken": 0,
+   "lost": 0
+  }
+ },
+ "open": [],
+ "edits": 10
+}

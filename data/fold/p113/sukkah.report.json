@@ -1,0 +1,35 @@
+{
+ "when": "2026-12-06T13:40:18Z",
+ "slug": "sukkah",
+ "stat": {
+  "lines": 1,
+  "spans": 1,
+  "open": 0,
+  "skip_layer": 2,
+  "skip_pending": 0,
+  "skip_perek": 0,
+  "skip_tags": 0,
+  "dropped": 0,
+  "apply": {
+   "n": 1,
+   "done": 1,
+   "taken": 0,
+   "lost": 0
+  }
+ },
+ "open": [
+  {
+   "daf": "מא.",
+   "key": "u1495.2",
+   "text": "חילול, ושביעית היינו דמי שביעית, כמעשר- [דכתיב וצרת], ",
+   "why": "skip_layer"
+  },
+  {
+   "daf": "נד:",
+   "key": "u1794941653054.2",
+   "text": "[וגם חלבי מוספי ראש חודש ניתנין תחת כרכוב המזבח ולמטה]",
+   "why": "skip_layer"
+  }
+ ],
+ "edits": 1
+}

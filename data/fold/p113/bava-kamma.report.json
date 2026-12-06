@@ -1,0 +1,47 @@
+{
+ "when": "2026-12-06T13:40:13Z",
+ "slug": "bava-kamma",
+ "stat": {
+  "lines": 2,
+  "spans": 2,
+  "open": 0,
+  "skip_layer": 4,
+  "skip_pending": 0,
+  "skip_perek": 0,
+  "skip_tags": 0,
+  "dropped": 0,
+  "apply": {
+   "n": 2,
+   "done": 2,
+   "taken": 0,
+   "lost": 0
+  }
+ },
+ "open": [
+  {
+   "daf": "נה.",
+   "key": "u4059.4",
+   "text": "ממנו לא שמעתי, אלא כך אמר לי שב\"נ אחי [אבי]",
+   "why": "skip_layer"
+  },
+  {
+   "daf": "ס:",
+   "key": "u4506.6",
+   "text": "ורבנן [רב\"מ]: ג.",
+   "why": "skip_layer"
+  },
+  {
+   "daf": "עד.",
+   "key": "u5418.7",
+   "text": "[דאי דלא עמד בדין, דמי כל העבד לרב צריך לשלם דגברא לא מיחייב הוא]",
+   "why": "skip_layer"
+  },
+  {
+   "daf": "פה.",
+   "key": "u6281.1",
+   "text": "אף מחמת המכה - פטור משבת וחייב בריפוי, וכאביו [ר''י].",
+   "why": "skip_layer"
+  }
+ ],
+ "edits": 2
+}

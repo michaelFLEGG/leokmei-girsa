@@ -1,0 +1,17 @@
+{
+ "when": "2026-12-06T13:40:09Z",
+ "slug": "beitzah",
+ "stat": {
+  "lines": 0,
+  "spans": 0,
+  "open": 0,
+  "skip_layer": 0,
+  "skip_pending": 0,
+  "skip_perek": 0,
+  "skip_tags": 0,
+  "dropped": 0,
+  "apply": null
+ },
+ "open": [],
+ "edits": 0
+}

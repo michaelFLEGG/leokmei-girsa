@@ -1,6 +1,6 @@
 {
  "slug": "menachot",
- "made": "2026-12-06 15:14",
+ "made": "2026-12-06 16:20",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -53,13 +53,13 @@
   "פרק שלישי": {
    "lines": 1272,
    "half": 172,
-   "tail": 42,
-   "ptail": 33,
-   "paras": 836,
+   "tail": 41,
+   "ptail": 32,
+   "paras": 837,
    "lines2": 1272,
    "half2": 172,
-   "tail2": 42,
-   "ptail2": 33,
+   "tail2": 41,
+   "ptail2": 32,
    "safe": 0,
    "sugg": 69
   },
@@ -143,14 +143,14 @@
   },
   "פרק עשירי": {
    "lines": 473,
-   "half": 90,
-   "tail": 30,
-   "ptail": 29,
-   "paras": 299,
+   "half": 89,
+   "tail": 29,
+   "ptail": 28,
+   "paras": 300,
    "lines2": 473,
-   "half2": 90,
-   "tail2": 30,
-   "ptail2": 29,
+   "half2": 89,
+   "tail2": 29,
+   "ptail2": 28,
    "safe": 0,
    "sugg": 28
   },

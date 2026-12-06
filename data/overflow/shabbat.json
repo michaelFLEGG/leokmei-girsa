@@ -1,6 +1,6 @@
 {
  "slug": "shabbat",
- "made": "2026-12-06 07:30",
+ "made": "2026-12-06 07:57",
  "profile": "a4-large",
  "pages": {
   "a4": 137,
@@ -25,8 +25,7 @@
  "rejected": 135,
  "stale": [
   "u1965.2",
-  "u5811.1",
-  "u8203.1"
+  "u5811.1"
  ],
  "unplaced": [],
  "heads": {

@@ -582,6 +582,8 @@
       const chips=document.createElement('div');chips.className='skpchips';chips.contentEditable='false';
       chips.innerHTML=(it.layers||[]).map(L=>L==='קיצור מרחבי'?'<span class="skpchip sp" tabindex="0" title="דולג: '+esc(it.skipped||'')+'">קיצור מרחבי</span>':
         L==='השלמה'?'<span class="skpchip gem" title="השלמה מהגמרא: לחיצה על ההשלמה בנוסח מבטלת רק אותה">השלמה מהגמרא</span>':'<span class="skpchip">ליטוש</span>').join('')+
+        /* פרומפט 113 ח1: מה שהמנוע המכני עשה - שורה אחת, לא לתור ההחלטות (סוגריים, עיטור, ד"ה לפני כותרת) */
+        (it.mech&&(it.mech.brk+it.mech.hatz+it.mech.dh)?'<span class="skpchip mech" title="'+skpA((it.changes||[]).filter(c=>/^מכני:/.test(c)).join(' · '))+'">'+(it.mech.brk+it.mech.hatz+it.mech.dh)+' תיקונים מכניים הוחלו</span>':'')+
         (nNew?'<span class="skpchip newh" title="לחיצה על הכותרת החומה בנוסח מבטלת רק אותה">כותרת חדשה'+(nNew>1?' ('+nNew+')':'')+'</span>':'')+
         (it.skipped?'<span class="skpskip" hidden>דולג: '+esc(it.skipped)+'</span>':'')+
         (conflict?'<span class="skpconf">הקטע נערך אצלך מאז שההצעה נכתבה. העריכה שלך מוצגת למעלה.</span>':'')+
@@ -636,6 +638,7 @@
       '<span class="skpc">התקבלו '+R.cnt.accept+' · נדחו '+R.cnt.reject+' · נערכו '+R.cnt.edit+(R.stale?' · התיישנו ונשלחו לסבב על הנוסח החי '+R.stale:'')+'</span>'+
       '<span class="skpc">קיצורים מרחביים: '+sp+' · השלמות מהגמרא: '+ad+'</span>'+
       /* פרומפט 28: שורת הציות (הדגשות, רווחים, מקפי תירוץ...) ומה סכם למד מאז הפרק הקודם */
+      (R.out.mech&&(R.out.mech.brk+R.out.mech.hatz+R.out.mech.dh)?'<span class="skpsum">המנוע המכני: '+(R.out.mech.brk+R.out.mech.hatz+R.out.mech.dh)+' תיקונים הוחלו (סוגריים '+R.out.mech.brk+', עיטורים '+R.out.mech.hatz+', ד"ה '+R.out.mech.dh+')</span>':'')+
       (R.out.summary||R.out.learnedNew!=null?'<span class="skpsum">'+esc(R.out.summary||'')+
         (R.out.learnedNew!=null?(R.out.summary?' · ':'')+'<a href="/admin-sakem-learn.html" target="_blank">למדתי מאז הפרק הקודם: '+(+R.out.learnedNew||0)+' כללים חדשים</a>':'')+'</span>':'')+
       skpScore(R.out.score)+

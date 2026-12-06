@@ -77,6 +77,10 @@
       if(w(dels)&&w(ins))return {k:'החלפה',l:'החלפה'};
       return w(dels)?{k:'מחיקה',l:'מחיקה'}:{k:'תוספת',l:'תוספת'}}
     /* היחידות: רצפי שינוי, איחוד מעל רווח בלבד, ואיחוד עד שהסוגריים המסולסלים מאוזנים בשני הצדדים */
+    /* פרומפט 113 ח2 (6.12.2026): שינוי מכני בלבד - סוגר מרובע שקיבל {הס:} בלי שום שינוי אות - מתקבל לבד ואינו נכנס לתור
+       ההחלטות של המנהל (כמו שינוי רווחים). המנוע המכני (SKC.mechFix) הוא שכתב אותו */
+    function mechOnly(a,b){var st=function(x){return String(x).replace(/\{[^{}:\s]{1,4}:|\}/g,'')},n=function(x){return (String(x).match(/\{הס:/g)||[]).length};
+      return /\{הס:\[/.test(b)&&st(a)===st(b)&&n(b)>n(a)&&!/\{(?:ב|אם|מש|דה|נש):/.test(a.replace(/\{(?:ב|אם|מש|דה|נש):[^{}]*\[[^{}]*\}/g,''))}
     function units(orig,text){
       var a=tokens(orig),b=tokens(text),o=ops(a,b),H=[],q=0;
       while(q<o.length){if(o[q].t==='eq'){q++;continue}var s=q;while(q<o.length&&o[q].t!=='eq')q++;H.push({s:s,e:q})}
@@ -92,7 +96,7 @@
         var A=side(o,x.s,x.e,'a'),B=side(o,x.s,x.e,'b'),K=kindOf(ch);
         return {id:i,s:x.s,e:x.e,a:txt(A),b:txt(B),kind:K.k,label:K.l,
           /* שינוי בלתי נראה (רווחים בלבד) - מתקבל לבד ואינו מוצג */
-          quiet:A.concat(B).every(function(t){return t.k==='ws'})||txt(A).replace(/[ \t]+/g,' ')===txt(B).replace(/[ \t]+/g,' ')}});
+          quiet:A.concat(B).every(function(t){return t.k==='ws'})||txt(A).replace(/[ \t]+/g,' ')===txt(B).replace(/[ \t]+/g,' ')||mechOnly(txt(A),txt(B))}});
       return {a:a,b:b,o:o,u:U,orig:String(orig||''),text:String(text||'')}}
     /* הנוסח מצירוף הכרעות: dec[id] = 'a' (קבל) | 'r' (דחה) | {e:'...'} (ערוך) | חסר = def ('a' או 'r') */
     function compose(M,dec,def){

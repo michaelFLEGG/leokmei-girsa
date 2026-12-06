@@ -20,7 +20,8 @@ const D = path.join(ROOT, 'data', 'sakem');
 const arg = (k) => (process.argv.find((x) => x.startsWith('--' + k + '=')) || '').split('=').slice(1).join('=');
 const APPLY = process.argv.includes('--apply');
 const ONLY = arg('only') ? new Set(arg('only').split(',')) : null;
-const REPORT = arg('report') || path.join(D, 'audit', 'p113-out.json');
+/* הדוח נכתב רק בהחלה (או ב---report), כדי שהרצת בדיקה לא תדרוס את דוח ההחלה האחרונה */
+const REPORT = arg('report') || (APPLY ? path.join(D, 'audit', 'p113-out.json') : '');
 const rd = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const sha = (x) => crypto.createHash('sha1').update(JSON.stringify(x)).digest('hex').slice(0, 16);
 
@@ -84,7 +85,6 @@ for (const fn of fs.readdirSync(path.join(D, 'out')).sort()) {
     fs.writeFileSync(f, JSON.stringify(o, null, 1) + "\n");
   }
 }
-fs.mkdirSync(path.dirname(REPORT), { recursive: true });
-fs.writeFileSync(REPORT, JSON.stringify(rep, null, 1) + '\n');
+if (REPORT) { fs.mkdirSync(path.dirname(REPORT), { recursive: true }); fs.writeFileSync(REPORT, JSON.stringify(rep, null, 1) + '\n'); }
 console.log(JSON.stringify(rep.tot));
 rep.jobs.filter((j) => j.fixed || (j.refused && j.refused.length)).forEach((j) => console.log(j.jid, 'פריטים', j.items, 'תוקנו', j.fixed, 'סוגריים', j.brk, 'עיטורים', j.hatz, 'ד"ה', j.dh, j.refused.length ? 'נדחו ' + j.refused.length + ': ' + JSON.stringify(j.refused[0]) : ''));

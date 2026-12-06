@@ -1,13 +1,13 @@
 {
- "when": "2026-12-06T13:24:04.232Z",
+ "when": "2026-12-06T13:23:46.976Z",
  "apply": false,
  "jobs": [
   {
    "jid": "bava-batra-p5",
    "items": 48,
-   "fixed": 0,
-   "brk": 0,
-   "hatz": 0,
+   "fixed": 15,
+   "brk": 4,
+   "hatz": 12,
    "dh": 0,
    "refused": []
   },
@@ -113,8 +113,8 @@
   {
    "jid": "shabbat-p3",
    "items": 34,
-   "fixed": 0,
-   "brk": 0,
+   "fixed": 6,
+   "brk": 9,
    "hatz": 0,
    "dh": 0,
    "refused": []
@@ -131,8 +131,8 @@
   {
    "jid": "shabbat-s4064-mwkr9isa",
    "items": 25,
-   "fixed": 0,
-   "brk": 0,
+   "fixed": 1,
+   "brk": 1,
    "hatz": 0,
    "dh": 0,
    "refused": []
@@ -221,9 +221,9 @@
  ],
  "tot": {
   "items": 571,
-  "fixed": 0,
-  "brk": 0,
-  "hatz": 0,
+  "fixed": 22,
+  "brk": 14,
+  "hatz": 12,
   "dh": 0,
   "refused": 0,
   "decidedSame": 6685

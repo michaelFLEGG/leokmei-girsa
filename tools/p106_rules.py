@@ -306,7 +306,7 @@ def protected_keys(slug, srv):
     return keys, texts
 
 
-def scan(slug, pages, srv=None, heads=None, skip_perek=(), t0=None, mine_only=False, decos=None):
+def scan(slug, pages, srv=None, heads=None, skip_perek=(), t0=None, mine_only=False, decos=None, rules='אגה'):
     import build_site as B
     R = Rec(t0 or int(time.time() * 1000))
     pkeys, ptexts = protected_keys(slug, srv) if mine_only else (set(), set())
@@ -328,7 +328,7 @@ def scan(slug, pages, srv=None, heads=None, skip_perek=(), t0=None, mine_only=Fa
     flat = [(p, u) for p in pages for u in p['units']]
     # א + ג
     for p, u in flat:
-        if u['k'] != 'm':
+        if u['k'] != 'm' or not ('א' in rules or 'ג' in rules):
             continue
         txt = plain(''.join(l[1] for l in u['l'] if len(l) > 1)).strip()
         if not txt:
@@ -363,7 +363,7 @@ def scan(slug, pages, srv=None, heads=None, skip_perek=(), t0=None, mine_only=Fa
         if it['deco'] and it['j'] is None:
             pos[id(it['u'])] = n
     for i, (p, u) in enumerate(flat):
-        if u['k'] != 'hatz':
+        if u['k'] != 'hatz' or 'ה' not in rules:
             continue
         n = pos.get(id(u))
         if n is None:
@@ -443,6 +443,7 @@ def main():
     ap.add_argument('--skip-perek', default='', help='פרקים שלא נוגעים בהם, מופרדים ב-|')
     ap.add_argument('--skip-daf', default='', help='דפים שלא כותבים בהם (קיפול יבש החזיר אותם), מופרדים בפסיק')
     ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--rules', default='אגה', help='פרומפט 113: רק חלק מן הכללים (למשל ה - עיטורים בלבד)')
     ap.add_argument('--out', default=os.path.join(ROOT, 'data', 'fold', 'p106'))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -459,7 +460,7 @@ def main():
         skip = tuple(x for x in a.skip_perek.split('|') if x)
         dp = os.path.join(a.heads_dir, slug + '.deco.json')
         decos = json.load(io.open(dp, encoding='utf-8')) if os.path.exists(dp) else {}
-        edits, opn, st = scan(slug, pages, srv, heads, skip, mine_only=True, decos=decos)
+        edits, opn, st = scan(slug, pages, srv, heads, skip, mine_only=True, decos=decos, rules=a.rules)
         dropped = []
         sd = {x.strip() for x in a.skip_daf.split(',') if x.strip()}
         if sd:

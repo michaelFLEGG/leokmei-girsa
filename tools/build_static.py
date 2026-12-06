@@ -20,8 +20,11 @@
    מתחלף רק כשהתוכן עצמו השתנה. השומר בענן דוחף את המרשם אחרי כל בנייה.
 ד. קישורים רגילים בכל דף: קודם, הבא, דפים קרובים, המסכת, מפת הש"ס, הבית, קיצור הדף
    היומי, ובתחתית נ"ך המפורש וממלכת הזוהר.
+ה. (6.12.2026) "פסוקי נ"ך שבדף": כל פסוק נביאים וכתובים שהגמרא מצטטת מקושר לדף הפרק שלו בנ"ך
+   המפורש (tools/nach_links.py). אינו חלק מגוף העמוד ואינו משנה את lastmod.
 """
 import os, io, re, json, html, hashlib, datetime
+import nach_links   # פסוקי נ"ך שבדף -> נ"ך המפורש (מטה הקידום, 6.12.2026)
 
 BASE = 'https://leokmei.com'
 NAME = 'לאוקמי גירסא'
@@ -524,12 +527,12 @@ def run(site, built, slug):
                     '%s'
                     '<p class="note">קיצור התלמוד הבבלי, דף אחר דף. '
                     '<a href="/quiz.html?m=%s">בחן את עצמך על %s</a> · <a href="/%s">קיצור הדף היומי</a></p><p class="wajn"><a href="https://chat.whatsapp.com/GDrBQEh14zI5r7tx4JP9oU" target="_blank" rel="noopener">הצטרפות לקיצור הדף היומי בווטסאפ</a> <span>הודעה אחת בכל בוקר, עם הדף של היום</span></p>%s'
-                    '<nav class="near"><h2>דפים קרובים ב%s</h2><ul>%s</ul></nav>'
+                    '%s<nav class="near"><h2>דפים קרובים ב%s</h2><ul>%s</ul></nav>'
                     '<nav class="more"><a href="/%s/">%s בקיצור - כל הדפים</a> · <a href="/shas.html">מפת הש"ס</a> · '
                     '<a href="/">דף הבית</a></nav></main>%s</body></html>') % (
                 NAME, sl, esc(mc), esc(daf_words(daf)), esc(m), esc(daf_words(daf)),
                 ('<p class="note">%s</p>' % esc(perek)) if perek else '',
-                sl, esc(daf), g['body'], sl, esc(mc), DAF_YOMI, pn,
+                sl, esc(daf), g['body'], sl, esc(mc), DAF_YOMI, pn, nach_links.block(txt),
                 esc(mc), ''.join(near), sl, esc(mc), FOOTER)
             io.open(os.path.join(d, dp + '.html'), 'w', encoding='utf-8').write(
                 head(title, desc, url, ld, robots='noindex,follow' if is_weak else None) + body)

@@ -1,6 +1,6 @@
 {
  "slug": "bekhorot",
- "made": "2026-12-06 15:13",
+ "made": "2026-12-06 16:17",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -27,14 +27,14 @@
  "perek": {
   "פרק ראשון": {
    "lines": 840,
-   "half": 113,
-   "tail": 23,
-   "ptail": 20,
-   "paras": 499,
+   "half": 112,
+   "tail": 22,
+   "ptail": 19,
+   "paras": 500,
    "lines2": 840,
-   "half2": 113,
-   "tail2": 23,
-   "ptail2": 20,
+   "half2": 112,
+   "tail2": 22,
+   "ptail2": 19,
    "safe": 0,
    "sugg": 27
   },
@@ -66,14 +66,14 @@
   },
   "פרק רביעי": {
    "lines": 295,
-   "half": 49,
-   "tail": 18,
-   "ptail": 16,
-   "paras": 210,
+   "half": 48,
+   "tail": 17,
+   "ptail": 15,
+   "paras": 211,
    "lines2": 295,
-   "half2": 49,
-   "tail2": 18,
-   "ptail2": 16,
+   "half2": 48,
+   "tail2": 17,
+   "ptail2": 15,
    "safe": 0,
    "sugg": 5
   },

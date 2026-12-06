@@ -32,6 +32,8 @@ env:
   SHARDS: '10'
 jobs:
   plan:
+    # אחרי בנייה של השומר - רק כשהצליחה (בנייה שבוטלה או נכשלה לא שינתה את האתר)
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:

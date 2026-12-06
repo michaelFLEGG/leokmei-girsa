@@ -3,7 +3,7 @@
  "jid": "yoma-p2",
  "slug": "yoma",
  "title": "יומא פרק שני - בראשונה · סכם מלא (פרומפט 107)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 285,
@@ -122,7 +122,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 6,
+    "side": 16,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -166,7 +174,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 4,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -213,7 +229,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 1,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -272,7 +296,15 @@
      "ok": true
     }
    ],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 4,
+    "dash": 0,
+    "side": 20,
+    "nose": 5,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -320,7 +352,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 7,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -363,7 +403,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 6,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -411,7 +459,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 8,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -457,7 +513,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 1,
+    "side": 5,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -503,7 +567,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 2,
+    "dash": 0,
+    "side": 7,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -549,7 +621,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 1,
+    "dash": 0,
+    "side": 4,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -596,8 +676,70 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 1,
+    "widow": 0
+   }
   }
  ],
- "t": 1796535784740
+ "t": 1796535787916,
+ "summary": "בפרק: 20 הדגשות במשנה, 11 רווחים, 12 מקפי תירוץ, 85 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 20,
+  "space": 11,
+  "dash": 12,
+  "side": 85,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 11,
+  "perSeg": {
+   "bold": 1.82,
+   "space": 1,
+   "dash": 1.09,
+   "side": 7.82,
+   "nose": 1.73,
+   "widow": 0
+  },
+  "bold": 20,
+  "space": 11,
+  "dash": 12,
+  "side": 85,
+  "nose": 15,
+  "hatz": 0,
+  "abbr": 11,
+  "warnLeft": 45,
+  "block": 0,
+  "lenPct": 93.8,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 1,
+   "newTitles": 15,
+   "coins": 0,
+   "overLeft": 82
+  }
+ },
+ "counts": {
+  "shown": 11,
+  "spatial": 6,
+  "adds": 0,
+  "missing": 0
+ }
 }

@@ -1,0 +1,2888 @@
+{
+ "started": "2026-12-06T09:37:16.599583Z",
+ "screens": [
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "mode": "flow",
+   "t_dom": 1.66,
+   "t_first_row": 2.07,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       11,
+       4096,
+       367,
+       43
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       11,
+       24564,
+       367,
+       104
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       333,
+       34873,
+       45,
+       19
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1327,
+    "fonts": {
+     "Vilna": 457,
+     "Frank": 478
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/kiddushin/phone/flow-0000.jpg",
+     "dh": "093f3f2731271f4e"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/kiddushin/phone/flow-0001.jpg",
+     "dh": "093f3f2731271f4e"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "tablet-p",
+   "mode": "flow",
+   "t_dom": 0.73,
+   "t_first_row": 1.08,
+   "t_reveal": 0.1,
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       161,
+       4875,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       161,
+       29231,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       543,
+       41496,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1327,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/kiddushin/tablet-p/flow-0000.jpg",
+     "dh": "0f0f1f0f1f1f0f8e"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/kiddushin/tablet-p/flow-0001.jpg",
+     "dh": "0f0f1f0f1f1f0f8e"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "tablet-p",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       -6538,
+       431,
+       635,
+       66
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       -42872,
+       114,
+       635,
+       62
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       -59428,
+       706,
+       95,
+       19
+      ]
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1347,
+    "fonts": {
+     "Vilna": 451,
+     "VilnaG": 36,
+     "Frank": 464
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/kiddushin/tablet-p/book-0000.jpg",
+     "dh": "08808c36360e1ee4"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/kiddushin/tablet-p/book-0001.jpg",
+     "dh": "08808c36360e1ee4"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "tablet-l",
+   "mode": "flow",
+   "t_dom": 0.81,
+   "t_first_row": 1.49,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       -3301,
+       318,
+       456,
+       66
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       -22490,
+       101,
+       456,
+       133
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       -31192,
+       761,
+       68,
+       14
+      ]
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1344,
+    "fonts": {
+     "Vilna": 452,
+     "VilnaG": 28,
+     "Frank": 463
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/kiddushin/tablet-l/flow-0000.jpg",
+     "dh": "5a4a1a1e4e1e5ae2"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/kiddushin/tablet-l/flow-0001.jpg",
+     "dh": "5a4a1a1e4e1e5ae2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "tablet-l",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       -3301,
+       318,
+       456,
+       66
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       -22490,
+       101,
+       456,
+       133
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       -31192,
+       761,
+       68,
+       14
+      ]
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1344,
+    "fonts": {
+     "Vilna": 454,
+     "VilnaG": 28,
+     "Frank": 464
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/kiddushin/tablet-l/book-0000.jpg",
+     "dh": "5a4a1a1e4e1e5ae2"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/kiddushin/tablet-l/book-0001.jpg",
+     "dh": "5a4a1a1e4e1e5ae2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "mode": "flow",
+   "t_dom": 0.36,
+   "t_first_row": 0.85,
+   "t_reveal": 0.1,
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       5047,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       471,
+       29403,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       41668,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 457,
+     "Frank": 478
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/kiddushin/desktop/flow-0000.jpg",
+     "dh": "4e4c2e0e4e4c0094"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/kiddushin/desktop/flow-0001.jpg",
+     "dh": "4e4c2e0e4e4c0094"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       800,
+       3832,
+       541,
+       66
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       164,
+       22073,
+       541,
+       157
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       1226,
+       32065,
+       81,
+       16
+      ]
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1343,
+    "fonts": {
+     "Vilna": 455,
+     "VilnaG": 31,
+     "Frank": 465
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/kiddushin/desktop/book-0000.jpg",
+     "dh": "6333737333373385"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/kiddushin/desktop/book-0001.jpg",
+     "dh": "6333737333373385"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "wide",
+   "mode": "flow",
+   "t_dom": 0.64,
+   "t_first_row": 1.14,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       711,
+       5047,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       711,
+       29403,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       1093,
+       41668,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 457,
+     "Frank": 478
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/kiddushin/wide/flow-0000.jpg",
+     "dh": "4c4c4c4c4c4c0c02"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/kiddushin/wide/flow-0001.jpg",
+     "dh": "4c4c4c4c4c4c0c02"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "wide",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       1040,
+       3832,
+       541,
+       66
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       404,
+       22073,
+       541,
+       157
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       1466,
+       32065,
+       81,
+       16
+      ]
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1343,
+    "fonts": {
+     "Vilna": 455,
+     "VilnaG": 31,
+     "Frank": 465
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/kiddushin/wide/book-0000.jpg",
+     "dh": "3726363636363706"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/kiddushin/wide/book-0001.jpg",
+     "dh": "3726363636363706"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "breaker",
+   "vp": "mixed",
+   "mode": "breaker",
+   "probe": {
+    "v": []
+   },
+   "errors": []
+  }
+ ],
+ "print": [
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "perek": "פרק ראשון|האשה נקנית",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/kiddushin.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%94%D7%90%D7%A9%D7%94+%D7%A0%D7%A7%D7%A0%D7%99%D7%AA&tos=1&duplex=0&dry=1&profile=a4lg",
+   "state": "done",
+   "t_layout": 34.9,
+   "report": {
+    "warn": [
+     "7 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ב', ט\"ז, צ', ק\"ג, קמ\"ב, ר\"ו, רנ\"ח"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "dmHidden",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast",
+     "balMid",
+     "pooled",
+     "poolTight"
+    ],
+    "error": null
+   },
+   "pdf": "print/kiddushin-1-a4lg.pdf",
+   "measure_error": " = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/leokmei-girsa/tools/chokker/walk.py\", line 304, in measure_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n",
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "perek": "פרק ראשון|האשה נקנית",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/kiddushin.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%94%D7%90%D7%A9%D7%94+%D7%A0%D7%A7%D7%A0%D7%99%D7%AA&tos=1&duplex=0&dry=1&profile=b5lg",
+   "state": "done",
+   "t_layout": 37.0,
+   "report": {
+    "warn": [
+     "7 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ב', ט\"ז, צ', ק\"ג, קמ\"ב, ר\"ו, רנ\"ח"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "dmHidden",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast",
+     "balMid",
+     "pooled"
+    ],
+    "error": null
+   },
+   "pdf": "print/kiddushin-1-b5lg.pdf",
+   "measure_error": " = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/leokmei-girsa/tools/chokker/walk.py\", line 304, in measure_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n",
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "perek": "פרק ראשון|האשה נקנית",
+   "profile": "book",
+   "url": "https://leokmei.com/kiddushin.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%94%D7%90%D7%A9%D7%94+%D7%A0%D7%A7%D7%A0%D7%99%D7%AA&tos=1&duplex=0&dry=1&profile=a4lg&lay=book",
+   "state": "done",
+   "t_layout": 37.7,
+   "report": {
+    "warn": [
+     "7 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ב', ט\"ז, צ', ק\"ג, קמ\"ב, ר\"ו, רנ\"ח"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "dmHidden",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast",
+     "balMid",
+     "pooled",
+     "poolTight"
+    ],
+    "error": null
+   },
+   "pdf": "print/kiddushin-1-book.pdf",
+   "measure_error": " = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/leokmei-girsa/tools/chokker/walk.py\", line 304, in measure_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n",
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "perek": "פרק שני|האיש מקדש",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/kiddushin.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99%7C%D7%94%D7%90%D7%99%D7%A9+%D7%9E%D7%A7%D7%93%D7%A9&tos=1&duplex=0&dry=1&profile=a4lg",
+   "state": "done",
+   "t_layout": 16.9,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: קכ\"ד"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "dmHidden",
+     "markRuns",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast",
+     "pooled",
+     "balMid"
+    ],
+    "error": null
+   },
+   "pdf": "print/kiddushin-2-a4lg.pdf",
+   "measure_error": " = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/leokmei-girsa/tools/chokker/walk.py\", line 304, in measure_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n",
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "perek": "פרק שני|האיש מקדש",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/kiddushin.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99%7C%D7%94%D7%90%D7%99%D7%A9+%D7%9E%D7%A7%D7%93%D7%A9&tos=1&duplex=0&dry=1&profile=b5lg",
+   "state": "done",
+   "t_layout": 14.1,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: קכ\"ד"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "dmHidden",
+     "markRuns",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ySlices",
+     "ppFast",
+     "pooled"
+    ],
+    "error": null
+   },
+   "pdf": "print/kiddushin-2-b5lg.pdf",
+   "measure_error": " = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/leokmei-girsa/tools/chokker/walk.py\", line 304, in measure_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n",
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "perek": "פרק שלישי|האומר",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/kiddushin.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%94%D7%90%D7%95%D7%9E%D7%A8&tos=1&duplex=0&dry=1&profile=a4lg",
+   "state": "done",
+   "t_layout": 8.4,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "pooled",
+     "ySlices",
+     "balMid",
+     "poolTight",
+     "balDbg",
+     "perekBalanced",
+     "balanced"
+    ],
+    "error": null
+   },
+   "pdf": "print/kiddushin-3-a4lg.pdf",
+   "measure_error": " = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/leokmei-girsa/tools/chokker/walk.py\", line 304, in measure_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n",
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "perek": "פרק שלישי|האומר",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/kiddushin.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%94%D7%90%D7%95%D7%9E%D7%A8&tos=1&duplex=0&dry=1&profile=b5lg",
+   "state": "done",
+   "t_layout": 9.1,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "pooled",
+     "ySlices",
+     "balMid",
+     "poolTight",
+     "balDbg",
+     "perekBalanced"
+    ],
+    "error": null
+   },
+   "pdf": "print/kiddushin-3-b5lg.pdf",
+   "measure_error": " = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/leokmei-girsa/tools/chokker/walk.py\", line 304, in measure_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n",
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "perek": "פרק רביעי|עשרה יוחסין",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/kiddushin.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%91%D7%99%D7%A2%D7%99%7C%D7%A2%D7%A9%D7%A8%D7%94+%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=a4lg",
+   "state": "done",
+   "t_layout": 12.5,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "dmHidden",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ppFast",
+     "pooled",
+     "psSkip",
+     "ySlices",
+     "balMid",
+     "poolTight"
+    ],
+    "error": null
+   },
+   "pdf": "print/kiddushin-4-a4lg.pdf",
+   "measure_error": " = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/leokmei-girsa/tools/chokker/walk.py\", line 304, in measure_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n",
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "perek": "פרק רביעי|עשרה יוחסין",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/kiddushin.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%91%D7%99%D7%A2%D7%99%7C%D7%A2%D7%A9%D7%A8%D7%94+%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=b5lg",
+   "state": "done",
+   "t_layout": 12.2,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "dmHidden",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ppFast",
+     "pooled",
+     "psSkip",
+     "ySlices",
+     "balMid"
+    ],
+    "error": null
+   },
+   "pdf": "print/kiddushin-4-b5lg.pdf",
+   "measure_error": " = measure_pdf(pdf, run.out, '%s/print/%d-%s' % (slug, ki + 1, prof))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/leokmei-girsa/tools/chokker/walk.py\", line 304, in measure_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n",
+   "errors": []
+  }
+ ],
+ "buttons": [
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "לדף הבית",
+   "i": 0,
+   "key": "לדף הבית#1",
+   "shot": "shots/kiddushin/phone/btn-000.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilna": 7,
+     "LGVilnaXB": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "בחירת מסכת או דף",
+   "i": 1,
+   "key": "בחירת מסכת או דף#1",
+   "shot": "shots/kiddushin/phone/btn-001.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       11,
+       4096,
+       367,
+       43
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       11,
+       24564,
+       367,
+       104
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       333,
+       34873,
+       45,
+       19
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1327,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "חזרה מהירה",
+   "i": 2,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/kiddushin/phone/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       11,
+       2449,
+       367,
+       43
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       333,
+       19188,
+       45,
+       19
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "L13-side-long": 1
+    },
+    "rows": 1283,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "חיפוש",
+   "i": 3,
+   "key": "חיפוש#1",
+   "shot": "shots/kiddushin/phone/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       11,
+       2421,
+       367,
+       43
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       333,
+       18851,
+       45,
+       19
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "L13-side-long": 1
+    },
+    "rows": 1283,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "הש\"ס",
+   "i": 4,
+   "key": "הש\"ס#1",
+   "shot": "shots/kiddushin/phone/btn-004.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G05-font-fallback",
+      "sev": "high",
+      "text": "גופן לא נטען: Vilna (166 רכיבים)"
+     }
+    ],
+    "counts": {
+     "G05-font-fallback": 1
+    },
+    "rows": 0,
+    "fonts": {
+     "Vilna": 166,
+     "LGVilnaXB": 1,
+     "LGVilna": 8
+    },
+    "url": "https://leokmei.com/masechet.html?m=kiddushin",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "דף קודם",
+   "i": 5,
+   "key": "דף קודם#1",
+   "shot": "shots/kiddushin/phone/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       11,
+       2388,
+       367,
+       43
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       333,
+       18818,
+       45,
+       19
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "L13-side-long": 1
+    },
+    "rows": 1283,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0&daf=%D7%91.",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "דף הבא",
+   "i": 6,
+   "key": "דף הבא#1",
+   "shot": "shots/kiddushin/phone/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       11,
+       1759,
+       367,
+       43
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       333,
+       18189,
+       45,
+       19
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "L13-side-long": 1
+    },
+    "rows": 1283,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0&daf=%D7%92.",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "גמרא",
+   "i": 7,
+   "key": "גמרא#1",
+   "shot": "shots/kiddushin/phone/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       11,
+       2392,
+       367,
+       43
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       333,
+       18822,
+       45,
+       19
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "L13-side-long": 1
+    },
+    "rows": 1283,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "תוס'",
+   "i": 8,
+   "key": "תוס'#1",
+   "shot": "shots/kiddushin/phone/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       11,
+       2421,
+       367,
+       43
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "G04-tap-small",
+      "sev": "low",
+      "text": "כפתור קטן מדי למגע (63x20): חזרה לדף המלא",
+      "rect": [
+       85,
+       735,
+       63,
+       20
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       333,
+       18851,
+       45,
+       19
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "G04-tap-small": 1,
+     "L13-side-long": 1
+    },
+    "rows": 1283,
+    "fonts": {
+     "Vilna": 435,
+     "Frank": 454
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "עוד",
+   "i": 9,
+   "key": "עוד#1",
+   "shot": "shots/kiddushin/phone/btn-009.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       11,
+       2449,
+       367,
+       43
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "G04-tap-small",
+      "sev": "low",
+      "text": "כפתור קטן מדי למגע (63x20): חזרה לדף המלא",
+      "rect": [
+       85,
+       735,
+       63,
+       20
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       333,
+       19188,
+       45,
+       19
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "G04-tap-small": 1,
+     "L13-side-long": 1
+    },
+    "rows": 1283,
+    "fonts": {
+     "Vilna": 435,
+     "Frank": 454
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "phone",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 10,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/kiddushin/phone/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       11,
+       2449,
+       367,
+       43
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "G04-tap-small",
+      "sev": "low",
+      "text": "כפתור קטן מדי למגע (63x20): חזרה לדף המלא",
+      "rect": [
+       85,
+       735,
+       63,
+       20
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       333,
+       19188,
+       45,
+       19
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "G04-tap-small": 1,
+     "L13-side-long": 1
+    },
+    "rows": 1283,
+    "fonts": {
+     "Vilna": 435,
+     "Frank": 454
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "נ״ך המפורש",
+   "i": 1,
+   "key": "נ״ך המפורש#1",
+   "shot": "shots/kiddushin/desktop/btn-001.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       5047,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       471,
+       29403,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       41668,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "מסכת",
+   "i": 2,
+   "key": "מסכת#1",
+   "shot": "shots/kiddushin/desktop/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       5047,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       471,
+       29403,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       41668,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "דף קודם (Ctrl+חץ ימינה)",
+   "i": 3,
+   "key": "דף קודם (Ctrl+חץ ימינה)#1",
+   "shot": "shots/kiddushin/desktop/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       5025,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       471,
+       29381,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       41646,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0&daf=%D7%91.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "דף",
+   "i": 4,
+   "key": "דף#1",
+   "shot": "shots/kiddushin/desktop/btn-004.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       5047,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       471,
+       29403,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       41668,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "דף הבא (Ctrl+חץ שמאלה)",
+   "i": 5,
+   "key": "דף הבא (Ctrl+חץ שמאלה)#1",
+   "shot": "shots/kiddushin/desktop/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       4462,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       471,
+       28818,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       41083,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "הגמרא בצד הדף (מ)",
+   "i": 6,
+   "key": "הגמרא בצד הדף (מ)#1",
+   "shot": "shots/kiddushin/desktop/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       831,
+       5047,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       831,
+       29403,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       1213,
+       41668,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 458,
+     "Frank": 481
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א",
+   "i": 7,
+   "key": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א#1",
+   "shot": "shots/kiddushin/desktop/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       5047,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       471,
+       29403,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       41668,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 435,
+     "Frank": 454
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "תצוגה",
+   "i": 8,
+   "key": "תצוגה#1",
+   "shot": "shots/kiddushin/desktop/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       5047,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       471,
+       29403,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       41668,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 435,
+     "Frank": 454
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "שיתוף",
+   "i": 9,
+   "key": "שיתוף#1",
+   "shot": "shots/kiddushin/desktop/btn-009.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       5047,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …כדרכה מאן לימא שאין הנאה לשניהםועוד דהוקש משכבי אשה לשלא כדר…",
+      "rect": [
+       471,
+       29403,
+       498,
+       124
+      ],
+      "daf": "כב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       41668,
+       81,
+       16
+      ],
+      "daf": "לא."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 2,
+     "L13-side-long": 1
+    },
+    "rows": 1911,
+    "fonts": {
+     "Vilna": 435,
+     "Frank": 454
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "חזרה מהירה",
+   "i": 10,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/kiddushin/desktop/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       3669,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "L15-side-two-lines",
+      "sev": "med",
+      "text": "כותרת צד נשברת לשתי שורות: כדתניא: לת\"ק",
+      "rect": [
+       804,
+       11202,
+       40,
+       44
+      ],
+      "daf": "יד:"
+     },
+     {
+      "rule": "L15-side-two-lines",
+      "sev": "med",
+      "text": "כותרת צד נשברת לשתי שורות: כדתניא: ר\"ע",
+      "rect": [
+       804,
+       15427,
+       40,
+       44
+      ],
+      "daf": "יח."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       28011,
+       81,
+       16
+      ],
+      "daf": "לא."
+     },
+     {
+      "rule": "L15-side-two-lines",
+      "sev": "med",
+      "text": "כותרת צד נשברת לשתי שורות: - א",
+      "rect": [
+       834,
+       42042,
+       11,
+       44
+      ],
+      "daf": "מו:"
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: הַמְקַדֵּשׁ אֶת הָאִשָּׁה",
+      "rect": [
+       471,
+       46346,
+       498,
+       34
+      ],
+      "daf": "נ."
+     },
+     {
+      "rule": "L15-side-two-lines",
+      "sev": "med",
+      "text": "כותרת צד נשברת לשתי שורות: ור\"ש לשיטתו, דתניא",
+      "rect": [
+       778,
+       53245,
+       66,
+       44
+      ],
+      "daf": "נח."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: הַמְקַדֵּשׁ בִּתְרוּמוֹת",
+      "rect": [
+       471,
+       53448,
+       498,
+       34
+      ],
+      "daf": "נח."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "L15-side-two-lines": 4,
+     "L13-side-long": 1,
+     "L11-dup-row": 2
+    },
+    "rows": 1847,
+    "fonts": {
+     "Vilna": 435,
+     "Frank": 454
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "עוד",
+   "i": 11,
+   "key": "עוד#1",
+   "shot": "shots/kiddushin/desktop/btn-011.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       2978,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       22004,
+       81,
+       16
+      ],
+      "daf": "לא."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: הַמְקַדֵּשׁ אֶת הָאִשָּׁה",
+      "rect": [
+       471,
+       36389,
+       498,
+       34
+      ],
+      "daf": "נ."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: הַמְקַדֵּשׁ בִּתְרוּמוֹת",
+      "rect": [
+       471,
+       41866,
+       498,
+       34
+      ],
+      "daf": "נח."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "L13-side-long": 1,
+     "L11-dup-row": 2
+    },
+    "rows": 1847,
+    "fonts": {
+     "Vilna": 435,
+     "Frank": 454
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "הצג או הסתר את פסקאות הסיכום בסוגיות (נש",
+   "i": 12,
+   "key": "הצג או הסתר את פסקאות הסיכום בסוגיות (נש#1",
+   "shot": "shots/kiddushin/desktop/btn-012.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       2978,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       22004,
+       81,
+       16
+      ],
+      "daf": "לא."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: הַמְקַדֵּשׁ אֶת הָאִשָּׁה",
+      "rect": [
+       471,
+       36389,
+       498,
+       34
+      ],
+      "daf": "נ."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: הַמְקַדֵּשׁ בִּתְרוּמוֹת",
+      "rect": [
+       471,
+       41866,
+       498,
+       34
+      ],
+      "daf": "נח."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "L13-side-long": 1,
+     "L11-dup-row": 2
+    },
+    "rows": 1847,
+    "fonts": {
+     "Vilna": 435,
+     "Frank": 454
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 14,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#1",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 15,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#2",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 16,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#3",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 17,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#4",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 18,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#5",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 19,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#6",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 20,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#7",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 21,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#8",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "kiddushin",
+   "vp": "desktop",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 22,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/kiddushin/desktop/btn-022.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T11-final-letter-mid",
+      "sev": "med",
+      "text": "אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…",
+      "rect": [
+       471,
+       2978,
+       498,
+       52
+      ],
+      "daf": "ו:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: • בעו מרב עולא",
+      "rect": [
+       853,
+       22004,
+       81,
+       16
+      ],
+      "daf": "לא."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: הַמְקַדֵּשׁ אֶת הָאִשָּׁה",
+      "rect": [
+       471,
+       36389,
+       498,
+       34
+      ],
+      "daf": "נ."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: הַמְקַדֵּשׁ בִּתְרוּמוֹת",
+      "rect": [
+       471,
+       41866,
+       498,
+       34
+      ],
+      "daf": "נח."
+     }
+    ],
+    "counts": {
+     "T11-final-letter-mid": 1,
+     "L13-side-long": 1,
+     "L11-dup-row": 2
+    },
+    "rows": 1847,
+    "fonts": {
+     "Vilna": 435,
+     "Frank": 454
+    },
+    "url": "https://leokmei.com/kiddushin.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  }
+ ],
+ "net": {
+  "phone": {
+   "foreign": {
+    "static.cloudflareinsights.com": 25,
+    "leokmei-suggest.m7654301.workers.dev": 69,
+    "www.clarity.ms": 13,
+    "scripts.clarity.ms": 13,
+    "c.clarity.ms": 2,
+    "c.bing.com": 1,
+    "l.clarity.ms": 9,
+    "u.clarity.ms": 3,
+    "cloudflareinsights.com": 1,
+    "r.clarity.ms": 2,
+    "t.clarity.ms": 4,
+    "i.clarity.ms": 3,
+    "n.clarity.ms": 2,
+    "b.clarity.ms": 3,
+    "q.clarity.ms": 3,
+    "p.clarity.ms": 3,
+    "s.clarity.ms": 3,
+    "g.clarity.ms": 3
+   },
+   "bad": {},
+   "requests": 582
+  },
+  "tablet-p": {
+   "foreign": {
+    "static.cloudflareinsights.com": 2,
+    "leokmei-suggest.m7654301.workers.dev": 6,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "c.clarity.ms": 2,
+    "c.bing.com": 1,
+    "k.clarity.ms": 4
+   },
+   "bad": {},
+   "requests": 69
+  },
+  "tablet-l": {
+   "foreign": {
+    "static.cloudflareinsights.com": 2,
+    "leokmei-suggest.m7654301.workers.dev": 6,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "c.clarity.ms": 2,
+    "p.clarity.ms": 4,
+    "c.bing.com": 1
+   },
+   "bad": {},
+   "requests": 69
+  },
+  "desktop": {
+   "foreign": {
+    "static.cloudflareinsights.com": 40,
+    "leokmei-suggest.m7654301.workers.dev": 125,
+    "www.clarity.ms": 20,
+    "scripts.clarity.ms": 20,
+    "c.clarity.ms": 20,
+    "c.bing.com": 10,
+    "j.clarity.ms": 14,
+    "r.clarity.ms": 7,
+    "cloudflareinsights.com": 1,
+    "q.clarity.ms": 3,
+    "n.clarity.ms": 3,
+    "b.clarity.ms": 6,
+    "o.clarity.ms": 6,
+    "h.clarity.ms": 3,
+    "g.clarity.ms": 6,
+    "p.clarity.ms": 14,
+    "k.clarity.ms": 3,
+    "e.clarity.ms": 3
+   },
+   "bad": {},
+   "requests": 1163
+  },
+  "wide": {
+   "foreign": {
+    "static.cloudflareinsights.com": 2,
+    "leokmei-suggest.m7654301.workers.dev": 6,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "c.clarity.ms": 2,
+    "s.clarity.ms": 3,
+    "c.bing.com": 1
+   },
+   "bad": {},
+   "requests": 69
+  }
+ },
+ "errors": [],
+ "breaker_metrics": {
+  "slow3g": {
+   "first_row_s": 17.0,
+   "kb": 1438
+  },
+  "sitemap_urls": 4979
+ },
+ "finished": "2026-12-06T09:45:22.549817Z",
+ "args": {
+  "site": "leokmei",
+  "only": "kiddushin",
+  "out": "/tmp/kw/walk.json",
+  "parts": "flow,buttons,print",
+  "viewports": "",
+  "print_profiles": "a4lg,b5lg,book",
+  "all_booklets": false,
+  "max_tiles": 400,
+  "sample": 24,
+  "max_buttons": 60,
+  "max_pages": 40,
+  "pause": 1.5,
+  "shard": "",
+  "no_breaker": false,
+  "breaker_slug": "bava-batra",
+  "breaker_missing": "כ."
+ }
+}

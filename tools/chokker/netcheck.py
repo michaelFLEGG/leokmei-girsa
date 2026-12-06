@@ -6,6 +6,7 @@
   X11  דחיסה: קובץ טקסט מעל 100KB (js, css, json, html) חייב להימסר דחוס (gzip או br)
   X12  תוכן מעורב: כל משאב http:// (לא https) בדף
   X13  קישורים יוצאים מדף הבית: כל קישור פנימי או לאתר אחות עונה 200 (בלי הזוהר)
+  X15  PWA: manifest נטען, וכל אייקון שבו עונה 200 כתמונה (192 ו-512 לפחות)
   X14  כותרות מטמון: סקריפט/עיצוב בלי ?v= לא יימסר עם מטמון של יותר מיומיים (גולש חוזר לא יקבל תיקון)
 
   python tools/chokker/netcheck.py data/chokker/runs/<תאריך>   -> <run>/netcheck.json  (רשימת {rule,site,page,text})
@@ -81,6 +82,20 @@ def main(run):
                         s2, _, _ = get(a)
                     if s2 != 200:
                         v('X13-link', site, pg, 'קישור בדף הבית עונה %d: %s' % (s2, a))
+        # X15
+        st, h, b = get(base + '/manifest.webmanifest')
+        try:
+            mf = json.loads(b.decode('utf-8'))
+            sizes = set()
+            for ic in mf.get('icons', []):
+                s2, h2, _ = get(urllib.parse.urljoin(base + '/', ic['src']), enc=False)
+                sizes.add(ic.get('sizes'))
+                if s2 != 200 or not h2.get('content-type', '').startswith('image/'):
+                    v('X15-pwa', site, '/manifest.webmanifest', 'אייקון %s עונה %s (%s)' % (ic['src'], s2, h2.get('content-type')))
+            if not {'192x192', '512x512'} <= sizes:
+                v('X15-pwa', site, '/manifest.webmanifest', 'חסרים אייקונים 192 ו-512: יש %s' % sorted(x for x in sizes if x))
+        except Exception as e:
+            v('X15-pwa', site, '/manifest.webmanifest', 'manifest לא נטען או אינו JSON (%s)' % st)
         # X11 + X14
         for a, pg in list(seen_assets.items())[:40]:
             st, h, b = get(a)

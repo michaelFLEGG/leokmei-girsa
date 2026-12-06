@@ -3430,8 +3430,8 @@
      "נמצא"
     ]
    ],
-   "last": "2026-12-05",
-   "nights": 14
+   "last": "2026-12-06",
+   "nights": 15
   },
   "8a68a384d3da": {
    "rule": "N01-foreign-domain",
@@ -17524,8 +17524,8 @@
      "נמצא"
     ]
    ],
-   "last": "2026-12-05",
-   "nights": 9
+   "last": "2026-12-06",
+   "nights": 10
   },
   "5f6b28872efa": {
    "rule": "T06-gregorian",
@@ -17851,8 +17851,8 @@
      "נמצא"
     ]
    ],
-   "last": "2026-12-05",
-   "nights": 9
+   "last": "2026-12-06",
+   "nights": 10
   },
   "7b35a7f0927c": {
    "rule": "T06-gregorian",
@@ -164523,8 +164523,8 @@
      "נמצא"
     ]
    ],
-   "last": "2026-12-05",
-   "nights": 5
+   "last": "2026-12-06",
+   "nights": 6
   },
   "52798bd254d6": {
    "rule": "G04-tap-small",
@@ -164578,7 +164578,7 @@
    "text": "כפתור קטן מדי למגע (63x20): חזרה לדף המלא",
    "evidence": {},
    "first": "2026-11-30",
-   "status": "פתוח",
+   "status": "נעלם",
    "sev": "low",
    "title": "כפתורים נוחים למגע בטאבלט ובטלפון",
    "scopes": [
@@ -164607,6 +164607,10 @@
     [
      "2026-11-30",
      "נמצא"
+    ],
+    [
+     "2026-12-06",
+     "נעלם"
     ]
    ],
    "last": "2026-12-05",
@@ -165016,8 +165020,8 @@
      "נמצא"
     ]
    ],
-   "last": "2026-12-05",
-   "nights": 5
+   "last": "2026-12-06",
+   "nights": 6
   },
   "536a1f7686bf": {
    "rule": "P07-engine-warn",
@@ -169028,7 +169032,7 @@
     "daf": "כב:"
    },
    "first": "2026-12-03",
-   "status": "פתוח",
+   "status": "תוקן",
    "sev": "med",
    "title": "אות סופית באמצע מילה",
    "scopes": [
@@ -169046,10 +169050,14 @@
     [
      "2026-12-03",
      "נמצא"
+    ],
+    [
+     "2026-12-06",
+     "תוקן: textfix T11 בשכבה, קומיט 3c451d66b; ממתין לפרסום (תור הפרסום עמוס), יאומת בהליכה הבאה"
     ]
    ],
-   "last": "2026-12-05",
-   "nights": 3
+   "last": "2026-12-06",
+   "nights": 4
   },
   "1e5d267bd649": {
    "rule": "L18-heading-no-space",
@@ -171121,6 +171129,52 @@
     ]
    ],
    "last": "2026-12-05",
+   "nights": 1
+  },
+  "1d74c16fa7ad": {
+   "rule": "G04-tap-small",
+   "site": "leokmei",
+   "page": "*",
+   "text": "כפתור קטן מדי למגע (63x20): חזרה לדף",
+   "evidence": {},
+   "first": "2026-12-06",
+   "status": "פתוח",
+   "sev": "low",
+   "title": "כפתורים נוחים למגע בטאבלט ובטלפון",
+   "scopes": [
+    "phone/btn:השתקת צליל הלחיצה kiddushin",
+    "phone/btn:עוד kiddushin",
+    "phone/btn:תוס' kiddushin"
+   ],
+   "history": [
+    [
+     "2026-12-06",
+     "נמצא"
+    ]
+   ],
+   "last": "2026-12-06",
+   "nights": 1
+  },
+  "5b702b0eb467": {
+   "rule": "E02-walk",
+   "site": "*",
+   "page": "*",
+   "text": "מדידת ה-PDF נכשלה (תקלה בחוקר): ^^^^^^^\n  File \"/home/user/leokmei-girsa/tools/chokker/walk.py\", line 304, in measure_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n",
+   "evidence": {},
+   "first": "2026-12-06",
+   "status": "פתוח",
+   "sev": "info",
+   "title": "תקלה בהליכה עצמה (החוקר מתקן את עצמו)",
+   "scopes": [
+    "walk"
+   ],
+   "history": [
+    [
+     "2026-12-06",
+     "נמצא"
+    ]
+   ],
+   "last": "2026-12-06",
    "nights": 1
   }
  }

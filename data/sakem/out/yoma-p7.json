@@ -3,7 +3,7 @@
  "jid": "yoma-p7",
  "slug": "yoma",
  "title": "יומא פרק שביעי - בא כה\"ג · סכם מלא (פרומפט 107)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 1230,
@@ -128,7 +128,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 6,
+    "space": 0,
+    "dash": 0,
+    "side": 5,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -209,7 +217,15 @@
    ],
    "keep": [
     "וכשראהו אלכסנדרוס ירד - המשך הקושיה (סוף המעשה שבברייתא), ולא התירוץ; התירוץ בשורה שאחריה במקף"
-   ]
+   ],
+   "abs": {
+    "bold": 8,
+    "space": 1,
+    "dash": 7,
+    "side": 20,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -271,7 +287,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 4,
+    "side": 20,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -330,7 +354,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 4,
+    "side": 10,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -372,7 +404,15 @@
     "ארוך מהמקור"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 9,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -437,7 +477,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 14,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -528,7 +576,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 5,
+    "side": 21,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -595,7 +651,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 1,
+    "dash": 2,
+    "side": 12,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -674,7 +738,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 12,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -739,7 +811,15 @@
     "ארוך מהמקור, גם עם התוספת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 23,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -814,8 +894,70 @@
      "ok": true
     }
    ],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 8,
+    "nose": 2,
+    "widow": 0
+   }
   }
  ],
- "t": 1796538949814
+ "t": 1796538954336,
+ "summary": "בפרק: 28 הדגשות במשנה, 9 רווחים, 28 מקפי תירוץ, 145 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 28,
+  "space": 9,
+  "dash": 28,
+  "side": 145,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 11,
+  "perSeg": {
+   "bold": 2.55,
+   "space": 0.82,
+   "dash": 2.55,
+   "side": 13.18,
+   "nose": 1.55,
+   "widow": 0
+  },
+  "bold": 28,
+  "space": 9,
+  "dash": 28,
+  "side": 145,
+  "nose": 17,
+  "hatz": 0,
+  "abbr": 24,
+  "warnLeft": 88,
+  "block": 0,
+  "lenPct": 96.9,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 17,
+   "coins": 0,
+   "overLeft": 123
+  }
+ },
+ "counts": {
+  "shown": 11,
+  "spatial": 0,
+  "adds": 38,
+  "missing": 0
+ }
 }

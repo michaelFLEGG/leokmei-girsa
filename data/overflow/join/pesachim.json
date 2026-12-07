@@ -1,6 +1,6 @@
 {
  "slug": "pesachim",
- "made": "2026-12-07 10:43",
+ "made": "2026-12-07 11:33",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -143,15 +143,15 @@
    "sugg": 27
   },
   "פרק עשירי": {
-   "lines": 1211,
-   "half": 147,
-   "tail": 48,
-   "ptail": 39,
-   "paras": 832,
-   "lines2": 1211,
-   "half2": 147,
-   "tail2": 48,
-   "ptail2": 39,
+   "lines": 1209,
+   "half": 136,
+   "tail": 35,
+   "ptail": 26,
+   "paras": 844,
+   "lines2": 1209,
+   "half2": 136,
+   "tail2": 35,
+   "ptail2": 26,
    "safe": 0,
    "sugg": 27
   }

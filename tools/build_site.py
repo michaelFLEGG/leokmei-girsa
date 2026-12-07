@@ -7692,6 +7692,12 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   function barH(){const b=document.querySelector('.bar');
     document.documentElement.style.setProperty('--barH',(b?b.getBoundingClientRect().height:52)+'px')}
   function refDaf(ref){const m=/\.(\d+[ab])\.(\d+)$/.exec(ref||'');return m?[m[1],+m[2]]:null}
+  /* הדף במגירה שמכיל את הקטע. בבבלי לפי ציון הדף שבמפתח; בירושלמי (שקלים, 7.12.2026) המפתח הוא פרק.הלכה.קטע
+     ואין בו דף, ולכן לפי רשימת הקטעים של הדף, ואם הקטע אינו בה - הדף הראשון של אותה הלכה. בלי זה המגירה נתקעה בשקט על "טוען". */
+  function srcPageOf(pages,keys,ref){
+    const d=refDaf(ref);if(d)return keys.findIndex(k=>pages[k].daf===d[0]);
+    let i=keys.findIndex(k=>(pages[k].refs||[]).indexOf(ref)>-1);if(i>-1||!ref)return i;
+    const pre=ref.replace(/\.\d+$/,'.');return keys.findIndex(k=>(pages[k].refs||[]).some(r=>r.indexOf(pre)===0))}
   /* מפתח סדר של קטע: דף (2a=4, 2b=5) ומספר הקטע בו */
   function refKey(ref){const m=/\.(\d+)([ab])\.(\d+)$/.exec(ref||'');return m?(+m[1]*2+(m[2]==='b'?1:0))*1000+(+m[3]):null}
   function refList(){
@@ -7747,8 +7753,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   function srcGo(ref,smooth){
     if(!SX||!SRC)return;
     SX.ref=ref;
-    const d=refDaf(ref);
-    const i=SX.keys.findIndex(k=>SRC.pages[k].daf===d[0]);
+    const i=srcPageOf(SRC.pages,SX.keys,ref);
     if(i<0)return;
     const b=srcBody();
     if(i<SX.lo||i>SX.hi){SX.lo=SX.hi=i;b.innerHTML=srcPageHTML(i)}   /* דף אחר: נטען ברקע */
@@ -7928,8 +7933,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       dv.addEventListener('dblclick',()=>{setH(38);try{localStorage.setItem('lg-srch','38')}catch(e){}})}
     loadSrc().then(j=>{
       SX.keys=Object.keys(j.pages);
-      const d=refDaf(ref);if(!d)return;
-      const i=SX.keys.findIndex(k=>j.pages[k].daf===d[0]);
+      const i=srcPageOf(j.pages,SX.keys,ref);
       if(i<0){srcBody().innerHTML='<div class="ld">הקטע אינו בגמרא שנטענה.</div>';return}
       SX.lo=SX.hi=i;
       srcBody().innerHTML=srcPageHTML(i);

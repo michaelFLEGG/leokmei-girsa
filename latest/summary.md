@@ -1,18 +1,18 @@
-# החוקר - סיכום הלילה 2026-12-06
+# החוקר - סיכום הלילה 2026-12-07
 
-מסכים: 930 · הדפסות: 640 · כפתורים: 1192 · ממצאים ייחודיים: 415 · חדשים: 14 · נסיגות: 1 · נעלמו/אומתו: 26
+מסכים: 930 · הדפסות: 640 · כפתורים: 1195 · ממצאים ייחודיים: 459 · חדשים: 57 · נסיגות: 0 · נעלמו/אומתו: 13
 
 ## לפי כלל (פתוחים הלילה)
 
-- L13-side-long (129) - כותרת צד עד שתי מילים, שלוש רק בחריג
+- L13-side-long (125) - כותרת צד עד שתי מילים, שלוש רק בחריג
+- L18-heading-no-space (51) - כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0
 - P07-engine-warn (36) - מנוע ההדפסה אינו מתריע
-- L05-peliga (32) - "חלקו/חולק" במקום פליגא/פלגו/פליג
-- P04-white-gap (28) - אין חללים לבנים גדולים בהדפסה
+- L23-heading-orphan (30) - לעולם אין להפריד כותרת מהילדים שלה
+- L05-peliga (27) - "חלקו/חולק" במקום פליגא/פלגו/פליג
+- P04-white-gap (27) - אין חללים לבנים גדולים בהדפסה
 - P05-unbalanced-end (24) - כל סוף פרק מאוזן בין שני הטורים ולא "צולע"
 - T08-space-before-punct (22) - רווח לפני סימן פיסוק
-- T11-final-letter-mid (22) - אות סופית באמצע מילה
-- L18-heading-no-space (16) - כל כותרת רגילה - תמיד לפחות רווח לפניה כמו Ctrl+0
-- L23-heading-orphan (13) - לעולם אין להפריד כותרת מהילדים שלה
+- T11-final-letter-mid (21) - אות סופית באמצע מילה
 - L03-yesh-beineihem (11) - "נפק"מ" ולא "יש ביניהם"
 - T14-stuck-key (11) - מקש תקוע: אות שחוזרת 4 פעמים, הברה שחוזרת 4 פעמים, נקודתיים משולשות או סימן רשימה כפול
 - G04-tap-small (10) - כפתורים נוחים למגע בטאבלט ובטלפון
@@ -29,9 +29,7 @@
 - T03-latin (1) - אותיות לועזיות בגוף הטקסט (מותר רק leokmei.com, PDF, QR, A4, B5)
 - L19-side-dup (1) - כותרת צד משוכפלת: "איבעיא · איבעיא", כותרת שחוזרת על עצמה, או אותו דובר בשורת הכותרת ובשורה שאחריה - שם הדובר פעם אחת
 - N03-bot-block (1) - הגנת הגירוד של ממלכת הזוהר חוסמת את החוקר (403) - הליכה חלקית, לא תקלת גולש
-- E01-console (1) - אין שגיאות JavaScript
 - P06-print-slow (1) - ההדפסה מהירה גם למבקר
-- N02-http-error (1) - אין בקשה שנכשלת (404/500)
 
 ## דוגמאות (עד 5 לכל כלל)
 
@@ -58,12 +56,11 @@
 - `f92bdde0130c` [פתוח] N01-foreign-domain * · net · leokmei-suggest.m7654301.workers.dev (42 בקשות) שרת ההצעות וההדפסה - לבדוק שנטפרי אינו חוסם (רצוי להעביר תחת leokmei.com)
 - `9272812950f3` [פתוח] N01-foreign-domain * · net · leokmei.com (3 בקשות) 
 - `a48576293f4a` [פתוח] N01-foreign-domain * · net · pages.dev (1 בקשות) 
-- `fea891392977` [פתוח] N02-http-error * · net · 503 https://leokmei.com/rashut/shas-meilah.json
 - `745fdd11b25b` [פתוח] P04-white-gap berakhot · print/a4lg/פרק חמישי|אין עומדין,print/a4lg/פרק ראשון|מאמתי,print/a4lg/פרק רביעי|תפלת השחר · חלל לבן של 65.5 מ"מ בעמוד 1
 - `95a2cb2bced2` [פתוח] P04-white-gap yevamot · print/a4lg/פרק  תשיעי|יש מותרות,print/a4lg/פרק אחד עשר|נושאין על האנוסה,print/a4lg/פרק ארבעה עשר|חרש שנשא · חלל לבן של 249.9 מ"מ בעמוד 1
 - `42796e5ecc9b` [פתוח] P04-white-gap shabbat · print/a4lg/פרק אחד ועשרים|נוטל,print/a4lg/פרק אחד עשר|הזורק,print/a4lg/פרק ארבעה ועשרים|מי שהחשיך · חלל לבן של 164.6 מ"מ בעמוד 1
-- `a5c2f644e07b` [פתוח] P04-white-gap rosh-hashanah · print/a4lg/פרק ראשון|ארבעה ראשי שנים,print/a4lg/פרק רביעי|יום טוב,print/a4lg/פרק שלישי|ראוהו ב"ד · חלל לבן של 74.7 מ"מ בעמוד 1
 - `fc9585633328` [פתוח] P04-white-gap nedarim · print/a4lg/פרק עשירי|נערה המאורסה,print/a4lg/פרק ראשון|כל כינויי,print/a4lg/פרק רביעי|אין בין המודר · חלל לבן של 62.0 מ"מ בעמוד 1
+- `318ee09f19e9` [פתוח] P04-white-gap nazir · print/a4lg/פרק חמישי|בית שמאי,print/a4lg/פרק ראשון|כל כינויי,print/a4lg/פרק רביעי|מי שאמר · חלל לבן של 72.1 מ"מ בעמוד 1
 - `574f324d5abf` [פתוח] P05-unbalanced-end shabbat · print/a4lg/פרק אחד ועשרים|נוטל,print/a4lg/פרק אחד עשר|הזורק,print/a4lg/פרק ארבעה עשר|שמונה שרצים · סוף הפרק צולע: הפרש 12.2 מ"מ בין הטורים
 - `d418b668f3ab` [פתוח] P05-unbalanced-end taanit · print/a4lg/פרק ראשון|מאימתי,print/a4lg/פרק רביעי|בשלושה פרקים,print/b5lg/פרק רביעי|בשלושה פרקים · סוף הפרק צולע: הפרש 11.2 מ"מ בין הטורים
 - `5099c261d166` [פתוח] P05-unbalanced-end keritot · print/a4lg/פרק ראשון|שלושים ושש,print/a4lg/פרק רביעי|ספק אכל חלב,print/a4lg/פרק שישי|המביא אשם · סוף הפרק צולע: הפרש 13.2 מ"מ בין הטורים
@@ -77,7 +74,6 @@
 - `48f54d0dd7af` [פתוח] T14-stuck-key gittin · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ה. ה. תנן: המביא גט ממדה"י, וא…
 - `7d7276a27e53` [פתוח] T14-stuck-key menachot · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ו. ו. רשבדר"א: דיש לומר שיחזור…
 - `9f1ec41bf1d0` [פתוח] T14-stuck-key bekhorot · desktop/book,desktop/flow,phone/flow · מקש תקוע (אות, הברה או סימן שחוזרים): …ת"ש: א. א. והמוכר לו אף שאינו רשאי…
-- `f798d75ebaa6` [פתוח] E01-console meilah · phone/flow · console.error: Failed to load resource: the server responded with a status of 503 ()
 - `a35b35cd8234` [פתוח] L02-shone-kan bekhorot · desktop/book,desktop/flow,phone/flow · "שאני כאן" ולא "שונה כאן": … לאכלה אמרה התורה ולא לשריפה! שונה כאן, שכתוב לדורותיכם.…
 - `00da2539fc8b` [פתוח] L03-yesh-beineihem shabbat · desktop/book,desktop/flow,phone/flow · "נפק"מ" ולא "יש ביניהם": …יאמרו טבילה בת יומא עולה לה. ויש ביניהם: כשריסקם לגמרי.…
 - `914b8407f582` [פתוח] L03-yesh-beineihem eruvin · desktop/book,desktop/flow,phone/flow · "נפק"מ" ולא "יש ביניהם": …• ולא כת"ק ויש ביניהם דרב אחלי דבעי ארבעה …
@@ -91,10 +87,10 @@
 - `6a052f24b1f2` [פתוח] L05-peliga zevachim · desktop/book,desktop/flow,phone/flow · "חלקו/חולק" במקום פליגא/פלגו: …בי זירא: כשרין ואין מרצין, וכי פליג - באחת פליג, או"ד כשרין …
 - `73c53ca1feb3` [פתוח] L05-peliga zevachim · desktop/flow,wide/flow · "חלקו/חולק" במקום פליגא/פלגו: … מכאן אינן חוצצות. אדרי"ו ודאי פליגא, אדריבדר"ח מי לימא דפלי…
 - `71713f4ad0ad` [פתוח] L13-side-long bava-metzia · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: • מ''ק בר''ח לרב אשי
-- `039f7b3cefa0` [פתוח] L13-side-long bava-metzia · desktop/flow,wide/flow · כותרת צד ארוכה מ-3 מילים: -א. דחה ר"ז מרבא
-- `7c737937e1d5` [פתוח] L13-side-long bava-metzia · desktop/flow,wide/flow · כותרת צד ארוכה מ-3 מילים: -ב. אלא ר"ז מרבא
 - `5db75cd7d844` [פתוח] L13-side-long arakhin · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: ר"י ור' יוסי ור"ש
-- `ecf0db33c84b` [פתוח] L13-side-long rosh-hashanah · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: עד שבא ר"ע ולימד
+- `b296714fbf22` [פתוח] L13-side-long nedarim · desktop/flow,wide/flow · כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי
+- `a5ede6b082e8` [פתוח] L13-side-long temurah · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: א.• איתיביה רבא לר"נ
+- `33bbcec6c6a9` [פתוח] L13-side-long temurah · desktop/book,desktop/flow,phone/flow · כותרת צד ארוכה מ-3 מילים: מה תלמודא? אמר אביי
 - `25aa9cf2fc1b` [פתוח] L16-side-repeat sukkah · desktop/flow,wide/flow · הטקסט חוזר על כותרת הצד: ת"ר
 - `1e5b87e34f27` [פתוח] L16-side-repeat pesachim · desktop/flow,wide/flow · הטקסט חוזר על כותרת הצד: א
 - `e6ffc48c1ece` [פתוח] L18-heading-no-space berakhot · desktop/book,desktop/flow,phone/flow · כותרת בלי רווח לפניה: אמר שלמה כנגד דוד אביו, שדר בחמשה עולמים
@@ -113,7 +109,7 @@
 - `71a6b08159de` [פתוח] T11-final-letter-mid sukkah · desktop/flow,wide/flow · אות סופית באמצע מילה: …אביי:תשבוכעיןתדורו, רב:א:פרצהקוראתלגנב, ונ…
 - `d52bd8c38f7a` [פתוח] T11-final-letter-mid kiddushin · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …י את לעצמך' לאשתו - האם גירושיןלמלאכה אמר לה, או לגמרי?…
 - `f781f7eafb6d` [פתוח] T11-final-letter-mid avodah-zarah · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …ין להם חרב, ואין מוכרין להן סדןלרגליים ולא קולרין תלייה, ולא…
-- `230a21661fb4` [פתוח] T11-final-letter-mid yoma · desktop/book,desktop/flow,phone/flow · אות סופית באמצע מילה: …דם לבניו, באבנט פליגי מקראי, אםאבנט דכה"ג זה אבנט דכהן הדיוט…
+- `0b8ce14eadc6` [פתוח] T11-final-letter-mid https://nach.leokmei.com/ · desktop/page,phone/page,tablet-l/page · אות סופית באמצע מילה: …לב בין מילות הפסוק ושדה המפרשיםהמשך מהמקום שעצרת: נ״ך המפורש…
 - `5f59f235f149` [פתוח] G04-tap-small * · phone/page 7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D,tablet-l/page 7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D,tablet-p/page 7%94%D7%A2%D7%95%D7%A8%D7%9B%D7%99%D7%9D · כפתור קטן מדי למגע (88x22): הזדהות לעריכה
 - `afc004f00ad4` [פתוח] G04-tap-small * · phone/page %94%D7%A8-%D7%90%D7%95%D7%93%D7%99%D7%95,phone/page %A8-%D7%94%D7%A2%D7%A8%D7%9B%D7%99%D7%9D,phone/page 7%94%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D · כפתור קטן מדי למגע (13x13): 
 - `f57452e37891` [פתוח] G04-tap-small * · phone/page https://nach.leokmei.com/?join=hagit,phone/page https://nach.leokmei.com/?join=masora,phone/page https://nach.leokmei.com/?join=nachyomi · כפתור קטן מדי למגע (22x22): 

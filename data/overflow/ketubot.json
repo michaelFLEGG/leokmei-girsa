@@ -1,6 +1,6 @@
 {
  "slug": "ketubot",
- "made": "2026-12-06 16:02",
+ "made": "2026-12-07 09:52",
  "profile": "a4-large",
  "pages": {
   "a4": 81,
@@ -10,15 +10,15 @@
   "a4": 82,
   "a4-large": 316
  },
- "count": 177,
+ "count": 178,
  "firstTool": {
-  "5": 141,
+  "5": 142,
   "3": 1,
   "2": 1
  },
  "joinCands": 114,
  "halfJoin": {
-  "n": 84,
+  "n": 85,
   "stale": 4
  },
  "mechSplitCands": 0,
@@ -6698,6 +6698,50 @@
       ],
       "a4": [
        2
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u5540.2",
+   "id": "081c7197cd2758a1",
+   "u": 5540,
+   "li": 2,
+   "daf": "קיא:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"b\">שמעון</i> זה <i class=\"am\">ר&quot;ש</i> בן פזי, <i class=\"hs\">[או ר&quot;ל]</i>,",
+   "ph": "<i class=\"b\">שמעון</i> זה <i class=\"am\">ר&quot;ש</i> בן פזי, <i class=\"hs\">[או ר&quot;ל]</i>,",
+   "text": "שמעון זה ר\"ש בן פזי, [או ר\"ל],",
+   "over": "שמעון זה ר\"ש בן פזי, [או ר\"ל],",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "• <i class=\"am\">רנב&quot;י: </i><i class=\"b\">יצחק</i> זה רבי יצחק נפחא, <i class=\"b\">שמעון</i> זה <i class=\"am\">ר&quot;ש</i> בן פזי, <i class=\"hs\">[או ר&quot;ל]</i>,",
+     "targetOrig": "• <i class=\"am\">רנב&quot;י: </i><i class=\"b\">יצחק</i> זה רבי יצחק נפחא,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
       ]
      }
     }

@@ -1,6 +1,6 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-07 09:52",
+ "made": "2026-12-07 14:08",
  "profile": "a4-large",
  "pages": {
   "a4": 108,
@@ -10,14 +10,14 @@
   "a4": 171,
   "a4-large": 446
  },
- "count": 342,
+ "count": 343,
  "firstTool": {
-  "5": 165,
+  "5": 166,
   "2": 29
  },
  "joinCands": 151,
  "halfJoin": {
-  "n": 89,
+  "n": 90,
   "stale": 0
  },
  "mechSplitCands": 1,
@@ -10547,6 +10547,50 @@
       ],
       "a4": [
        3
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u6380.60",
+   "id": "081ef9f3ec400cfc",
+   "u": 6380,
+   "li": 60,
+   "daf": "עד.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "ולינסבה מינסב!",
+   "ph": "ולינסבה מינסב!",
+   "text": "ולינסבה מינסב!",
+   "over": "ולינסבה מינסב!",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "רב אחא בריה דרב איקא אמר: כדי שלא יהו בנות ישראל פרוצות בעריות. ולינסבה מינסב!",
+     "targetOrig": "רב אחא בריה דרב איקא אמר: כדי שלא יהו בנות ישראל פרוצות בעריות.",
+     "targetLines": 2,
+     "targetLarge": 2,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
       ]
      }
     }

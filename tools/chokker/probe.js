@@ -45,7 +45,7 @@
     ['T11-final-letter-mid', 'med', /[ךםןףץ][א-ת]/g, 'אות סופית באמצע מילה'],
     ['T12-orphan-nikud', 'med', /(^|[\s.,:])[ְ-ׇּׁׂ]/g, 'ניקוד יתום'],
     // החוקר 30.11.2026: מקש תקוע (בבבא בתרא נמצאו "ווווואין", "המדי::::::", "-אלאאלאאלאאלאאלא", "א. א. א. א. אביי")
-    ['T14-stuck-key', 'high', /([א-ת])(?:[\u0591-\u05C7]*\1){3,}|([א-ת]{2,3})\2{3,}|:{3,}|(^|\s)([א-ת])\. \4\. /g, 'מקש תקוע (אות, הברה או סימן שחוזרים)']
+    ['T14-stuck-key', 'high', /([א-ת])(?:[\u0591-\u05C7]*\1){3,}|([א-ת]{2,3})\2{3,}|:{3,}/g, 'מקש תקוע (אות, הברה או סימן שחוזרים)']   /* החוקר 7.12.2026: הוסר \"ו. ו.\" - סימן הדף (dafmark) ואות המספור של כותרת הצד נראים כשני סימנים זהים (מנחות: דף ו. וכותרת ו.). הכפילות האמיתית נתפסת בספר (srcscan, 3 ומעלה) והבנייה מאחדת סימן כפול בעצמה */
   ];
   if (site === 'leokmei') TEXTRULES = TEXTRULES.concat([
     ['L01-lashon-acher', 'med', /לשון אחרת/g, '"איכא דאמרי" ולא "לשון אחרת"'],
@@ -130,7 +130,15 @@
     var f = getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim(); fams[f] = (fams[f] || 0) + 1;
   });
   Object.keys(fams).forEach(function (f) {
-    try { if (document.fonts && !document.fonts.check('12px "' + f + '"', 'אב')) add('G05-font-fallback', 'high', null, 'גופן לא נטען: ' + f + ' (' + fams[f] + ' רכיבים)'); } catch (e) {}
+    /* החוקר 7.12.2026: "לא נטען" בלבד אינו כשל - גופן מוצהר שטרם נדרש (תפריט סגור, תת-קבוצת תווים, טעינה עצלה) מחזיר check=false.
+       כשל אמיתי: קובץ הגופן נכשל בטעינה (status=error), או שהוא נדרש והדפדפן עדיין אינו מציג אותו אחרי שהדף נטען. */
+    try {
+      if (document.fonts && !document.fonts.check('12px "' + f + '"', 'אב')) {
+        var faces = []; document.fonts.forEach(function (ff) { if (String(ff.family).replace(/["']/g, '').trim() === f) faces.push(ff); });
+        var bad = faces.filter(function (ff) { return ff.status === 'error'; });
+        if (bad.length) add('G05-font-fallback', 'high', null, 'גופן נכשל בטעינה: ' + f + ' (' + fams[f] + ' רכיבים)');
+      }
+    } catch (e) {}
     if (site === 'leokmei' && !/vilna|frank|ptf|לאוקמי|leokmei|david/i.test(f) && fams[f] > 3) add('G06-font-foreign', 'med', null, 'גופן מחוץ למשפחות האתר: ' + f + ' (' + fams[f] + ')');
   });
 

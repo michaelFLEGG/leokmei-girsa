@@ -18,7 +18,7 @@
  "n_missing": 2,
  "n_dup": 1,
  "n_back": 0,
- "when": "2026-12-06T08:25:11Z",
+ "when": "2026-12-07T09:05:20Z",
  "mode": "book",
  "props": [
   {
@@ -33,7 +33,7 @@
   {
    "op": "add",
    "daf": "יג:",
-   "before_id": 755,
+   "before_id": 751,
    "page": "יג.",
    "text": "א. הרגיל בשמן זית.",
    "line": 0,

@@ -10,7 +10,7 @@
  "n_missing": 0,
  "n_dup": 0,
  "n_back": 0,
- "when": "2026-12-06T08:24:54Z",
+ "when": "2026-12-07T09:05:06Z",
  "mode": "book",
  "props": [
   {
@@ -25,8 +25,8 @@
   {
    "op": "moved",
    "daf": "ח.",
-   "now_at": 234,
-   "pred_at": 235,
+   "now_at": 232,
+   "pred_at": 233,
    "shift_units": 1,
    "ok": 0,
    "why": "הציון קיים, והחזוי במרחק 1 יחידות"
@@ -34,8 +34,8 @@
   {
    "op": "moved",
    "daf": "יב.",
-   "now_at": 442,
-   "pred_at": 443,
+   "now_at": 440,
+   "pred_at": 441,
    "shift_units": 1,
    "ok": 0,
    "why": "הציון קיים, והחזוי במרחק 1 יחידות"
@@ -43,8 +43,8 @@
   {
    "op": "moved",
    "daf": "טז.",
-   "now_at": 631,
-   "pred_at": 632,
+   "now_at": 628,
+   "pred_at": 629,
    "shift_units": 1,
    "ok": 0,
    "why": "הציון קיים, והחזוי במרחק 1 יחידות"
@@ -52,8 +52,8 @@
   {
    "op": "moved",
    "daf": "יז:",
-   "now_at": 702,
-   "pred_at": 703,
+   "now_at": 699,
+   "pred_at": 700,
    "shift_units": 1,
    "ok": 0,
    "why": "הציון קיים, והחזוי במרחק 1 יחידות"
@@ -61,8 +61,8 @@
   {
    "op": "moved",
    "daf": "כא.",
-   "now_at": 901,
-   "pred_at": 905,
+   "now_at": 893,
+   "pred_at": 896,
    "shift_units": 1,
    "ok": 0,
    "why": "הציון קיים, והחזוי במרחק 1 יחידות"

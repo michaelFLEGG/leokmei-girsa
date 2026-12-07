@@ -21,7 +21,7 @@
  },
  "pesachim": {
   "missing": 35,
-  "dup": 33,
+  "dup": 32,
   "back": 1
  },
  "yoma": {
@@ -177,6 +177,11 @@
  "horayot": {
   "missing": 2,
   "dup": 1,
+  "back": 0
+ },
+ "shekalim": {
+  "missing": 0,
+  "dup": 0,
   "back": 0
  }
 }

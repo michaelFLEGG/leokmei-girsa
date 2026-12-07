@@ -1,0 +1,127 @@
+{
+ "slug": "shekalim",
+ "pages": 42,
+ "first": "ב.",
+ "last": "כב:",
+ "missing": [],
+ "dup": [],
+ "back": [],
+ "badlabel": [],
+ "n_missing": 0,
+ "n_dup": 0,
+ "n_back": 0,
+ "when": "2026-12-07T09:05:20Z",
+ "mode": "book",
+ "props": [
+  {
+   "op": "moved",
+   "daf": "ה.",
+   "now_at": 231,
+   "pred_at": 228,
+   "shift_units": -1,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק -1 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "ט:",
+   "now_at": 665,
+   "pred_at": 666,
+   "shift_units": 1,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק 1 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "יא.",
+   "now_at": 786,
+   "pred_at": 789,
+   "shift_units": 2,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק 2 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "יד.",
+   "now_at": 1055,
+   "pred_at": 1056,
+   "shift_units": 1,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק 1 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "טו.",
+   "now_at": 1176,
+   "pred_at": 1189,
+   "shift_units": 2,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק 2 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "טז.",
+   "now_at": 1294,
+   "pred_at": 1296,
+   "shift_units": 1,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק 1 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "יז.",
+   "now_at": 1395,
+   "pred_at": 1386,
+   "shift_units": -1,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק -1 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "יח.",
+   "now_at": 1482,
+   "pred_at": 1486,
+   "shift_units": 2,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק 2 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "יח:",
+   "now_at": 1513,
+   "pred_at": 1526,
+   "shift_units": 4,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק 4 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "יט:",
+   "now_at": 1619,
+   "pred_at": 1620,
+   "shift_units": 1,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק 1 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "כ:",
+   "now_at": 1707,
+   "pred_at": 1719,
+   "shift_units": 4,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק 4 יחידות"
+  },
+  {
+   "op": "moved",
+   "daf": "כא:",
+   "now_at": 1801,
+   "pred_at": 1802,
+   "shift_units": 1,
+   "ok": 0,
+   "why": "הציון קיים, והחזוי במרחק 1 יחידות"
+  }
+ ],
+ "n_sure": 0,
+ "n_doubt": 12
+}

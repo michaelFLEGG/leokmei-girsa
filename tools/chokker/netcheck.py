@@ -94,6 +94,41 @@ def main(run):
                         s2, _, _ = get(a)
                     if s2 != 200:
                         v('X13-link', site, pg, 'קישור בדף הבית עונה %d: %s' % (s2, a))
+        # X22-X25 (השובר 7.12.2026, סבב שני): כל המסכתות, לא מדגם
+        if site == 'leokmei':
+            import time
+            titles = {}
+            for m_ in CFG['leokmei']['masechtot']:
+                t0 = time.time()
+                st, h, b = get(base + '/%s.html' % m_)
+                dt = time.time() - t0
+                if st != 200:
+                    v('X22-masechet-page', site, '/%s.html' % m_, 'דף המסכת עונה %d' % st); continue
+                tt = b.decode('utf-8', 'replace')
+                mt = re.search(r'<title>([^<]+)</title>', tt)
+                if mt: titles.setdefault(mt.group(1).strip(), []).append(m_)
+                if dt > 4:
+                    v('X23-slow-ttfb', site, '/%s.html' % m_, 'דף המסכת נטען %.1f שניות (מעל 4)' % dt)
+                if len(b) > 3 * 1024 * 1024:
+                    v('X24-heavy-html', site, '/%s.html' % m_, 'דף המסכת שוקל %.1fMB מפוענח (מעל 3)' % (len(b) / 1048576.0))
+                og = re.search(r'<meta property="og:image" content="([^"]+)"', tt)
+                if og and m_ == CFG['leokmei']['masechtot'][0]:
+                    s2, h2, _ = get(urllib.parse.urljoin(base + '/', og.group(1)), enc=False)
+                    if s2 != 200:
+                        v('X22-masechet-page', site, '/%s.html' % m_, 'תמונת השיתוף (og:image) עונה %d' % s2)
+            for t_, ms in titles.items():
+                if len(ms) > 1:
+                    v('X25-dup-title', site, '*', 'אותה כותרת (title) בכמה דפי מסכת: %s' % ', '.join(sorted(ms)[:4]))
+            # הפניות: http->https ובלי www
+            for u_ in ('http://leokmei.com/', 'https://www.leokmei.com/'):
+                rq = urllib.request.Request(u_, method='GET', headers={'User-Agent': 'LeokmeiChokker/1.0'})
+                try:
+                    r_ = urllib.request.urlopen(rq, timeout=30); fin = r_.geturl()
+                    if not fin.startswith('https://leokmei.com'):
+                        v('X22-masechet-page', site, '/', 'הכתובת %s אינה מגיעה ל-https://leokmei.com אלא ל-%s' % (u_, fin[:60]))
+                except Exception as e:
+                    if 'www' not in u_:
+                        v('X22-masechet-page', site, '/', 'הכתובת %s אינה נפתחת (%s)' % (u_, str(e)[:50]))
         # X21 כל מסכת שבספר נמצאת במפת האתר (X08 בודק רק מדגם של כתובות; כאן כיסוי מלא של המסכתות)
         if site == 'leokmei':
             st, h, b = get(base + '/sitemap.xml')

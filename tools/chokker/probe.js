@@ -142,6 +142,17 @@
     if (site === 'leokmei' && !/vilna|frank|ptf|לאוקמי|leokmei|david/i.test(f) && fams[f] > 3) add('G06-font-foreign', 'med', null, 'גופן מחוץ למשפחות האתר: ' + f + ' (' + fams[f] + ')');
   });
 
+  /* G07 (השובר 7.12.2026): טקסט גלוי קטן מ-8 פיקסלים - ממצא אחד לכל מחלקה */
+  var tinySeen = {};
+  [].slice.call(document.querySelectorAll('#flow span,#flow b,#flow i,#flow a,#flow button,#flow div')).slice(0, 4000).forEach(function (el) {
+    if (el.children.length || !el.offsetParent) return;
+    var tt = (el.textContent || '').trim(); if (tt.length < 3) return;
+    var fs = parseFloat(getComputedStyle(el).fontSize); if (!(fs < 8)) return;
+    var cl = (el.className && el.className.baseVal === undefined ? String(el.className) : '').split(' ')[0] || el.tagName;
+    if (tinySeen[cl]) return; tinySeen[cl] = 1;
+    add('G07-tiny-text', 'low', el, 'טקסט קטן מ-8 פיקסלים (' + fs.toFixed(1) + '): ' + cl + ' "' + tt.slice(0, 20) + '"');
+  });
+
   /* ---------- ג. לאוקמי - מבנה הדף ---------- */
   if (site === 'leokmei' && rows.length) {
     var prev = null, prevTxt = '', blankRun = 0;

@@ -42,6 +42,19 @@ def main():
         files.add(m)
         if v.get('certain'):
             hits.append({'rule': 'R01-report-certain', 'page': m, 'text': 'בדוח הדוברים (data/fold/p97-speaker.json): כותרת דובר שגויה בוודאות', 'n': v['certain'], 'sample': ''})
+    # E04: המוח (הממציא) עצמו - לילה שבו לא נרשמה עבודתו. נבדקים שבעת הימים האחרונים, בלי שבתות.
+    import datetime
+    runs = os.path.join(ROOT, 'data', 'chokker', 'runs')
+    today = datetime.date.today()
+    miss = []
+    for k in range(1, 8):
+        d_ = today - datetime.timedelta(days=k)
+        if d_.weekday() == 5:
+            continue
+        if not os.path.exists(os.path.join(runs, d_.isoformat(), 'brain.md')):
+            miss.append(d_.isoformat())
+    if len(miss) >= 2:
+        hits.append({'rule': 'E04-brain-silent', 'page': '*', 'text': 'המוח הלילי (הממציא והמתקן) לא רשם עבודה בשניים או יותר מהלילות האחרונים - לבדוק שהמשימה המתוזמנת רצה', 'n': len(miss), 'sample': ', '.join(miss)})
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))
     print('reportscan:', len(hits))
 

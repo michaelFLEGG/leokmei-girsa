@@ -175,7 +175,7 @@ def main():
     full_walk = len(walked_sites) >= 3
     newc, regr = 0, 0
     # רכיב משותף לכל דפי אתר כללי (סרגל, כפתור, מקף בתבנית) - ממצא אחד לאתר, לא אחד לכל דף
-    SITEWIDE = {'G04-tap-small', 'G02-offscreen', 'T01-em-dash', 'G05-font-fallback', 'G06-font-foreign'}
+    SITEWIDE = {'G07-tiny-text', 'G04-tap-small', 'G02-offscreen', 'T01-em-dash', 'G05-font-fallback', 'G06-font-foreign'}
     # החוקר 30.11.2026: גם בלאוקמי רכיבי הממשק (סרגל, מגירה, כפתורי הדפדוף) זהים בכל המסכתות - כללי הממשק (G) ממצא אחד לאתר.
     # וממצא גודל-מגע שגם רוחבו וגם גובהו 24 ומעלה אינו ממצא (WCAG 2.5.8), גם אם הגיע מהליכה בבודק הישן.
     def _wide(r_, s_):

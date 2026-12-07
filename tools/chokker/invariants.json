@@ -1420,6 +1420,66 @@
    "src": "השובר 7.12.2026",
    "check": "netcheck.py",
    "fix": "קוד"
+  },
+  {
+   "id": "X22-masechet-page",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "כל דף מסכת, תמונת השיתוף וההפניות (http, www) עונים ומגיעים ל-https://leokmei.com",
+   "src": "השובר 7.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X23-slow-ttfb",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "כל דף מסכת נטען עד 4 שניות",
+   "src": "השובר 7.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X24-heavy-html",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "דף מסכת אינו כבד מ-3MB מפוענח",
+   "src": "השובר 7.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X25-dup-title",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "לכל דף מסכת כותרת (title) ייחודית",
+   "src": "השובר 7.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "E04-brain-silent",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "high",
+   "text": "המוח הלילי רשם עבודה (brain.md) בכל לילה ב-7 הימים האחרונים, חוץ משבתות",
+   "src": "הנחיית מיכאל 7.12.2026: לוודא שהממציא חושב כל הזמן",
+   "check": "reportscan.py",
+   "fix": "משימה מתוזמנת"
+  },
+  {
+   "id": "G07-tiny-text",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "טקסט גלוי לא קטן מ-8 פיקסלים (קריאות בטלפון)",
+   "src": "השובר 7.12.2026",
+   "check": "probe",
+   "fix": "קוד"
   }
  ]
 }

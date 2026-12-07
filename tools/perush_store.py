@@ -20,7 +20,7 @@ import io, json, os, time, urllib.error, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'data', 'perush')
 SETTINGS = os.path.join(ROOT, 'tools', 'site_settings.json')
-NOT_IN_STORE = {'shekalim'}   # פרומפט 107: מסכת שהפירוש שלה טרם הועלה למחסן (ראה load)
+NOT_IN_STORE = set()   # פרומפט 107: מסכת שהפירוש שלה טרם הועלה למחסן (ראה load). שקלים הועלתה 7.12.2026 (פרומפט 118 א)
 API = os.environ.get('LG_API') or 'https://leokmei-suggest.m7654301.workers.dev'
 KEY_FILE = r'C:\Users\Owner\Documents\לאוקמי-מפתח-מנהל.txt'
 _mem = {}
@@ -37,7 +37,7 @@ def commentary_public():
 def admin_key():
     for name in ('LEOKMEI_ADMIN_KEY', 'LG_ADMIN_KEY'):
         if os.environ.get(name):
-            return os.environ[name]
+            return os.environ[name].strip()   # 7.12.2026: סוד עם ירידת שורה בסופו שבר את כותרות הבקשה (413)
     if os.path.exists(KEY_FILE):
         lines = [l.strip() for l in io.open(KEY_FILE, encoding='utf-8-sig').read().splitlines() if l.strip()]
         for l in reversed(lines):

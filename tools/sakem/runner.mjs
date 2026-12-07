@@ -85,6 +85,23 @@ function chavCtx(pk) {
   out.rashi = {};
   const rt = chavShow('origin/main', 'rashi/' + pk.slug + '.json');
   if (rt) { try { out.rashi = JSON.parse(rt).pages || {}; } catch (e) {} }
+  /* פרומפט 118 (7.12.2026): מסכת בלי רש"י (שקלים: ירושלמי) - מפרשיה מ-mefarshim/<מסכת>.json בריפו הפרטי
+     (קרבן העדה, פני משה, ר"ש סיריליו, שיירי קרבן) תחליף לרש"י, עם שם כל מפרש, לפי סדר המקטעים בעמוד. */
+  out.mefNames = {};
+  if (!Object.keys(out.rashi).length) {
+    const mt = chavShow('origin/main', 'mefarshim/' + pk.slug + '.json');
+    if (mt) {
+      try {
+        const mj = JSON.parse(mt), names = mj.names || {};
+        out.mefNames = names;
+        Object.keys(mj.pages || {}).forEach((d) => {
+          const lines = [];
+          Object.keys(mj.pages[d]).forEach((k) => (mj.pages[d][k] || []).forEach((x) => lines.push('[' + (names[k] || k) + '] ' + String(x).replace(/<\/?b>/g, ''))));
+          if (lines.length) out.rashi[d] = lines;
+        });
+      } catch (e) {}
+    }
+  }
   for (const pg of pk.pages || []) {
     const name = String(pg.daf).replace(/[^א-ת]/g, '') + (/:\s*$/.test(pg.daf) ? 'ב' : 'א');
     const t = chavShow('origin/main', 'packs/' + pk.slug + '/' + name + '.json');
@@ -447,7 +464,7 @@ if (cmd === 'status') {
   /* פרומפט 92: רש"י לכל דף שבחבילה */
   let rs = '';
   (pk.pages || []).forEach((pg) => { const r = (prv.rashi || {})[pg.daf]; if (r && r.length) rs += '## דף ' + pg.daf + '\n' + r.map((x) => '- ' + x).join('\n') + '\n\n'; });
-  if (rs) fs.writeFileSync(path.join(dir, 'rashi.md'), '# רש"י (ספריא, דפוס וילנא) - לבדיקת "מי אמר מה", "הלכה כמי" ופרטי הדין\n\n' + rs);
+  if (rs) fs.writeFileSync(path.join(dir, 'rashi.md'), (Object.keys(prv.mefNames || {}).length ? '# מפרשי הירושלמי (אין רש"י על ירושלמי): ' + Object.values(prv.mefNames).join(', ') + ' - לבדיקת "מי אמר מה", "הלכה כמי" ופרטי הדין\n\n' : '# רש"י (ספריא, דפוס וילנא) - לבדיקת "מי אמר מה", "הלכה כמי" ופרטי הדין\n\n') + rs);
   else { try { fs.unlinkSync(path.join(dir, 'rashi.md')); } catch (e) {} console.log('אזהרה: אין רש"י לדפי החבילה (rashi/' + pk.slug + '.json בריפו הפרטי). להריץ tools/fetch_rashi.py ' + pk.slug); }
   /* ג. הלאוקמי גירסא של הפרק, יחידה-יחידה עם המזהה */
   const pu = perUnit(pk.units);

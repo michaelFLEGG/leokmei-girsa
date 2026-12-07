@@ -1,6 +1,6 @@
 {
  "slug": "moed-katan",
- "made": "2026-12-07 09:35",
+ "made": "2026-12-07 10:42",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -36,15 +36,15 @@
    "sugg": 0
   },
   "פרק שני :": {
-   "lines": 169,
-   "half": 24,
-   "tail": 7,
-   "ptail": 3,
-   "paras": 133,
-   "lines2": 169,
-   "half2": 24,
-   "tail2": 7,
-   "ptail2": 3,
+   "lines": 167,
+   "half": 20,
+   "tail": 4,
+   "ptail": 0,
+   "paras": 135,
+   "lines2": 167,
+   "half2": 20,
+   "tail2": 4,
+   "ptail2": 0,
    "safe": 0,
    "sugg": 0
   },

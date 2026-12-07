@@ -1,6 +1,6 @@
 {
  "slug": "eruvin",
- "made": "2026-12-07 10:38",
+ "made": "2026-12-07 11:37",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -133,13 +133,13 @@
   "פרק עשירי": {
    "lines": 574,
    "half": 73,
-   "tail": 28,
-   "ptail": 24,
-   "paras": 339,
+   "tail": 27,
+   "ptail": 23,
+   "paras": 340,
    "lines2": 574,
    "half2": 73,
-   "tail2": 28,
-   "ptail2": 24,
+   "tail2": 27,
+   "ptail2": 23,
    "safe": 0,
    "sugg": 22
   }

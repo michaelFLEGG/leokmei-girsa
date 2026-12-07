@@ -3,7 +3,7 @@
  "jid": "arakhin-s1735-mxcz75hk",
  "slug": "arakhin",
  "title": "ערכין פרק חמישי - האומר משקלי עלי · סבב על הנוסח החי (s22, s23)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 1735,
@@ -58,7 +58,15 @@
    "read": [],
    "keep": [
     "והרי אמר רבא - המשך הקושיה (הדחייה של \"מפני שהקדימה הכתוב\"), והתירוץ הוא [צד:- אלא] שאחריה"
-   ]
+   ],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 4,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -100,8 +108,70 @@
     "ציות: מלל מיותר? צירוף שחוזר בקטע: \"שאין מתכפר לו עד\", \"מתכפר לו עד שיתרצה\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 4,
+    "nose": 1,
+    "widow": 0
+   }
   }
  ],
- "t": 1796640922560
+ "t": 1796640930026,
+ "summary": "בפרק: 0 הדגשות במשנה, 1 רווחים, 2 מקפי תירוץ, 1 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 1,
+  "dash": 2,
+  "side": 1,
+  "hatz": 0
+ },
+ "learnedNew": 1,
+ "score": {
+  "segs": 2,
+  "perSeg": {
+   "bold": 0,
+   "space": 0.5,
+   "dash": 1,
+   "side": 4,
+   "nose": 1,
+   "widow": 0
+  },
+  "bold": 0,
+  "space": 1,
+  "dash": 2,
+  "side": 1,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 2,
+  "block": 0,
+  "lenPct": -3.8,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 1,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 1
+  }
+ },
+ "counts": {
+  "shown": 2,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

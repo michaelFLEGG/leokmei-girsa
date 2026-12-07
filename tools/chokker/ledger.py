@@ -204,6 +204,21 @@ def main():
         F[k]['last'] = today
         F[k]['nights'] = F[k].get('nights', 0) + 1
     gone = 0
+    # 7.12.2026: ממצא שמפתחו התאחד (G04 לכל פסוק, מרכיבי אתר-כללי בכל דף, דף חסימה בממלכת הזוהר) אינו יכול לחזור בשמו הישן - נסגר כמוזג
+    def _merged(f_):
+        t_ = f_.get('text') or ''
+        if f_['rule'] in SITEWIDE and f_['page'] != '*' and f_['site'] != '*' and (f_['site'] != 'leokmei' or f_['rule'].startswith('G')) and f_['rule'] != 'T01-em-dash':
+            return True
+        if f_['rule'] == 'T01-em-dash' and f_['site'] == 'zohar' and re.search(r'הטקסטים שבאתר — ההגהה|סירוב עקרוני — פנה|מוצדקת — החסימה', t_):
+            return True
+        if f_['rule'] == 'G04-tap-small' and _big(f_['rule'], t_):
+            return True
+        return False
+    for k, f in F.items():
+        if k not in seen and f['status'] in ('פתוח', 'חזר') and _merged(f):
+            f['status'] = 'נעלם'
+            f['history'].append([today, 'נעלם - מוזג/כוזב'])
+            gone += 1
     for k, f in F.items():
         if k in seen or (f['site'], f['page']) not in scope_pages and f['site'] != '*':
             continue

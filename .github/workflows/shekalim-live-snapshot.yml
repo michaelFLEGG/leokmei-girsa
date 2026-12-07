@@ -1,0 +1,23 @@
+name: שקלים - צילום עריכות חיות לעיון (פרומפט 118, קריאה בלבד)
+# מצלם את /live של שקלים (ציבורי, כפי שכל גולש רואה) לקובץ data/live-snapshot/shekalim.json לעיון הלמידה. אינו נוגע בספר ולא בשכבה.
+on:
+  push:
+    paths: ['.github/trigger/shekalim-live.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p data/live-snapshot
+          curl -fsS --retry 3 "https://leokmei-suggest.m7654301.workers.dev/live?slug=shekalim" -o data/live-snapshot/shekalim.json
+          ls -la data/live-snapshot
+      - run: |
+          git config user.name "leokmei-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/live-snapshot
+          git diff --cached --quiet && echo "אין שינוי" && exit 0
+          git commit -m "שקלים: צילום עריכות חיות לעיון (פרומפט 118)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

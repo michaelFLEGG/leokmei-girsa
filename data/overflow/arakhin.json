@@ -1,6 +1,6 @@
 {
  "slug": "arakhin",
- "made": "2026-12-07 14:22",
+ "made": "2026-12-07 14:47",
  "profile": "a4-large",
  "pages": {
   "a4": 35,
@@ -14,7 +14,7 @@
  "firstTool": {
   "5": 26,
   "2": 8,
-  "3": 2
+  "3": 3
  },
  "joinCands": 17,
  "halfJoin": {
@@ -25,7 +25,6 @@
  "ctlMismatch": [],
  "rejected": 46,
  "stale": [
-  "u2276.1",
   "u2760.1"
  ],
  "unplaced": [],
@@ -1405,9 +1404,25 @@
    "miss": 5,
    "long": true,
    "tail": false,
-   "sug": [],
-   "tool6": true,
-   "leave": true
+   "sug": [
+    {
+     "tool": 3,
+     "find": "אבל לרי\"ו מה טעם?",
+     "replace": "ולרי\"ו מ\"ט?",
+     "why": "מ\"ט מקובל, ו' במקום אבל",
+     "kind": "replace",
+     "html": "<i class=\"am\">לר' אלעזר</i> - לו <i class=\"hs\">['עד מלאת לו' - לראשון]</i> מונים, ולרי\"ו מ\"ט? - <i class=\"am\">כראב\"מ:</i> מה מכר ראשון לשני? כל זכות שתבוא לידו <i class=\"hs\">[ובכללה שיחלט לו]</i>.",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u2646.1",

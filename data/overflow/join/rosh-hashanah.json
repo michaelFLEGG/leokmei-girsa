@@ -1,6 +1,6 @@
 {
  "slug": "rosh-hashanah",
- "made": "2026-12-07 10:32",
+ "made": "2026-12-07 13:47",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -52,12 +52,12 @@
   },
   "פרק שלישי": {
    "lines": 240,
-   "half": 26,
+   "half": 27,
    "tail": 5,
    "ptail": 4,
    "paras": 172,
    "lines2": 239,
-   "half2": 25,
+   "half2": 26,
    "tail2": 4,
    "ptail2": 4,
    "safe": 1,

@@ -1370,6 +1370,56 @@
    "src": "השובר 6.12.2026",
    "check": "netcheck.py",
    "fix": "קוד"
+  },
+  {
+   "id": "R01-report-certain",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "med",
+   "text": "דוח בודק קיים (data/fold) שבו נשאר ממצא ודאי: המערכת יודעת ואיש לא סגר",
+   "src": "השובר 7.12.2026",
+   "check": "reportscan.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X16-dup-id",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "מזהה (id) כפול בדף: קישור עמוק ונגישות נשברים",
+   "src": "השובר 7.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X17-h1",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "בכל דף לפחות כותרת h1 אחת (מבנה ונגישות)",
+   "src": "השובר 7.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X18-img-alt",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "כל תמונה נושאת alt",
+   "src": "השובר 7.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "X21-sitemap-coverage",
+   "site": "*",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "כל מסכת שבספר נמצאת במפת האתר",
+   "src": "השובר 7.12.2026",
+   "check": "netcheck.py",
+   "fix": "קוד"
   }
  ]
 }

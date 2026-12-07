@@ -106,6 +106,7 @@ jobs:
           mkdir -p $R && cp work/walk.json $R/walk.json
           PREV=$(ls -d data/chokker/runs/*/ 2>/dev/null | grep -v "$D" | tail -1)
           python tools/chokker/srcscan.py $R || true
+          python tools/chokker/reportscan.py $R || true
           python tools/chokker/netcheck.py $R || true
           python tools/chokker/ledger.py $R
           cp -r work/shots $R/shots 2>/dev/null || true

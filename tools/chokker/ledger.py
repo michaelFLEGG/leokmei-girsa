@@ -155,6 +155,13 @@ def main():
         src = json.load(io.open(os.path.join(run, 'srcscan.json'), encoding='utf-8'))
         for h in src.get('hits', []):
             raw.append((h['rule'], 'leokmei', h['page'], 'src', h['text'], {}))
+    # דוחות הבודקים הקיימים שמתריעים בוודאות (reportscan.py, 7.12.2026)
+    if os.path.exists(os.path.join(run, 'reportscan.json')):
+        rs_ = json.load(io.open(os.path.join(run, 'reportscan.json'), encoding='utf-8'))
+        src.setdefault('files', [])
+        src['files'] = list(src['files']) + rs_.get('files', [])
+        for h in rs_.get('hits', []):
+            raw.append((h['rule'], 'leokmei', h['page'], 'report', h['text'], {'n': h.get('n'), 'sample': h.get('sample')}))
     # בדיקות הרשת של השובר (netcheck.py, 6.12.2026): robots, ראש הדף, דחיסה, תוכן מעורב, קישורי דף הבית, מטמון
     if os.path.exists(os.path.join(run, 'netcheck.json')):
         for h in json.load(io.open(os.path.join(run, 'netcheck.json'), encoding='utf-8')).get('hits', []):

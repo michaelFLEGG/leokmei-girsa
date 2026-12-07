@@ -7,6 +7,7 @@
   X12  תוכן מעורב: כל משאב http:// (לא https) בדף
   X13  קישורים יוצאים מדף הבית: כל קישור פנימי או לאתר אחות עונה 200 (בלי הזוהר)
   X15  PWA: manifest נטען, וכל אייקון שבו עונה 200 כתמונה (192 ו-512 לפחות)
+  X16  מזהה (id) כפול בדף  X17  h1 אחד בדף  X18  תמונה בלי alt  X21  כל מסכת במפת האתר
   X14  כותרות מטמון: סקריפט/עיצוב בלי ?v= לא יימסר עם מטמון של יותר מיומיים (גולש חוזר לא יקבל תיקון)
 
   python tools/chokker/netcheck.py data/chokker/runs/<תאריך>   -> <run>/netcheck.json  (רשימת {rule,site,page,text})
@@ -60,6 +61,17 @@ def main(run):
                              ('og:title', r'<meta property="og:title" content="[^"]+"'), ('viewport', r'<meta name="viewport"'), ('lang=he', r'<html[^>]*lang="he"'), ('dir=rtl', r'<html[^>]*dir="rtl"')):
                 if not re.search(rx, t):
                     v('X10-head', site, pg, 'חסר בראש הדף: ' + name)
+            # X16 מזהה כפול (id) בדף: קישור עמוק ונגישות נשברים. X17 כותרת ראשית אחת. X18 תמונה בלי alt
+            ids = re.findall(r'<[a-zA-Z][^>]*?\sid="([^"]+)"', t)
+            dup_ids = sorted(i for i in set(ids) if ids.count(i) > 1)
+            if dup_ids:
+                v('X16-dup-id', site, pg, 'מזהה (id) כפול בדף: %s' % ', '.join(dup_ids[:5]))
+            nh1 = len(re.findall(r'<h1[\s>]', t))
+            if nh1 < 1:   # שתי h1 בדפי המסכת: השנייה היא חלון "מכין את ההדפסה" (נבדק 7.12.2026, לא תקלה)
+                v('X17-h1', site, pg, 'בדף אין כותרת h1')
+            noalt = [m_ for m_ in re.findall(r'<img\b[^>]*>', t) if not re.search(r'\balt=', m_)]
+            if noalt:
+                v('X18-img-alt', site, pg, 'תמונה בלי alt (%d)' % len(noalt))
             # X12
             for m in re.finditer(r'(?:src|href)=["\'](http://[^"\']+)', t):
                 v('X12-mixed', site, pg, 'משאב http (לא מוצפן): ' + m.group(1)[:100])
@@ -82,6 +94,14 @@ def main(run):
                         s2, _, _ = get(a)
                     if s2 != 200:
                         v('X13-link', site, pg, 'קישור בדף הבית עונה %d: %s' % (s2, a))
+        # X21 כל מסכת שבספר נמצאת במפת האתר (X08 בודק רק מדגם של כתובות; כאן כיסוי מלא של המסכתות)
+        if site == 'leokmei':
+            st, h, b = get(base + '/sitemap.xml')
+            sm = b.decode('utf-8', 'replace')
+            if st == 200:
+                miss = [m_ for m_ in CFG['leokmei']['masechtot'] if ('/sitemap-%s.xml' % m_) not in sm]
+                if miss:
+                    v('X21-sitemap-coverage', site, '/sitemap.xml', 'מסכתות שחסרות במפת האתר: %s' % ', '.join(miss[:8]))
         # X15
         st, h, b = get(base + '/manifest.webmanifest')
         try:

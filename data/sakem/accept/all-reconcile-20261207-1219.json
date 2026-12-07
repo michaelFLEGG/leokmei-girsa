@@ -1,0 +1,78 @@
+{
+ "slugs": {
+  "arakhin": {
+   "slug": "arakhin",
+   "jobs": [
+    {
+     "jid": "arakhin-p9",
+     "before": 23,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 23,
+     "after": 23,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "arakhin-s1673-mxcz74w4",
+     "before": 0,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "recount": 1,
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-07 10:19",
+   "all": [
+    "arakhin-s2665-mwmkihyw:done:1/1",
+    "arakhin-s2296-mwmkiivp:done:2/2",
+    "arakhin-s2327-mwmkmeqr:done:1/1",
+    "arakhin-s2483-mwmkmfk6:done:1/1",
+    "arakhin-s0-mwucp9ip:done:30/30",
+    "arakhin-s464-mwuctev4:done:26/26",
+    "arakhin-s464-mwucvmrc:done:26/26",
+    "arakhin-s845-mx1o5f4z:done:2/2",
+    "arakhin-s869-mx1o5nn2:done:2/2",
+    "arakhin-s995-mx4kywjo:done:1/1",
+    "arakhin-p5:done:23/16",
+    "arakhin-p7:done:12/12",
+    "arakhin-p9:ready:1/24",
+    "arakhin-s1673-mxcz74w4:ready:0/3",
+    "arakhin-s1735-mxcz75hk:sent:0/0"
+   ],
+   "after": [
+    "arakhin-s2665-mwmkihyw:done:1/1",
+    "arakhin-s2296-mwmkiivp:done:2/2",
+    "arakhin-s2327-mwmkmeqr:done:1/1",
+    "arakhin-s2483-mwmkmfk6:done:1/1",
+    "arakhin-s0-mwucp9ip:done:30/30",
+    "arakhin-s464-mwuctev4:done:26/26",
+    "arakhin-s464-mwucvmrc:done:26/26",
+    "arakhin-s845-mx1o5f4z:done:2/2",
+    "arakhin-s869-mx1o5nn2:done:2/2",
+    "arakhin-s995-mx4kywjo:done:1/1",
+    "arakhin-p5:done:23/16",
+    "arakhin-p7:done:12/12",
+    "arakhin-p9:ready:1/24",
+    "arakhin-s1673-mxcz74w4:done:3/3",
+    "arakhin-s1735-mxcz75hk:sent:0/0"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "arakhin-p9"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-07 10:19",
+ "reconcile": true
+}

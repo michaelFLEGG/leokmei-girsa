@@ -869,13 +869,15 @@
   /* פרומפט 84 ב: אותו כלל בדיוק כמו lgSep שב-build_site.py - מעוין לפני יחידה עצמאית, רווח רגיל לפני מקור או ייחוס */
   var PM_SRC=/^(?:ו?כ(?!אן|יוצ|ן(?:\s|$)|ל(?:\s|$)|י(?:\s|$)|ך|מה|מי|ש(?:\s|$)|ה(?:\s|$))[א-ת"'׳]|ו?ש?מוד(?:ה|ים)(?![א-ת])|שנא(?:מר)?(?![א-ת])|ו?ד(?:תנן|תניא|כתיב|איתא|אמרינן|אמר|א"ר|אר"[א-ת]?|ס"ל|ס''ל|סבר|סברי)(?![א-ת])|ו?דל(?=ר['"]|ר[א-ת])|ו?סימנך|שהרי\s+(?:תניא|תנן)|\([א-ת]{1,3}[.:]\)|ע"ש|עיין)/;
   function pmSep(x,p,off,str){
+    /* 9.12.2026 (מיכאל): המעוין שבתוך השורה בוטל - רווח רגיל אחד (כמו lgSep ב-build_site.py) */
+    return p+' ';
     var nx=/^<i class="[a-z]+">([^]*?)<\/i>/.exec(str.slice(off+x.length)),
         t=(nx?nx[1]:'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&nbsp;/g,' ').trim();
     /* פרומפט 104 ז: אות מספור (א. ב. ג.) או סימן חלוקה אחר אחרי הפסיק - בלי מעוין, רווח רגיל (אותו כלל כמו lgSep) */
     if(PM_ENUM.test(t))return p+' ';
     return PM_SRC.test(t)?p+' ':p+' <span class="bkx dm" contenteditable="false">&nbsp;&nbsp;</span>'}
   var PM_ENUM=/^(?:[\u05d0-\u05ea]{1,2}[.)](?![.)])|[-\u2013\u2022\u00b0\u25e6])/;
-  function pmLook(h){return String(h||'').replace(/([,.])(?:\s|&nbsp;| )*(?=<i class="(?:am|kt|ot)">)/g,pmSep)}
+  function pmLook(h){var r=String(h||'').replace(/([,.])(?:\s|&nbsp;| )*(?=<i class="(?:am|kt|ot)">)/g,pmSep);try{if(typeof hsLook==='function')r=hsLook(r)}catch(e){}return r}
   /* ---- כניסה לשורה ---- */
   function pmEdit(t,ev,off){
     if(S.phone||!t)return;

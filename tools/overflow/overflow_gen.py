@@ -298,6 +298,8 @@ LG_NXT = re.compile(r'^<i class="[a-z]+">(.*?)</i>', re.S)
 
 
 def lg_sep(m):
+    # 9.12.2026 (מיכאל): המעוין שבתוך השורה בוטל - רווח רגיל אחד (כמו lgSep באתר)
+    return m.group(1) + ' '
     p, rest = m.group(1), m.string[m.end():]
     nx = LG_NXT.match(rest)
     t = re.sub(r'<[^>]+>', '', nx.group(1) if nx else '').replace('&quot;', '"').replace('&#x27;', "'").replace('&#39;', "'").replace('&nbsp;', ' ').strip()
@@ -309,7 +311,28 @@ def lg_sep(m):
 def lg_look(h):
     if 'class="row u enl"' not in h:
         h = re.sub(r'([,.])(?:\s|&nbsp;|\u00a0)*(?=<i class="(?:am|kt|ot)">)', lg_sep, h)
-    return lg_am_words(h)
+    return hs_look(lg_am_words(h))
+
+
+def hs_look(h):
+    # 9.12.2026 (מיכאל): בטקסט בסגנון הסבר אין סוגריים מרובעים בתצוגה ובהדפסה (כמו hsLook באתר)
+    if 'class="hs"' not in h:
+        return h
+    st, out = [], []
+    for m in re.finditer(r'<(/?)(i|b)\b([^>]*)>|([^<]+)|(<)', h):
+        if m.group(4) is not None:
+            t = m.group(4)
+            out.append(re.sub(r'[\[\]]', '', t) if any(st) else t)
+        elif m.group(5) is not None:
+            out.append('<')
+        else:
+            if m.group(1):
+                if st:
+                    st.pop()
+            else:
+                st.append('class="hs"' in m.group(3))
+            out.append(m.group(0))
+    return ''.join(out)
 
 
 

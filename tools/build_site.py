@@ -4289,7 +4289,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     const d=document.createElement('div');d.innerHTML=h;
     d.querySelectorAll('i.ns,i.mk').forEach(x=>x.remove());
     return !d.textContent.replace(/[\s‏‎]/g,'')}
-  function unitHTML(u,daf,pi){const h=LTX(unitHTML0(u,daf,pi));return EDIT?enlLook(u,h):emptyLook(u.k==='u'?asymLook(lgLook(enlLook(u,h))):h)}
+  function unitHTML(u,daf,pi){const h=LTX(unitHTML0(u,daf,pi));return EDIT?enlLook(u,h):emptyLook(hsLook(u.k==='u'?asymLook(lgLook(enlLook(u,h))):h))}
   /* פרומפט 60 ה (17.11.2026, מיכאל): רשימה ממוספרת חייבת להיות סימטרית. יחידה שיש בה שתי אותיות מספור או יותר (א. ב. ג.,
      בסגנון אמוראים או עוד לא) היא רשימה: השורה מקבלת enl, וב-CSS - כל השורות מיושרות לימין באותה נקודה (בלי יישור לשני
      הצדדים, שמותח רווחים), בלי הרווח הקבוע שלפני דעה שנייה (lgLook: כאן האות היא ההפרדה), וסימני ההפניה לתוס' באותו קו,
@@ -4351,6 +4351,8 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   const LG_SRC=/^(?:ו?כ(?!אן|יוצ|ן(?:\s|$)|ל(?:\s|$)|י(?:\s|$)|ך|מה|מי|ש(?:\s|$)|ה(?:\s|$))[א-ת"'׳]|ו?ש?מוד(?:ה|ים)(?![א-ת])|שנא(?:מר)?(?![א-ת])|ו?ד(?:תנן|תניא|כתיב|איתא|אמרינן|אמר|א"ר|אר"[א-ת]?|ס"ל|ס''ל|סבר|סברי)(?![א-ת])|ו?דל(?=ר['"]|ר[א-ת])|ו?סימנך|שהרי\s+(?:תניא|תנן)|\([א-ת]{1,3}[.:]\)|ע"ש|עיין)/;
   const LG_DM=(()=>{try{return new URLSearchParams(location.search).get('dm')!=='0'}catch(e){return true}})();
   function lgSep(x,p,off,str){
+    /* 9.12.2026 (מיכאל): המעוין שבתוך השורה בוטל לגמרי ("סתם יוצר בלבול ומרחיב שורות"): בין שתי שיטות - רווח רגיל אחד */
+    return p+' ';
     if(!LG_DM)return p+'<span class="bkx og" contenteditable="false"></span> ';
     const nx=/^<i class="[a-z]+">([^]*?)<\/i>/.exec(str.slice(off+x.length)),
           t=(nx?nx[1]:'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&nbsp;/g,' ').trim();
@@ -4373,7 +4375,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     const MN=u.mn?' data-mn="'+u.mn+'"':'';
     if(u.k==='u'){
       /* פסוקים מנוקדים (6.10.2026): שכבת הניקוד של יחידת גוף, באותו תנאי כמו במשנה */
-      const LU=(NK&&!EDIT&&u.lv&&u.lv.length===u.l.length)?u.lv:u.l;
+      const LU=(nkOn()&&!EDIT&&nkLv(u))||u.l;
       return `<div class="row u" id="u${u.id}"${H}>${win(u.a,0)}<div class="main"${MN}>${LU.map((l,n)=>`<p class="${l[0]}">${l[1]}${n===LU.length-1?sb:''}</p>`).join('')}</div></div>`}
     if(u.k==='m'){
       /* ז3 - הניקוד הוא שכבה נפרדת. במצב עריכה חוזרים לנוסח הוורד,
@@ -4382,13 +4384,13 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       /* שכבת הניקוד תקפה רק כשהיא מקבילה לנוסח הוורד פסקה בפסקה.
          פיצול או איחוי משנים את אורך u.l, ואילו lv נבנה בבנייה הקודמת -
          ואז היה מספר הפסקאות המוצג שונה מזה שהמפתחות נגזרו ממנו. */
-      const L=(NK&&!EDIT&&u.lv&&u.lv.length===u.l.length)?u.lv:u.l;
+      const L=(nkOn()&&!EDIT&&nkLv(u))||u.l;
       return `<div class="row" id="u${u.id}"${H}>${win(u.w,1,u)}<div class="main mishna"${MN}>${L.map((l,n)=>`<p class="${l[0]}${nsAll(l[1])?' nsc':''}">${l[1]}${n===L.length-1?sb:''}</p>`).join('')}</div></div>`;
     }
     /* א: החציצה אחידה - העיטור של סוכה בכל מקום. הנוסח שבוורד לא נגע. */
     if(u.k==='hatz')return `<div class="row hatz" id="u${u.id}"${H}>${win(u.w,0)}<div class="main hatz ${u.s||''}">${u.a}</div></div>`;
     /* פרומפט 80 א: ד"ה משנה מנוקד - שכבת u.av, רק כשהיא תואמת את הנוסח (בלי ניקוד ותגיות) ולא במצב עריכה */
-    const AH=(u.k==='dh'&&NK&&!EDIT&&avOk(u))?u.av:u.a;
+    const AH=(u.k==='dh'&&nkOn()&&!EDIT&&avOk(u))?u.av:u.a;
     return `<div class="row ${u.k}" id="u${u.id}"${H}>${win(u.w,0)}<div class="main ${u.k==='dh'||u.k==='nose'?u.k:''} ${u.s||''}"${u.k==='dh'?MN:''}>${AH}${sb}</div></div>`;
   }
   /* פרומפט 80 ב (23.11.2026): ד"ה משנה ומיד אחריו כותרת נושא - שורה אחת, כל אחת בגופן שלה, עם רווח מוגדל ביניהן (span.dhsp).
@@ -4728,6 +4730,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
    if(VW1){try{localStorage.setItem('lg-vert','1')}catch(e){}}
    if(localStorage.getItem('lg-vert')){$('#flow').classList.add('vert');$('#vbtn').classList.add('on');ALL=true}
    try{if(localStorage.getItem('lg-hc')==='1')document.body.classList.add('hc')}catch(e){}hcUi();
+   nkSnapAll();
    if(D.nk&&D.nk.voc){$('#nkbtn').style.display='';$('#nkbtn').classList.toggle('on',NK);$('#nkbtn').setAttribute('aria-checked',NK?'true':'false')}
    if(BOOK){$('#bkbtn').classList.add('on');$('#shsel').style.display=''}
    $('#shsel').value=SHEETS;
@@ -8288,6 +8291,36 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
      ישיר אליה וגם להדפיס אותה בלא לגעת בהעדפה שבמכשיר. */
   /* ז - הניקוד של המשניות. ברירת המחדל: מנוקד. */
   let NK=localStorage.getItem('lg-nk')!=='0';
+  /* 9.12.2026 (מיכאל): בהדפסה (print=1) ובמצב דפוס (pm=1) המשניות תמיד מנוקדות, גם אם כפתור הניקוד כבוי במכשיר */
+  const NK_PRN=(()=>{try{const q=new URLSearchParams(location.search);return q.get('print')==='1'||q.get('pm')==='1'}catch(e){return false}})();
+  function nkOn(){return NK||NK_PRN}
+  /* 9.12.2026 (מיכאל): משנה שנערכה (עריכה חיה, פיצול, איחוי) איבדה את שכבת הניקוד כולה (ערכין: 24 מתוך 53 משניות הודפסו בלי ניקוד).
+     עכשיו, לפני שעריכות חלות, נשמרת לכל יחידה מפת מילים (אותיות בלי ניקוד -> המילה המנוקדת, מתוך אותה יחידה בלבד), ושכבת הניקוד
+     נבנית מחדש מן הנוסח הנוכחי: מילה שאותיותיה זהות למילה שהייתה מנוקדת ביחידה מקבלת את ניקודה, מילה חדשה נשארת כמות שהיא.
+     הנוסח עצמו אינו משתנה באות אחת, והשכבה אינה נכתבת לוורד */
+  const NK_W=/[\u05d0-\u05ea][\u05d0-\u05ea\u0591-\u05c7]*/g, NK_M=/[\u0591-\u05c7]/g, NK_HM=/[\u0591-\u05c7]/;
+  function nkSnapAll(){
+    try{for(const p of D.pages)for(const u of p.units){
+      if((u.k!=='m'&&u.k!=='u')||!u.lv||u.__nkw)continue;
+      const m=Object.create(null);
+      for(const l of u.lv){const t=String(l[1]).replace(/<[^>]*>/g,'');
+        for(const w of (t.match(NK_W)||[])){if(!NK_HM.test(w))continue;const k=w.replace(NK_M,'');if(k.length>=2&&!m[k])m[k]=w}}
+      u.__nkw=m}}catch(e){}}
+  function nkApply(h,m){return String(h).replace(/(<[^>]*>)|([^<]+)/g,(a,tag,txt)=>tag?tag:txt.replace(NK_W,w=>NK_HM.test(w)?w:(m[w]||w)))}
+  function nkLv(u){
+    if(!u||!u.l)return null;
+    if(u.lv&&u.lv.length===u.l.length)return u.lv;
+    const m=u.__nkw;if(!m)return null;
+    return u.l.map(l=>[l[0],nkApply(l[1],m)])}
+  /* 9.12.2026 (מיכאל): טקסט בסגנון הסבר אינו צריך סוגריים מרובעים - הגופן הקטן כבר מסמן אותו, והסוגריים תופסים מקום.
+     תצוגה והדפסה בלבד (במצב עריכה הסוגריים נשארים בנוסח, ואינם נמחקים מן הספר) */
+  function hsLook(h){
+    if(h.indexOf('class="hs"')<0)return h;
+    const st=[];
+    return h.replace(/<(\/?)(i|b)\b([^>]*)>|([^<]+)/g,(m,cl,tg,at,tx)=>{
+      if(tx!==undefined)return st.some(x=>x)?tx.replace(/[\[\]]/g,''):tx;
+      if(cl){st.pop();return m}
+      st.push(/class="hs"/.test(at));return m})}
   function nikud(){NK=!NK;localStorage.setItem('lg-nk',NK?'1':'0');
     const b=$('#nkbtn');if(b){b.classList.toggle('on',NK);b.setAttribute('aria-checked',NK?'true':'false')}render(cur)}
   let BOOK=localStorage.getItem('lg-book')==='1'||location.hash.indexOf('book')>-1;
@@ -8466,7 +8499,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     if(!u.u||!u.u.l||!u.pt||!u.pt.length)return null;
     if(!u.el||!u.el.isConnected)remeasure(u);
     const lh=u.h/Math.max(1,u.lines);
-    const NKL=(NK&&!EDIT&&u.u.lv)?u.u.lv:u.u.l;
+    const NKL=(nkOn()&&!EDIT&&nkLv(u.u))||u.u.l;
     /* הפסקה שנחצית בגבול העמוד */
     let k=-1;for(let n=0;n<u.pt.length;n++){if(u.pt[n]<room-0.5)k=n;else break}
     if(k<0)return null;

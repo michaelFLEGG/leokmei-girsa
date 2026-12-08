@@ -93,6 +93,8 @@ def collect(w):
         # החוקר 30.11.2026: לפי הדומיין הרשום (clarity.ms ולא a.clarity.ms ... u.clarity.ms - 17 ממצאים על שירות אחד)
         agg = collections.OrderedDict()
         for host, c in n.get('foreign', {}).items():
+            if host == 'leokmei.com' or host.endswith('.leokmei.com'):
+                continue   # החוקר 8.12.2026: nach.leokmei.com ושאר תתי-הדומיין הם חלק מ-leokmei.com (נטפרי: הכל תחת הדומיין), לא "דומיין זר"
             note = next((v for k, v in kf.items() if host.endswith(k)), '')
             base = '.'.join(host.split('.')[-2:]) if not note or note.startswith('מאושר') else host
             a_ = agg.setdefault(base, [0, set(), note])
@@ -110,6 +112,10 @@ def collect(w):
             out.append(('N02-http-error', '*', '*', 'net', k, {}))
     for e in w.get('errors') or []:
         out.append(('E02-walk', '*', '*', 'walk', e, {}))
+    # החוקר 8.12.2026: האטה חד-פעמית בפרופיל אחד (13 שניות בבבא בתרא ברוחב רחב, בעוד שבמדידה חוזרת 1.6) היא עומס של הרצת ההליכה המקבילית.
+    # אטיות אמיתית חוזרת בלפחות שני מסכים של אותו דף.
+    cnt_ = collections.Counter((t[1], t[2]) for t in out if t[0] == 'S01-slow-first')
+    out = [t for t in out if t[0] != 'S01-slow-first' or cnt_[(t[1], t[2])] >= 2]
     return out
 
 

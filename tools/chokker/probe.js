@@ -162,7 +162,7 @@
     var fs = parseFloat(getComputedStyle(el).fontSize); if (!(fs < 8)) return;
     var cl = (el.className && el.className.baseVal === undefined ? String(el.className) : '').split(' ')[0] || el.tagName;
     if (tinySeen[cl]) return; tinySeen[cl] = 1;
-    add('G07-tiny-text', 'low', el, 'טקסט קטן מ-8 פיקסלים (' + fs.toFixed(1) + '): ' + cl + ' "' + tt.slice(0, 20) + '"');
+    add('G07-tiny-text', 'low', el, 'טקסט קטן מ-8 פיקסלים (בערך ' + Math.floor(fs) + '): מחלקה ' + cl, { sample: tt.slice(0, 20), px: Math.round(fs * 10) / 10 });   /* 8.12.2026: בלי המילה בטקסט - ממצא אחד לכל מחלקה, לא 20 ממצאים */
   });
 
   /* ---------- ג. לאוקמי - מבנה הדף ---------- */

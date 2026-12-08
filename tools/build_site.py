@@ -2825,6 +2825,22 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   _HAD_RE=re.compile(r'^[^א-ת]*הדר[ןך]\s+עלך(?=\s|$)')
   def _had_text(u):
       return re.sub(r'\s+',' ',html.unescape(re.sub(r'[֑-ׇ]','',_utxt(u)))).strip()
+  # החוקר 8.12.2026 (L25): הדרן מעוטר (אותיות קישוט F/E או סימני +) שאחריו מיד אותו הדרן רגיל - מוצג פעמיים בגיטין ובבבא קמא.
+  # תיקון בשכבת העריכה אינו תופס (שורת הדרן אינה ניתנת לעיגון, והעריכה נשארת תלושה), ולכן הבנייה מסירה את המעוטר הכפול בעצמה.
+  def _had_key(u):
+      return re.sub('[^א-ת]','',_had_text(u).replace('+',''))
+  _fl0=[(pg,u) for pg in pages for u in pg['units']]
+  _hd_drop=[]
+  for (_pa,_ua),(_pb,_ub) in zip(_fl0,_fl0[1:]):
+      _ta,_tb=_had_text(_ua),_had_text(_ub)
+      if not (_HAD_RE.match(_ta.replace('+','')) and _HAD_RE.match(_tb.replace('+',''))): continue
+      if not ('+' in _ta or re.search('[A-Za-z]',_ta)): continue
+      _ka,_kb=_had_key(_ua),_had_key(_ub)
+      if _ka and _ka==_kb: _hd_drop.append((_pa,_ua))
+  for _pa,_ua in _hd_drop:
+      _pa['units']=[x for x in _pa['units'] if x is not _ua]
+  if _hd_drop:
+      qa.append(('טופל בתצוגה: הדרן כפול',f'{len(_hd_drop)} שורות הדרן מעוטרות שאחריהן אותו הדרן רגיל הוסרו מן הבנייה בלבד'))
   _fl=[(pg,u) for pg in pages for u in pg['units']]
   _ops=[j for j,(pg,u) in enumerate(_fl) if u['k']=='perek-start' and (u.get('op') or u.get('mg'))]
   n_had_new=n_had_conv=n_had_noname=0

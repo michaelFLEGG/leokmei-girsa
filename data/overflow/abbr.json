@@ -12,8 +12,8 @@
   {
    "long": "אף על פי",
    "short": "אע\"פ",
-   "nLong": 63,
-   "nShort": 132,
+   "nLong": 62,
+   "nShort": 133,
    "kind": "abbr"
   },
   {
@@ -34,14 +34,14 @@
    "long": "אחר כך",
    "short": "אח\"כ",
    "nLong": 12,
-   "nShort": 60,
+   "nShort": 59,
    "kind": "abbr"
   },
   {
    "long": "אמר לו",
    "short": "א\"ל",
    "nLong": 468,
-   "nShort": 3723,
+   "nShort": 3721,
    "kind": "abbr"
   },
   {
@@ -103,36 +103,36 @@
   {
    "long": "על ידי",
    "short": "ע\"י",
-   "nLong": 128,
-   "nShort": 253,
+   "nLong": 127,
+   "nShort": 254,
    "kind": "abbr"
   },
   {
    "long": "כל שכן",
    "short": "כ\"ש",
    "nLong": 30,
-   "nShort": 417,
+   "nShort": 416,
    "kind": "abbr"
   },
   {
    "long": "אם כן",
    "short": "א\"כ",
    "nLong": 122,
-   "nShort": 482,
+   "nShort": 481,
    "kind": "abbr"
   },
   {
    "long": "תלמידי חכמים",
    "short": "ת\"ח",
    "nLong": 45,
-   "nShort": 296,
+   "nShort": 298,
    "kind": "abbr"
   },
   {
    "long": "תלמיד חכם",
    "short": "ת\"ח",
    "nLong": 32,
-   "nShort": 296,
+   "nShort": 298,
    "kind": "abbr"
   },
   {
@@ -195,13 +195,13 @@
    "long": "תלמוד לומר",
    "short": "ת\"ל",
    "nLong": 48,
-   "nShort": 473,
+   "nShort": 468,
    "kind": "abbr"
   },
   {
    "long": "מכל מקום",
    "short": "מ\"מ",
-   "nLong": 75,
+   "nLong": 74,
    "nShort": 75,
    "kind": "abbr"
   },
@@ -244,7 +244,7 @@
    "long": "קל וחומר",
    "short": "ק\"ו",
    "nLong": 11,
-   "nShort": 339,
+   "nShort": 336,
    "kind": "abbr"
   },
   {
@@ -257,8 +257,8 @@
   {
    "long": "בעל הבית",
    "short": "בעה\"ב",
-   "nLong": 29,
-   "nShort": 214,
+   "nLong": 30,
+   "nShort": 213,
    "kind": "abbr"
   },
   {
@@ -300,7 +300,7 @@
    "long": "דבר אחר",
    "short": "ד\"א",
    "nLong": 124,
-   "nShort": 124,
+   "nShort": 123,
    "kind": "abbr"
   },
   {
@@ -335,7 +335,7 @@
    "long": "שתי",
    "short": "ב'",
    "nLong": 1018,
-   "nShort": 700,
+   "nShort": 698,
    "kind": "num"
   },
   {
@@ -363,14 +363,14 @@
    "long": "ארבע",
    "short": "ד'",
    "nLong": 433,
-   "nShort": 621,
+   "nShort": 622,
    "kind": "num"
   },
   {
    "long": "ארבעה",
    "short": "ד'",
-   "nLong": 380,
-   "nShort": 621,
+   "nLong": 378,
+   "nShort": 622,
    "kind": "num"
   },
   {
@@ -383,7 +383,7 @@
   {
    "long": "חמשה",
    "short": "ה'",
-   "nLong": 298,
+   "nLong": 299,
    "nShort": 1599,
    "kind": "num"
   },

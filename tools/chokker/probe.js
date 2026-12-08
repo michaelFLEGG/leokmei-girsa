@@ -65,6 +65,8 @@
     TEXTRULES.forEach(function (r) {
       /* החוקר 8.12.2026: T11 נבדק בתוך צומת טקסט אחד בלבד. בין שני רכיבים סמוכים (כותרת ופסקה, כפתור ותווית) אין רווח בטקסט אך יש רווח בעיצוב,
          ו-56 ממצאים בנ"ך ("שדה המפרשיםהמשך", "הערות שולייםרש"י") היו חיבור כוזב של רכיבים. */
+      /* החוקר 8.12.2026: בדפי הטקסט של ממלכת הזוהר (/זוהר/...) הרווח לפני פיסוק הוא במקור הארמי, והזוהר אינו משתנה משיקול טכני (חוקה חלק שני ז) */
+      if (r[0] === 'T08-space-before-punct' && site === 'zohar' && /^\/(זוהר|%D7%96%D7%95%D7%94%D7%A8)\//.test(location.pathname)) return;
       if (r[0] === 'T11-final-letter-mid' || r[0] === 'T06-gregorian') {   /* T06: מספרי הערות סמוכים ("20" ו-"21") חוברו ל-"2021" בנ"ך */
         var wk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nd, hit = null;
         while ((nd = wk.nextNode())) { var v = nd.nodeValue.replace(/\s+/g, ' '); r[2].lastIndex = 0; var mm = r[2].exec(v); if (mm) { hit = v.slice(Math.max(0, mm.index - 30), mm.index + 30); break; } }

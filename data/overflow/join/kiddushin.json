@@ -1,6 +1,6 @@
 {
  "slug": "kiddushin",
- "made": "2026-12-08 13:59",
+ "made": "2026-12-08 22:50",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -26,14 +26,14 @@
  "perek": {
   "פרק ראשון": {
    "lines": 2179,
-   "half": 210,
-   "tail": 43,
-   "ptail": 31,
-   "paras": 1529,
+   "half": 207,
+   "tail": 40,
+   "ptail": 28,
+   "paras": 1532,
    "lines2": 2177,
-   "half2": 208,
-   "tail2": 41,
-   "ptail2": 31,
+   "half2": 205,
+   "tail2": 38,
+   "ptail2": 28,
    "safe": 2,
    "sugg": 32
   },
@@ -54,12 +54,12 @@
    "lines": 616,
    "half": 80,
    "tail": 22,
-   "ptail": 13,
-   "paras": 466,
+   "ptail": 12,
+   "paras": 467,
    "lines2": 616,
    "half2": 80,
    "tail2": 22,
-   "ptail2": 13,
+   "ptail2": 12,
    "safe": 0,
    "sugg": 10
   },

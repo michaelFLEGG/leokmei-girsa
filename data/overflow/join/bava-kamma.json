@@ -1,6 +1,6 @@
 {
  "slug": "bava-kamma",
- "made": "2026-12-08 02:53",
+ "made": "2026-12-08 10:09",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -118,13 +118,13 @@
    "sugg": 13
   },
   "פרק שמיני": {
-   "lines": 627,
-   "half": 71,
+   "lines": 626,
+   "half": 70,
    "tail": 10,
    "ptail": 7,
    "paras": 531,
-   "lines2": 627,
-   "half2": 71,
+   "lines2": 626,
+   "half2": 70,
    "tail2": 10,
    "ptail2": 7,
    "safe": 0,

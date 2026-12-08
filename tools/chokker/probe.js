@@ -198,9 +198,14 @@
       });
       /* כותרת נושא בלי רווח לפני */
       /* החוקר 29.11.2026: אחרי מפריד (***) הרווח כבר קיים בעין - אינו ממצא */
-      if (main && main.querySelector('p.nose') && prev && prevTxt && !prev.matches('.hatz') && !/^[*\s◇◆⬥-]+$/.test(prevTxt)) {
-        var gap = r.top - prev.getBoundingClientRect().bottom; if (gap < 2 && Math.abs(prev.getBoundingClientRect().left - r.left) < 4) add('L18-heading-no-space', 'med', row, 'כותרת בלי רווח לפניה: ' + t.slice(0, 40));
-      }
+      /* החוקר 8.12.2026: נמדד לכל כותרת (p.nose) מול הרכיב שממש לפניה - הפסקה הקודמת באותה שורה, ואם אין - השורה הקודמת.
+         כותרת באמצע שורה (עבודת סכם: row u עם גוף ואחריו נושא) נמדדה קודם מול רווח השורות ודווחה לשווא או הוחמצה */
+      if (main && prev) [].slice.call(main.querySelectorAll('p.nose')).forEach(function (np) {
+        var pv = np.previousElementSibling || (prevTxt && !prev.matches('.hatz') && !/^[*\s◇◆⬥-]+$/.test(prevTxt) ? prev : null);
+        if (!pv || pv.matches('.nose,.hatz')) return;
+        var gap = np.getBoundingClientRect().top - pv.getBoundingClientRect().bottom;
+        if (gap < 2 && Math.abs(pv.getBoundingClientRect().left - np.getBoundingClientRect().left) < 4) add('L18-heading-no-space', 'med', row, 'כותרת בלי רווח לפניה: ' + t.slice(0, 40));
+      });
       /* הדרן כהערת תוס' / סליקו */
       if (/סליקו|כאן נשלמו דברי/.test(t)) add('L19-sliku', 'high', row, '"סליקו/כאן נשלמו" מוצג: ' + t.slice(0, 50));
       /* פסוק בצבע */

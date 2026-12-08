@@ -1,28 +1,28 @@
 {
  "slug": "nazir",
- "made": "2026-12-07 10:49",
+ "made": "2026-12-08 14:00",
  "profile": "a4-large",
  "pages": {
   "a4": 45,
   "a4-large": 51
  },
  "sq25": {
-  "a4": 57,
-  "a4-large": 136
+  "a4": 56,
+  "a4-large": 127
  },
- "count": 91,
+ "count": 93,
  "firstTool": {
-  "5": 48,
-  "2": 1
+  "5": 50,
+  "2": 2
  },
  "joinCands": 34,
  "halfJoin": {
-  "n": 32,
+  "n": 34,
   "stale": 0
  },
  "mechSplitCands": 0,
  "ctlMismatch": [],
- "rejected": 42,
+ "rejected": 41,
  "stale": [],
  "unplaced": [],
  "heads": {
@@ -140,8 +140,8 @@
    "over": "ואמאי? לימא: כל חד וחד שמא זה הוא.",
    "nA4": 4,
    "nLarge": 5,
-   "missPx": 88.3,
-   "miss": 16,
+   "missPx": 72.7,
+   "miss": 13,
    "long": true,
    "tail": false,
    "sug": [
@@ -778,8 +778,8 @@
    "over": "נִזְרוֹ', למטמא ראש נזרו.",
    "nA4": 2,
    "nLarge": 3,
-   "missPx": 82.0,
-   "miss": 14,
+   "missPx": 63.4,
+   "miss": 11,
    "long": true,
    "tail": false,
    "sug": [],
@@ -1175,8 +1175,8 @@
    "over": "שדרה ממת אחד.",
    "nA4": 2,
    "nLarge": 3,
-   "missPx": 46.0,
-   "miss": 9,
+   "missPx": 36.7,
+   "miss": 7,
    "long": true,
    "tail": false,
    "sug": [],
@@ -1257,12 +1257,28 @@
    "over": "עולין לו.",
    "nA4": 1,
    "nLarge": 2,
-   "missPx": 34.1,
-   "miss": 7,
+   "missPx": 24.8,
+   "miss": 5,
    "long": false,
    "tail": false,
-   "sug": [],
-   "tool6": true
+   "sug": [
+    {
+     "tool": 2,
+     "kind": "replace",
+     "html": "בנזירות מרובה, <i class=\"am\">ותני </i>שאין עולין לו מן המנין, מוכח שלא עולין לו.",
+     "why": "מקף שיצא לאיחוי השורה",
+     "type": "dash",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u2262.1",
@@ -1317,8 +1333,8 @@
    "over": "פאה מכל אחד ואחד.",
    "nA4": 3,
    "nLarge": 4,
-   "missPx": 62.6,
-   "miss": 11,
+   "missPx": 53.3,
+   "miss": 9,
    "long": true,
    "tail": false,
    "sug": [
@@ -1720,6 +1736,50 @@
      "target": "prev",
      "html": "<i class=\"am\">א. תנן: </i>סתם נזירות שלשים יום. <i class=\"am\">לרב מתנא</i> ניחא,",
      "targetOrig": "<i class=\"am\">א. תנן: </i>סתם נזירות שלשים יום.",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u192.5",
+   "id": "287739c0d5318d2c",
+   "u": 192,
+   "li": 5,
+   "daf": "ה:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">לרב מתנא </i>ניחא, ",
+   "ph": "<i class=\"am\">לרב מתנא </i>ניחא, ",
+   "text": "לרב מתנא ניחא,",
+   "over": "לרב מתנא ניחא,",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">ב. תנן:</i> מי שאמר הריני נזיר - מגלח יום שלשים ואחד. <i class=\"am\">לרב מתנא </i>ניחא,",
+     "targetOrig": "<i class=\"am\">ב. תנן:</i> מי שאמר הריני נזיר - מגלח יום שלשים ואחד.",
      "targetLines": 1,
      "targetLarge": 1,
      "level": "sugg",
@@ -2512,6 +2572,50 @@
      "target": "prev",
      "html": "<i class=\"ps\">ד&#x27;לה יטמא&#x27; </i>- ולא לאיבריה, לפי שאינו מטמא לאבר מן החי של אביו,",
      "targetOrig": "<i class=\"ps\">ד&#x27;לה יטמא&#x27; </i>- ולא לאיבריה,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u1805.2",
+   "id": "92f3c3a72d650499",
+   "u": 1805,
+   "li": 2,
+   "daf": "מו:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "<i class=\"am\">לב&quot;ש </i>יש לו תקנה. <i class=\"am\">ופליגא דרבי פדת.</i>",
+   "ph": "<i class=\"am\">לב&quot;ש </i>יש לו תקנה. <i class=\"am\">ופליגא דרבי פדת.</i>",
+   "text": "לב\"ש יש לו תקנה. ופליגא דרבי פדת.",
+   "over": "לב\"ש יש לו תקנה. ופליגא דרבי פדת.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "צריך <i class=\"am\">לב&#x27;&#x27;ה</i> היינו צריך ואין לו תקנה, <i class=\"am\">לב&quot;ש </i>יש לו תקנה. <i class=\"am\">ופליגא דרבי פדת.</i>",
+     "targetOrig": "צריך <i class=\"am\">לב&#x27;&#x27;ה</i> היינו צריך ואין לו תקנה,",
      "targetLines": 1,
      "targetLarge": 1,
      "level": "sugg",

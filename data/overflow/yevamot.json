@@ -1,14 +1,14 @@
 {
  "slug": "yevamot",
- "made": "2026-12-07 09:48",
+ "made": "2026-12-08 14:03",
  "profile": "a4-large",
  "pages": {
   "a4": 76,
   "a4-large": 83
  },
  "sq25": {
-  "a4": 24,
-  "a4-large": 289
+  "a4": 23,
+  "a4-large": 247
  },
  "count": 32,
  "firstTool": {
@@ -25,7 +25,7 @@
  "stale": [],
  "unplaced": [],
  "heads": {
-  "count": 25,
+  "count": 24,
   "withSug": 0,
   "rejected": 0,
   "ctlMismatch": [],
@@ -33,15 +33,15 @@
   "unplaced": [],
   "engine": {
    "a4": {
-    "before": 32,
-    "after": 21,
+    "before": 31,
+    "after": 20,
     "squeezed": 11,
     "broken": 3
    },
    "a4-large": {
-    "before": 30,
+    "before": 28,
     "after": 20,
-    "squeezed": 10,
+    "squeezed": 8,
     "broken": 3
    }
   }
@@ -598,7 +598,7 @@
    "html": "<i class=\"b\">ומותר</i> באשת חמיו, אשת חורגו<i class=\"hs\"> [בן אשתו],</i>",
    "ph": "<i class=\"b\">ומותר</i> באשת חמיו, אשת חורגו<i class=\"hs\"> [בן אשתו],</i>",
    "text": "ומותר באשת חמיו, אשת חורגו [בן אשתו],",
-   "over": "ומותר באשת חמיו, אשת חורגו [בן אשתו],",
+   "over": "ומותר באשת חמיו, אשת חורגו בן אשתו,",
    "nA4": 1,
    "nLarge": 1,
    "missPx": 0,
@@ -1258,7 +1258,7 @@
    "html": "אבל ג' כן, <i class=\"am\">ותנ\"ה,</i>",
    "ph": "אבל ג' כן, <i class=\"am\">ותנ\"ה,</i>",
    "text": "אבל ג' כן, ותנ\"ה,",
-   "over": "אבל ג' כן,   ותנ\"ה,",
+   "over": "אבל ג' כן, ותנ\"ה,",
    "nA4": 1,
    "nLarge": 1,
    "missPx": 0,
@@ -1606,27 +1606,6 @@
    "nLarge": 2,
    "missPx": 53.3,
    "miss": 9,
-   "long": false,
-   "sug": [],
-   "tool6": true
-  },
-  {
-   "key": "h3016",
-   "id": "f91917ac09eba5fd",
-   "u": 3016,
-   "li": 0,
-   "head": "nose",
-   "daf": "פ:",
-   "cls": "",
-   "mc": "main nose b1 a0",
-   "html": "כללי דיני סימני סריס ואיילונית <i class=\"hs\">[מאיזה גיל, ואיזה וכמה סימנים]</i>",
-   "ph": "כללי דיני סימני סריס ואיילונית <i class=\"hs\">[מאיזה גיל, ואיזה וכמה סימנים]</i>",
-   "text": "כללי דיני סימני סריס ואיילונית [מאיזה גיל, ואיזה וכמה סימנים]",
-   "over": "",
-   "nA4": 2,
-   "nLarge": 1,
-   "missPx": 15.1,
-   "miss": 3,
    "long": false,
    "sug": [],
    "tool6": true

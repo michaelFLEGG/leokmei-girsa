@@ -1,6 +1,6 @@
 {
  "slug": "arakhin",
- "made": "2026-12-08 14:14",
+ "made": "2026-12-08 18:48",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -79,13 +79,13 @@
   "פרק חמישי": {
    "lines": 163,
    "half": 11,
-   "tail": 4,
-   "ptail": 3,
-   "paras": 129,
+   "tail": 3,
+   "ptail": 2,
+   "paras": 130,
    "lines2": 163,
    "half2": 11,
-   "tail2": 4,
-   "ptail2": 3,
+   "tail2": 3,
+   "ptail2": 2,
    "safe": 0,
    "sugg": 1
   },
@@ -103,13 +103,13 @@
    "sugg": 1
   },
   "פרק שביעי": {
-   "lines": 203,
-   "half": 25,
+   "lines": 202,
+   "half": 24,
    "tail": 5,
    "ptail": 5,
    "paras": 122,
-   "lines2": 203,
-   "half2": 25,
+   "lines2": 202,
+   "half2": 24,
    "tail2": 5,
    "ptail2": 5,
    "safe": 0,
@@ -129,15 +129,15 @@
    "sugg": 3
   },
   "פרק תשיעי": {
-   "lines": 409,
-   "half": 43,
-   "tail": 9,
-   "ptail": 8,
+   "lines": 407,
+   "half": 41,
+   "tail": 7,
+   "ptail": 6,
    "paras": 220,
-   "lines2": 409,
-   "half2": 43,
-   "tail2": 9,
-   "ptail2": 8,
+   "lines2": 407,
+   "half2": 41,
+   "tail2": 7,
+   "ptail2": 6,
    "safe": 0,
    "sugg": 6
   }

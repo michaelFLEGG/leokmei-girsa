@@ -63,6 +63,14 @@
   UNITS.forEach(function (el) {
     var t = txt(el); if (!t) return;
     TEXTRULES.forEach(function (r) {
+      /* החוקר 8.12.2026: T11 נבדק בתוך צומת טקסט אחד בלבד. בין שני רכיבים סמוכים (כותרת ופסקה, כפתור ותווית) אין רווח בטקסט אך יש רווח בעיצוב,
+         ו-56 ממצאים בנ"ך ("שדה המפרשיםהמשך", "הערות שולייםרש"י") היו חיבור כוזב של רכיבים. */
+      if (r[0] === 'T11-final-letter-mid') {
+        var wk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nd, hit = null;
+        while ((nd = wk.nextNode())) { var v = nd.nodeValue.replace(/\s+/g, ' '); r[2].lastIndex = 0; var mm = r[2].exec(v); if (mm) { hit = v.slice(Math.max(0, mm.index - 30), mm.index + 30); break; } }
+        if (hit) add(r[0], r[1], el, r[3] + ': …' + hit + '…');
+        return;
+      }
       var re = r[2]; re.lastIndex = 0; var m = re.exec(t);
       if (m) add(r[0], r[1], el, r[3] + ': …' + t.slice(Math.max(0, m.index - 30), m.index + 30) + '…');
     });

@@ -3287,6 +3287,10 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   .row:is(.dh,.nose)>.main>p:first-child:not(.b1,.b2,.b3,.b4),.row:is(.dh,.nose)>.main:not(:has(>p)):not(.b1,.b2,.b3,.b4){margin-top:calc(var(--lhpx) * .5)}
   .row:is(.dh,.nose,.hatz,.perek-start,.perek-range)+.row:is(.dh,.nose)>.main>p:first-child:not(.b1,.b2,.b3,.b4),.row:is(.dh,.nose,.hatz,.perek-start,.perek-range)+.row:is(.dh,.nose)>.main:not(:has(>p)):not(.b1,.b2,.b3,.b4){margin-top:0}
   .row .b2{margin-top:var(--lhpx)}.row .b3{margin-top:calc(var(--lhpx) * 1.5)}
+  /* החוקר 8.12.2026 (L18): כותרת נושא שעבודת סכם כתבה בשורה רגילה (row u) מגיעה כ-p.nose.b0 ונצמדת לשורה שלפניה (יומא 28, מועד קטן 6).
+     כל כותרת נושא מקבלת לפחות חצי שורה לפניה, כמו בשורת nose; אחרי כותרת, חציצה או פתיחת פרק - בלי תוספת. */
+  body:not(.prn) .row.u>.main>p.nose.b0:first-child{margin-top:calc(var(--lhpx) * .5)}
+  body:not(.prn) .row:is(.dh,.nose,.hatz,.perek-start,.perek-range)+.row.u>.main>p.nose.b0:first-child,body:not(.prn) .row.u:has(>.main>p.nose:last-child)+.row.u>.main>p.nose.b0:first-child{margin-top:0}
   .row .b4{margin-top:calc(var(--lhpx) * 2)}
   .row .a0{margin-bottom:0}.row .a1{margin-bottom:calc(var(--lhpx) * .5)}
   .row .a2{margin-bottom:var(--lhpx)}.row .a3{margin-bottom:calc(var(--lhpx) * 1.5)}

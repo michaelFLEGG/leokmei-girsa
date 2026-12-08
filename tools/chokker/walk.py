@@ -447,6 +447,21 @@ def breaker(br, run, base, a):
         ctx.close()
     except Exception as e:
         run.res['errors'].append('breaker 3g: ' + str(e)[:150])
+    # 4ב. חיפוש במסכת (השובר 8.12.2026): מילה שחייבת להופיע בכל מסכת מחזירה תוצאות, וחיפוש עם גרשיים וניקוד אינו שובר את הדף
+    try:
+        ctx, pg, errs = fresh()
+        pg.goto(url, wait_until='domcontentloaded', timeout=90000); pg.wait_for_selector('#flow .row', timeout=60000); pg.wait_for_timeout(2500)
+        for word, must in (('אמר', True), ('ר"י', False), ('אֲמַר', False), ('"', False), ('\\', False)):
+            pg.fill('#q', word); pg.wait_for_timeout(2500)
+            n = pg.evaluate("document.querySelectorAll('#sres .res').length")
+            if must and n == 0:
+                v('X26-search-empty', 'high', 'חיפוש "%s" במסכת %s מחזיר אפס תוצאות' % (word, slug))
+            pg.fill('#q', ''); pg.wait_for_timeout(300)
+        for e in errs:
+            v('E01-console', 'high', 'חיפוש: ' + e)
+        ctx.close()
+    except Exception as e:
+        run.res['errors'].append('breaker search: ' + str(e)[:150])
     # 5. דף שאינו קיים: דף 404 בעברית של האתר, לא דף ברירת המחדל באנגלית של GitHub
     try:
         ctx, pg, errs = fresh()

@@ -55,6 +55,53 @@ def main():
             miss.append(d_.isoformat())
     if len(miss) >= 2:
         hits.append({'rule': 'E04-brain-silent', 'page': '*', 'text': 'המוח הלילי (הממציא והמתקן) לא רשם עבודה בשניים או יותר מהלילות האחרונים - לבדוק שהמשימה המתוזמנת רצה', 'n': len(miss), 'sample': ', '.join(miss)})
+    # R03: עריכות תלושות (data/fold/tlushot) שאיש לא סימן "handled" - עריכת מנהל שלא נראית בדף ונרשמה לעיון (השובר, 8.12.2026: 1,360 כאלה, בעיקר בבבא קמא, שבת וסוכה)
+    try:
+        import glob as _g
+        tot_, per_ = 0, {}
+        for f_ in _g.glob(os.path.join(FOLD, 'tlushot', '*.json')):
+            n_ = sum(1 for e in (json.load(io.open(f_, encoding='utf-8')).get('edits') or []) if not e.get('handled'))
+            if n_:
+                per_[os.path.basename(f_)[:-5]] = n_; tot_ += n_
+        if tot_:
+            top_ = sorted(per_.items(), key=lambda x: -x[1])[:5]
+            hits.append({'rule': 'R03-tlushot-unhandled', 'page': '*', 'text': 'עריכות תלושות שלא טופלו (data/fold/tlushot, בלי handled): לבדוק אם אחת מהן עריכת מנהל שאבדה',
+                         'n': tot_, 'sample': ', '.join('%s %d' % kv for kv in top_)})
+    except Exception:
+        pass
+    # E05: זרימת עבודה (GitHub Actions) שהריצה האחרונה שלה נכשלה ב-48 השעות האחרונות (השובר, 8.12.2026).
+    # fold.yml נכשל ב-5 וב-6.12 ואיש לא ראה; הבדיקה דורשת gh או GH_TOKEN, ובלעדיהם מדלגת בשקט (לא ממצא).
+    try:
+        import subprocess, datetime as _dt
+        repo = os.environ.get('GITHUB_REPOSITORY') or 'michaelflegg/leokmei-girsa'
+        raw = subprocess.run(['gh', 'api', 'repos/%s/actions/runs?per_page=100' % repo, '--jq',
+                              '[.workflow_runs[]|{n:.name,c:.conclusion,t:.created_at,s:.status}]'],
+                             capture_output=True, text=True, timeout=60).stdout
+        runs_ = json.loads(raw) if raw.strip() else []
+        last = {}
+        for r_ in runs_:                       # מהחדש לישן: הראשונה לכל שם היא האחרונה
+            if r_['s'] == 'completed' and r_['n'] not in last:
+                last[r_['n']] = r_
+        cut = (_dt.datetime.utcnow() - _dt.timedelta(hours=48)).isoformat()
+        for n_, r_ in sorted(last.items()):
+            if r_['c'] == 'failure' and r_['t'] >= cut:
+                hits.append({'rule': 'E05-workflow-failing', 'page': 'זרימה: ' + n_, 'text': 'הריצה האחרונה של זרימת העבודה "%s" נכשלה (%s) - לבדוק מדוע' % (n_, r_['t'][:16])})
+                files.add('זרימה: ' + n_)
+    except Exception:
+        pass
+    # R02: שכבת העריכה מכניסה תו אסור (מקף בינוני/ארוך, נקודה-פסיק, ישות HTML) - "now" שנכתב בשכבה אינו עובר את בדיקות הבנייה
+    try:
+        import glob, re as _re
+        BAD = _re.compile('[—–;\ufffd]|&(amp|nbsp|quot|lt|gt|#\\d+);')
+        for f_ in sorted(glob.glob(os.path.join(ROOT, 'data', 'edits', '*.json'))):
+            d_ = json.load(io.open(f_, encoding='utf-8'))
+            bad = [e for e in d_.get('edits', []) if BAD.search(e.get('now') or '') and not BAD.search(e.get('was') or '')]
+            if bad:
+                m_ = os.path.basename(f_)[:-5]
+                files.add('עריכות: ' + m_)
+                hits.append({'rule': 'R02-edit-banned-char', 'page': 'עריכות: ' + m_, 'text': 'עריכה בשכבה מכניסה תו אסור שלא היה במקור', 'n': len(bad), 'sample': (bad[0].get('now') or '')[:80]})
+    except Exception:
+        pass
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))
     print('reportscan:', len(hits))
 

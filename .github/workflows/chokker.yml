@@ -21,6 +21,7 @@ on:
       sites: { description: 'אתרים נוספים: zohar,nach,shefa (ריק = בלי)', required: false, default: 'zohar,nach,shefa' }
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: chokker
   cancel-in-progress: false
@@ -97,6 +98,8 @@ jobs:
         with: { path: parts, pattern: 'walk-*' }
       - name: איחוד, יומן, גיליונות
         id: m
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           D=$(TZ=Asia/Jerusalem date +%F)
           # סבב דחיפה (מסכת אחת) אינו דורס את ההליכה הלילית המלאה של אותו יום (החוקר 30.11.2026)

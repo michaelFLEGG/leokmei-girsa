@@ -226,7 +226,16 @@ def main():
             doc['edits'] = (doc.get('edits') or []) + new
             io.open(p, 'w', encoding='utf-8', newline='\n').write(json.dumps(doc, ensure_ascii=False, indent=1))
             total += len(new)
-    io.open(os.path.join(ROOT, 'data', 'chokker', 'textfix.json'), 'w', encoding='utf-8', newline='\n').write(
+    # החוקר 8.12.2026: הרצה עם --only דרסה את הדוח של כל שאר המסכתות (310 שורות אבדו עד שוחזרו מ-git) - ממזגים לדוח הקיים
+    _rp = os.path.join(ROOT, 'data', 'chokker', 'textfix.json')
+    try:
+        _old = json.load(io.open(_rp, encoding='utf-8'))
+        _old.setdefault('masechtot', {}).update(rep['masechtot'])
+        _old['when'] = rep['when']
+        rep = _old
+    except Exception:
+        pass
+    io.open(_rp, 'w', encoding='utf-8', newline='\n').write(
         json.dumps(rep, ensure_ascii=False, indent=1) + '\n')
     print('נכתבו לשכבה:', total)
 

@@ -1,6 +1,6 @@
 {
  "slug": "shevuot",
- "made": "2026-12-09 14:10",
+ "made": "2026-12-09 22:49",
  "profile": "a4-large",
  "pages": {
   "a4": 40,
@@ -13,7 +13,7 @@
  "count": 152,
  "firstTool": {
   "5": 109,
-  "3": 2,
+  "3": 3,
   "2": 1
  },
  "joinCands": 48,
@@ -283,7 +283,24 @@
    "miss": 2,
    "long": true,
    "tail": false,
-   "sug": [],
+   "sug": [
+    {
+     "tool": 3,
+     "find": "אבל שם בשעירי",
+     "replace": "אבל בשעירי",
+     "why": "'שם' מיותר, הניגוד ל'כאן' ברור",
+     "kind": "replace",
+     "html": "<i class=\"am\">כאן</i> <i class=\"hs\">בתמידין</i> דמעיקרא עולה והשתא עולה, <i class=\"am\">אבל בשעירי</i><i class=\"hs\"> חטאת </i>דמעיקרא חטאת והשתא עולה, <i class=\"b\">גזירה לאחר כפרה אטו לפני כפרה.</i>",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    }
+   ],
    "ctlMismatch": {
     "a4-large": [
      2
@@ -292,8 +309,7 @@
      2
     ]
    },
-   "tool6": true,
-   "leave": true
+   "tool6": false
   },
   {
    "key": "u602.1",

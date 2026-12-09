@@ -1,6 +1,6 @@
 {
  "slug": "shabbat",
- "made": "2026-12-09 13:53",
+ "made": "2026-12-09 14:54",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -105,12 +105,12 @@
    "sugg": 14
   },
   "פרק שביעי": {
-   "lines": 343,
+   "lines": 344,
    "half": 32,
    "tail": 5,
    "ptail": 4,
    "paras": 288,
-   "lines2": 343,
+   "lines2": 344,
    "half2": 32,
    "tail2": 5,
    "ptail2": 4,
@@ -118,12 +118,12 @@
    "sugg": 3
   },
   "פרק שמיני": {
-   "lines": 446,
+   "lines": 449,
    "half": 54,
    "tail": 16,
    "ptail": 5,
    "paras": 368,
-   "lines2": 446,
+   "lines2": 449,
    "half2": 54,
    "tail2": 16,
    "ptail2": 5,

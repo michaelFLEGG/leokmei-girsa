@@ -20,13 +20,44 @@ JS = r"""
     const side = anc ? anc.textContent : '';
     const dm = r.querySelector('.dafmark');
     const ps = [...r.querySelectorAll('.main p')];
-    if (!ps.length) out.push({ri, rc: r.className, side, t: r.textContent.trim(), daf: dm ? (dm.dataset.daf || dm.textContent) : ''});
-    ps.forEach((p, pi) => out.push({ri, pi, rc: r.className, side: pi === 0 ? side : '', ek: p.dataset.ek || '',
+    /* 9.12.2026 (פרומפט 135): גם ה-HTML והמפתח של כותרת הצד (sh/sek) ושל שורת כותרת (hh/hek), ומזהה השורה */
+    const sx = anc ? {sh: anc.innerHTML, sek: anc.dataset.ek || ''} : {};
+    const mn = r.querySelector('.main');
+    if (!ps.length) out.push(Object.assign({ri, rid: r.id, rc: r.className, side, t: r.textContent.trim(), daf: dm ? (dm.dataset.daf || dm.textContent) : '',
+      hh: mn ? mn.innerHTML : '', hek: mn ? (mn.dataset.ek || '') : '', ht: mn ? mn.textContent : ''}, sx));
+    ps.forEach((p, pi) => out.push({ri, rid: r.id, sh: pi === 0 ? (sx.sh || '') : '', sek: pi === 0 ? (sx.sek || '') : '', pi, rc: r.className, side: pi === 0 ? side : '', ek: p.dataset.ek || '',
       c: p.className, h: p.innerHTML, t: p.textContent, daf: dm ? (dm.dataset.daf || dm.textContent) : ''}));
   });
   return out;
 }
 """
+
+
+def merge_windows(data):
+    """כל בחירה בבורר הפרקים מציגה חלון של שני פרקים, והחלונות חופפים. מאחדים לרצף אחד בלי כפילות:
+    מכל חלון לוקחים מן השורה הראשונה שמפתחה עוד לא נראה (עם שורות הכותרת שלפניה) והלאה."""
+    by = {}
+    for x in data:
+        by.setdefault(x.get('ch', 0), []).append(x)
+    out, seen = [], set()
+    for ch in sorted(by):
+        part = by[ch]
+        i = next((k for k, x in enumerate(part) if x.get('ek') and x['ek'] not in seen), None)
+        if i is None:
+            continue
+        # שורת p ראשונה שאינה פותחת את קבוצתה - חוזרים לפתיחת הקבוצה
+        while i > 0 and part[i - 1]['ri'] == part[i]['ri']:
+            i -= 1
+        tail = {(y.get('rc'), y.get('t')) for y in out[-8:] if not y.get('ek')}
+        while i > 0 and not part[i - 1].get('ek') and (part[i - 1].get('rc'), part[i - 1].get('t')) not in tail:
+            i -= 1
+        for x in part[i:]:
+            if x.get('ek') and x['ek'] in seen:
+                continue
+            if x.get('ek'):
+                seen.add(x['ek'])
+            out.append(x)
+    return out
 
 
 def dump(slug):
@@ -54,7 +85,30 @@ def dump(slug):
                 break
             last = n
         time.sleep(8)
-        data = pg.evaluate(JS)
+        # 9.12.2026 (פרומפט 135): הדף מציג פרק אחד בכל פעם (בורר הפרקים #peresel). עוברים על כל הפרקים,
+        # ומספרי השורות (ri) מוזזים לפי הפרק כדי שיישארו ייחודיים. מסכת בלי בורר - כמו קודם.
+        nch = pg.evaluate("() => { const s = document.querySelector('#peresel'); return s ? s.options.length - 1 : 0 }")
+        if nch > 1:
+            data = []
+            for ch in range(1, nch + 1):
+                pg.select_option('#peresel', str(ch))
+                last = -1
+                for _ in range(40):
+                    time.sleep(2)
+                    n = pg.evaluate("() => document.querySelectorAll('#flow .main p').length + '|' + document.querySelectorAll('#flow .row').length")
+                    if n == last:
+                        break
+                    last = n
+                time.sleep(3)
+                part = pg.evaluate(JS)
+                for x in part:
+                    x['ri'] += ch * 100000
+                    x['ch'] = ch
+                print('chapter', ch, 'lines', len(part), file=sys.stderr)
+                data += part
+            data = merge_windows(data)
+        else:
+            data = pg.evaluate(JS)
         base = pg.evaluate("""async () => {
           const src = [...document.scripts].map(s => s.src).find(s => /\\.data\\.js/.test(s));
           const t = await fetch(src).then(r => r.text());

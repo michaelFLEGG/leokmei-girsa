@@ -81,6 +81,7 @@ def main():
     ap.add_argument('--ovapply', default='', help='פרומפט 41, בדיקה בלבד: קובץ data/overflow/<מסכת>.json - מחיל בזיכרון את ההצעה הראשונה של כל שורה')
     ap.add_argument('--sq25', default='1', help='0: בלי כלי 1 (הצרה עד 2.5%%), למדידת לפני/אחרי')
     ap.add_argument('--dev', action='store_true')
+    ap.add_argument('--timeout', type=float, default=20, help='דקות להמתנה לסיום העימוד (מסכת שלמה עם תוס\' - יותר)')
     ap.add_argument('--tos-dir', default=os.path.join(ROOT, 'tosafot'), help='תיקיית נתוני התוספות (live-*.json) לבדיקה')
     ap.add_argument('--no-pdf', action='store_true')
     ap.add_argument('--probe', default='', help='קובץ JS לבדיקת ה-DOM אחרי העימוד (אבחון); התוצאה מודפסת')
@@ -172,7 +173,21 @@ def main():
         page.on('console', lambda m: logs.append('%s: %s' % (m.type, m.text)))
         page.on('pageerror', lambda e: logs.append('pageerror: %s' % e))
         page.goto(url, wait_until='domcontentloaded', timeout=180000)
-        page.wait_for_function("window.__PRN && (window.__PRN.state==='done' || window.__PRN.state==='error' || window.__PRN.state==='blocked')", timeout=1200000)  # פרומפט 111 (190): חולין השלמה חורג לפעמים מעשר דקות
+        # פרומפט 111 (190): חולין השלמה חורג לפעמים מעשר דקות. 9.12.2026: מסכת שלמה עם תוס' (פסחים) חורגת מעשרים דקות -
+        # --timeout בדקות (ברירת המחדל כמקודם, 20), והתקדמות המנוע (__PRN.prog) מודפסת כל דקה, כדי לדעת שאינו תקוע
+        deadline = time.time() + a.timeout * 60
+        cond = "window.__PRN && (window.__PRN.state==='done' || window.__PRN.state==='error' || window.__PRN.state==='blocked')"
+        while True:
+            try:
+                page.wait_for_function(cond, timeout=60000)
+                break
+            except Exception:
+                if time.time() > deadline:
+                    raise
+                try:
+                    print('התקדמות %d דק\': %s' % ((time.time() - t0) / 60, page.evaluate('window.__PRN && window.__PRN.prog')), flush=True)
+                except Exception:
+                    pass
         st = page.evaluate('window.__PRN.state')
         rep = page.evaluate('window.__PRN.report')
         if st != 'done':

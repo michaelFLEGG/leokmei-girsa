@@ -620,12 +620,16 @@
 
   /* זיהוי מילה בודדת בשורה האחרונה: כמו lastLineIsLone של האתר, אך לפי מרכז האות ולא קצה עליון
      (קטע בגופן קטן באמצע שורה נתן הפרש של קצה עליון ואותה שורה זוהתה בטעות כשורה נפרדת) */
-  function loneStrict(p){
+  function loneStrict(p,t2){
     var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),nodes=[],nd;
-    while((nd=w.nextNode()))if(nd.nodeValue.trim())nodes.push(nd);
-    if(!nodes.length)return false;
+    /* 9.12.2026: גם צומת של רווח בלבד נכנס. במשנה המנוקדת כל מילה עטופה לבדה (span.nks) והרווחים צמתים נפרדים; בלעדיהם
+       המילים התחברו ל"מילה" אחת ארוכה, וזוהתה מילה בודדת שאינה (פסחים סה.) - או שלא זוהתה מילה בודדת אמיתית */
+    /* ומספרי ההפניה (sup) אינם מילים: "המובחר. 18 19" נספרו כשלוש מילים ודווחה מילה בודדת שאינה (42 בפסחים) */
+    while((nd=w.nextNode()))if(!(nd.parentElement&&nd.parentElement.closest('sup')))nodes.push(nd);
+    if(!nodes.some(function(x){return x.nodeValue.trim()}))return false;
     var full=nodes.map(function(x){return x.nodeValue}).join(''),m=[],re=/\S+/g,mm;
-    while((mm=re.exec(full)))m.push(mm.index);
+    /* 9.12.2026: סימן בלי אות (מקף, נקודתיים, סוגר) אינו מילה: "- חייב." בשורה לבדה היא מילה בודדת (עד כאן נספרה כשתיים) */
+    while((mm=re.exec(full)))if(/[א-תA-Za-z0-9]/.test(mm[0]))m.push(mm.index+mm[0].search(/[א-תA-Za-z0-9]/));
     if(m.length<3)return false;
     var r=document.createRange();
     function cy(i){var off=m[i];
@@ -635,6 +639,11 @@
         off-=L}
       return null}
     var a=cy(m.length-1),b=cy(m.length-2);
+    /* t2 (9.12.2026): שתי מילים קצרות לבדן בשורה האחרונה (כמו "דברי רבי"), ברוחב של פחות מרבע השורה */
+    if(t2){if(m.length<4||a===null||b===null||Math.abs(a-b)>6)return false;var c=cy(m.length-3);if(c===null||Math.abs(b-c)<=6)return false;
+      var off=m[m.length-2];for(var k2=0;k2<nodes.length;k2++){var L2=nodes[k2].nodeValue.length;if(off<L2){r.setStart(nodes[k2],off);break}off-=L2}
+      var ln=nodes[nodes.length-1];r.setEnd(ln,ln.nodeValue.length);
+      return r.getBoundingClientRect().width<0.25*p.getBoundingClientRect().width}
     return a!==null&&b!==null&&Math.abs(a-b)>6}
 
   /* רווח קשיח בין שתי המילים האחרונות של הפסקה: השורה האחרונה תכיל שתי מילים לפחות */
@@ -886,6 +895,57 @@
     var K9=/^k9(?:p(\d{1,5}))?(t)?$/.exec(PNAME),K9T=0;if(K9){if(K9[1])PG0=+K9[1];if(K9[2])K9T=1;PNAME='booklet-9x13'}
     PNAME=({a4:'a4-large',a4lg:'a4-large',b5:'b5-large',b5lg:'b5-large',a4ref:'archive/a4'})[PNAME]||PNAME;
     var prof=await prnProfGet(PNAME);PROF=prof;
+    /* 9.12.2026 (פסחים): מבנה הפרקים ושם הפרק בהדפסה בלבד - הנתונים עצמם אינם משתנים. ?pkname=0 - בלי.
+       (א) שורות מבנה שגויות בספר אינן מודפסות, ונרשמות באזהרה כדי שיתוקנו בספר: שורת פתיחה של פרק שמספרו קטן מן הפרק שלפניה
+           (פסחים: "פרק ראשון - אור לי"ד" לפני פרק עשירי), ההדרן שהבנייה יצרה בשבילה (syn), שורת טווח דפים שחוזרת על הטווח
+           הקודם, ושורת perek-num (פסחים: "סה:- כג:").
+       (ב) "+" בשם הפרק הוא קוד של גופן העיטור בוורד - בהדפסה יצא ריבוע; מוסר.
+       (ג) כששורת הפתיחה נושאת שם שאינו של הפרק (פסחים: פרק רביעי "תמיד נשחט", פרק חמישי "סה:"), קובע השם שבשורת "הדרן עלך"
+           שסוגרת אותו פרק לפי סדר השורות (לא לפי תווית העמוד: עמוד שבו מתחיל פרק מתויג כולו בפרק החדש). שמות שווים, או שאחד
+           תחילתו של השני ("מי שהיה" / "מי שהיה טמא") - נשאר השם של שורת הפתיחה */
+    if(QS.get('pkname')!=='0'&&D&&D.pages){try{
+      var pkClean=function(t){var x=document.createElement('textarea');x.innerHTML=String(t||'').replace(/<[^>]+>/g,'');return x.value.replace(/\+/g,'').replace(/\s+/g,' ').trim()};
+      var pkNorm=function(t){return pkClean(t).replace(/[֑-ׇ"'׳״.,:\s]/g,'').replace(/^ו/,'')};
+      var ORDW={'ראשון':1,'שני':2,'שלישי':3,'רביעי':4,'חמישי':5,'שישי':6,'ששי':6,'שביעי':7,'שמיני':8,'תשיעי':9,'עשירי':10},ORDU={'אחד':1,'שנים':2,'שלשה':3,'שלושה':3,'ארבעה':4,'חמשה':5,'חמישה':5,'ששה':6,'שישה':6,'שבעה':7,'שמונה':8,'תשעה':9};
+      var pkOrd=function(t){var m=/^פרק\s+([א-ת]+)(\s+עשר)?/.exec(pkClean(t));if(!m)return 0;return m[2]?10+(ORDU[m[1]]||0):(ORDW[m[1]]||0)};
+      var seq=[];D.pages.forEach(function(p){(p.units||[]).forEach(function(u){seq.push([p,u])})});
+      var drop={},lastOrd=0,lastRange=null;R.pkStruct=[];
+      seq.forEach(function(e,i){var u=e[1];
+        if(u.k==='perek-num'){drop[u.id]='perek-num';return}
+        if(u.k==='perek-range'){var rt=pkNorm(u.a);if(lastRange!==null&&rt===lastRange)drop[u.id]='טווח כפול';lastRange=rt;return}
+        if(u.k==='perek-start'){var o=pkOrd(u.a);if(!o)return;
+          if(lastOrd&&o<lastOrd){drop[u.id]='פתיחה בסדר הפוך';
+            for(var k2=i+1;k2<Math.min(seq.length,i+4);k2++){var v=seq[k2][1];if(v.k==='hadran'&&v.syn)drop[v.id]='הדרן שנוצר לפתיחה השגויה';if(v.k==='perek-start')break}}
+          else lastOrd=o}});
+      D.pages.forEach(function(p){if(!p.units)return;var n0=p.units.length;
+        p.units=p.units.filter(function(u){if(!drop[u.id])return true;R.pkStruct.push({daf:p.daf||'',unit:u.id,k:u.k,text:pkClean(u.a).slice(0,40),why:drop[u.id]});return false})});
+      /* (ד) פתיחת פרק שיושבת רחוק מן ההדרן (פסחים: "הדרן עלך אלו עוברין" בנ., ושורת "פרק רביעי" רק בנג. - ושלושה דפים של פרק
+           רביעי בלי פתיחה, תחת הכותרת "פרק שלישי"). מה שבא אחרי "הדרן עלך" שייך לפרק הבא (כך גם perekMap), ולכן שורת הפתיחה
+           מוזזת בהדפסה אל מיד אחרי ההדרן (ואחרי שורות הטווח שאחריו), והעמודים שבינתיים מתויגים בפרק החדש */
+      (function(){var sq=[];D.pages.forEach(function(p,q){(p.units||[]).forEach(function(u,k){sq.push({p:p,q:q,u:u})})});
+        var HDRS={'perek-range':1,'perek-num':1,'perek-name':1};
+        for(var i=0;i<sq.length;i++){if(sq[i].u.k!=='hadran'||sq[i].u.syn)continue;
+          var j=i+1,cnt=0;while(j<sq.length&&sq[j].u.k!=='perek-start'&&sq[j].u.k!=='hadran'){if(!HDRS[sq[j].u.k])cnt++;j++}
+          if(j>=sq.length||sq[j].u.k!=='perek-start'||cnt<3)continue;
+          var ins=i+1;while(ins<j&&HDRS[sq[ins].u.k])ins++;
+          var st=sq[j],tp=sq[ins].p,lb=pkClean(st.u.a).split(' - ')[0].trim();
+          st.p.units.splice(st.p.units.indexOf(st.u),1);
+          var at=sq[ins].p===tp?tp.units.indexOf(sq[ins].u):tp.units.length;tp.units.splice(at,0,st.u);
+          for(var q=sq[i].q;q<st.q;q++){var pg=D.pages[q];if(lb&&D.chap&&D.chap[lb]){pg.perek=lb;pg.perekName=st.p.perekName}}
+          R.pkStruct.push({daf:sq[i].p.daf||'',unit:st.u.id,k:'perek-start',text:pkClean(st.u.a).slice(0,40),why:'פתיחת הפרק הוזזה אל אחרי ההדרן (היתה בדף '+(st.p.daf||'?')+', '+cnt+' יחידות אחריו)'});
+          sq=[];D.pages.forEach(function(p,q){(p.units||[]).forEach(function(u,k){sq.push({p:p,q:q,u:u})})});i=-1}})();
+      if(R.pkStruct.length&&typeof tosReset==='function')tosReset();
+      if(R.pkStruct.length)W('שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): '+R.pkStruct.map(function(x){return (x.daf||'?')+' "'+x.text+'" ('+x.why+')'}).join('; '));
+      var hadN={},cur='';
+      D.pages.forEach(function(p){if(!cur&&p.perek)cur=p.perek;(p.units||[]).forEach(function(u){
+        if(u.k==='perek-start'){var lb=pkClean(u.a).split(' - ')[0].trim();if(D.chap&&D.chap[lb])cur=lb;return}
+        if(u.k!=='hadran'||u.syn||!cur)return;
+        var h=pkClean(u.a).replace(/^הדרן\s+עלך\s+/,'').replace(/\s+וסליקא\b.*$/,'').replace(/[.:]+$/,'').trim();if(h)hadN[cur]=h})});
+      var pkFix={};R.pkName=[];
+      Object.keys(D.chap||{}).forEach(function(k){var c=D.chap[k],f0=c.full||'',f=pkClean(f0),h=hadN[k]||'',nf=pkNorm(f),nh=pkNorm(h);
+        var use=f;if(h&&nh&&nf!==nh&&nf.indexOf(nh)!==0&&nh.indexOf(nf)!==0)use=h;
+        if(use!==f0){pkFix[k]=use;c.full=use;R.pkName.push({perek:k,was:f0,now:use})}});
+      D.pages.forEach(function(p){if(p.perek&&p.perekName!=null){var n=pkFix[p.perek]!=null?pkFix[p.perek]:pkClean(p.perekName);if(n!==p.perekName)p.perekName=n}})}catch(e){W('שם הפרק: '+e.message)}}
     /* פרומפט 103: בחוברת הכיס - בלי תוס' ובלי עמודי שיננא, גם בלי פרמטר */
     var BOOK=prof.id==='booklet-9x13',NOQR=QS.get('noqr')==='1'||BOOK;R.pg0=PG0;if(BOOK)R.booklet=1;
     if(BOOK){var LP=K9T?10.1:+(QS.get('lp')||0);if(LP>=10.1&&LP<prof.body.linePt){prof.body.linePt=LP;R.tight=LP}}
@@ -1373,10 +1433,25 @@
       var psSt=psSpace(f);if(psSt)R.psSpace=psSt;
       TA('psSpace');
       /* שער: מילה בודדת שנותרה אחרי הדחיסה והרווח הקשיח נרשמת בלוח התקלות (לעולם לא בשקט) */
+      /* 9.12.2026 (בקשת מיכאל: "איחוי שורות בכל מקום שיש שורה + מילה בודדת"): פסקה שנשארה בה מילה בודדת אחרי הדחיסה העדינה
+         והרווח הקשיח - דחיסה מעט חזקה יותר (רווח בין מילים עד 0.12em, בין אותיות עד 0.04em), רק בפסקה הזאת ורק כשהיא מאחה את
+         המילה לשורה שלפניה. ?loneext=0 - בלי */
+      var LXT=QS.get('loneext')!=='0',lxn=0,LXS=[[-0.06,-0.026],[-0.08,-0.03],[-0.10,-0.034],[-0.12,-0.04]];
       [].slice.call(f.querySelectorAll('.main p')).forEach(function(p){
+        if(LXT&&p.textContent.trim().length>=12&&loneStrict(p)){var h0=p.offsetHeight,ws0=p.style.wordSpacing,ls0=p.style.letterSpacing,hit=false;
+          for(var xi=0;xi<LXS.length;xi++){p.style.wordSpacing=LXS[xi][0]+'em';p.style.letterSpacing=LXS[xi][1]+'em';if(p.offsetHeight<h0-1&&!loneStrict(p)){hit=true;break}}
+          if(hit){p.dataset.lx='1';lxn++;return}p.style.wordSpacing=ws0;p.style.letterSpacing=ls0;
+          /* ואם גם זה אינו מאחה - רווח קשיח (עד שלוש מילים יורדות), כמו בלולאת העימוד, כשהגובה אינו גדל */
+          var hx0=p.innerHTML,gx=0,gxo=false;while(gx<3&&glueLastWords(p)){gx++;if(!loneStrict(p)&&p.offsetHeight<=h0){gxo=true;break}}
+          if(gxo){p.dataset.glue=String(gx);lxn++;return}p.innerHTML=hx0}
+        /* שתי מילים קצרות בשורה האחרונה: רק הצרה (בלי רווח קשיח), ורק כשהיא מעלה אותן לשורה שלפניהן */
+        else if(LXT&&p.textContent.trim().length>=12&&loneStrict(p,1)){var h1=p.offsetHeight,ws1=p.style.wordSpacing,ls1=p.style.letterSpacing,hit1=false;
+          for(var xj=0;xj<LXS.length;xj++){p.style.wordSpacing=LXS[xj][0]+'em';p.style.letterSpacing=LXS[xj][1]+'em';if(p.offsetHeight<h1-1&&!loneStrict(p)){hit1=true;break}}
+          if(hit1){p.dataset.lx='2';lxn++;return}p.style.wordSpacing=ws1;p.style.letterSpacing=ls1}
         if(p.textContent.trim().length>=12&&loneStrict(p)){
           var rw=p.closest('.row'),rc2=null;for(var q2=0;q2<crecs.length;q2++)if(crecs[q2].el===rw){rc2=crecs[q2];break}
           R.issues.push({type:'מילה בודדת בשורה אחרונה',daf:rc2?rc2.daf:'',unit:rc2&&rc2.u&&rc2.u.id,detail:p.textContent.trim().slice(-30)})}});
+      if(lxn){R.loneExt=(R.loneExt||0)+lxn;if(typeof fitAnchors==='function'){fitAnchors();labelWrap(f);railNoGap(f)}}
       /* פרומפט 41: רישום השורות של כל פסקה (lines=1, למחולל הרשימה של "שורה שהתארכה") */
       if(QS.get('lines')==='1'){R.plines=R.plines||[];
         crecs.forEach(function(x){if(!x.u||!x.el)return;var m=x.el.querySelector(':scope > .main');if(!m)return;
@@ -1588,7 +1663,7 @@
        בעשרות פריסות של אזור בן שני טורים (כ-36 אלף פריסות בפרק). עכשיו כל הערה נמדדת פעם אחת לבדה ברוחב הטור (מטמון),
        והאזור נפרס פעם אחת. שמירה: אחרי הפריסה האחת כל הערה נבדקת - הגובה בדיוק כמו לבדה, אותה הכרעת "מילה בודדת",
        ואינה חוצה טור כשהיא בכיווץ; אחרת - הדרך הקודמת לאותו צירוף. fnfast=0 - הדרך הקודמת תמיד */
-    var FNF=QS.get('fnfast')!=='0',measI=null,icache={};
+    var FNF=QS.get('fnfast')!=='0',measI=null,icache={},FNGL=QS.get('fnglue')!=='0';
     function fnIntr(d,M,one){
       var key=(one?'1|':'0|')+d.outerHTML;if(icache[key])return icache[key];
       if(!measI){measI=document.createElement('div');measI.id='prnmi';measI.style.position='absolute';
@@ -1601,8 +1676,13 @@
       var h0=k.getBoundingClientRect().height,lone=loneStrict(k),q=-1,h=h0;
       if(lone)for(var j=0;j<SQN.length;j++){k.style.wordSpacing=SQN[j][0]+'em';k.style.letterSpacing=SQN[j][1]?SQN[j][1]+'em':'';
         var hj=k.getBoundingClientRect().height;if(hj<h0-1){q=j;h=hj;break}}
+      /* 9.12.2026: מילה בודדת בשורה האחרונה של הערה שהדחיסה לא אחתה - רווח קשיח לפני המילה האחרונה (עד שתיים), כמו בגוף:
+         יורדת עוד מילה, ובשורה האחרונה שתי מילים לפחות. רק אם הגובה אינו גדל. ?fnglue=0 - בלי */
+      var g=0;if(lone&&q<0&&FNGL){k.style.wordSpacing='';k.style.letterSpacing='';
+        while(g<2&&glueLastWords(k)){g++;if(!loneStrict(k)&&k.getBoundingClientRect().height<=h0+0.5){h=k.getBoundingClientRect().height;break}}
+        if(loneStrict(k)||k.getBoundingClientRect().height>h0+0.5)g=0}
       measI.innerHTML='';
-      return (icache[key]={lone:lone,q:q,h0:h0,h:h})}
+      return (icache[key]={lone:lone,q:q,h0:h0,h:h,g:g})}
     function measureFast(M,html,one,FS){
       var kids=[].slice.call(M.children),nk=kids.length,info=kids.map(function(d){return fnIntr(d,M,one)}),sqd=0;
       var SQN=N.squeeze||[[-0.03,0],[-0.06,-0.01],[-0.09,-0.02]];
@@ -1610,11 +1690,11 @@
       for(var i=0;i<nk;i++){var I=info[i],d=kids[i];if(!I.lone)continue;
         var last=I.q<0?SQN.length-1:I.q;
         for(var j=0;j<=last;j++){d.style.wordSpacing=SQN[j][0]+'em';d.style.letterSpacing=SQN[j][1]?SQN[j][1]+'em':''}
-        if(I.q<0){d.style.wordSpacing='';d.style.letterSpacing=''}else sqd++}
+        if(I.q<0){d.style.wordSpacing='';d.style.letterSpacing='';if(I.g){for(var g2=0;g2<I.g;g2++)glueLastWords(d);sqd++;FS.glue=(FS.glue||0)+1}}else sqd++}
       for(var t=0;t<nk;t++){var J=info[t],e=kids[t],rc=e.getClientRects(),frag=rc.length>1;
         if(frag&&J.lone)return null;
-        if(!frag&&Math.abs(e.getBoundingClientRect().height-(J.q>=0?J.h:J.h0))>0.01)return null;
-        if(J.q<0&&loneStrict(e)!==J.lone)return null}
+        if(!frag&&Math.abs(e.getBoundingClientRect().height-((J.q>=0||J.g)?J.h:J.h0))>0.01)return null;
+        if(J.q<0&&loneStrict(e)!==(J.g?false:J.lone))return null}
       FS.fast=(FS.fast||0)+1;FS.ok+=sqd;
       return {html:sqd?M.innerHTML:html,sqd:sqd,nk:nk,h:M.getBoundingClientRect().height,parts:kids.map(partsOf)}}
     function measureInto(M,html,one,FS){
@@ -1636,7 +1716,9 @@
         for(var q=0;q<SQN.length;q++){d.style.wordSpacing=SQN[q][0]+'em';d.style.letterSpacing=SQN[q][1]?SQN[q][1]+'em':'';FS.trials++;
           if(d.getBoundingClientRect().height<h0-1){sqd++;okq=true;FS.ok++;break}}
         if(okq){valid=false;continue}
-        d.style.wordSpacing='';d.style.letterSpacing=''}
+        d.style.wordSpacing='';d.style.letterSpacing='';
+        if(FNGL){var dh0=d.innerHTML,gg=0,gok=false;while(gg<2&&glueLastWords(d)){gg++;if(!loneStrict(d)&&d.getBoundingClientRect().height<=h0+0.5){gok=true;break}}
+          if(gok){sqd++;FS.glue=(FS.glue||0)+1;valid=false;continue}d.innerHTML=dh0}}
       var r={html:sqd?M.innerHTML:html,sqd:sqd,nk:nk};
       if(valid){r.h=H0;r.parts=P0}else{r.h=M.getBoundingClientRect().height;r.parts=kids.map(partsOf)}
       return r}
@@ -2340,6 +2422,9 @@
            לעמוד אחד, והיתר גלש לטור שלישי מחוץ לדף. התצוגה נכפית כאן על מכל המדידה בלבד */
         hold.style.setProperty('display','block','important');document.body.appendChild(hold);
         var donePk={};R.qr=[];
+        /* 9.12.2026 (בקשת מיכאל): ?qrend=1 - כל עמודי השיננא ברצף בסוף המסכת, אחרי העמוד האחרון של הגוף (ולפני מפתח העניינים),
+           במקום אחרי כל פרק. כל פרק פותח עמוד משלו, והסדר לפי סדר הפרקים */
+        var QREND=QS.get('qrend')==='1',qrEndRef=QREND&&ORIGPG.length?ORIGPG[ORIGPG.length-1].nextSibling:null,QRALL=[];
         var QM=perekMap(),lastIx={};
         recs.forEach(function(x){if(!x.u)return;var n=QM.upk[x.u.id],i=QM.pos[x.u.id];if(n&&(lastIx[n]===undefined||i>lastIx[n]))lastIx[n]=i;
           if(x.joined){var i2=QM.pos[x.joined.id];if(i2>lastIx[n])lastIx[n]=i2}});
@@ -2354,6 +2439,8 @@
           donePk[qn]=1;
           var qd=qrData(qn),qb=qrBlocks(qd);if(!qb.length)continue;
           var qlab=qd.lab||{},CHQ=(D.chap&&D.chap[qlab.perek])||{},qttl='שיננא <span class="qrsub">(לחזרה מהירה)</span><small>'+ge(qlab.perek||'')+((CHQ.full||qlab.perekName)?' - '+ge(CHQ.full||qlab.perekName):'')+'</small>';
+          /* qrend=1: הפרקים נאספים, ונערכים בסוף ברצף אחד (בלי עמוד חדש לכל פרק) */
+          if(QREND){QRALL.push({qn:qn,qd:qd,qb:qb,perek:qlab.perek||'',name:CHQ.full||qlab.perekName||''});continue}
           /* החוקר 30.11.2026: שיננא שגולשת בכמה שורות לעמוד נוסף (כמעט ריק) - מנסים שוב בריווח צפוף יותר (אותו גודל אות),
              ומשתמשים בו רק אם הוא חוסך עמוד */
           var layQ=function(tight){var made=[],bi=0,guard=0;
@@ -2375,8 +2462,35 @@
           /* העמוד האחרון: טורים מאוזנים (לא טור מלא ולידו ריק) */
           if(made.length){var lq=made[made.length-1].querySelector('.qrc');if(lq)lq.style.columnFill='balance'}
           if(duplex&&made.length%2){var bl=document.createElement('section');bl.className='pg qrp qrblank';made.push(bl)}
-          var ref=qpe.nextSibling;made.forEach(function(m){out.insertBefore(m,ref)});
+          var ref=QREND?qrEndRef:qpe.nextSibling;made.forEach(function(m){out.insertBefore(m,ref)});
+          if(QREND&&made.length)made[0].setAttribute('data-qrstart',qn);
           R.qr.push({perek:qn,pages:made.length,items:qb.length,mishnayot:qd.ms.length})}
+        /* 9.12.2026 (בקשת מיכאל: "תרכז את כל השיננא ברציפות בסוף המסכת"): כל הפרקים בזרם אחד בשני טורים. לכל פרק כותרת
+           (qrph) בתוך הזרם, שאינה נשארת לבדה בתחתית טור; הכותרת הגדולה "שיננא" רק בעמוד הראשון. העמוד האחרון מאוזן */
+        if(QREND&&QRALL.length){
+          var stp=document.createElement('style');stp.textContent='.qrp .qrph{font-family:Vilna,serif;font-weight:900;font-size:12.5pt;line-height:1.25;text-align:center;margin:4.5mm 0 2mm;padding-bottom:0.8mm;border-bottom:1pt double #000;break-after:avoid;break-inside:avoid}.qrp .qrph:first-child{margin-top:0}.qrp .qrph small{font-weight:700;font-size:10pt;color:#333}';document.head.appendChild(stp);
+          var QB=[];QRALL.forEach(function(x){QB.push('<div class="qrph" data-pk="'+x.qn+'">'+ge(x.perek)+(x.name?' <small>- '+ge(x.name)+'</small>':'')+'</div>');QB=QB.concat(x.qb)});
+          var QT='שיננא <span class="qrsub">(לחזרה מהירה)</span><small>מסכת '+ge(D.masechet||mname||'')+'</small>';
+          var layAll=function(tight){var made=[],bi=0,guard=0;
+            while(bi<QB.length&&guard++<80){
+              var qpg=document.createElement('section');qpg.className='pg qrp';
+              qpg.innerHTML=(made.length?'':'<div class="qrtt" style="left:'+MG.left+'mm;right:'+(MG.right+prof.rail)+'mm;top:'+MG.top+'mm">'+QT+'</div>')+
+                '<div class="qrc'+(tight?' qrtight':'')+(tight>1?' qrtight2':'')+'" style="left:'+MG.left+'mm;right:'+(MG.right+prof.rail)+'mm;top:'+(MG.top+(made.length?0:17))+'mm;bottom:'+MG.bottom+'mm"></div>';
+              hold.appendChild(qpg);
+              var qc=qpg.querySelector('.qrc'),qr=qc.getBoundingClientRect(),n0=bi;
+              for(;bi<QB.length;bi++){qc.insertAdjacentHTML('beforeend',QB[bi]);var le=qc.lastElementChild,lr=le.getBoundingClientRect();
+                if(lr.left<qr.left-1||lr.bottom>qr.bottom+1){if(bi>n0){le.remove();break}}}
+              /* כותרת פרק או כותרת משנה לא תישאר לבד בתחתית הטור האחרון בעמוד (כותרת פרק ואחריה כותרת משנה - שתיהן יורדות) */
+              for(var rr=0;rr<2;rr++){var lc=qc.lastElementChild;if(bi<QB.length&&lc&&(lc.classList.contains('qrm')||lc.classList.contains('qrph'))&&qc.children.length>1){lc.remove();bi--}}
+              made.push(qpg)}
+            return made};
+          var madeA=layAll(0);
+          for(var tlA=1;tlA<=2&&madeA.length>1;tlA++){var madeTA=layAll(tlA);
+            if(madeTA.length<madeA.length){madeA.forEach(function(m){m.remove()});madeA=madeTA;break}else madeTA.forEach(function(m){m.remove()})}
+          if(madeA.length){var lqA=madeA[madeA.length-1].querySelector('.qrc');if(lqA)lqA.style.columnFill='balance';madeA[0].setAttribute('data-qrstart','1')}
+          if(duplex&&madeA.length%2){var blA=document.createElement('section');blA.className='pg qrp qrblank';madeA.push(blA)}
+          madeA.forEach(function(m){out.insertBefore(m,qrEndRef)});
+          QRALL.forEach(function(x){R.qr.push({perek:x.qn,items:x.qb.length,mishnayot:x.qd.ms.length})});R.qrFlow={pages:madeA.length,items:QB.length}}
         hold.remove()}catch(e){W('חזרה מהירה: '+e.message)}
       /* מספור מחדש של העמודים (גוף + חזרה מהירה) */
       [].slice.call(out.querySelectorAll(':scope > .pg')).forEach(function(pe,k){pe.setAttribute('data-num',k+1);var pn=pe.querySelector('.pnum');
@@ -2433,6 +2547,9 @@
       var toc=[];
       cols.forEach(function(c,ci){for(var i2=c.s;i2<c.e;i2++){var l=L[i2];
         if((l.kind==='perek-start'||l.co)&&l.first)toc.push({perek:l.perek,name:l.perekName,page:qrPageNum(Math.floor(ci/prof.cols)+1),daf:l.daf})}});
+      /* qrend=1: שורה אחת בתוכן העניינים לעמודי השיננא שבסוף המסכת */
+      var qrS=out.querySelector(':scope > .pg.qrp[data-qrstart]');
+      if(qrS&&qrS.getAttribute('data-num'))toc.push({perek:'שיננא',name:'חזרה מהירה על כל פרקי המסכת',page:+qrS.getAttribute('data-num'),daf:''});
       var first=out.firstChild;
       var cov=document.createElement('section');cov.className='pg cover';
       cov.innerHTML='<div class="cv"><div class="cv1">לאוקמי גירסא</div><div class="cv2">מסכת '+ge(mname)+'</div>'+
@@ -2512,6 +2629,16 @@
        רץ אחרי כל ההצרות והאיחויים ואחרי חלוקת העמודים, ולכן אינו משנה שום שבירה: כל תוספת קטנה מן הריק שבשורה עצמה */
     try{if(window.dhSepFix)dhSepFix(out,1)}catch(e){}
     try{if(window.dmFit){R.dmFit=dmFit([out]);var dmH=0;[].forEach.call(out.querySelectorAll('.pg .ptx p'),function(p){if(p.querySelector('.bkx.dm'))dmH++});R.dmParas=dmH}}catch(e){W('המעוין שבתוך השורה: '+e.message)}
+    /* 9.12.2026: מעבר אחרון על הערות התוס' בעמודים המוכנים. הערה שנשארה בה מילה בודדת בשורה האחרונה (המסלול שבו נמדדה לא
+       החיל עליה את הרווח הקשיח) - רווח קשיח לפני המילה האחרונה, עד שלוש, רק כשגובה ההערה ומספר חלקיה ואזור ההערות כולו אינם
+       משתנים: העמוד אינו זז. מה שנשאר - "מילה בודדת בהערה" בלוח התקלות, לא בשקט. ?fnglue=0 - בלי */
+    if(QS.get('fnglue')!=='0'){try{var fgl=0;
+      [].forEach.call(out.querySelectorAll('.pg .pfn .fnn'),function(d){if(d.textContent.trim().length<12||!loneStrict(d))return;
+        var col=d.closest('.pfn'),h0=d.getBoundingClientRect().height,rc0=d.getClientRects().length,ch0=col?col.getBoundingClientRect().height:0,html0=d.innerHTML,g=0,ok=false;
+        while(g<3&&glueLastWords(d)){g++;if(!loneStrict(d)&&d.getBoundingClientRect().height<=h0+0.5&&d.getClientRects().length===rc0&&(!col||col.getBoundingClientRect().height<=ch0+0.5)){ok=true;break}}
+        if(ok){fgl++;return}d.innerHTML=html0;
+        var pe=d.closest('.pg');R.issues.push({type:'מילה בודדת בהערה',page:pe?+pe.getAttribute('data-num')||'':'',daf:pe?pe.getAttribute('data-daf')||'':'',detail:d.textContent.trim().slice(-30)})});
+      R.fnGlueFinal=fgl}catch(e){W('מילה בודדת בהערה: '+e.message)}}
     /* ---- בודק חפיפות וחריגות (14.10.2026): מעבר על כל תיבות הטקסט בכל עמוד והשוואת המלבנים שלהן.
        חפיפה בין שני בלוקים, או בלוק שיצא מתיבת השוליים, או פריט בכותרת הרצה שעלה אל מעל המסילה - כשל, לעולם לא בשקט.
        התוצאה ב-R.overlaps / R.bounds, וכל פריט נרשם גם ב-R.issues (לוח התקלות). render_pdf.py נכשל כשיש אחד. */

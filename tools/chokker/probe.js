@@ -68,7 +68,7 @@
       /* החוקר 8.12.2026: בדפי הטקסט של ממלכת הזוהר (/זוהר/...) הרווח לפני פיסוק הוא במקור הארמי, והזוהר אינו משתנה משיקול טכני (חוקה חלק שני ז) */
       if (r[0] === 'T08-space-before-punct' && site === 'zohar' && /^\/(זוהר|%D7%96%D7%95%D7%94%D7%A8)\//.test(location.pathname)) return;
       if (r[0] === 'T11-final-letter-mid' || r[0] === 'T06-gregorian') {   /* T06: מספרי הערות סמוכים ("20" ו-"21") חוברו ל-"2021" בנ"ך */
-        var wk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nd, hit = null;
+        var wk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentElement && n.parentElement.closest('script,style,svg,noscript,code,pre') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), nd, hit = null; /* 9.12: קוד ונתוני SVG אינם טקסט הדף (T06/T11 כוזבים בממלכת הזוהר) */
         while ((nd = wk.nextNode())) { var v = nd.nodeValue.replace(/\s+/g, ' '); r[2].lastIndex = 0; var mm = r[2].exec(v); if (mm) { hit = v.slice(Math.max(0, mm.index - 30), mm.index + 30); break; } }
         if (hit) add(r[0], r[1], el, r[3] + ': …' + hit + '…');
         return;
@@ -207,7 +207,7 @@
         if (gap < 2 && Math.abs(pv.getBoundingClientRect().left - np.getBoundingClientRect().left) < 4) add('L18-heading-no-space', 'med', row, 'כותרת בלי רווח לפניה: ' + t.slice(0, 40));
       });
       /* הדרן כהערת תוס' / סליקו */
-      if (/סליקו|כאן נשלמו דברי/.test(t)) add('L19-sliku', 'high', row, '"סליקו/כאן נשלמו" מוצג: ' + t.slice(0, 50));
+      if (/סליקו(?!ם)|כאן נשלמו דברי/.test(t)) add('L19-sliku', 'high', row, '"סליקו/כאן נשלמו" מוצג: ' + t.slice(0, 50));
       /* פסוק בצבע */
       [].slice.call(row.querySelectorAll('.ps,.pasuk,[data-s="פסוק"]')).forEach(function (p) { var c = getComputedStyle(p).color; if (!/rgb\(0, 0, 0\)|rgb\(17, 17, 17\)|rgb\(34, 34, 34\)|rgb\(46, 63, 107\)/.test(c)) add('L20-pasuk-color', 'low', p, 'פסוק לא בשחור: ' + c); });
       prev = row; prevTxt = t;

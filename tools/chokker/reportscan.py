@@ -55,18 +55,26 @@ def main():
             miss.append(d_.isoformat())
     if len(miss) >= 2:
         hits.append({'rule': 'E04-brain-silent', 'page': '*', 'text': 'המוח הלילי (הממציא והמתקן) לא רשם עבודה בשניים או יותר מהלילות האחרונים - לבדוק שהמשימה המתוזמנת רצה', 'n': len(miss), 'sample': ', '.join(miss)})
-    # R03: עריכות תלושות (data/fold/tlushot) שאיש לא סימן "handled" - עריכת מנהל שלא נראית בדף ונרשמה לעיון (השובר, 8.12.2026: 1,360 כאלה, בעיקר בבבא קמא, שבת וסוכה)
+    # R03: עריכה תלושה (data/fold/tlushot) שהמפתח שלה אינו לא בשכבה (data/edits, מוצגת חי לכולם) ולא בארכיון (data/word-cloud/ingested):
+    # עריכת מנהל שאבדה באמת. (9.12.2026: מתוך 1,392 תלושות 1,114 בשכבה, 275 בארכיון, 3 גרסאות קודמות של מפתח שבשכבה - אפס אבודות.
+    # הגרסה הראשונה של הבדיקה (8.12) ספרה כל תלושה שאינה handled, ולכן הייתה רועשת.)
     try:
         import glob as _g
-        tot_, per_ = 0, {}
+        lost_, per_ = 0, {}
         for f_ in _g.glob(os.path.join(FOLD, 'tlushot', '*.json')):
-            n_ = sum(1 for e in (json.load(io.open(f_, encoding='utf-8')).get('edits') or []) if not e.get('handled'))
+            slug_ = os.path.basename(f_)[:-5]
+            def _keys(pth):
+                try:
+                    return {e.get('k') for e in (json.load(io.open(pth, encoding='utf-8')).get('edits') or [])}
+                except Exception:
+                    return set()
+            have_ = _keys(os.path.join(ROOT, 'data', 'edits', slug_ + '.json')) | _keys(os.path.join(ROOT, 'data', 'word-cloud', 'ingested', slug_ + '.json'))
+            n_ = sum(1 for e in (json.load(io.open(f_, encoding='utf-8')).get('edits') or []) if not e.get('handled') and e.get('k') not in have_)
             if n_:
-                per_[os.path.basename(f_)[:-5]] = n_; tot_ += n_
-        if tot_:
-            top_ = sorted(per_.items(), key=lambda x: -x[1])[:5]
-            hits.append({'rule': 'R03-tlushot-unhandled', 'page': '*', 'text': 'עריכות תלושות שלא טופלו (data/fold/tlushot, בלי handled): לבדוק אם אחת מהן עריכת מנהל שאבדה',
-                         'n': tot_, 'sample': ', '.join('%s %d' % kv for kv in top_)})
+                per_[slug_] = n_; lost_ += n_
+        if lost_:
+            hits.append({'rule': 'R03-tlushot-unhandled', 'page': '*', 'text': 'עריכה תלושה שאינה בשכבה ואינה בארכיון: עריכת מנהל שאבדה',
+                         'n': lost_, 'sample': ', '.join('%s %d' % kv for kv in sorted(per_.items(), key=lambda x: -x[1])[:5])})
     except Exception:
         pass
     # E05: זרימת עבודה (GitHub Actions) שהריצה האחרונה שלה נכשלה ב-48 השעות האחרונות (השובר, 8.12.2026).
@@ -100,6 +108,42 @@ def main():
                 m_ = os.path.basename(f_)[:-5]
                 files.add('עריכות: ' + m_)
                 hits.append({'rule': 'R02-edit-banned-char', 'page': 'עריכות: ' + m_, 'text': 'עריכה בשכבה מכניסה תו אסור שלא היה במקור', 'n': len(bad), 'sample': (bad[0].get('now') or '')[:80]})
+    except Exception:
+        pass
+    # R04: שלמות שכבת העריכה (השובר, 9.12.2026): קובץ שאינו נפתח, עריכה בלי k או t, ומפתח+זמן כפולים באותו קובץ.
+    # 26,697 עריכות ב-38 קבצים נסרקו: אפס. כל פגם כזה נבלע בשקט בבנייה ונראה רק כעריכה שנעלמה.
+    # R05: קובץ שכבה של מסכת שאינה בספר (data/book.json), ומסכת בספר שאין לה קובץ docx בקנוני. שניהם "יתומים שקטים".
+    # R06: נעילה (.locks) שעברו עליה יותר משלוש שעות לפי התאריך הכתוב בה (כלל הנעילה: מתה אחרי שלוש שעות).
+    try:
+        import glob, re as _re, datetime as _dt
+        book = json.load(io.open(os.path.join(ROOT, 'data', 'book.json'), encoding='utf-8')).get('slugs') or []
+        bad_, dup_, orph_ = [], 0, []
+        for f_ in sorted(glob.glob(os.path.join(ROOT, 'data', 'edits', '*.json'))):
+            slug_ = os.path.basename(f_)[:-5]
+            try:
+                d_ = json.load(io.open(f_, encoding='utf-8'))
+            except Exception:
+                bad_.append(slug_ + ' (אינו נפתח)'); continue
+            seen_ = set()
+            for e in d_.get('edits', []):
+                if 'k' not in e or 't' not in e:
+                    bad_.append(slug_ + ' (עריכה בלי k/t)'); break
+                if (e['k'], e['t']) in seen_:
+                    dup_ += 1
+                seen_.add((e['k'], e['t']))
+            if book and slug_ not in book:
+                orph_.append(slug_)
+        if bad_ or dup_:
+            files.add('עריכות')
+            hits.append({'rule': 'R04-edit-layer-integrity', 'page': 'עריכות', 'text': 'שכבת העריכה פגומה (קובץ שאינו נפתח, עריכה בלי מפתח או זמן, או כפולה)', 'n': len(bad_) + dup_, 'sample': '; '.join(bad_[:3])})
+        if orph_:
+            hits.append({'rule': 'R05-orphan', 'page': 'עריכות', 'text': 'קובץ שכבת עריכה של מסכת שאינה בספר: ' + ', '.join(orph_[:5]), 'n': len(orph_)})
+        now_ = _dt.datetime.now(_dt.timezone.utc)
+        for lk in glob.glob(os.path.join(ROOT, '.locks', '*.lock')):
+            t_ = io.open(lk, encoding='utf-8', errors='replace').read()
+            mt_ = _re.search(r'(20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d)', t_)
+            if mt_ and (now_ - _dt.datetime.fromisoformat(mt_.group(1))).total_seconds() > 3 * 3600:
+                hits.append({'rule': 'R06-stale-lock', 'page': os.path.basename(lk), 'text': 'נעילה מתה (מעל שלוש שעות): למחוק ולדחוף', 'n': 1, 'sample': t_[:80]})
     except Exception:
         pass
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))

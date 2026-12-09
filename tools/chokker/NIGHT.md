@@ -7,6 +7,7 @@
 ## א. פתיחה (5 דקות)
 1. בכל חמשת המאגרים שתחת /home/user: `git pull`. אם מאגר חסר - זו תקלה בהגדרת המשימה, לדווח בהודעה. (1.12.2026: המאגרים מגיעים במצב HEAD מנותק, ו-`git pull` נכשל בשקט. קודם `git checkout main` (בזוהר: `master`), ורק אז `git pull --rebase`. לבדוק בפלט שהקומיט האחרון חדש.)
    ובדוק שההליכה רצה בשעתה: `gh api repos/michaelflegg/leokmei-girsa/actions/workflows/chokker.yml/runs?per_page=3`. אם לא רצה היום - הפעל אותה ידנית (`gh api -X POST .../dispatches -f ref=main`) ועבוד בינתיים על הפתוחים מאתמול. התזמון כולל שתי הפעלות גיבוי ושער שמדלג אם כבר רצה.
+   נעילות מתות (9.12.2026): בכל המאגרים `ls .locks`; נעילה שהתאריך הכתוב בה עבר ב-3 שעות - `git rm` ודחיפה (R06 בודק רק את המאגר הזה). התזמון של GitHub מאחר 8-17 שעות כמעט כל יום (נמדד 9.12): אם אין תיקייה של היום ב-data/chokker/runs, מפעילים ידנית מיד בפתיחה ולא ממתינים.
 2. קרא: `data/chokker/runs/<היום>/summary.md`, `stats.json`, ו-`data/chokker/findings.json` (ממצאים במצב פתוח/חזר/תוקן).
 3. אם ההליכה של הלילה לא רצה או נכשלה (אין תיקייה של היום, או E02/E00 רבים) - זה הממצא הראשון: תקן את החוקר עצמו, הרץ `walk.py` בעצמך על מסכת אחת, ורק אז המשך.
 4. משוך את הגיליונות: `git fetch origin chokker-sheets && git worktree add /tmp/sheets origin/chokker-sheets`. הגיליונות ב-`/tmp/sheets/latest/`.

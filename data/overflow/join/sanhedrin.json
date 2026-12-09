@@ -1,6 +1,6 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-08 14:13",
+ "made": "2026-12-09 08:17",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -10,9 +10,9 @@
  },
  "safe_ok": true,
  "n_pairs": 2143,
- "n_measured": 181,
+ "n_measured": 180,
  "n_safe": 0,
- "n_sugg": 113,
+ "n_sugg": 112,
  "skipped": {
   "יחידה שאינה רגילה (m)": 305,
   "דובר חדש": 279,
@@ -53,27 +53,27 @@
   },
   "פרק שלישי": {
    "lines": 738,
-   "half": 81,
-   "tail": 18,
-   "ptail": 14,
-   "paras": 566,
+   "half": 79,
+   "tail": 14,
+   "ptail": 10,
+   "paras": 570,
    "lines2": 738,
-   "half2": 81,
-   "tail2": 18,
-   "ptail2": 14,
+   "half2": 79,
+   "tail2": 14,
+   "ptail2": 10,
    "safe": 0,
    "sugg": 9
   },
   "פרק רביעי": {
-   "lines": 524,
-   "half": 46,
-   "tail": 14,
-   "ptail": 12,
+   "lines": 523,
+   "half": 45,
+   "tail": 13,
+   "ptail": 11,
    "paras": 371,
-   "lines2": 524,
-   "half2": 46,
-   "tail2": 14,
-   "ptail2": 12,
+   "lines2": 523,
+   "half2": 45,
+   "tail2": 13,
+   "ptail2": 11,
    "safe": 0,
    "sugg": 6
   },
@@ -92,14 +92,14 @@
   },
   "פרק שישי": {
    "lines": 606,
-   "half": 68,
-   "tail": 14,
-   "ptail": 12,
-   "paras": 400,
+   "half": 67,
+   "tail": 13,
+   "ptail": 11,
+   "paras": 401,
    "lines2": 606,
-   "half2": 68,
-   "tail2": 14,
-   "ptail2": 12,
+   "half2": 67,
+   "tail2": 13,
+   "ptail2": 11,
    "safe": 0,
    "sugg": 4
   },
@@ -130,41 +130,41 @@
    "sugg": 12
   },
   "פרק תשיעי": {
-   "lines": 493,
-   "half": 60,
-   "tail": 20,
-   "ptail": 15,
+   "lines": 492,
+   "half": 59,
+   "tail": 19,
+   "ptail": 14,
    "paras": 361,
-   "lines2": 493,
-   "half2": 60,
-   "tail2": 20,
-   "ptail2": 15,
+   "lines2": 492,
+   "half2": 59,
+   "tail2": 19,
+   "ptail2": 14,
    "safe": 0,
-   "sugg": 8
+   "sugg": 7
   },
   "פרק עשירי": {
    "lines": 423,
    "half": 41,
-   "tail": 12,
-   "ptail": 9,
-   "paras": 340,
+   "tail": 11,
+   "ptail": 8,
+   "paras": 341,
    "lines2": 423,
    "half2": 41,
-   "tail2": 12,
-   "ptail2": 9,
+   "tail2": 11,
+   "ptail2": 8,
    "safe": 0,
    "sugg": 2
   },
   "פרק י''א": {
    "lines": 2607,
-   "half": 218,
-   "tail": 57,
-   "ptail": 47,
-   "paras": 1536,
+   "half": 215,
+   "tail": 54,
+   "ptail": 44,
+   "paras": 1539,
    "lines2": 2607,
-   "half2": 218,
-   "tail2": 57,
-   "ptail2": 47,
+   "half2": 215,
+   "tail2": 54,
+   "ptail2": 44,
    "safe": 0,
    "sugg": 17
   }
@@ -5830,69 +5830,6 @@
      1.0,
      1.0,
      0.433
-    ]
-   }
-  },
-  {
-   "key": "u6697.1",
-   "u": 6697,
-   "li": 1,
-   "daf": "עח.",
-   "perek": "פרק תשיעי",
-   "level": "sugg",
-   "save": 1,
-   "save_a4": 0,
-   "ft": {
-    "a4-large": {
-     "na": 2,
-     "nb": 1,
-     "nab": 2,
-     "save": 1,
-     "la": 0.119,
-     "lb": 0.814,
-     "lab": 0.944,
-     "room": 0.881,
-     "islab": false
-    },
-    "a4ref": {
-     "na": 1,
-     "nb": 1,
-     "nab": 2,
-     "save": 0,
-     "la": 0.988,
-     "lb": 0.749,
-     "lab": 0.836,
-     "room": 0.01200000000000001,
-     "islab": false
-    }
-   },
-   "a": "הרובע את הטריפה [אדם טריפה] - חייב, [ואינו כמשמש מת, שהרי לרובע יש הנאה].",
-   "b": "טריפה שרבע בפני ב\"ד - חייב, ד'ובערת הרע מקרבך',",
-   "fa": {
-    "a4-large": [
-     1.0,
-     0.119
-    ],
-    "a4ref": [
-     0.988
-    ]
-   },
-   "fb": {
-    "a4-large": [
-     0.814
-    ],
-    "a4ref": [
-     0.749
-    ]
-   },
-   "fab": {
-    "a4-large": [
-     1.0,
-     0.944
-    ],
-    "a4ref": [
-     1.0,
-     0.836
     ]
    }
   },

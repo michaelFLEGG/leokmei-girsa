@@ -1,6 +1,6 @@
 {
  "slug": "megillah",
- "made": "2026-12-08 13:50",
+ "made": "2026-12-09 08:06",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -25,14 +25,14 @@
  "perek": {
   "פרק ראשון": {
    "lines": 964,
-   "half": 105,
-   "tail": 15,
-   "ptail": 12,
-   "paras": 621,
+   "half": 104,
+   "tail": 14,
+   "ptail": 11,
+   "paras": 622,
    "lines2": 964,
-   "half2": 105,
-   "tail2": 15,
-   "ptail2": 12,
+   "half2": 104,
+   "tail2": 14,
+   "ptail2": 11,
    "safe": 0,
    "sugg": 4
   },
@@ -64,14 +64,14 @@
   },
   "פרק רביעי": {
    "lines": 352,
-   "half": 27,
-   "tail": 6,
-   "ptail": 5,
-   "paras": 276,
+   "half": 26,
+   "tail": 3,
+   "ptail": 2,
+   "paras": 279,
    "lines2": 352,
-   "half2": 27,
-   "tail2": 6,
-   "ptail2": 5,
+   "half2": 26,
+   "tail2": 3,
+   "ptail2": 2,
    "safe": 0,
    "sugg": 0
   }

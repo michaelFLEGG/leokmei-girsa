@@ -1,6 +1,6 @@
 {
  "slug": "horayot",
- "made": "2026-12-08 14:09",
+ "made": "2026-12-09 08:13",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -24,14 +24,14 @@
  "perek": {
   "פרק ראשון": {
    "lines": 426,
-   "half": 48,
-   "tail": 15,
-   "ptail": 15,
-   "paras": 218,
+   "half": 47,
+   "tail": 14,
+   "ptail": 14,
+   "paras": 219,
    "lines2": 426,
-   "half2": 48,
-   "tail2": 15,
-   "ptail2": 15,
+   "half2": 47,
+   "tail2": 14,
+   "ptail2": 14,
    "safe": 0,
    "sugg": 25
   },

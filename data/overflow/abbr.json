@@ -82,8 +82,8 @@
   {
    "long": "לעולם הבא",
    "short": "לעוה\"ב",
-   "nLong": 21,
-   "nShort": 189,
+   "nLong": 20,
+   "nShort": 190,
    "kind": "abbr"
   },
   {
@@ -118,7 +118,7 @@
    "long": "אם כן",
    "short": "א\"כ",
    "nLong": 122,
-   "nShort": 481,
+   "nShort": 480,
    "kind": "abbr"
   },
   {
@@ -313,7 +313,7 @@
   {
    "long": "לא תעשה",
    "short": "ל\"ת",
-   "nLong": 81,
+   "nLong": 80,
    "nShort": 50,
    "kind": "abbr"
   },
@@ -342,56 +342,56 @@
    "long": "שלש",
    "short": "ג'",
    "nLong": 584,
-   "nShort": 933,
+   "nShort": 934,
    "kind": "num"
   },
   {
    "long": "שלשה",
    "short": "ג'",
-   "nLong": 727,
-   "nShort": 933,
+   "nLong": 726,
+   "nShort": 934,
    "kind": "num"
   },
   {
    "long": "שלושה",
    "short": "ג'",
    "nLong": 113,
-   "nShort": 933,
+   "nShort": 934,
    "kind": "num"
   },
   {
    "long": "ארבע",
    "short": "ד'",
    "nLong": 433,
-   "nShort": 622,
+   "nShort": 624,
    "kind": "num"
   },
   {
    "long": "ארבעה",
    "short": "ד'",
    "nLong": 378,
-   "nShort": 622,
+   "nShort": 624,
    "kind": "num"
   },
   {
    "long": "חמש",
    "short": "ה'",
    "nLong": 299,
-   "nShort": 1599,
+   "nShort": 1606,
    "kind": "num"
   },
   {
    "long": "חמשה",
    "short": "ה'",
    "nLong": 299,
-   "nShort": 1599,
+   "nShort": 1606,
    "kind": "num"
   },
   {
    "long": "ששה",
    "short": "ו'",
    "nLong": 232,
-   "nShort": 86,
+   "nShort": 87,
    "kind": "num"
   },
   {
@@ -405,21 +405,21 @@
    "long": "שמונה",
    "short": "ח'",
    "nLong": 168,
-   "nShort": 88,
+   "nShort": 89,
    "kind": "num"
   },
   {
    "long": "תשעה",
    "short": "ט'",
-   "nLong": 110,
-   "nShort": 160,
+   "nLong": 109,
+   "nShort": 161,
    "kind": "num"
   },
   {
    "long": "עשרה",
    "short": "י'",
    "nLong": 617,
-   "nShort": 186,
+   "nShort": 188,
    "kind": "num"
   },
   {

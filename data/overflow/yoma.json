@@ -1,6 +1,6 @@
 {
  "slug": "yoma",
- "made": "2026-12-09 08:10",
+ "made": "2026-12-09 13:48",
  "profile": "a4-large",
  "pages": {
   "a4": 50,
@@ -13,8 +13,7 @@
  "count": 71,
  "firstTool": {
   "2": 10,
-  "5": 12,
-  "4": 1
+  "5": 13
  },
  "joinCands": 23,
  "halfJoin": {
@@ -23,7 +22,7 @@
  },
  "mechSplitCands": 1,
  "ctlMismatch": [],
- "rejected": 97,
+ "rejected": 96,
  "stale": [],
  "unplaced": [],
  "heads": {
@@ -872,6 +871,23 @@
    "long": false,
    "tail": false,
    "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"am\">ולשמואל:</i> שיהא זר שוחט ואלעזר רואה. <i class=\"b\">קבלה והזאה</i> - ד<i class=\"ps\">'ולקח אלעזר הכהן מדמה'</i>, <i class=\"am\">לשמואל:</i> להחזירן לאלעזר <i class=\"hs\">[ולא בזר]</i>,",
+     "targetOrig": "<i class=\"am\">ולשמואל:</i> שיהא זר שוחט ואלעזר רואה.",
+     "targetLines": 1,
+     "why": "איחוי עם השורה הקודמת",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    },
     {
      "tool": 4,
      "split_before": "לשמואל",

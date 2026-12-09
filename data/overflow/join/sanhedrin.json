@@ -1,6 +1,6 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-09 18:37",
+ "made": "2026-12-09 19:04",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -158,13 +158,13 @@
   "פרק י''א": {
    "lines": 2608,
    "half": 216,
-   "tail": 55,
-   "ptail": 45,
-   "paras": 1539,
+   "tail": 54,
+   "ptail": 44,
+   "paras": 1540,
    "lines2": 2608,
    "half2": 216,
-   "tail2": 55,
-   "ptail2": 45,
+   "tail2": 54,
+   "ptail2": 44,
    "safe": 0,
    "sugg": 17
   }

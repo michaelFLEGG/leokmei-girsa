@@ -1,6 +1,6 @@
 {
  "slug": "temurah",
- "made": "2026-12-08 14:15",
+ "made": "2026-12-09 02:54",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -50,14 +50,14 @@
   },
   "פרק שלישי": {
    "lines": 290,
-   "half": 49,
-   "tail": 19,
-   "ptail": 17,
-   "paras": 207,
+   "half": 48,
+   "tail": 18,
+   "ptail": 16,
+   "paras": 208,
    "lines2": 290,
-   "half2": 49,
-   "tail2": 19,
-   "ptail2": 17,
+   "half2": 48,
+   "tail2": 18,
+   "ptail2": 16,
    "safe": 0,
    "sugg": 19
   },

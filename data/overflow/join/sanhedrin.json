@@ -1,6 +1,6 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-09 14:10",
+ "made": "2026-12-09 18:37",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -104,13 +104,13 @@
    "sugg": 4
   },
   "פרק שביעי": {
-   "lines": 1451,
-   "half": 173,
+   "lines": 1450,
+   "half": 172,
    "tail": 51,
    "ptail": 30,
    "paras": 995,
-   "lines2": 1451,
-   "half2": 173,
+   "lines2": 1450,
+   "half2": 172,
    "tail2": 51,
    "ptail2": 30,
    "safe": 0,
@@ -156,15 +156,15 @@
    "sugg": 2
   },
   "פרק י''א": {
-   "lines": 2607,
-   "half": 215,
-   "tail": 54,
-   "ptail": 44,
+   "lines": 2608,
+   "half": 216,
+   "tail": 55,
+   "ptail": 45,
    "paras": 1539,
-   "lines2": 2607,
-   "half2": 215,
-   "tail2": 54,
-   "ptail2": 44,
+   "lines2": 2608,
+   "half2": 216,
+   "tail2": 55,
+   "ptail2": 45,
    "safe": 0,
    "sugg": 17
   }

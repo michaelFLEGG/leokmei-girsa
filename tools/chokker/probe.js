@@ -202,7 +202,7 @@
          כותרת באמצע שורה (עבודת סכם: row u עם גוף ואחריו נושא) נמדדה קודם מול רווח השורות ודווחה לשווא או הוחמצה */
       if (main && prev) [].slice.call(main.querySelectorAll('p.nose')).forEach(function (np) {
         var pv = np.previousElementSibling || (prevTxt && !prev.matches('.hatz') && !/^[*\s◇◆⬥-]+$/.test(prevTxt) ? prev : null);
-        if (!pv || pv.matches('.nose,.hatz')) return;
+        if (!pv || pv.matches('.nose,.hatz,.dh,.perek-start,.perek-range')) return; /* 9.12: אחרי שורת ד"ה/פרק הכותרת צמודה בכוונה (כלל ה-CSS), לא ממצא */
         var gap = np.getBoundingClientRect().top - pv.getBoundingClientRect().bottom;
         if (gap < 2 && Math.abs(pv.getBoundingClientRect().left - np.getBoundingClientRect().left) < 4) add('L18-heading-no-space', 'med', row, 'כותרת בלי רווח לפניה: ' + t.slice(0, 40));
       });

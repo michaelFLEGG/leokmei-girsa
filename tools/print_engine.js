@@ -1453,22 +1453,32 @@
           R.issues.push({type:'מילה בודדת בשורה אחרונה',daf:rc2?rc2.daf:'',unit:rc2&&rc2.u&&rc2.u.id,detail:p.textContent.trim().slice(-30)})}});
       if(lxn){R.loneExt=(R.loneExt||0)+lxn;if(typeof fitAnchors==='function'){fitAnchors();labelWrap(f);railNoGap(f)}}
       /* פרומפט 41: רישום השורות של כל פסקה (lines=1, למחולל הרשימה של "שורה שהתארכה") */
-      if(QS.get('lines')==='1'){R.plines=R.plines||[];
-        crecs.forEach(function(x){if(!x.u||!x.el)return;var m=x.el.querySelector(':scope > .main');if(!m)return;
+      /* 9.12.2026 (מיכאל: "בהדפסה באתר זה לוקח רגע וכאן שעות"): רישום השורות והכותרות נעשה במנות. עד כאן כל פסקה בתורה
+         הועברה לשורה אחת (nowrap), נמדדה והוחזרה - ובכל פעם הדפדפן עימד מחדש את כל הזרם (כ-7,000 פסקאות בפסחים: כ-15 דקות).
+         עכשיו: קריאה של כל הפסקאות במצבן, אחר כך כולן לשורה אחת יחד, מדידה של כולן, והחזרה של כולן - שני עימודים בסך הכול.
+         הרוחב הטבעי של פסקה אינו תלוי בשכנותיה, ולכן התוצאה זהה */
+      if(QS.get('lines')==='1'){R.plines=R.plines||[];var PL=[];
+        crecs.forEach(function(x){if(!x.u||!x.el)return;var m=x.el.querySelector(':scope > .main');if(!m)return;var mW=+m.getBoundingClientRect().width.toFixed(1);
           [].slice.call(m.querySelectorAll(':scope > p')).forEach(function(p,li){var inf=lineInfo(p);if(!inf)return;
-            /* הרוחב הטבעי של הפסקה בשורה אחת (בלי שבירה, בלי יישור), כולל ההצרה שהוחלה: ממנו "כמה חסר" */
-            var ws0=p.style.whiteSpace,ta0=p.style.textAlign,tl0=p.style.textAlignLast;p.style.whiteSpace='nowrap';p.style.textAlign='right';p.style.textAlignLast='right';
-            var rg=document.createRange();rg.selectNodeContents(p);var nw=rg.getBoundingClientRect().width;
-            p.style.whiteSpace=ws0;p.style.textAlign=ta0;p.style.textAlignLast=tl0;inf.nw=nw;
-            R.plines.push({u:x.u.id,li:li+1,k:x.kind,cls:p.className,mc:m.className,daf:x.daf,n:inf.n,lastW:+inf.lastW.toFixed(1),start:inf.start,
-              text:inf.text,h:p.innerHTML,dh:(x.u.l&&x.u.l[li]?x.u.l[li][1]:null),dc:(x.u.l&&x.u.l[li]?x.u.l[li][0]:null),st:p.getAttribute('style')||'',bw:inf.bw,nw:+inf.nw.toFixed(1),W:+m.getBoundingClientRect().width.toFixed(1),sq:p.dataset.sq25||'',fs:+parseFloat(getComputedStyle(p).fontSize).toFixed(3)})})})}
-      /* פרומפט 48 (תיקון 4): רישום הכותרות (lines=1), למחולל "שורה שהתארכה" - הצעות קיצור לכותרת שתופסת יותר משורה */
-      if(QS.get('lines')==='1'){R.hlines=R.hlines||[];
+            PL.push({x:x,m:m,p:p,li:li,inf:inf,W:mW,fs:+parseFloat(getComputedStyle(p).fontSize).toFixed(3)})})});
+        /* הרוחב הטבעי של הפסקה בשורה אחת (בלי שבירה, בלי יישור), כולל ההצרה שהוחלה: ממנו "כמה חסר" */
+        PL.forEach(function(z){var p=z.p;z.s0=[p.style.whiteSpace,p.style.textAlign,p.style.textAlignLast];p.style.whiteSpace='nowrap';p.style.textAlign='right';p.style.textAlignLast='right'});
+        var rgL=document.createRange();PL.forEach(function(z){rgL.selectNodeContents(z.p);z.inf.nw=rgL.getBoundingClientRect().width});
+        PL.forEach(function(z){var p=z.p;p.style.whiteSpace=z.s0[0];p.style.textAlign=z.s0[1];p.style.textAlignLast=z.s0[2]});
+        PL.forEach(function(z){var x=z.x,p=z.p,li=z.li,inf=z.inf,m=z.m;
+          R.plines.push({u:x.u.id,li:li+1,k:x.kind,cls:p.className,mc:m.className,daf:x.daf,n:inf.n,lastW:+inf.lastW.toFixed(1),start:inf.start,
+            text:inf.text,h:p.innerHTML,dh:(x.u.l&&x.u.l[li]?x.u.l[li][1]:null),dc:(x.u.l&&x.u.l[li]?x.u.l[li][0]:null),st:p.getAttribute('style')||'',bw:inf.bw,nw:+inf.nw.toFixed(1),W:z.W,sq:p.dataset.sq25||'',fs:z.fs})})}
+      /* פרומפט 48 (תיקון 4): רישום הכותרות (lines=1), למחולל "שורה שהתארכה" - הצעות קיצור לכותרת שתופסת יותר משורה. במנות, כמו למעלה */
+      if(QS.get('lines')==='1'){R.hlines=R.hlines||[];var HL=[];
         crecs.forEach(function(x){if(!x.u||!x.el||(x.kind!=='nose'&&x.kind!=='dh'))return;var m=x.el.querySelector(':scope > .main');if(!m)return;
-          var hb=[].slice.call(m.querySelectorAll('br.hbr')),ta=m.style.textWrap;hb.forEach(function(b){b.style.display='none'});m.style.textWrap='';
-          var n=headNL(m),ws0=m.style.whiteSpace;m.style.whiteSpace='nowrap';var rg=document.createRange();rg.selectNodeContents(m);var nw=rg.getBoundingClientRect().width;m.style.whiteSpace=ws0;
-          hb.forEach(function(b){b.style.display=''});m.style.textWrap=ta;
-          R.hlines.push({u:x.u.id,k:x.kind,daf:x.daf,n:n,nShown:headNL(m),text:m.textContent.replace(/\s+/g,' ').trim(),a:x.u.a||'',j:x.joined?1:0,jh:x.joined?m.innerHTML:'',mc:m.className,W:+m.getBoundingClientRect().width.toFixed(1),nw:+nw.toFixed(1),sq:m.dataset.sq25||'',fs:+parseFloat(getComputedStyle(m).fontSize).toFixed(3)})})}
+          HL.push({x:x,m:m,nShown:headNL(m),text:m.textContent.replace(/\s+/g,' ').trim(),W:+m.getBoundingClientRect().width.toFixed(1),fs:+parseFloat(getComputedStyle(m).fontSize).toFixed(3)})});
+        HL.forEach(function(z){var m=z.m;z.hb=[].slice.call(m.querySelectorAll('br.hbr'));z.ta=m.style.textWrap;z.hb.forEach(function(b){b.style.display='none'});m.style.textWrap=''});
+        HL.forEach(function(z){z.n=headNL(z.m)});
+        HL.forEach(function(z){z.ws0=z.m.style.whiteSpace;z.m.style.whiteSpace='nowrap'});
+        var rgH=document.createRange();HL.forEach(function(z){rgH.selectNodeContents(z.m);z.nw=rgH.getBoundingClientRect().width});
+        HL.forEach(function(z){var m=z.m;m.style.whiteSpace=z.ws0;z.hb.forEach(function(b){b.style.display=''});m.style.textWrap=z.ta});
+        HL.forEach(function(z){var x=z.x,m=z.m;
+          R.hlines.push({u:x.u.id,k:x.kind,daf:x.daf,n:z.n,nShown:z.nShown,text:z.text,a:x.u.a||'',j:x.joined?1:0,jh:x.joined?m.innerHTML:'',mc:m.className,W:z.W,nw:+z.nw.toFixed(1),sq:m.dataset.sq25||'',fs:z.fs})})}
       TA('loneGate');
       R.semicolons=(R.semicolons||0)+(f.textContent.split(';').length-1);
       /* כותרת צד ששום הקטנה לא מכניסה לצד ציון הדף: ציון הדף מועלה (dup) רק אם אינו נוחת על פריט מסילה של שורה שמעליו;

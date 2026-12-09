@@ -1,6 +1,6 @@
 {
  "slug": "pesachim",
- "made": "2026-12-09 11:09",
+ "made": "2026-12-09 11:26",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -119,13 +119,13 @@
   "פרק שמיני": {
    "lines": 492,
    "half": 65,
-   "tail": 12,
-   "ptail": 10,
-   "paras": 293,
+   "tail": 11,
+   "ptail": 9,
+   "paras": 294,
    "lines2": 492,
    "half2": 65,
-   "tail2": 12,
-   "ptail2": 10,
+   "tail2": 11,
+   "ptail2": 9,
    "safe": 0,
    "sugg": 15
   },

@@ -73,6 +73,6 @@ for e in E:
         if n['was'] != plain(D) or nonik(n['now']) != nonik(plain(D)): fail.append((e['k'], 'plain')); continue
         fixed.append(n)
 print('fixed', len(fixed), 'fail', len(fail)); [print(f) for f in fail]
-json.dump(fixed, open('../../data/semantic/pesachim-9.12-hs-fix.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'slug': 'pesachim', 'edits': fixed}, open('../../data/semantic/pesachim-9.12-hs-fix.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for n in fixed[:2] + [f for f in fixed if f.get('op') == 'struct'][:2]:
     print(json.dumps({a: n[a] for a in n if a in ('k', 'nowH', 'res', 'texts')}, ensure_ascii=False)[:500])

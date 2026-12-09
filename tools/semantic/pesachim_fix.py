@@ -86,7 +86,7 @@ for e in recent:
 LIVE = {}
 for e in D['live']:
     if e.get('op') != 'struct' and e.get('k'):
-        k = e['k'].split('~')[0]
+        k = e['k']          # מפתח מדויק: מפתח קפוא (k~t) הוא רשומה אחרת בשרת, ואינו מוחלף
         if k not in LIVE or e.get('t', 0) > LIVE[k].get('t', 0):
             LIVE[k] = e
 
@@ -501,6 +501,19 @@ def data_was(k, shownH):
 
 
 def text_edit(k, r, wasH, nowH, ps=None):
+    """השרת שומר עריכה אחת לכל מפתח (PUT /edits מחליף לפי מפתח). לכן עריכה על מפתח שכבר נערך יורשת את נוסח המקור
+    של העריכה הקודמת (was, wasH, wasP, ctx) ואת סגנון הפסקה שלה (ps) - אחרת הקודמת נמחקת ושלי נשארת תלושה."""
+    old = LIVE.get(k)
+    if old:
+        e = {'k': k, 'was': old.get('was', ''), 'now': plain(nowH),
+             'wasH': old.get('wasH') if old.get('wasH') is not None else html.escape(old.get('was', ''), quote=False),
+             'nowH': nowH, 'wasP': old.get('wasP', dcls(r.get('c'))), 'daf': r['_daf'],
+             'ctx': old.get('ctx') or ctx(r), 't': T()}
+        for f in ('ps', 'psw'):
+            if old.get(f) is not None:
+                e[f] = old[f]
+        report['inherit-live'] += 1
+        return e
     wasH = data_was(k, wasH)
     e = {'k': k, 'was': plain(wasH), 'now': plain(nowH), 'wasH': wasH, 'nowH': nowH, 'wasP': dcls(r.get('c')),
          'daf': r['_daf'], 'ctx': ctx(r), 't': T()}
@@ -542,6 +555,8 @@ for r, nx in hmerges:
     # ד"ה מנוקד מוצג משכבת u.av, והנתונים (u.a) בלי ניקוד: "was" הוא נוסח הנתונים, ו-now המנוקד נכנס ל-u.a (פיילוט כח.)
     if NIK.search(r['hh']):
         e1['wasH'] = NIK.sub('', r['hh']); e1['was'] = plain(e1['wasH'])
+    # שתי עריכות על אותו מפתח בשרשרת: הראשונה במפתח קפוא (k~t), כמו freezeEdits בעורך - אחרת השרת שומר רק את האחרונה
+    e1['k'] = r['hek'] + '~' + str(e1['t'])
     tt = T()
     mergedH = upH_nb + nx['hh']
     e2 = {'k': 's' + str(tt), 't': tt, 'op': 'struct', 'kind': 'hmerge', 'texts': [plain(upH_nb), plain(nx['hh'])],

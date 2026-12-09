@@ -539,6 +539,9 @@ for r, nx in hmerges:
     upH = r['hh'].rstrip()
     upH_nb = upH + '&nbsp;'
     e1 = text_edit(r['hek'], r, r['hh'], upH_nb); e1['wasP'] = 'dh'
+    # ד"ה מנוקד מוצג משכבת u.av, והנתונים (u.a) בלי ניקוד: "was" הוא נוסח הנתונים, ו-now המנוקד נכנס ל-u.a (פיילוט כח.)
+    if NIK.search(r['hh']):
+        e1['wasH'] = NIK.sub('', r['hh']); e1['was'] = plain(e1['wasH'])
     tt = T()
     mergedH = upH_nb + nx['hh']
     e2 = {'k': 's' + str(tt), 't': tt, 'op': 'struct', 'kind': 'hmerge', 'texts': [plain(upH_nb), plain(nx['hh'])],

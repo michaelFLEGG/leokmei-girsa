@@ -1,6 +1,6 @@
 {
  "slug": "shekalim",
- "made": "2026-12-09 13:45",
+ "made": "2026-12-09 18:20",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -49,14 +49,14 @@
   },
   "פרק שלישי": {
    "lines": 161,
-   "half": 16,
-   "tail": 4,
-   "ptail": 3,
-   "paras": 115,
+   "half": 15,
+   "tail": 3,
+   "ptail": 2,
+   "paras": 116,
    "lines2": 161,
-   "half2": 16,
-   "tail2": 4,
-   "ptail2": 3,
+   "half2": 15,
+   "tail2": 3,
+   "ptail2": 2,
    "safe": 0,
    "sugg": 1
   },
@@ -113,15 +113,15 @@
    "sugg": 1
   },
   "פרק שמיני": {
-   "lines": 162,
-   "half": 17,
-   "tail": 8,
-   "ptail": 7,
+   "lines": 161,
+   "half": 16,
+   "tail": 7,
+   "ptail": 6,
    "paras": 111,
-   "lines2": 162,
-   "half2": 17,
-   "tail2": 8,
-   "ptail2": 7,
+   "lines2": 161,
+   "half2": 16,
+   "tail2": 7,
+   "ptail2": 6,
    "safe": 0,
    "sugg": 0
   }

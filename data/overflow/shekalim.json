@@ -1,19 +1,18 @@
 {
  "slug": "shekalim",
- "made": "2026-12-09 13:45",
+ "made": "2026-12-09 18:20",
  "profile": "a4-large",
  "pages": {
   "a4": 22,
   "a4-large": 22
  },
  "sq25": {
-  "a4": 58,
-  "a4-large": 95
+  "a4": 57,
+  "a4-large": 96
  },
- "count": 63,
+ "count": 61,
  "firstTool": {
   "2": 6,
-  "4": 1,
   "5": 11
  },
  "joinCands": 10,
@@ -21,13 +20,13 @@
   "n": 8,
   "stale": 0
  },
- "mechSplitCands": 1,
+ "mechSplitCands": 0,
  "ctlMismatch": [
   "u117.1",
   "u1160.1",
   "u1307.1"
  ],
- "rejected": 50,
+ "rejected": 49,
  "stale": [],
  "unplaced": [],
  "heads": {
@@ -286,50 +285,6 @@
    "sug": [],
    "tool6": true,
    "leave": true
-  },
-  {
-   "key": "u658.1",
-   "id": "bbb407fded511a0b",
-   "u": 658,
-   "li": 1,
-   "daf": "ט.",
-   "cls": "b0 a0",
-   "mc": "main",
-   "html": "<i class=\"am\">ר&#x27; נתן כר&quot;ש, ש</i><i class=\"hs\">בשאר משקין</i> ברביעית, ורביעית - כשיקרש יש בה כזית <i class=\"hs\">וכן שמואל</i>.",
-   "ph": "<i class=\"am\">ר&#x27; נתן כר&quot;ש, ש</i><i class=\"hs\">בשאר משקין</i> ברביעית, ורביעית - כשיקרש יש בה כזית <i class=\"hs\">וכן שמואל</i>.",
-   "text": "ר' נתן כר\"ש, שבשאר משקין ברביעית, ורביעית - כשיקרש יש בה כזית וכן שמואל.",
-   "over": "כזית וכן שמואל.",
-   "nA4": 1,
-   "nLarge": 2,
-   "missPx": 50.4,
-   "miss": 10,
-   "long": false,
-   "tail": false,
-   "sug": [
-    {
-     "tool": 4,
-     "split_before": "ורביעי",
-     "side": "",
-     "kind": "split",
-     "parts": [
-      "<i class=\"am\">ר&#x27; נתן כר&quot;ש, ש</i><i class=\"hs\">בשאר משקין</i> ברביעית,",
-      "ורביעית - כשיקרש יש בה כזית <i class=\"hs\">וכן שמואל</i>."
-     ],
-     "why": "חיתוך אחרי סימן פיסוק",
-     "src": "mech",
-     "ok": {
-      "large": [
-       1,
-       1
-      ],
-      "a4": [
-       1,
-       1
-      ]
-     }
-    }
-   ],
-   "tool6": false
   },
   {
    "key": "u750.1",
@@ -1279,27 +1234,6 @@
    "sug": [],
    "tool6": true,
    "leave": true
-  },
-  {
-   "key": "u1854.1",
-   "id": "b2f118a443bf5eed",
-   "u": 1854,
-   "li": 1,
-   "daf": "כא.",
-   "cls": "b0 a0",
-   "mc": "main",
-   "html": "<i class=\"am\">דתניא: </i><i class=\"ps\">&#x27;חטאת&#x27;</i> מלמד שמועלין בה <i class=\"hs\">&#x27;היא&#x27; -]</i> בה מועלין ואין מועלין באפרה",
-   "ph": "<i class=\"am\">דתניא: </i><i class=\"ps\">&#x27;חטאת&#x27;</i> מלמד שמועלין בה <i class=\"hs\">&#x27;היא&#x27; -]</i> בה מועלין ואין מועלין באפרה",
-   "text": "דתניא: 'חטאת' מלמד שמועלין בה 'היא' -] בה מועלין ואין מועלין באפרה",
-   "over": "מועלין באפרה",
-   "nA4": 1,
-   "nLarge": 2,
-   "missPx": 34.3,
-   "miss": 7,
-   "long": false,
-   "tail": false,
-   "sug": [],
-   "tool6": true
   },
   {
    "key": "u1896.1",

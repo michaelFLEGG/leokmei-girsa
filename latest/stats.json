@@ -1,16 +1,16 @@
 {
- "date": "2026-12-08",
- "raw": 2878,
- "unique_tonight": 481,
- "new": 35,
+ "date": "2026-12-09",
+ "raw": 2338,
+ "unique_tonight": 391,
+ "new": 23,
  "regressed": 0,
- "gone": 14,
+ "gone": 69,
  "open_by_sev": {
-  "high": 25,
-  "med": 58,
-  "low": 39
+  "high": 23,
+  "med": 11,
+  "low": 16
  },
  "screens": 930,
  "prints": 640,
- "buttons": 1195
+ "buttons": 1194
 }

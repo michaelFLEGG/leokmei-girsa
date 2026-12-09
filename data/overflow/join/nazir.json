@@ -1,6 +1,6 @@
 {
  "slug": "nazir",
- "made": "2026-12-08 14:00",
+ "made": "2026-12-09 08:18",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -100,15 +100,15 @@
    "sugg": 8
   },
   "פרק שביעי": {
-   "lines": 340,
-   "half": 51,
-   "tail": 19,
-   "ptail": 18,
+   "lines": 339,
+   "half": 50,
+   "tail": 18,
+   "ptail": 17,
    "paras": 267,
-   "lines2": 340,
-   "half2": 51,
-   "tail2": 19,
-   "ptail2": 18,
+   "lines2": 339,
+   "half2": 50,
+   "tail2": 18,
+   "ptail2": 17,
    "safe": 0,
    "sugg": 11
   },

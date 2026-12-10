@@ -26,7 +26,21 @@ def slug_of(fn, book):
         return 'ספר: ' + os.path.basename(fn)
 
 
+def _fixed_in_layer():
+    """(זוגות was/now באותיות בלבד) של כל עריכות השכבה: שיבוש שהשכבה כבר תיקנה אינו ממצא (החוקר 10.12.2026, T14 כוזב בבבא בתרא)."""
+    out = []
+    for f in glob.glob(os.path.join(ROOT, 'data', 'edits', '*.json')):
+        try:
+            for e in json.load(io.open(f, encoding='utf-8')).get('edits') or []:
+                if e.get('was') and e.get('now') is not None:
+                    out.append((re.sub('[^א-ת]', '', e['was']), re.sub('[^א-ת]', '', e['now'])))
+        except Exception:
+            pass
+    return out
+
+
 def main():
+    layer = _fixed_in_layer()
     run = sys.argv[1] if len(sys.argv) > 1 else '.'
     try:
         book = json.load(io.open(os.path.join(ROOT, 'data', 'book.json'), encoding='utf-8'))
@@ -45,6 +59,9 @@ def main():
             for pat in PATS:
                 m = pat.search(t)
                 if m:
+                    ctx = re.sub('[^א-ת]', '', t[max(0, m.start() - 15):m.end() + 15])
+                    if any(ctx in w and not pat.search(n) for w, n in layer):
+                        break   # השכבה כבר מתקנת את המופע הזה
                     out.append({'rule': 'T14-stuck-key', 'page': slug_of(f, book),
                                 'text': 'בספר: …%s…' % t[max(0, m.start() - 35):m.end() + 25].strip()})
                     break

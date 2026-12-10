@@ -86,6 +86,12 @@ def collect(w):
             out.append(('P06-print-slow', p['site'], p['page'], sc, 'העימוד נמשך %s שניות' % p['t_layout'], {}))
         for wv in ((p.get('report') or {}).get('warn') or [])[:15]:
             out.append(('P07-engine-warn', p['site'], p['page'], sc, wv, {}))
+    # P08: גל איטיות (השובר 10.12.2026): ב-10.12 נמצאו 67 פרקים מעל 60 שניות מול 1-2 בלילות הקודמים, בלי שהחציון זז. ממצא אחד מערכתי
+    # (לא ממצא לכל מסכת) כשיותר מ-15 פרקי הדפסה מתעמדים מעל 60 שניות באותה הליכה: משהו במנוע או בעומס, לא בפרק מסוים.
+    _slow = [p for p in w.get('print', []) if (p.get('t_layout') or 0) > 60]
+    if len(_slow) > 15:
+        _ts = sorted(p.get('t_layout') or 0 for p in w.get('print', []))
+        out.append(('P08-print-slow-wave', 'leokmei', '*', 'print', 'גל איטיות בהדפסה: %d פרקים מעל 60 שניות (חציון %.1f, מקסימום %.0f)' % (len(_slow), _ts[len(_ts) // 2], _ts[-1]), {}))
     kf = {}
     for s in SITES.values():
         kf.update(s.get('known_foreign', {}))

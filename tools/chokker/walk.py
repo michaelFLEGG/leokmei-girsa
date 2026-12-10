@@ -533,6 +533,49 @@ def breaker(br, run, base, a):
         ctx.close()
     except Exception as e:
         run.res['errors'].append('breaker sitemap: ' + str(e)[:150])
+    # 9. (השובר 10.12.2026) מצב כהה וניגודיות גבוהה של המערכת: הטקסט אינו נבלע ברקע (ניגודיות מתחת ל-3 בין צבע הגוף לרקע)
+    for scheme, extra in (('dark', {}), ('light', {'forced_colors': 'active'})):
+        try:
+            ctx, pg, errs = fresh(color_scheme=scheme, **extra)
+            pg.goto(url, wait_until='domcontentloaded', timeout=90000); pg.wait_for_selector('#flow .row', timeout=60000); pg.wait_for_timeout(2000)
+            cr = pg.evaluate("""() => {
+              const lum = c => { const m = c.match(/[\\d.]+/g); if (!m) return null; const f = x => { x /= 255; return x <= .03928 ? x/12.92 : Math.pow((x+.055)/1.055, 2.4); }; return .2126*f(+m[0]) + .7152*f(+m[1]) + .0722*f(+m[2]); };
+              const bg = el => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; const m = c.match(/[\\d.]+/g); if (m && (m.length < 4 || +m[3] > .5)) return c; } return 'rgb(255,255,255)'; };
+              const el = document.querySelector('#flow .row p, #flow .row') || document.body;
+              const a = lum(getComputedStyle(el).color), b = lum(bg(el));
+              if (a == null || b == null) return null;
+              const hi = Math.max(a, b), lo = Math.min(a, b); return (hi + .05) / (lo + .05); }""")
+            if cr is not None and cr < 3:
+                v('X27-scheme-contrast', 'high', 'במצב %s של המערכת ניגודיות הטקסט נמוכה (%.1f)' % ('ניגודיות גבוהה' if extra else 'כהה', cr))
+            for e in errs:
+                v('E01-console', 'high', 'מצב %s: %s' % (scheme, e))
+            run.res.setdefault('breaker_metrics', {})['contrast_' + ('hc' if extra else scheme)] = cr
+            ctx.close()
+        except Exception as e:
+            run.res['errors'].append('breaker scheme: ' + str(e)[:150])
+    # 10. (השובר 10.12.2026) גופן מוגדל בפי שניים (זום טקסט של מבוגר בטלפון): אין גלילה לרוחב של הדף כולו
+    try:
+        ctx, pg, errs = fresh(vp=(390, 800), mob=True)
+        pg.goto(url, wait_until='domcontentloaded', timeout=90000); pg.wait_for_selector('#flow .row', timeout=60000)
+        pg.add_style_tag(content='html{font-size:200% !important}'); pg.wait_for_timeout(2500)
+        ov = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        run.res.setdefault('breaker_metrics', {})['text200_overflow'] = ov
+        if ov > 4:
+            v('X28-text-zoom', 'med', 'בגופן מוגדל פי 2 בטלפון הדף גולש לרוחב ב-%d פיקסלים' % ov)
+        ctx.close()
+    except Exception as e:
+        run.res['errors'].append('breaker textzoom: ' + str(e)[:150])
+    # 11. (השובר 10.12.2026) בלי JavaScript (חסימה של סקריפטים בנטפרי או בדפדפן): הדף אינו לבן, יש הודעה או תוכן
+    try:
+        ctx, pg, errs = fresh(java_script_enabled=False)
+        pg.goto(url, wait_until='domcontentloaded', timeout=90000); pg.wait_for_timeout(1500)
+        n = pg.evaluate("document.body.innerText.trim().length")
+        run.res.setdefault('breaker_metrics', {})['nojs_text'] = n
+        if n < 40:
+            v('X29-no-js', 'med', 'בלי JavaScript דף המסכת ריק (%d תווים) וללא הודעה' % n)
+        ctx.close()
+    except Exception as e:
+        run.res['errors'].append('breaker nojs: ' + str(e)[:150])
     run.res['screens'].append({'site': 'leokmei', 'page': 'breaker', 'vp': 'mixed', 'mode': 'breaker', 'probe': {'v': V}, 'errors': []})
     log('breaker', len(V), 'violations')
 

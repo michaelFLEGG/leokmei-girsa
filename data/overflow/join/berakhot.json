@@ -1,6 +1,6 @@
 {
  "slug": "berakhot",
- "made": "2026-12-10 20:46",
+ "made": "2026-12-10 21:16",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -42,13 +42,13 @@
   "פרק שני": {
    "lines": 326,
    "half": 27,
-   "tail": 4,
-   "ptail": 3,
-   "paras": 230,
+   "tail": 3,
+   "ptail": 2,
+   "paras": 231,
    "lines2": 326,
    "half2": 27,
-   "tail2": 4,
-   "ptail2": 3,
+   "tail2": 3,
+   "ptail2": 2,
    "safe": 0,
    "sugg": 3
   },

@@ -1,6 +1,6 @@
 {
  "slug": "avodah-zarah",
- "made": "2026-12-10 06:51",
+ "made": "2026-12-10 21:23",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -64,13 +64,13 @@
   "פרק רביעי": {
    "lines": 769,
    "half": 90,
-   "tail": 25,
-   "ptail": 24,
+   "tail": 23,
+   "ptail": 22,
    "paras": 447,
    "lines2": 769,
    "half2": 90,
-   "tail2": 25,
-   "ptail2": 24,
+   "tail2": 23,
+   "ptail2": 22,
    "safe": 0,
    "sugg": 39
   },

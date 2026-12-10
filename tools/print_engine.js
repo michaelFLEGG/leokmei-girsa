@@ -116,7 +116,7 @@
      נוסח תוס' שנבחר, או שינוי בקוד - משנים אותה */
   function prnAbbrHash(){return fetch('abbr/'+SLUG+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''}).then(function(t){return prnSha256(t).slice(0,16)})}
   async function prnSigAll(picks){var M=perekMap(),ss=[];for(var n=1;n<=M.np;n++)ss.push(await prnSig(n,true,'a4-large',picks));
-    return prnSha256(JSON.stringify(['allq1',ss,await prnAbbrHash()])).slice(0,32)}
+    return prnSha256(JSON.stringify(['allq2',ss,await prnAbbrHash()])).slice(0,32)}
   /* סריקה (?print=1&prnsigs=1&dry=1): החתימות של כל הפרקים בכל הוריאנטים, בלי עימוד. כך התור בענן יודע מה השתנה */
   async function prnSigScan(){
     var picks={};
@@ -2522,7 +2522,8 @@
         if(pn)pn.textContent=k+1+PG0;else if(pe.classList.contains('qrp')&&!pe.classList.contains('qrblank')){var d=document.createElement('div');d.className='pnum';d.style.bottom=prof.footer.numberFromBottomMm+'mm';d.textContent=k+1+PG0;pe.appendChild(d)}})}
     /* ---- פרומפט 82 ב4: "מפתח עניינים" בסוף מסכת שלמה (all=1). כותרות הנושא של המסכת לפי האלף-בית, עם הדף, באותו מקור כמו
        מפתח המושגים באתר (כותרות שנוסחן זהה בשלד - מאוחדות). נבנה מן הנתונים שבדף בזמן ההדפסה. ?mfp=0 - בלי ---- */
-    if(QS.get('all')==='1'&&QS.get('mfp')!=='0'){
+    /* 10.12.2026 (מיכאל, פסחים): במסכת שלמה עם שיננא בסוף (qrend) - בלי מפתח עניינים. ?mfp=1 - עם */
+    if(QS.get('all')==='1'&&QS.get('mfp')!=='0'&&!(QS.get('qrend')==='1'&&QS.get('mfp')!=='1')){
       try{
         if(!document.getElementById('qrcss')){var stm=document.createElement('style');stm.id='qrcss';stm.textContent=QR_CSS;document.head.appendChild(stm)}
         var stm2=document.createElement('style');stm2.textContent='.mfl{font-family:Vilna,serif;font-weight:900;font-size:11pt;border-bottom:0.5pt solid #000;margin:2.2mm 0 0.8mm;break-after:avoid}.mfl:first-child{margin-top:0}'+
@@ -2610,7 +2611,7 @@
             var stA=document.createElement('style');stA.textContent='.abp .qrc{column-count:2;column-gap:8mm;column-fill:auto;column-rule:0.4pt solid #999;position:absolute;direction:rtl}'+
               '.abr{break-inside:avoid;font-family:Frank,serif;font-size:9.6pt;line-height:1.45}.abr b{font-family:Vilna,serif;font-weight:900;margin-left:1.5mm}.abr .abs{color:#888}';
             document.head.appendChild(stA);
-            var hold2=document.createElement('div');hold2.style.cssText='position:absolute;left:-3000mm;top:0';document.body.appendChild(hold2);
+            var hold2=document.createElement('div');hold2.style.cssText='position:fixed;left:-3000mm;top:0;display:block;visibility:hidden';document.documentElement.appendChild(hold2);   /* 10.12.2026: מחוץ ל-body - בזמן ההכנה גוף הדף מוסתר, והמדידה החזירה אפס */
             var rowsA=ks.map(function(x){return '<div class="abr"><b>'+ge(x[0])+'</b>'+x[1].map(ge).join('<span class="abs"> · </span>')+'</div>'});
             var ai=0,ag=0,abPages=[];
             while(ai<rowsA.length&&ag++<20){
@@ -2620,9 +2621,12 @@
               hold2.appendChild(ap);var qa=ap.querySelector('.qrc'),qar=qa.getBoundingClientRect(),a0=ai;
               for(;ai<rowsA.length;ai++){qa.insertAdjacentHTML('beforeend',rowsA[ai]);var la=qa.lastElementChild.getBoundingClientRect();
                 if((la.left<qar.left-1||la.bottom>qar.bottom+1)&&ai>a0){qa.lastElementChild.remove();break}}
+              ap.__ok=qar.bottom-qar.top>100;(R.abDbg=R.abDbg||[]).push({qar:[qar.left,qar.right,qar.top,qar.bottom],n:ai-a0,last:qa.lastElementChild&&[qa.lastElementChild.getBoundingClientRect().left,qa.lastElementChild.getBoundingClientRect().bottom],cc:getComputedStyle(qa).columnCount,pg:[ap.getBoundingClientRect().left,ap.getBoundingClientRect().width,ap.offsetWidth]});
               abPages.push(ap)}
             if(abPages.length){var lqa=abPages[abPages.length-1].querySelector('.qrc');if(lqa)lqa.style.columnFill='balance'}
             hold2.remove();/* 10.12.2026 (מיכאל): מפתח ראשי התיבות בסוף הקובץ, אחרי מפתח העניינים. ?abbrpos=start - בהתחלה כמקודם */
+            /* 10.12.2026: מדידה שהחזירה אפס (העמוד לא הוצג) - כל השורות נכנסו לעמוד אחד והטור השלישי נחתך. עכשיו זו עצירה רועשת */
+            if(abPages.some(function(ap){return !ap.__ok}))W('מפתח ראשי תיבות: המדידה נכשלה - העמוד עלול להיחתך');
             abPages.forEach(function(ap){if(QS.get('abbrpos')==='start')out.insertBefore(ap,first);else out.appendChild(ap)});
             R.abbr={kinds:ks.length,pages:abPages.length}}
         }catch(e){W('מפתח ראשי תיבות: '+e.message)}}

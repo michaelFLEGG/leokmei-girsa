@@ -1,6 +1,6 @@
 {
  "slug": "moed-katan",
- "made": "2026-12-09 18:19",
+ "made": "2026-12-10 20:50",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -24,14 +24,14 @@
  "perek": {
   "פרק ראשון": {
    "lines": 358,
-   "half": 37,
-   "tail": 5,
-   "ptail": 4,
+   "half": 38,
+   "tail": 6,
+   "ptail": 5,
    "paras": 294,
    "lines2": 358,
-   "half2": 37,
-   "tail2": 5,
-   "ptail2": 4,
+   "half2": 38,
+   "tail2": 6,
+   "ptail2": 5,
    "safe": 0,
    "sugg": 0
   },
@@ -49,15 +49,15 @@
    "sugg": 1
   },
   "פרק שלישי": {
-   "lines": 1017,
-   "half": 94,
-   "tail": 21,
-   "ptail": 12,
+   "lines": 1018,
+   "half": 95,
+   "tail": 22,
+   "ptail": 13,
    "paras": 680,
-   "lines2": 1017,
-   "half2": 94,
-   "tail2": 21,
-   "ptail2": 12,
+   "lines2": 1018,
+   "half2": 95,
+   "tail2": 22,
+   "ptail2": 13,
    "safe": 0,
    "sugg": 14
   }

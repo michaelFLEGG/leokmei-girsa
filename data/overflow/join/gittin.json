@@ -1,6 +1,6 @@
 {
  "slug": "gittin",
- "made": "2026-12-09 23:01",
+ "made": "2026-12-10 20:55",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -75,15 +75,15 @@
    "sugg": 4
   },
   "פרק חמישי": {
-   "lines": 814,
-   "half": 61,
-   "tail": 23,
-   "ptail": 18,
+   "lines": 812,
+   "half": 59,
+   "tail": 21,
+   "ptail": 16,
    "paras": 647,
-   "lines2": 814,
-   "half2": 61,
-   "tail2": 23,
-   "ptail2": 18,
+   "lines2": 812,
+   "half2": 59,
+   "tail2": 21,
+   "ptail2": 16,
    "safe": 0,
    "sugg": 6
   },

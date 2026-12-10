@@ -1,6 +1,6 @@
 {
  "slug": "niddah",
- "made": "2026-12-09 14:22",
+ "made": "2026-12-10 21:07",
  "profile": "a4-large",
  "pages": {
   "a4": 74,
@@ -12,20 +12,20 @@
  },
  "count": 438,
  "firstTool": {
-  "5": 330,
-  "3": 1,
+  "5": 331,
+  "3": 2,
   "2": 4
  },
  "joinCands": 109,
  "halfJoin": {
-  "n": 255,
+  "n": 256,
   "stale": 16
  },
  "mechSplitCands": 0,
  "ctlMismatch": [
   "u3053.1"
  ],
- "rejected": 188,
+ "rejected": 187,
  "stale": [
   "u2813.1",
   "u2894.1"
@@ -5251,8 +5251,25 @@
    "miss": 5,
    "long": false,
    "tail": false,
-   "sug": [],
-   "tool6": true
+   "sug": [
+    {
+     "tool": 3,
+     "find": "בתוך ביתו שתהא אשה מדיחה",
+     "replace": "בביתו שתדיח אשה",
+     "why": "לשון קצרה ופשוטה",
+     "kind": "replace",
+     "html": "לעולם ילמד אדם בביתו שתדיח אשה בית קמטיה במים.",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u5240.3",
@@ -5610,28 +5627,6 @@
    "nLarge": 2,
    "missPx": 63.9,
    "miss": 12,
-   "long": true,
-   "tail": true,
-   "sug": [],
-   "tool6": true,
-   "leave": true
-  },
-  {
-   "key": "u5519.1",
-   "id": "e442962935e9a225",
-   "u": 5519,
-   "li": 1,
-   "daf": "עא:",
-   "cls": "b0 a0",
-   "mc": "main",
-   "html": "שאני אומר טפה של מיתה עומדת על גב המטה! שאני במטה - דמחלחלה.",
-   "ph": "שאני אומר טפה של מיתה עומדת על גב המטה! שאני במטה - דמחלחלה.",
-   "text": "שאני אומר טפה של מיתה עומדת על גב המטה! שאני במטה - דמחלחלה.",
-   "over": "- דמחלחלה.",
-   "nA4": 2,
-   "nLarge": 2,
-   "missPx": 62.0,
-   "miss": 10,
    "long": true,
    "tail": true,
    "sug": [],
@@ -12073,6 +12068,50 @@
       ],
       "a4": [
        2
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u2790.2",
+   "id": "31e158d1c1a7da6c",
+   "u": 2790,
+   "li": 2,
+   "daf": "לו:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "ואיזו זו - זו <i class=\"b\">קושי</i> <i class=\"b\">בימי</i> <i class=\"b\">זיבה</i>.",
+   "ph": "ואיזו זו - זו <i class=\"b\">קושי</i> <i class=\"b\">בימי</i> <i class=\"b\">זיבה</i>.",
+   "text": "ואיזו זו - זו קושי בימי זיבה.",
+   "over": "ואיזו זו - זו קושי בימי זיבה.",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "&#x27;<i class=\"ps\">תֵּשֵׁב</i>&#x27; - יש לך ישיבה אחרת שהיא כזו, ואיזו זו - זו <i class=\"b\">קושי</i> <i class=\"b\">בימי</i> <i class=\"b\">זיבה</i>.",
+     "targetOrig": "&#x27;<i class=\"ps\">תֵּשֵׁב</i>&#x27; - יש לך ישיבה אחרת שהיא כזו,",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
       ]
      }
     }

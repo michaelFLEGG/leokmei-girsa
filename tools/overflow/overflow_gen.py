@@ -34,6 +34,11 @@ def run_engine(site, slug, profile, out, extra=(), probe=None, frm=None):
     if probe:
         cmd += ['--probe', probe]
     cmd += list(extra)
+    # 10.12.2026 (רכז התקלות): מ-9.12 23:17 המנוע מוסיף בסוף העימוד הצרה חזקה של מילה בודדת (loneext, ea3a37538), שבדיקת ההצעות
+    # (PROBE) אינה מבצעת, ולכן "בדיקת ההצעות אינה משחזרת את ההדפסה" ב-60 אחוז מהשורות והמחולל נעצר בכל המסכתות.
+    # עד שהבדיקה תשכפל גם אותה - המדידה בלי ההצרה הזאת, כמו עד 9.12 (אותה מדידה בדיוק בכל שלבי המחולל)
+    if '--qs' not in cmd:
+        cmd += ['--qs', 'loneext=0']
     p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8')
     if p.returncode not in (0, 3):
         raise SystemExit('עצירה: מנוע ההדפסה נכשל (%s):\n%s' % (profile, (p.stdout + p.stderr)[-1500:]))

@@ -1,6 +1,6 @@
 {
  "slug": "yevamot",
- "made": "2026-12-10 20:52",
+ "made": "2026-12-10 21:16",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -89,15 +89,15 @@
    "sugg": 0
   },
   "פרק שישי": {
-   "lines": 443,
-   "half": 8,
-   "tail": 2,
-   "ptail": 1,
+   "lines": 442,
+   "half": 7,
+   "tail": 1,
+   "ptail": 0,
    "paras": 416,
-   "lines2": 443,
-   "half2": 8,
-   "tail2": 2,
-   "ptail2": 1,
+   "lines2": 442,
+   "half2": 7,
+   "tail2": 1,
+   "ptail2": 0,
    "safe": 0,
    "sugg": 1
   },

@@ -2607,7 +2607,8 @@
                 if((la.left<qar.left-1||la.bottom>qar.bottom+1)&&ai>a0){qa.lastElementChild.remove();break}}
               abPages.push(ap)}
             if(abPages.length){var lqa=abPages[abPages.length-1].querySelector('.qrc');if(lqa)lqa.style.columnFill='balance'}
-            hold2.remove();abPages.forEach(function(ap){out.insertBefore(ap,first)});
+            hold2.remove();/* 10.12.2026 (מיכאל): מפתח ראשי התיבות בסוף הקובץ, אחרי מפתח העניינים. ?abbrpos=start - בהתחלה כמקודם */
+            abPages.forEach(function(ap){if(QS.get('abbrpos')==='start')out.insertBefore(ap,first);else out.appendChild(ap)});
             R.abbr={kinds:ks.length,pages:abPages.length}}
         }catch(e){W('מפתח ראשי תיבות: '+e.message)}}
     }

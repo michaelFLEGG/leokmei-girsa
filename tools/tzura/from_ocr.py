@@ -13,6 +13,7 @@ noimg = '--noimg' in sys.argv
 src = json.load(open(os.path.join(ROOT, 'data', 'sources', slug + '.json'), encoding='utf8'))
 masechet = src.get('masechet', '')
 Slug = slug.capitalize()
+Slug_ = '_'.join(w.capitalize() for w in slug.split('-'))   # כמו בספריא: Moed_Katan
 pub = os.path.join(ROOT, 'data', 'tzura', slug); os.makedirs(pub, exist_ok=True)
 priv = os.path.join(ROOT, '_work', 'tzura', 'assets', slug); os.makedirs(priv, exist_ok=True)
 def poster(im):
@@ -138,5 +139,8 @@ if not noimg:
 mp = os.path.join(ROOT, 'data', 'tzura', 'manifest.json')
 man = json.load(open(mp, encoding='utf8'))
 man[slug] = {'name': masechet, 'sides': sides, 'total_sides': len(src['pages']), 'have_sides': len(sides)}
+# ירושלמי (שקלים): המזהה באתר הוא פרק.הלכה.קטע ואין בו דף, ולכן הכפתור צריך טבלה הפוכה מזהה -> דף. בבבלי אין טבלה
+if any(not r.startswith(Slug_ + '.') for v in src['pages'].values() for r in v.get('refs', [])):
+    man[slug]['rmap'] = {r: v['daf'] for v in src['pages'].values() for r in v.get('refs', [])}
 json.dump(man, open(mp, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 print('צדדים', len(sides), 'ok', ok, 'weak', weak)

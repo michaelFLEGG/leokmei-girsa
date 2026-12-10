@@ -61,7 +61,7 @@
     var k=tzSides[i].k,m=/^([א-ת]+)([.:])$/.exec(k);
     var nm=TZ_MAN.name||'';
     return nm+' · דף '+(m?m[1]:k)+' עמוד '+(m&&m[2]===':'?'ב':'א')}
-  function tzSideOf(ref){var d=refDaf(ref);return d&&tzIdx.hasOwnProperty(d[0])?tzIdx[d[0]]:-1}
+  function tzSideOf(ref){var d=refDaf(ref),k=d&&tzIdx.hasOwnProperty(d[0])?d[0]:(TZ_MAN.rmap&&TZ_MAN.rmap[ref]);return k&&tzIdx.hasOwnProperty(k)?tzIdx[k]:-1}   /* rmap: ירושלמי בלבד */
 
   /* ---- הכפתור: ליד "מקור", מאותה שכבה ובאותו אופן ---- */
   var TZPOOL=new Map();

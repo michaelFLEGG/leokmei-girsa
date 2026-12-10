@@ -34,6 +34,10 @@ def run_engine(site, slug, profile, out, extra=(), probe=None, frm=None):
     if probe:
         cmd += ['--probe', probe]
     cmd += list(extra)
+    # 10.12.2026 (רכז התקלות): מ-08:07 מפתח ראשי התיבות במנוע ההדפסה בסוף הקובץ (abbrpos), וכל בדיקות ההצעות נעצרו
+    # ("אינה משחזרת את ההדפסה" בכמחצית השורות). המדידה נשארת במבנה שעליו נלמדה: מפתח בהתחלה, כמו קודם
+    if '--qs' not in cmd:
+        cmd += ['--qs', 'abbrpos=start']
     p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8')
     if p.returncode not in (0, 3):
         raise SystemExit('עצירה: מנוע ההדפסה נכשל (%s):\n%s' % (profile, (p.stdout + p.stderr)[-1500:]))

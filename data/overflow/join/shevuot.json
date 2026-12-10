@@ -1,6 +1,6 @@
 {
  "slug": "shevuot",
- "made": "2026-12-10 20:59",
+ "made": "2026-12-10 21:22",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -49,14 +49,14 @@
   },
   "פרק שלישי": {
    "lines": 591,
-   "half": 61,
-   "tail": 15,
-   "ptail": 14,
-   "paras": 390,
+   "half": 60,
+   "tail": 14,
+   "ptail": 13,
+   "paras": 391,
    "lines2": 591,
-   "half2": 61,
-   "tail2": 15,
-   "ptail2": 14,
+   "half2": 60,
+   "tail2": 14,
+   "ptail2": 13,
    "safe": 0,
    "sugg": 26
   },

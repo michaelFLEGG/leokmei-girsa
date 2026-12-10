@@ -113,7 +113,8 @@ for fp in sorted(glob.glob(os.path.join(outd, '*.json'))):
             a, b = s['y0'] + y0, s['y1'] + y0; n = max(1, round((b - a) / 58)); h = (b - a) / n
             L = [[round(x0 / W, 4), round((a + i * h) / H, 4), round(x1 / W, 4), round((a + (i + 1) * h) / H, 4)] for i in range(n)]
         ok += c == 'ok'; weak += c == 'weak'
-        segs['%s.%s.%d' % (Slug, daf, s['seg'])] = {'c': c, 'l': L}
+        # המזהה מן המקור עצמו (כמו באתר): Moed_Katan ולא Moed-katan, ובירושלמי (שקלים) Jerusalem_Talmud_Shekalim.פרק.הלכה.קטע
+        segs[src['pages'][d['key']]['refs'][s['seg'] - 1]] = {'c': c, 'l': L}
     data = {'side': d['key'], 'daf': daf, 'ar': round(W / H, 5),
             'col': [round(x0 / W, 4), round(y0 / H, 4), round(x1 / W, 4), round(y1 / H, 4)], 'segs': segs}
     json.dump(data, open(os.path.join(pub, f + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))

@@ -1,6 +1,6 @@
 {
  "slug": "chagigah",
- "made": "2026-12-09 13:53",
+ "made": "2026-12-10 20:50",
  "profile": "a4-large",
  "pages": {
   "a4": 17,
@@ -10,9 +10,10 @@
   "a4": 8,
   "a4-large": 40
  },
- "count": 17,
+ "count": 18,
  "firstTool": {
   "3": 1,
+  "4": 1,
   "5": 9
  },
  "joinCands": 1,
@@ -20,9 +21,9 @@
   "n": 8,
   "stale": 2
  },
- "mechSplitCands": 0,
+ "mechSplitCands": 1,
  "ctlMismatch": [],
- "rejected": 6,
+ "rejected": 9,
  "stale": [],
  "unplaced": [],
  "heads": {
@@ -196,6 +197,50 @@
    "leave": true
   },
   {
+   "key": "u917.1",
+   "id": "4f86c82538870c3a",
+   "u": 917,
+   "li": 1,
+   "daf": "יד:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "כל צמר שיורד ליורה - עולה? <i class=\"am\">א&quot;ל:</i> שהיה נקי על אמו - עולה, ושלא - לא.",
+   "ph": "כל צמר שיורד ליורה - עולה? <i class=\"am\">א&quot;ל:</i> שהיה נקי על אמו - עולה, ושלא - לא.",
+   "text": "כל צמר שיורד ליורה - עולה? א\"ל: שהיה נקי על אמו - עולה, ושלא - לא.",
+   "over": "ושלא - לא.",
+   "nA4": 1,
+   "nLarge": 2,
+   "missPx": 51.7,
+   "miss": 9,
+   "long": false,
+   "tail": false,
+   "sug": [
+    {
+     "tool": 4,
+     "split_before": "א\"ל: ש",
+     "side": "",
+     "kind": "split",
+     "parts": [
+      "כל צמר שיורד ליורה - עולה?",
+      "<i class=\"am\">א&quot;ל:</i> שהיה נקי על אמו - עולה, ושלא - לא."
+     ],
+     "why": "חיתוך אחרי סימן פיסוק",
+     "src": "mech",
+     "ok": {
+      "large": [
+       1,
+       1
+      ],
+      "a4": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
    "key": "u998.1",
    "id": "20c5f78ff9683d65",
    "u": 998,
@@ -271,6 +316,21 @@
       ],
       "a4": [
        2
+      ]
+     }
+    },
+    {
+     "tool": 2,
+     "kind": "replace",
+     "html": "ממחוסר כיפורים שמותר בתרומה ופוסל קדש <i class=\"hs\">ק&quot;ו</i><i class=\"hs\"> שלישי</i> <i class=\"hs\">שפוסל</i> <i class=\"hs\">קדש</i>.",
+     "why": "מקף שיצא לאיחוי השורה",
+     "type": "dash",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
       ]
      }
     }

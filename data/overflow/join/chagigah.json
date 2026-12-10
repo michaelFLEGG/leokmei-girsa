@@ -1,6 +1,6 @@
 {
  "slug": "chagigah",
- "made": "2026-12-09 13:53",
+ "made": "2026-12-10 20:50",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -39,13 +39,13 @@
   "פרק שני": {
    "lines": 423,
    "half": 40,
-   "tail": 8,
-   "ptail": 5,
+   "tail": 9,
+   "ptail": 6,
    "paras": 372,
    "lines2": 423,
    "half2": 40,
-   "tail2": 8,
-   "ptail2": 5,
+   "tail2": 9,
+   "ptail2": 6,
    "safe": 0,
    "sugg": 5
   },

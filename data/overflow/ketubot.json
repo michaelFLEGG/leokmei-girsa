@@ -1,6 +1,6 @@
 {
  "slug": "ketubot",
- "made": "2026-12-10 20:54",
+ "made": "2026-12-10 21:22",
  "profile": "a4-large",
  "pages": {
   "a4": 81,
@@ -10,23 +10,22 @@
   "a4": 77,
   "a4-large": 293
  },
- "count": 186,
+ "count": 185,
  "firstTool": {
   "5": 150,
-  "4": 1,
   "3": 3,
   "2": 1
  },
- "joinCands": 119,
+ "joinCands": 118,
  "halfJoin": {
   "n": 90,
   "stale": 4
  },
- "mechSplitCands": 1,
+ "mechSplitCands": 0,
  "ctlMismatch": [
   "u2138.1"
  ],
- "rejected": 50,
+ "rejected": 49,
  "stale": [],
  "unplaced": [],
  "heads": {
@@ -134,50 +133,6 @@
    "sug": [],
    "tool6": true,
    "leave": true
-  },
-  {
-   "key": "u850.9",
-   "id": "ae5bee7a7839e887",
-   "u": 850,
-   "li": 9,
-   "daf": "טו:",
-   "cls": "b0 a0",
-   "mc": "main",
-   "html": "דמתני אברייתא: כ&quot;ש אמתני&#x27;, אמתני&#x27;: אבל אברייתא יקשה <i class=\"am\">אר&quot;פ</i> <i class=\"hs\">[&#x27;איבדה&#x27;]</i>",
-   "ph": "דמתני אברייתא: כ&quot;ש אמתני&#x27;, אמתני&#x27;: אבל אברייתא יקשה <i class=\"am\">אר&quot;פ</i> <i class=\"hs\">[&#x27;איבדה&#x27;]</i>",
-   "text": "דמתני אברייתא: כ\"ש אמתני', אמתני': אבל אברייתא יקשה אר\"פ ['איבדה']",
-   "over": "אר\"פ 'איבדה'",
-   "nA4": 1,
-   "nLarge": 2,
-   "missPx": 43.5,
-   "miss": 8,
-   "long": false,
-   "tail": false,
-   "sug": [
-    {
-     "tool": 4,
-     "split_before": "אמתני':",
-     "side": "",
-     "kind": "split",
-     "parts": [
-      "דמתני אברייתא: כ\"ש אמתני',",
-      "אמתני': אבל אברייתא יקשה <i class=\"am\">אר&quot;פ</i> <i class=\"hs\">[&#x27;איבדה&#x27;]</i>"
-     ],
-     "why": "חיתוך אחרי סימן פיסוק",
-     "src": "mech",
-     "ok": {
-      "large": [
-       1,
-       1
-      ],
-      "a4": [
-       1,
-       1
-      ]
-     }
-    }
-   ],
-   "tool6": false
   },
   {
    "key": "u944.9",

@@ -1,6 +1,6 @@
 {
  "slug": "ketubot",
- "made": "2026-12-10 20:54",
+ "made": "2026-12-10 21:22",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -38,14 +38,14 @@
   },
   "פרק שני": {
    "lines": 533,
-   "half": 34,
-   "tail": 7,
-   "ptail": 7,
-   "paras": 444,
+   "half": 33,
+   "tail": 6,
+   "ptail": 6,
+   "paras": 445,
    "lines2": 533,
-   "half2": 34,
-   "tail2": 7,
-   "ptail2": 7,
+   "half2": 33,
+   "tail2": 6,
+   "ptail2": 6,
    "safe": 0,
    "sugg": 10
   },

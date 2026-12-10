@@ -55,6 +55,19 @@ def main():
             miss.append(d_.isoformat())
     if len(miss) >= 2:
         hits.append({'rule': 'E04-brain-silent', 'page': '*', 'text': 'המוח הלילי (הממציא והמתקן) לא רשם עבודה בשניים או יותר מהלילות האחרונים - לבדוק שהמשימה המתוזמנת רצה', 'n': len(miss), 'sample': ', '.join(miss)})
+    # E06: ממצא שנשאר פתוח עשרה לילות ומעלה בלי הכרעה (השובר, 10.12.2026): "ודאי" שאיש אינו מתקן הוא חור בשרשרת.
+    # (L03 עירובין נשאר 14 לילות מפני שהכלי המכני לא הכיר את העיצוב המודגש.) כללי E ו-R נספרים בנפרד ואינם נכללים כאן.
+    try:
+        _fp = os.path.join(ROOT, 'data', 'chokker', 'findings.json')
+        _f = json.load(io.open(_fp, encoding='utf-8')).get('findings') or {}
+        _old = [(v.get('nights') or 0, k, v.get('rule')) for k, v in _f.items()
+                if v.get('status') in ('פתוח', 'חזר') and (v.get('nights') or 0) >= 10 and not str(v.get('rule', '')).startswith(('E', 'R', 'N'))]
+        if _old:
+            _old.sort(reverse=True)
+            hits.append({'rule': 'E06-stale-open', 'page': '*', 'text': 'ממצאים שנשארו פתוחים 10 לילות ומעלה בלי תיקון או הכרעה: לתקן, לסמן כוזב או לשאול', 'n': len(_old),
+                         'sample': ', '.join('%s:%s(%d)' % (r_, k_[:6], n_) for n_, k_, r_ in _old[:4])})
+    except Exception:
+        pass
     # R03: עריכה תלושה (data/fold/tlushot) שהמפתח שלה אינו לא בשכבה (data/edits, מוצגת חי לכולם) ולא בארכיון (data/word-cloud/ingested):
     # עריכת מנהל שאבדה באמת. (9.12.2026: מתוך 1,392 תלושות 1,114 בשכבה, 275 בארכיון, 3 גרסאות קודמות של מפתח שבשכבה - אפס אבודות.
     # הגרסה הראשונה של הבדיקה (8.12) ספרה כל תלושה שאינה handled, ולכן הייתה רועשת.)

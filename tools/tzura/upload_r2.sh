@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/../../worker/leokmei-suggest" || exit 1
 ASSETS="$(cd ../../_work/tzura/assets && pwd)"
 for slug in "$@"; do
-  find "$ASSETS/$slug" -name '*.webp' | sort | xargs -P 6 -I{} sh -c '
+  find "$ASSETS/$slug" -name '*.webp' | sort | xargs -P ${TZ_UP_JOBS:-6} -I{} sh -c '
     f="{}"; k="'"$slug"'/$(basename "$f")"
     for try in 1 2 3; do
       npx --yes wrangler r2 object put "leokmei-tzura/$k" --file "$f" --content-type image/webp --remote >/dev/null 2>&1 && { echo "ok $k"; exit 0; }

@@ -1,6 +1,6 @@
 {
  "slug": "menachot",
- "made": "2026-12-10 21:02",
+ "made": "2026-12-10 21:27",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -89,15 +89,15 @@
    "sugg": 42
   },
   "פרק שישי": {
-   "lines": 573,
-   "half": 87,
-   "tail": 22,
-   "ptail": 19,
+   "lines": 572,
+   "half": 86,
+   "tail": 21,
+   "ptail": 18,
    "paras": 375,
-   "lines2": 573,
-   "half2": 87,
-   "tail2": 22,
-   "ptail2": 19,
+   "lines2": 572,
+   "half2": 86,
+   "tail2": 21,
+   "ptail2": 18,
    "safe": 0,
    "sugg": 29
   },
@@ -181,12 +181,12 @@
   },
   "פרק שלושה עשר": {
    "lines": 434,
-   "half": 64,
+   "half": 63,
    "tail": 18,
    "ptail": 15,
-   "paras": 288,
+   "paras": 289,
    "lines2": 434,
-   "half2": 64,
+   "half2": 63,
    "tail2": 18,
    "ptail2": 15,
    "safe": 0,

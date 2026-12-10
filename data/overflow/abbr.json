@@ -82,8 +82,8 @@
   {
    "long": "לעולם הבא",
    "short": "לעוה\"ב",
-   "nLong": 20,
-   "nShort": 190,
+   "nLong": 19,
+   "nShort": 191,
    "kind": "abbr"
   },
   {
@@ -117,7 +117,7 @@
   {
    "long": "אם כן",
    "short": "א\"כ",
-   "nLong": 122,
+   "nLong": 123,
    "nShort": 480,
    "kind": "abbr"
   },
@@ -125,14 +125,14 @@
    "long": "תלמידי חכמים",
    "short": "ת\"ח",
    "nLong": 45,
-   "nShort": 298,
+   "nShort": 301,
    "kind": "abbr"
   },
   {
    "long": "תלמיד חכם",
    "short": "ת\"ח",
-   "nLong": 32,
-   "nShort": 298,
+   "nLong": 31,
+   "nShort": 301,
    "kind": "abbr"
   },
   {
@@ -208,8 +208,8 @@
   {
    "long": "יצר הרע",
    "short": "יצה\"ר",
-   "nLong": 14,
-   "nShort": 26,
+   "nLong": 13,
+   "nShort": 27,
    "kind": "abbr"
   },
   {
@@ -299,8 +299,8 @@
   {
    "long": "דבר אחר",
    "short": "ד\"א",
-   "nLong": 124,
-   "nShort": 123,
+   "nLong": 123,
+   "nShort": 124,
    "kind": "abbr"
   },
   {
@@ -377,14 +377,14 @@
    "long": "חמש",
    "short": "ה'",
    "nLong": 299,
-   "nShort": 1606,
+   "nShort": 1605,
    "kind": "num"
   },
   {
    "long": "חמשה",
    "short": "ה'",
    "nLong": 299,
-   "nShort": 1606,
+   "nShort": 1605,
    "kind": "num"
   },
   {

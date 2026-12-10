@@ -1,6 +1,6 @@
 {
  "slug": "ketubot",
- "made": "2026-12-09 22:54",
+ "made": "2026-12-10 20:54",
  "profile": "a4-large",
  "pages": {
   "a4": 81,
@@ -10,22 +10,23 @@
   "a4": 77,
   "a4-large": 293
  },
- "count": 185,
+ "count": 186,
  "firstTool": {
   "5": 150,
-  "3": 2,
+  "4": 1,
+  "3": 3,
   "2": 1
  },
- "joinCands": 118,
+ "joinCands": 119,
  "halfJoin": {
   "n": 90,
   "stale": 4
  },
- "mechSplitCands": 0,
+ "mechSplitCands": 1,
  "ctlMismatch": [
   "u2138.1"
  ],
- "rejected": 49,
+ "rejected": 50,
  "stale": [],
  "unplaced": [],
  "heads": {
@@ -133,6 +134,50 @@
    "sug": [],
    "tool6": true,
    "leave": true
+  },
+  {
+   "key": "u850.9",
+   "id": "ae5bee7a7839e887",
+   "u": 850,
+   "li": 9,
+   "daf": "טו:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "דמתני אברייתא: כ&quot;ש אמתני&#x27;, אמתני&#x27;: אבל אברייתא יקשה <i class=\"am\">אר&quot;פ</i> <i class=\"hs\">[&#x27;איבדה&#x27;]</i>",
+   "ph": "דמתני אברייתא: כ&quot;ש אמתני&#x27;, אמתני&#x27;: אבל אברייתא יקשה <i class=\"am\">אר&quot;פ</i> <i class=\"hs\">[&#x27;איבדה&#x27;]</i>",
+   "text": "דמתני אברייתא: כ\"ש אמתני', אמתני': אבל אברייתא יקשה אר\"פ ['איבדה']",
+   "over": "אר\"פ 'איבדה'",
+   "nA4": 1,
+   "nLarge": 2,
+   "missPx": 43.5,
+   "miss": 8,
+   "long": false,
+   "tail": false,
+   "sug": [
+    {
+     "tool": 4,
+     "split_before": "אמתני':",
+     "side": "",
+     "kind": "split",
+     "parts": [
+      "דמתני אברייתא: כ\"ש אמתני',",
+      "אמתני': אבל אברייתא יקשה <i class=\"am\">אר&quot;פ</i> <i class=\"hs\">[&#x27;איבדה&#x27;]</i>"
+     ],
+     "why": "חיתוך אחרי סימן פיסוק",
+     "src": "mech",
+     "ok": {
+      "large": [
+       1,
+       1
+      ],
+      "a4": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u944.9",
@@ -553,7 +598,24 @@
    "miss": 5,
    "long": true,
    "tail": false,
-   "sug": [],
+   "sug": [
+    {
+     "tool": 3,
+     "find": "ולא נתחייבתי לך ממון",
+     "replace": "ולא נתחייבתי",
+     "why": "החיוב ממון מובן מן הרישא",
+     "kind": "replace",
+     "html": "והעמדתיך בדין ונתחייבת לי ממון, והוא אומר לא אנסתי ולא פיתיתי, ולא העמדתני בדין ולא נתחייבתי, ונשבע והודה,",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    }
+   ],
    "ctlMismatch": {
     "a4-large": [
      2
@@ -562,8 +624,7 @@
      2
     ]
    },
-   "tool6": true,
-   "leave": true
+   "tool6": false
   },
   {
    "key": "u2236.2",

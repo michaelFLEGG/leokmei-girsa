@@ -1,6 +1,6 @@
 {
  "slug": "pesachim",
- "made": "2026-12-10 20:46",
+ "made": "2026-12-10 21:18",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -28,13 +28,13 @@
   "פרק ראשון": {
    "lines": 877,
    "half": 120,
-   "tail": 35,
-   "ptail": 23,
-   "paras": 603,
+   "tail": 34,
+   "ptail": 22,
+   "paras": 604,
    "lines2": 877,
    "half2": 120,
-   "tail2": 35,
-   "ptail2": 23,
+   "tail2": 34,
+   "ptail2": 22,
    "safe": 0,
    "sugg": 7
   },
@@ -105,14 +105,14 @@
   },
   "פרק שביעי": {
    "lines": 869,
-   "half": 114,
-   "tail": 28,
-   "ptail": 25,
-   "paras": 565,
+   "half": 113,
+   "tail": 27,
+   "ptail": 24,
+   "paras": 566,
    "lines2": 869,
-   "half2": 114,
-   "tail2": 28,
-   "ptail2": 25,
+   "half2": 113,
+   "tail2": 27,
+   "ptail2": 24,
    "safe": 0,
    "sugg": 21
   },

@@ -85,7 +85,7 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: sudo apt-get update -q || true; pip install playwright && python -m playwright install --with-deps chromium
       - name: חותמת לפני הסבב
         run: echo "STAMP=$(python tools/overflow/plan.py --now ${{ matrix.slug }})" >> $GITHUB_ENV
       - name: מחולל

@@ -1,6 +1,6 @@
 {
  "slug": "beitzah",
- "made": "2026-12-10 06:45",
+ "made": "2026-12-10 20:45",
  "profile": "a4-large",
  "pages": {
   "a4": 27,
@@ -25,7 +25,7 @@
  "ctlMismatch": [
   "u208.1"
  ],
- "rejected": 23,
+ "rejected": 22,
  "stale": [],
  "unplaced": [],
  "heads": {

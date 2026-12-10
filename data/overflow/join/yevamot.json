@@ -1,6 +1,6 @@
 {
  "slug": "yevamot",
- "made": "2026-12-09 14:06",
+ "made": "2026-12-10 20:22",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -10,9 +10,9 @@
  },
  "safe_ok": true,
  "n_pairs": 3255,
- "n_measured": 36,
+ "n_measured": 34,
  "n_safe": 0,
- "n_sugg": 27,
+ "n_sugg": 26,
  "skipped": {
   "יחידה שאינה רגילה (m)": 406,
   "דעה/חלופה/קושיה חדשה": 273,
@@ -24,41 +24,41 @@
  },
  "perek": {
   "פרק ראשון": {
-   "lines": 423,
-   "half": 19,
-   "tail": 6,
-   "ptail": 3,
-   "paras": 380,
-   "lines2": 423,
-   "half2": 19,
-   "tail2": 6,
-   "ptail2": 3,
-   "safe": 0,
-   "sugg": 5
-  },
-  "פרק שני": {
-   "lines": 326,
-   "half": 13,
+   "lines": 421,
+   "half": 17,
    "tail": 4,
    "ptail": 1,
-   "paras": 300,
-   "lines2": 326,
-   "half2": 13,
+   "paras": 380,
+   "lines2": 421,
+   "half2": 17,
    "tail2": 4,
    "ptail2": 1,
+   "safe": 0,
+   "sugg": 4
+  },
+  "פרק שני": {
+   "lines": 325,
+   "half": 12,
+   "tail": 3,
+   "ptail": 0,
+   "paras": 300,
+   "lines2": 325,
+   "half2": 12,
+   "tail2": 3,
+   "ptail2": 0,
    "safe": 0,
    "sugg": 5
   },
   "פרק שלישי": {
-   "lines": 322,
-   "half": 9,
-   "tail": 2,
-   "ptail": 2,
+   "lines": 320,
+   "half": 7,
+   "tail": 0,
+   "ptail": 0,
    "paras": 294,
-   "lines2": 322,
-   "half2": 9,
-   "tail2": 2,
-   "ptail2": 2,
+   "lines2": 320,
+   "half2": 7,
+   "tail2": 0,
+   "ptail2": 0,
    "safe": 0,
    "sugg": 0
   },
@@ -89,15 +89,15 @@
    "sugg": 0
   },
   "פרק שישי": {
-   "lines": 443,
-   "half": 9,
-   "tail": 2,
-   "ptail": 1,
+   "lines": 442,
+   "half": 8,
+   "tail": 1,
+   "ptail": 0,
    "paras": 415,
-   "lines2": 443,
-   "half2": 9,
-   "tail2": 2,
-   "ptail2": 1,
+   "lines2": 442,
+   "half2": 8,
+   "tail2": 1,
+   "ptail2": 0,
    "safe": 0,
    "sugg": 1
   },
@@ -219,83 +219,20 @@
    "sugg": 1
   },
   "פרק ששה עשר": {
-   "lines": 177,
-   "half": 4,
-   "tail": 1,
-   "ptail": 1,
+   "lines": 176,
+   "half": 3,
+   "tail": 0,
+   "ptail": 0,
    "paras": 162,
-   "lines2": 177,
-   "half2": 4,
-   "tail2": 1,
-   "ptail2": 1,
+   "lines2": 176,
+   "half2": 3,
+   "tail2": 0,
+   "ptail2": 0,
    "safe": 0,
    "sugg": 2
   }
  },
  "items": [
-  {
-   "key": "u51.8",
-   "u": 51,
-   "li": 8,
-   "daf": "ג:",
-   "perek": "פרק ראשון",
-   "level": "sugg",
-   "save": 1,
-   "save_a4": 0,
-   "ft": {
-    "a4-large": {
-     "na": 2,
-     "nb": 1,
-     "nab": 2,
-     "save": 1,
-     "la": 0.248,
-     "lb": 0.711,
-     "lab": 0.825,
-     "room": 0.752,
-     "islab": false
-    },
-    "a4ref": {
-     "na": 1,
-     "nb": 1,
-     "nab": 2,
-     "save": 0,
-     "la": 0.999,
-     "lb": 0.668,
-     "lab": 0.773,
-     "room": 0.0010000000000000009,
-     "islab": false
-    }
-   },
-   "a": "מכאן אמרו: ט\"ו נשים פוטרות צרותיהן וצרות צרותיהן, מחליצה וייבום",
-   "b": "אבל שש עריות חמורות מאלו צרותיהן מותרות,",
-   "fa": {
-    "a4-large": [
-     1.0,
-     0.248
-    ],
-    "a4ref": [
-     0.999
-    ]
-   },
-   "fb": {
-    "a4-large": [
-     0.711
-    ],
-    "a4ref": [
-     0.668
-    ]
-   },
-   "fab": {
-    "a4-large": [
-     1.0,
-     0.825
-    ],
-    "a4ref": [
-     1.0,
-     0.773
-    ]
-   }
-  },
   {
    "key": "u251.10",
    "u": 251,

@@ -1,6 +1,6 @@
 {
  "slug": "zevachim",
- "made": "2026-12-09 14:19",
+ "made": "2026-12-09 23:04",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -76,14 +76,14 @@
   },
   "פרק חמישי": {
    "lines": 606,
-   "half": 77,
-   "tail": 23,
-   "ptail": 20,
-   "paras": 350,
+   "half": 76,
+   "tail": 22,
+   "ptail": 19,
+   "paras": 351,
    "lines2": 606,
-   "half2": 77,
-   "tail2": 23,
-   "ptail2": 20,
+   "half2": 76,
+   "tail2": 22,
+   "ptail2": 19,
    "safe": 0,
    "sugg": 34
   },

@@ -1,6 +1,6 @@
 {
  "slug": "arakhin",
- "made": "2026-12-09 14:16",
+ "made": "2026-12-10 02:45",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -91,14 +91,14 @@
   },
   "פרק שישי": {
    "lines": 154,
-   "half": 14,
-   "tail": 4,
-   "ptail": 4,
-   "paras": 120,
+   "half": 13,
+   "tail": 3,
+   "ptail": 3,
+   "paras": 121,
    "lines2": 154,
-   "half2": 14,
-   "tail2": 4,
-   "ptail2": 4,
+   "half2": 13,
+   "tail2": 3,
+   "ptail2": 3,
    "safe": 0,
    "sugg": 1
   },

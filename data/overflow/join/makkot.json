@@ -1,6 +1,6 @@
 {
  "slug": "makkot",
- "made": "2026-12-09 14:06",
+ "made": "2026-12-09 18:25",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -50,15 +50,15 @@
    "sugg": 8
   },
   "פרק שלישי": {
-   "lines": 723,
-   "half": 74,
-   "tail": 21,
-   "ptail": 15,
+   "lines": 722,
+   "half": 73,
+   "tail": 20,
+   "ptail": 14,
    "paras": 591,
-   "lines2": 723,
-   "half2": 74,
-   "tail2": 21,
-   "ptail2": 15,
+   "lines2": 722,
+   "half2": 73,
+   "tail2": 20,
+   "ptail2": 14,
    "safe": 0,
    "sugg": 10
   }

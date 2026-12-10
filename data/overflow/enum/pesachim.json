@@ -1,15 +1,8 @@
 {
  "slug": "pesachim",
- "made": "2026-12-09 13:53",
+ "made": "2026-12-09 23:09",
  "found": 1,
- "applied": 1,
- "liveSkipped": 0,
- "examples": [
-  {
-   "daf": "עט.",
-   "key": "u5117.1",
-   "before": "ב. <i class=\"b\"><i class=\"am\">איתמר:</i> הרי שהיו ישראל מחצה טהורין ומחצה טמאין.</i>",
-   "after": "<i class=\"am\">ב.</i> <i class=\"b\"><i class=\"am\">איתמר:</i> הרי שהיו ישראל מחצה טהורין ומחצה טמאין.</i>"
-  }
- ]
+ "applied": 0,
+ "liveSkipped": 1,
+ "examples": []
 }

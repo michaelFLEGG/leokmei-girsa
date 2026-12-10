@@ -1,6 +1,6 @@
 {
  "slug": "yoma",
- "made": "2026-12-09 13:48",
+ "made": "2026-12-09 22:59",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -64,14 +64,14 @@
   },
   "פרק רביעי": {
    "lines": 438,
-   "half": 50,
-   "tail": 15,
-   "ptail": 11,
-   "paras": 274,
+   "half": 49,
+   "tail": 14,
+   "ptail": 10,
+   "paras": 275,
    "lines2": 438,
-   "half2": 50,
-   "tail2": 15,
-   "ptail2": 11,
+   "half2": 49,
+   "tail2": 14,
+   "ptail2": 10,
    "safe": 0,
    "sugg": 0
   },

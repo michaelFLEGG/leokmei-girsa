@@ -88,7 +88,8 @@ def one(job):
         if wsl: r['words'] = [[w['l'], w['t0'], w['w'], w['h']] for w in wsl]   # השורות נבנות ב-from_ocr.py
     pad = 60
     json.dump(dict(page=name, key=key, W=W, H=H, box=box, col=[int(lo - pad), int(hi + pad)], hg=hg, total=tot2,
-                   matched=m2, matched_pass1=m, mode='wide', segs=res2), open(outp, 'w', encoding='utf8'), ensure_ascii=False)
+                   matched=m2, matched_pass1=m, mode='wide', segs=res2), open(outp + '.tmp', 'w', encoding='utf8'), ensure_ascii=False)
+    os.replace(outp + '.tmp', outp)   # קובץ שנקטע באמצע (הפסקת חשמל, סגירת שיחה) לא ייחשב גמור
     return name, tot2, m2
 
 

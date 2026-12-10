@@ -24,7 +24,10 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 BASE = 'https://leokmei.com/'
 API = 'https://leokmei-suggest.m7654301.workers.dev'
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; leokmei-prerender)'}
-VARS = ('a4t0', 'a4t1', 'b5t0', 'b5t1')
+VARS = ('a4t0', 'a4t1', 'b5t0', 'b5t1', 'a4t1q')
+# 10.12.2026: a4t1q = המסכת השלמה (פרק 0 במניפסט), A4 עם תוס' ושיננא בסוף. מעומדת רק אחרי חצי שעה שקט במסכת,
+# אחרי הפרקים, ועד ALL_MAX בסבב (עימוד מסכת שלמה: 6 עד 20 דקות)
+ALL_MAX = 6
 PROF = {'a4': 'a4-large', 'b5': 'b5-large'}
 DEBOUNCE = 600            # עשר דקות בלי עריכה נוספת בפרק
 POPULAR = ['berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'bava-kamma', 'bava-metzia']
@@ -251,18 +254,21 @@ def cmd_plan(a):
                 if not sn or sn.get('sig') != sig:
                     seen[key] = sn = {'sig': sig, 't': int(t)}
                 # עשר דקות בלי עריכה: או שהחתימה לא זזה עשר דקות, או שהעריכה האחרונה במסכת לפני יותר מעשר דקות
-                if not (quiet or t - sn['t'] >= a.debounce):
+                # (המסכת השלמה: חצי שעה)
+                db = a.debounce * 3 if str(n) == '0' else a.debounce
+                if not ((t - (sc.get('edt') or 0) / 1000.0) >= db or t - sn['t'] >= db):
                     waiting += 1
                     continue
                 T.append({'slug': s, 'n': int(n), 'var': v, 'sig': sig, 'pk': c['pk'], 'from': c['from'], 'to': c['to'] or c['from'],
-                          'tos': v.endswith('t1'), 'profile': PROF[v[:2]], 'pri': pri, 'units': c.get('units', 0), 'tc': c.get('tc', 0),
+                          'tos': 't1' in v, 'profile': PROF[v[:2]], 'pri': pri, 'units': c.get('units', 0), 'tc': c.get('tc', 0),
                           'redo': bool(e.get('sig'))})
     for k in list(seen):
         if k not in live:
             seen.pop(k)
-    # תיקון אחרי עריכה קודם לעימוד הראשוני; אחר כך לפי סדר המסכתות
-    T.sort(key=lambda x: (not x['redo'], x['pri'], x['n'], x['var']))
-    T = T[:a.max]
+    # תיקון אחרי עריכה קודם לעימוד הראשוני; אחר כך לפי סדר המסכתות. המסכתות השלמות אחרי כל הפרקים, ועד ALL_MAX בסבב
+    T.sort(key=lambda x: (x['n'] == 0, not x['redo'], x['pri'], x['n'], x['var']))
+    TA = [x for x in T if x['n'] == 0][:ALL_MAX]
+    T = [x for x in T if x['n'] != 0][:max(0, a.max - len(TA))] + TA
     # חלוקה לרסיסים מאוזנת לפי אורך הפרק (יחידות + תוס')
     sh = [[] for _ in range(a.shards)]
     load = [0] * a.shards
@@ -310,7 +316,11 @@ def cmd_render(a):
         why = ''
         for att in range(2):
             try:
-                code, log = render_pdf(['--site', md, '--slug', s, '--from', x['from'], '--to', x['to'], '--pk', x['pk'],
+                if n == 0:
+                    code, log = render_pdf(['--site', md, '--slug', s, '--all', '--tos', '1', '--profile', 'a4-large', '--qs', 'noready=1&qrend=1',
+                                            '--timeout', '55', '--out', tmp, '--report', rp] + (['--dev'] if a.dev else []), timeout=max(a.timeout, 3600))
+                else:
+                    code, log = render_pdf(['--site', md, '--slug', s, '--from', x['from'], '--to', x['to'], '--pk', x['pk'],
                                         '--tos', '1' if x['tos'] else '0', '--profile', x['profile'], '--qs', 'noready=1',
                                         '--out', tmp, '--report', rp] + (['--dev'] if a.dev else []), timeout=a.timeout)
             except subprocess.TimeoutExpired:

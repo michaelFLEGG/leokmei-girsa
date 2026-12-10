@@ -1867,6 +1867,7 @@ def bar_html(masechet, tzbtn='', tosbtn='', altbtn='', bkbtn='', hgbtn=''):
   '<button onclick="panel(\'toc\')" title="נושאי הסוגיות">' + ic('list') + 'תוכן העניינים</button>'
   '<button onclick="panel(\'am\')" title="אמוראים ותנאים">' + ic('users') + 'אמוראים</button>'
   '<button id="prbtn" onclick="prnOpen()" title="הדפסה לקובץ PDF">' + ic('print') + 'הדפסה</button>'
+  '<button id="prallbtn" class="adm-b" onclick="if(window.prnWholeQuick)prnWholeQuick()" title="כל המסכת בקובץ אחד: A4, עם תוס\', השיננא בסוף. אם יש קובץ מוכן מן הנוסח הנוכחי - הוא יורד מיד (מנהל)">' + ic('print') + 'הפק מסכת שלמה</button>'
   + altbtn +
   '<button id="quizbtn" onclick="quizDaf()" title="שאלות על הדף">' + ic('quiz') + 'שאלות על הדף</button>'
   '<button id="offbtn" onclick="if(window.offOpen)offOpen()" title="שמירת המסכת במכשיר, ללימוד גם בלי חיבור לאינטרנט">' + ic('down') + 'לימוד בלי חיבור</button>'

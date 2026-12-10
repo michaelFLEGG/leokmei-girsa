@@ -111,6 +111,12 @@
       var ctx={chap:D.chap,mbt:D.mbt,mnseg:D.mnseg,masechet:D.masechet,sty:D.sty,am:D.am,ed:D.ed,nk:D.nk};
       var T=0;if(tos){T=tosItems().filter(function(it){return +it.perek===n}).map(function(it){return [it,(picks&&picks[it.n])||'']})}
       return prnSha256(JSON.stringify([PRN_SIGV,cp[0],cp[1],n,tos?1:0,ctx,prnUnitsOf(n),T],prnSigRepl)).slice(0,32)})}
+  /* 10.12.2026 (מיכאל: "כפתור שמפיק לי מסכת, ואם כבר מוכן - מביא את המוכן"): חתימת המסכת השלמה (A4, עם תוס', שיננא בסוף -
+     הוריאנט a4t1q, פרק 0 במניפסט). נגזרת מחתימות כל הפרקים (A4 עם תוס') ומקובץ ראשי התיבות של המסכת: עריכה בפרק כלשהו,
+     נוסח תוס' שנבחר, או שינוי בקוד - משנים אותה */
+  function prnAbbrHash(){return fetch('abbr/'+SLUG+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''}).then(function(t){return prnSha256(t).slice(0,16)})}
+  async function prnSigAll(picks){var M=perekMap(),ss=[];for(var n=1;n<=M.np;n++)ss.push(await prnSig(n,true,'a4-large',picks));
+    return prnSha256(JSON.stringify(['allq1',ss,await prnAbbrHash()])).slice(0,32)}
   /* סריקה (?print=1&prnsigs=1&dry=1): החתימות של כל הפרקים בכל הוריאנטים, בלי עימוד. כך התור בענן יודע מה השתנה */
   async function prnSigScan(){
     var picks={};
@@ -128,6 +134,10 @@
       var vs=[['a4-large',0],['b5-large',0]];if(hasTos&&tc)vs.push(['a4-large',1],['b5-large',1]);
       for(var i=0;i<vs.length;i++)c.sig[prnVarOf(vs[i][0],vs[i][1])]=await prnSig(n,!!vs[i][1],vs[i][0],picks);
       out.ch[n]=c}
+    /* המסכת השלמה - "פרק 0" */
+    var NU=0;D.pages.forEach(function(p){NU+=(p.units||[]).length});
+    var DFS=D.pages.filter(function(p){return p.daf}).map(function(p){return p.daf});
+    out.ch[0]={pk:'all',from:DFS[0]||'',to:DFS[DFS.length-1]||'',tc:tosItems().length,units:NU,sig:{a4t1q:await prnSigAll(picks)}};
     return out}
   function prnPdfLib(){
     if(window.PDFLib)return Promise.resolve(window.PDFLib);
@@ -878,7 +888,6 @@
       else if(PMS)W('מצב דפוס: מבנה הנתונים בדף המנהל שונה ממבנה הדף. מוצג הנוסח שפורסם')}catch(e){W('מצב דפוס: '+e)}}
     tosReset();   /* מפת הפרקים נבנית מחדש מן הנתונים כפי שהם עכשיו (אחרי העריכות החיות) */
     /* פרומפט 115: סריקת החתימות של כל הפרקים (התור בענן), בלי עימוד */
-    if(QS.get('prnsigs')==='1'){var SGS=await prnSigScan();R.sigs=SGS;window.__PRN={state:SGS&&!SGS.error?'done':'error',error:SGS&&SGS.error,sigs:SGS,report:R};prnProgHide();return}
     function W(m){R.warn.push(m);try{console.warn('[print] '+m)}catch(e){}}
     /* 7.11.2026: לשם הפרופיל עשויה להיצמד גרסת העריכות (a4v...), ראה prnGo. הקובץ הוא שם הפרופיל בלעדיה */
     /* פרומפט 41: שירות ההפקה מקבל שם פרופיל של עד 8 תווים, אותיות קטנות וספרות. "A4 מוגדל" עובר בשם הקצר a4lg */
@@ -946,6 +955,9 @@
         var use=f;if(h&&nh&&nf!==nh&&nf.indexOf(nh)!==0&&nh.indexOf(nf)!==0)use=h;
         if(use!==f0){pkFix[k]=use;c.full=use;R.pkName.push({perek:k,was:f0,now:use})}});
       D.pages.forEach(function(p){if(p.perek&&p.perekName!=null){var n=pkFix[p.perek]!=null?pkFix[p.perek]:pkClean(p.perekName);if(n!==p.perekName)p.perekName=n}})}catch(e){W('שם הפרק: '+e.message)}}
+    /* פרומפט 115: סריקת החתימות של כל הפרקים (התור בענן), בלי עימוד. 10.12.2026: אחרי תיקון מבנה הפרקים (pkname), כמו בחלון
+       ההדפסה - אחרת החתימה בסריקה שונה מזו שבקובץ, והתור מעמד את אותו קובץ שוב ושוב */
+    if(QS.get('prnsigs')==='1'){var SGS=await prnSigScan();R.sigs=SGS;window.__PRN={state:SGS&&!SGS.error?'done':'error',error:SGS&&SGS.error,sigs:SGS,report:R};prnProgHide();return}
     /* פרומפט 103: בחוברת הכיס - בלי תוס' ובלי עמודי שיננא, גם בלי פרמטר */
     var BOOK=prof.id==='booklet-9x13',NOQR=QS.get('noqr')==='1'||BOOK;R.pg0=PG0;if(BOOK)R.booklet=1;
     if(BOOK){var LP=K9T?10.1:+(QS.get('lp')||0);if(LP>=10.1&&LP<prof.body.linePt){prof.body.linePt=LP;R.tight=LP}}
@@ -1078,6 +1090,8 @@
     TM('picks');
     /* פרומפט 115: חתימת הפרק (פרק שלם, לא דו-צדדי, לא חוברת כיס) - לפני כל עבודה על היחידות, כדי שתהיה זהה בענן ואצל הגולש */
     if(PKS&&PKS.whole&&QS.get('all')!=='1'&&!BOOK&&!duplex){try{R.sigN=PKS.n;R.sigVar=prnVarOf(PNAME,withTos);R.sig=await prnSig(PKS.n,withTos,PNAME,PUBN)}catch(e){R.sig='';W('חתימת הפרק לא חושבה: '+e)}}
+    /* 10.12.2026: מסכת שלמה, A4, עם תוס', שיננא בסוף - חתימת המסכת (פרק 0, a4t1q) */
+    else if(QS.get('all')==='1'&&withTos&&PNAME==='a4-large'&&QS.get('qrend')==='1'&&!BOOK&&!duplex&&!QS.get('from')){try{R.sigN=0;R.sigVar='a4t1q';R.sig=await prnSigAll(PUBN)}catch(e){R.sig='';W('חתימת המסכת לא חושבה: '+e)}}
     /* ---- יחידות ---- */
     var recs=[],groups=[];
     var firstUnit=null,chapOpen=false;
@@ -1167,12 +1181,13 @@
         try{navigator.sendBeacon(prnApiUrl()+'/prn/log',new Blob([JSON.stringify(PLOG)],{type:'text/plain'}))}catch(e){}})}
     /* פרומפט 115: יש קובץ מוכן לפרק הזה בדיוק (אותה חתימה) - מורידים אותו, בלי עימוד. אחרת - עימוד חי כמו תמיד */
     if(R.sig&&QS.get('noready')!=='1'&&QS.get('dry')!=='1'&&QS.get('pm')!=='1'&&!prnSvc()&&
-      Array.from(QS.keys()).every(function(k){return /^(print|from|to|pk|tos|duplex|profile|autoprint|lay|et)$/.test(k)})){
+      Array.from(QS.keys()).every(function(k){return /^(print|from|to|pk|tos|duplex|profile|autoprint|lay|et|all|qrend)$/.test(k)})){
       prnProg('בודק אם יש קובץ מוכן...',0.1);
-      var RH=await prnReadyFind(PKS.n,R.sigVar,R.sig);
+      var RH=await prnReadyFind(R.sigN,R.sigVar,R.sig);
       if(RH&&RH.url){
-        var RLY=QS.get('lay'),RPL=(D.pages[PKS.p0]&&D.pages[PKS.p0].perek)||'',RPC=(D.chap&&D.chap[RPL])||{};
-        var RFN=('לאוקמי גירסא - מסכת '+(D.masechet||SLUG)+' - '+RPL+(RPC.full?' '+RPC.full:'')+' - '+(SHRINK?'B5':'A4')+(withTos?" - עם תוס'":'')+'.pdf').replace(/:/g,'꞉');
+        var RLY=QS.get('lay'),RPL=(PKS&&D.pages[PKS.p0]&&D.pages[PKS.p0].perek)||'',RPC=(D.chap&&D.chap[RPL])||{};
+        var RFN=(R.sigN===0?'לאוקמי גירסא - מסכת '+(D.masechet||SLUG)+" - A4 עם תוס' ושיננא בסוף.pdf":
+          ('לאוקמי גירסא - מסכת '+(D.masechet||SLUG)+' - '+RPL+(RPC.full?' '+RPC.full:'')+' - '+(SHRINK?'B5':'A4')+(withTos?" - עם תוס'":'')+'.pdf')).replace(/:/g,'꞉');
         try{prnProg('מוריד את הקובץ המוכן...',0.5);
           var RG=await prnReadyGet(RH,RFN,SHRINK?'':RLY);
           R.ready={f:RH.e.f,bytes:RG.bytes,secs:Math.round(performance.now()/100)/10};
@@ -1187,7 +1202,7 @@
             RPE.appendChild(ra)}
           return}
         catch(e){R.readyErr=String(e&&e.message||e);W('הקובץ המוכן לא ירד ('+R.readyErr+'): עימוד חי')}}
-      else if(RH&&RH.stale){R.readyStale=1;prnProg('הקובץ המוכן מתעדכן אחרי עריכה (מוכן בעוד כמה דקות). מעמד עכשיו...',0.1);await new Promise(function(r){setTimeout(r,1200)})}}
+      else if(RH&&RH.stale){R.readyStale=1;prnProg(R.sigN===0?'נעשו שינויים במסכת מאז הקובץ המוכן. מעמד עכשיו את כל המסכת (כמה דקות)...':'הקובץ המוכן מתעדכן אחרי עריכה (מוכן בעוד כמה דקות). מעמד עכשיו...',0.1);await new Promise(function(r){setTimeout(r,1200)})}}
     prnProg('מכין את הטקסט...',0.1);await yieldUI();
     /* פתיחת הטווח באמצע פרק: שורה קטנה "המשך פרק", כדי שהדף לא ייפתח יתום */
     /* 13.11.2026: הדפסת פרק שלם נפתחת תמיד בראש הפרק - לעולם לא "המשך פרק" */
@@ -3181,6 +3196,22 @@
           var u2=location.pathname+'?'+q.toString();
           if(w2&&!w2.closed)w2.location.href=u2;else location.href=u2});
       prnClose()}
+    /* 10.12.2026 (מיכאל: "כפתור בתוך ממשק העורך שמפיק לי לבד מסכת, ואם זה כבר מוכן מביא את המוכן"): "הפק מסכת שלמה" -
+       בלי חלון בחירה: A4, עם תוס', השיננא בסוף. קודם מפורסם תור העריכות של המכשיר, וחותמת הגרסה (et) עוברת לחלון.
+       בחלון: חתימת המסכת (a4t1q) זהה לקובץ המוכן שבאתר - הוא יורד מיד; אחרת - עימוד חי של המסכת (כמה דקות) */
+    window.prnWholeQuick=function(){
+      if(!isAdm())return;
+      var q=new URLSearchParams();q.set('print','1');q.set('all','1');q.set('tos','1');q.set('profile','a4lg');q.set('qrend','1');q.set('autoprint','1');
+      var w2=null;try{w2=window.open('','_blank')}catch(e){}
+      try{if(w2)w2.document.write('<!doctype html><meta charset="utf-8"><title>לאוקמי גירסא - מסכת שלמה</title><body dir="rtl" style="font-family:Vilna,serif;font-size:20px;padding:3em;text-align:center">מכין את מסכת '+ge(D.masechet||'')+'...</body>')}catch(e){}
+      var needPub=typeof pubNow==='function'&&typeof pubPending==='function'&&pubPending();
+      var needKey=needPub&&!admHdr()['x-admin-key']&&typeof askAdminWord==='function';
+      Promise.resolve().then(function(){return needKey?askAdminWord():null}).catch(function(){})
+        .then(function(){return needPub?pubNow(1):null}).catch(function(){})
+        .then(function(){return fetch(SUGGEST_API+'/live?slug='+encodeURIComponent(SLUG),{cache:'no-store'})}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})
+        .then(function(t){try{var et=JSON.parse(t).doc.t;if(et)q.set('et',String(et))}catch(e){}
+          var u2=location.pathname+'?'+q.toString();
+          if(w2&&!w2.closed)w2.location.href=u2;else location.href=u2})};
     /* ---- פרומפט 103 (29.11.2026): מסכת שלמה כחוברת כיס 9x13 ----
        כל פרק מופק לבדו בשירות ההפקה (כמה במקביל), ומאוחד בדפדפן לקובץ אחד ב-pdf-lib (העותק המקומי). מעבר ראשון: כל פרק
        במרווח הרגיל ובמרווח המצומצם (ה1: 10.1 נק', נבחר רק כשהוא חוסך עמוד שלם) - למספר העמודים. מעבר שני: כל פרק חוץ מן

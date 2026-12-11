@@ -1,6 +1,6 @@
 {
  "slug": "sukkah",
- "made": "2026-12-10 20:47",
+ "made": "2026-12-11 09:51",
  "profile": "a4-large",
  "pages": {
   "a4": 27,
@@ -27,24 +27,24 @@
  "stale": [],
  "unplaced": [],
  "heads": {
-  "count": 1,
+  "count": 2,
   "withSug": 0,
-  "rejected": 0,
+  "rejected": 4,
   "ctlMismatch": [],
   "stale": [],
   "unplaced": [],
   "engine": {
    "a4": {
-    "before": 1,
-    "after": 0,
+    "before": 2,
+    "after": 1,
     "squeezed": 1,
-    "broken": 0
+    "broken": 1
    },
    "a4-large": {
-    "before": 1,
-    "after": 0,
+    "before": 2,
+    "after": 1,
     "squeezed": 1,
-    "broken": 0
+    "broken": 1
    }
   }
  },
@@ -1658,6 +1658,27 @@
     }
    ],
    "tool6": false
+  },
+  {
+   "key": "h240",
+   "id": "2bf02762fbaa4028",
+   "u": 240,
+   "li": 0,
+   "head": "dh",
+   "daf": "י.",
+   "cls": "",
+   "mc": "main dh b1 a0",
+   "html": "כשאין דיורין בעליונה - ראויה לדיורין לר&quot;י: כשרה - לת&quot;ק אפילו אין גבוה עשרה פסולה, ",
+   "ph": "כשאין דיורין בעליונה - ראויה לדיורין לר&quot;י: כשרה - לת&quot;ק אפילו אין גבוה עשרה פסולה, ",
+   "text": "כשאין דיורין בעליונה - ראויה לדיורין לר\"י: כשרה - לת\"ק אפילו אין גבוה עשרה פסולה,",
+   "over": "",
+   "nA4": 2,
+   "nLarge": 2,
+   "missPx": 111.2,
+   "miss": 21,
+   "long": false,
+   "sug": [],
+   "tool6": true
   },
   {
    "key": "h700001",

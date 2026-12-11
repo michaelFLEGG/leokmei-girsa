@@ -65,7 +65,7 @@ def main():
             screens.append((os.path.join(a.run, b['shot']), 'btn %s: %s' % (b['vp'], b['btn'])))
     for p in w.get('print', []):
         for t in ((p.get('measure') or {}).get('thumbs') or []):
-            prints.append((os.path.join(a.run, t), '%s %s %s' % (p['page'], p['profile'], os.path.basename(t)[-8:-4])))
+            prints.append((os.path.join(a.run, t), '%s %s %s %s' % (p['page'], (p.get('perek') or '').split('|')[0], p['profile'], os.path.basename(t)[-8:-4])))   # 11.12.2026: הפרק בתווית (שני פרקים נראו זהים בגיליון)
     n = 0
     for i in range(0, min(len(screens), a.max * 6), 6):
         grid(screens[i:i + 6], os.path.join(od, 'screens-%03d.jpg' % (i // 6)), 3, 640, 430, 'screens %d-%d / %d' % (i + 1, min(i + 6, len(screens)), len(screens)))

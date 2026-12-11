@@ -8,6 +8,12 @@
   X13  קישורים יוצאים מדף הבית: כל קישור פנימי או לאתר אחות עונה 200 (בלי הזוהר)
   X15  PWA: manifest נטען, וכל אייקון שבו עונה 200 כתמונה (192 ו-512 לפחות)
   X16  מזהה (id) כפול בדף  X17  h1 אחד בדף  X18  תמונה בלי alt  X21  כל מסכת במפת האתר
+  X30  דף 404: כתובת שאינה קיימת מחזירה 404 (לא 200 שקט), עם טקסט וקישור הביתה (גולש שהקליד שגוי או קישור ישן)
+  X31  מטמון הדף עצמו: דף הבית ודפי המסכת לא יימסרו עם מטמון של יותר משעה (תיקון לא יגיע לגולש חוזר)
+  X32  כתובת בלי .html (נשלחת בווטסאפ): כל מסכת שבספר עונה גם בלי הסיומת (200 או הפניה)
+  X33  מפות אתר משנה: כל sitemap-<מסכת>.xml נטען, בו לפחות כתובת אחת, וכולן תחת הדומיין
+  X34  קישור מת בדף הבית: href ריק, "#" בלבד או javascript: בלי כפתור
+  X35  קידוד: Content-Type של דף HTML כולל utf-8 וגם meta charset (אחרת עברית נשברת בתצוגה מקדימה)
   X14  כותרות מטמון: סקריפט/עיצוב בלי ?v= לא יימסר עם מטמון של יותר מיומיים (גולש חוזר לא יקבל תיקון)
 
   python tools/chokker/netcheck.py data/chokker/runs/<תאריך>   -> <run>/netcheck.json  (רשימת {rule,site,page,text})
@@ -28,7 +34,13 @@ def get(url, enc=True, method='GET'):
             import gzip; body = gzip.decompress(body)
         return r.status, hd, body
     except urllib.error.HTTPError as e:
-        return e.code, dict((k.lower(), v) for k, v in e.headers.items()), b''
+        try:
+            eb = e.read()
+            if e.headers.get('content-encoding') == 'gzip':
+                import gzip; eb = gzip.decompress(eb)
+        except Exception:
+            eb = b''
+        return e.code, dict((k.lower(), v) for k, v in e.headers.items()), eb
     except Exception as e:
         return 0, {}, str(e).encode()
 
@@ -61,6 +73,16 @@ def main(run):
                              ('og:title', r'<meta property="og:title" content="[^"]+"'), ('viewport', r'<meta name="viewport"'), ('lang=he', r'<html[^>]*lang="he"'), ('dir=rtl', r'<html[^>]*dir="rtl"')):
                 if not re.search(rx, t):
                     v('X10-head', site, pg, 'חסר בראש הדף: ' + name)
+            # X31 מטמון הדף, X35 קידוד, X34 קישור מת (11.12.2026, השובר)
+            mx = re.search(r'max-age=(\d+)', h.get('cache-control') or '')
+            if (mx and int(mx.group(1)) > 3600) or 'immutable' in (h.get('cache-control') or ''):
+                v('X31-html-cache', site, pg, 'הדף עצמו נמסר עם מטמון %s: תיקון לא יגיע לגולש חוזר עד שיפוג' % h.get('cache-control'))
+            if 'utf-8' not in (h.get('content-type') or '').lower() or not re.search(r'<meta[^>]+charset=["\']?utf-8', t[:3000], re.I):
+                v('X35-charset', site, pg, 'קידוד לא מוצהר כראוי: Content-Type=%s' % h.get('content-type'))
+            if pg == '/':
+                dead = [m_ for m_ in re.findall(r'<a\b[^>]*\bhref=["\']([^"\']*)["\'][^>]*>', t) if m_.strip() in ('', '#') or m_.strip().lower().startswith('javascript:')]
+                if dead:
+                    v('X34-dead-link', site, pg, 'קישורים מתים בדף הבית (href ריק, # או javascript:): %d' % len(dead))
             # X16 מזהה כפול (id) בדף: קישור עמוק ונגישות נשברים. X17 כותרת ראשית אחת. X18 תמונה בלי alt
             ids = re.findall(r'<[a-zA-Z][^>]*?\sid="([^"]+)"', t)
             dup_ids = sorted(i for i in set(ids) if ids.count(i) > 1)
@@ -137,6 +159,25 @@ def main(run):
                 miss = [m_ for m_ in CFG['leokmei']['masechtot'] if ('/sitemap-%s.xml' % m_) not in sm]
                 if miss:
                     v('X21-sitemap-coverage', site, '/sitemap.xml', 'מסכתות שחסרות במפת האתר: %s' % ', '.join(miss[:8]))
+        # X30 דף 404
+        st, h, b = get(base + '/zzz-chokker-no-such-page-q7')
+        tb = b.decode('utf-8', 'replace')
+        if st != 404:
+            v('X30-404', site, '/zzz-chokker-no-such-page-q7', 'כתובת שאינה קיימת מחזירה %d ולא 404' % st)
+        elif len(re.sub(r'<[^>]+>', '', tb).strip()) < 20 or not re.search(r'href=["\'](?:https?://[^"\']*)?/?["\']', tb):
+            v('X30-404', site, '/zzz-chokker-no-such-page-q7', 'דף ה-404 ריק או בלי קישור הביתה (%d בתים)' % len(tb))
+        if site == 'leokmei':
+            # X32 כתובת בלי .html, X33 מפות משנה
+            for m_ in CFG['leokmei']['masechtot']:
+                s32, h32, _ = get(base + '/' + m_, method='HEAD')
+                if s32 not in (200, 301, 302, 307, 308):
+                    v('X32-bare-path', site, '/' + m_, 'הכתובת בלי .html עונה %d' % s32)
+                s33, h33, b33 = get(base + '/sitemap-%s.xml' % m_)
+                locs = re.findall(r'<loc>([^<]+)</loc>', b33.decode('utf-8', 'replace'))
+                if s33 != 200 or not locs:
+                    v('X33-sub-sitemap', site, '/sitemap-%s.xml' % m_, 'מפת משנה עונה %d ובה %d כתובות' % (s33, len(locs)))
+                elif any(not l_.startswith('https://leokmei.com') for l_ in locs):
+                    v('X33-sub-sitemap', site, '/sitemap-%s.xml' % m_, 'כתובות מחוץ לדומיין במפת המשנה')
         # X15
         st, h, b = get(base + '/manifest.webmanifest')
         try:

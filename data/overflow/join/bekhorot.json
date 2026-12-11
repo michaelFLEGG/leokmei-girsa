@@ -1,6 +1,6 @@
 {
  "slug": "bekhorot",
- "made": "2026-12-11 09:53",
+ "made": "2026-12-11 10:08",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -92,12 +92,12 @@
   },
   "פרק שישי": {
    "lines": 440,
-   "half": 57,
+   "half": 56,
    "tail": 13,
    "ptail": 11,
-   "paras": 324,
+   "paras": 325,
    "lines2": 440,
-   "half2": 57,
+   "half2": 56,
    "tail2": 13,
    "ptail2": 11,
    "safe": 0,

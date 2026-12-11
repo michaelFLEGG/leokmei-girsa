@@ -19,7 +19,7 @@ jobs:
         with: { fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: pip install playwright && (for i in 1 2 3; do python -m playwright install --with-deps chromium && break; sleep 20; done)
       - name: אימות
         env:
           LEOKMEI_ADMIN_KEY: ${{ secrets.LEOKMEI_ADMIN_KEY }}

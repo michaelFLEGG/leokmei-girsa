@@ -49,7 +49,7 @@ jobs:
         run: |
           if python tools/print/ready.py gate; then echo "go=1" >> $GITHUB_OUTPUT; else echo "go=0" >> $GITHUB_OUTPUT; fi
       - if: steps.gate.outputs.go == '1'
-        run: sudo apt-get update -q || true; pip install playwright && python -m playwright install --with-deps chromium > /dev/null
+        run: sudo apt-get update -q || true; pip install playwright && (for i in 1 2 3; do python -m playwright install --with-deps chromium > /dev/null && break; sleep 20; done)
       - name: המניפסטים והמצב (מטמון קטן)
         if: steps.gate.outputs.go == '1'
         uses: actions/cache/restore@v4
@@ -89,7 +89,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: sudo apt-get update -q || true; pip install playwright && python -m playwright install --with-deps chromium > /dev/null
+      - run: sudo apt-get update -q || true; pip install playwright && (for i in 1 2 3; do python -m playwright install --with-deps chromium > /dev/null && break; sleep 20; done)
       - uses: actions/download-artifact@v4
         with: { name: print-plan, path: _plan }
       - name: עימוד

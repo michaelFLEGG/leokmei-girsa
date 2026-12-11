@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install playwright pymupdf && python -m playwright install --with-deps chromium
+      - run: pip install playwright pymupdf && (for i in 1 2 3; do python -m playwright install --with-deps chromium && break; sleep 20; done)
       - name: מראה של האתר החי
         run: python tools/overflow/mirror_site.py --slug "${{ github.event.inputs.slug }}" --out _work/mirror
       - name: הפקה

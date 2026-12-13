@@ -1,6 +1,6 @@
 {
  "slug": "bava-kamma",
- "made": "2026-12-10 21:20",
+ "made": "2026-12-13 13:54",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -9,7 +9,7 @@
   "label_only": true
  },
  "safe_ok": true,
- "n_pairs": 1679,
+ "n_pairs": 1682,
  "n_measured": 119,
  "n_safe": 8,
  "n_sugg": 70,

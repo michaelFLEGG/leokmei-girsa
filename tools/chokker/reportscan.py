@@ -96,7 +96,7 @@ def main():
         import subprocess, datetime as _dt
         repo = os.environ.get('GITHUB_REPOSITORY') or 'michaelflegg/leokmei-girsa'
         raw = subprocess.run(['gh', 'api', 'repos/%s/actions/runs?per_page=100' % repo, '--jq',
-                              '[.workflow_runs[]|{n:.name,c:.conclusion,t:.created_at,s:.status}]'],
+                              '[.workflow_runs[]|{i:.id,n:.name,c:.conclusion,t:.created_at,s:.status}]'],
                              capture_output=True, text=True, timeout=60).stdout
         runs_ = json.loads(raw) if raw.strip() else []
         last = {}
@@ -106,7 +106,15 @@ def main():
         cut = (_dt.datetime.utcnow() - _dt.timedelta(hours=48)).isoformat()
         for n_, r_ in sorted(last.items()):
             if r_['c'] == 'failure' and r_['t'] >= cut:
-                hits.append({'rule': 'E05-workflow-failing', 'page': 'זרימה: ' + n_, 'text': 'הריצה האחרונה של זרימת העבודה "%s" נכשלה (%s) - לבדוק מדוע' % (n_, r_['t'][:16])})
+                # החוקר 13.12.2026: הסיבה האמיתית במקום "לבדוק מדוע" (הערות הכשל של המשימה): ההבדל בין תקלת תשתית לבין בודק שעובד ומוצא ממצא תוכן
+                why_ = ''
+                try:
+                    jid = subprocess.run(['gh', 'api', 'repos/%s/actions/runs/%s/jobs' % (repo, r_['i']), '--jq', '.jobs[0].id'], capture_output=True, text=True, timeout=40).stdout.strip()
+                    an_ = subprocess.run(['gh', 'api', 'repos/%s/check-runs/%s/annotations' % (repo, jid), '--jq', '[.[]|.message]|map(select(test("Node.js 20|Process completed")|not))|.[0:2]|join(" | ")'], capture_output=True, text=True, timeout=40).stdout.strip()
+                    why_ = (' - הסיבה: ' + an_[:220]) if an_ else ''
+                except Exception:
+                    pass
+                hits.append({'rule': 'E05-workflow-failing', 'page': 'זרימה: ' + n_, 'text': 'הריצה האחרונה של זרימת העבודה "%s" נכשלה (%s)%s' % (n_, r_['t'][:16], why_ or ' - לבדוק מדוע')})
                 files.add('זרימה: ' + n_)
     except Exception:
         pass
@@ -157,6 +165,28 @@ def main():
             mt_ = _re.search(r'(20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d)', t_)
             if mt_ and (now_ - _dt.datetime.fromisoformat(mt_.group(1))).total_seconds() > 3 * 3600:
                 hits.append({'rule': 'R06-stale-lock', 'page': os.path.basename(lk), 'text': 'נעילה מתה (מעל שלוש שעות): למחוק ולדחוף', 'n': 1, 'sample': t_[:80]})
+    except Exception:
+        pass
+    # השובר 13.12.2026:
+    # R07: בודק המשניות מוצא "חסר חלקי" עם החלטה "fix" ואיש לא מתקן (E05 נכשל ארבעה לילות ברצף על זה: זו תוצאה אמיתית ולא תקלת תשתית).
+    # R09: הסבב בעיניים (rotation.json) לא התקדם יותר משלושה ימים: ה"עיניים" נעצרו בשקט.
+    # R10: גודל אריזת git מעל 2 ג"ב: כל הפעלת ענן (משיכה ראשונה) איטית יותר; בנתיב הקבועים, 1.4 ג"ב ב-13.12 ומשיכה של יותר משתי דקות.
+    try:
+        import datetime as _dt2, subprocess as _sp
+        mc_ = json.load(io.open(os.path.join(ROOT, 'data', 'fold', 'mishna-check.json'), encoding='utf-8')).get('masechtot', {})
+        fix_ = {m: len([x for x in ((v.get('site') or {}).get('partial') or []) if x.get('decision') == 'fix']) for m, v in mc_.items()}
+        fix_ = {m: n for m, n in fix_.items() if n}
+        if fix_:
+            files.add('משניות: חסר חלקי')
+            hits.append({'rule': 'R07-mishna-partial-fix', 'page': 'משניות', 'text': 'חסר חלקי במשניות שהבודק החליט "fix" ואיש לא תיקן (%s)' % ', '.join('%s %d' % kv for kv in sorted(fix_.items())[:8]), 'n': sum(fix_.values())})
+        rot_ = json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'rotation.json'), encoding='utf-8'))
+        lastd_ = (rot_.get('log') or [{}])[-1].get('date')
+        if lastd_ and (_dt2.date.today() - _dt2.date.fromisoformat(lastd_)).days > 3:
+            hits.append({'rule': 'R09-rotation-stale', 'page': 'rotation', 'text': 'הסבב בעיניים לא התקדם מאז %s (מסכת הבאה: %s)' % (lastd_, rot_.get('next')), 'n': 1})
+        cnt_ = _sp.run(['git', 'count-objects', '-v'], capture_output=True, text=True, cwd=ROOT, timeout=30).stdout
+        kb_ = sum(int(l.split(':')[1]) for l in cnt_.splitlines() if l.split(':')[0] in ('size-pack', 'size'))
+        if kb_ > 2 * 1024 * 1024:
+            hits.append({'rule': 'R10-repo-heavy', 'page': 'git', 'text': 'המאגר כבד: %.1f ג"ב (משיכה ראשונה בענן איטית)' % (kb_ / 1048576.0), 'n': 1})
     except Exception:
         pass
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))

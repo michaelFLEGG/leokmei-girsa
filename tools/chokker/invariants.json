@@ -1552,6 +1552,36 @@
    "fix": "קוד"
   },
   {
+   "id": "R07-mishna-partial-fix",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "med",
+   "text": "בודק המשניות החליט fix על חסר חלקי במשנה ואיש לא תיקן (זרימת הבודקים נכשלה ארבעה לילות על זה: תוצאה אמיתית ולא תקלת תשתית)",
+   "src": "השובר 13.12.2026",
+   "check": "reportscan.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "R09-rotation-stale",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "הסבב בעיניים (rotation.json) לא התקדם יותר משלושה ימים: העיניים נעצרו בשקט",
+   "src": "השובר 13.12.2026",
+   "check": "reportscan.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "R10-repo-heavy",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "אריזת git מעל 2 ג\"ב: משיכה ראשונה בענן איטית (נמדד 13.12: 1.4 ג\"ב, משיכה מעל שתי דקות)",
+   "src": "השובר 13.12.2026",
+   "check": "reportscan.py",
+   "fix": "קוד"
+  },
+  {
    "id": "E06-stale-open",
    "site": "leokmei",
    "layer": "מכני",

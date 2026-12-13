@@ -115,6 +115,9 @@ def collect(w):
         for k, c in n.get('bad', {}).items():
             if k in blocked:
                 continue
+            # החוקר 13.12.2026: בקשת איסוף של שירות חיצוני מאושר (Clarity / Cloudflare Analytics) נדחית בדפדפן אוטומטי (400): אינה תקלה באתר
+            if re.search(r'^\d+ https?://[^/]*(clarity\.ms|cloudflareinsights\.com)/', k):
+                continue
             out.append(('N02-http-error', '*', '*', 'net', k, {}))
     for e in w.get('errors') or []:
         out.append(('E02-walk', '*', '*', 'walk', e, {}))

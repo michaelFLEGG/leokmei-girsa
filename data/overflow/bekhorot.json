@@ -1,6 +1,6 @@
 {
  "slug": "bekhorot",
- "made": "2026-12-13 02:45",
+ "made": "2026-12-13 06:45",
  "profile": "a4-large",
  "pages": {
   "a4": 53,
@@ -24,9 +24,7 @@
  "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 120,
- "stale": [
-  "u1147.1"
- ],
+ "stale": [],
  "unplaced": [],
  "heads": {
   "count": 10,

@@ -1582,6 +1582,36 @@
    "fix": "קוד"
   },
   {
+   "id": "R11-run-artifacts-tracked",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "med",
+   "text": "תוצרי ביניים של הליכה (shots, print, sheets) נכנסו ל-git ומנפחים את המאגר (נמדד 14.12: 29 מ\"ב ב-2026-12-07-brain)",
+   "src": "השובר 14.12.2026",
+   "check": "reportscan.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "P09-print-fallback-font",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "low",
+   "text": "בהדפסה אות שאינה בגופני הדפוס נכתבת בגופן מערכת חלופי (נמדד 14.12: ◦ במגילה, Liberation; ◦ מותר)",
+   "src": "השובר 14.12.2026",
+   "check": "ledger.py",
+   "fix": "קוד"
+  },
+  {
+   "id": "P10-print-multi-chapter",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "high",
+   "text": "הדפסת פרק אחד חייבת להכיל פרק אחד: שורות הדרן עלך שונות בקובץ אחד מעידות על הדפסת כמה פרקים (נמצא 14.12: ההליכה בלי from/to הדפיסה מסכת שלמה)",
+   "src": "השובר 14.12.2026",
+   "check": "ledger.py",
+   "fix": "קוד"
+  },
+  {
    "id": "E06-stale-open",
    "site": "leokmei",
    "layer": "מכני",

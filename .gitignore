@@ -31,3 +31,8 @@ _work/daf_src/
 _work/backup-p86/fold/
 _work/backup-p86/edits/
 _work/backup-p86/word-cloud/
+
+# החוקר 14.12.2026: תוצרי ביניים של הליכה ממוקדת (R11)
+data/chokker/runs/*/shots/
+data/chokker/runs/*/print/
+data/chokker/runs/*/sheets/

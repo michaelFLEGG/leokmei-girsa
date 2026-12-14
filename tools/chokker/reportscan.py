@@ -7,7 +7,7 @@
 
   python tools/chokker/reportscan.py <תיקיית הסבב>   -> <תיקיית הסבב>/reportscan.json
 """
-import os, sys, io, json
+import os, sys, io, json, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -187,6 +187,16 @@ def main():
         kb_ = sum(int(l.split(':')[1]) for l in cnt_.splitlines() if l.split(':')[0] in ('size-pack', 'size'))
         if kb_ > 2 * 1024 * 1024:
             hits.append({'rule': 'R10-repo-heavy', 'page': 'git', 'text': 'המאגר כבד: %.1f ג"ב (משיכה ראשונה בענן איטית)' % (kb_ / 1048576.0), 'n': 1})
+    except Exception:
+        pass
+    # השובר 14.12.2026 R11: הליכה ממוקדת של המוח השאירה ב-git צילומי מסך ו-PDF (29 מ"ב ב-2026-12-07-brain). תוצרי ביניים אינם נכנסים למאגר.
+    try:
+        import subprocess as _sp3
+        tr_ = _sp3.run(['git', 'ls-files', 'data/chokker/runs'], capture_output=True, text=True, cwd=ROOT, timeout=60).stdout.split('\n')
+        today_ = os.path.basename(run.rstrip('/\\'))
+        bad_ = [x for x in tr_ if re.search(r'/runs/[^/]+/(shots|print|sheets)/', x) and not x.startswith('data/chokker/runs/2026-12-07-brain/')]
+        if bad_:
+            hits.append({'rule': 'R11-run-artifacts-tracked', 'page': 'git', 'text': 'תוצרי ביניים של הליכה (צילומים, PDF) נכנסו ל-git: %d קבצים, למשל %s' % (len(bad_), bad_[0]), 'n': len(bad_)})
     except Exception:
         pass
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))

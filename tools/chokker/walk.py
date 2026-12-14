@@ -142,6 +142,7 @@ def leokmei_masechet(br, run, base, slug, parts, a):
     allowed = SITES['leokmei']['allowed']
     url = base.rstrip('/') + '/' + slug + '.html'
     perek_keys = []
+    perek_rng = {}
     for vp in VIEWPORTS:
         name, w, h, dpr, mob = vp
         if a.viewports and name not in a.viewports.split(','):
@@ -163,6 +164,9 @@ def leokmei_masechet(br, run, base, slug, parts, a):
                 rec['tiles'] = tiles(pg, run, '%s/%s/flow' % (slug, name), a.max_tiles if name in ('desktop', 'wide') else 6, a.sample)
             if not perek_keys:
                 perek_keys = pg.evaluate("""()=>{try{if(typeof D!=='undefined'&&D.pages){var s=[],k={};D.pages.forEach(function(p){var x=(p.perek||'')+'|'+(p.perekName||'');if(p.perek&&!k[x]){k[x]=1;s.push(x)}});return s}}catch(e){}return []}""")
+                # החוקר 14.12.2026: חלון ההדפסה מעביר עם pk גם from/to (דף הפתיחה והסיום של הפרק). בלי אלה הפרק האחרון בתענית (ועוד 15 פרקים) הודפס כמסכת שלמה:
+                # 26 עמודים במקום 7, עימוד איטי (P06/P08 כוזבים). הטווח נגזר כאן כמו בחלון.
+                perek_rng = pg.evaluate("""()=>{try{var r={};D.pages.forEach(function(p){if(!p.perek||!p.units||!p.units.length)return;var x=(p.perek||'')+'|'+(p.perekName||'');if(!r[x])r[x]=[p.daf,p.daf];r[x][1]=p.daf});return r}catch(e){}return {}}""")
             rec['errors'] = errs[:]
             run.res['screens'].append(rec)
             # תצוגת ספר
@@ -185,7 +189,7 @@ def leokmei_masechet(br, run, base, slug, parts, a):
         ctx.close()
         time.sleep(a.pause)
     if 'print' in parts:
-        leokmei_print(br, run, base, slug, perek_keys, a)
+        leokmei_print(br, run, base, slug, perek_keys, a, perek_rng)
 
 
 TAG_JS = """()=>{var seen={};return [].slice.call(document.querySelectorAll('button,[role=button],a.tbpill')).filter(b=>{var r=b.getBoundingClientRect();
@@ -246,7 +250,7 @@ def walk_buttons(pg, run, slug, name, mob, url, errs, a):
         run.res['buttons'].append(r)
 
 
-def leokmei_print(br, run, base, slug, keys, a):
+def leokmei_print(br, run, base, slug, keys, a, rng=None):
     """כל פרופיל הדפסה, לכל פרק: עימוד במנוע של האתר עצמו, PDF, ומדידה."""
     allowed = SITES['leokmei']['allowed']
     profs = a.print_profiles.split(',')
@@ -259,6 +263,8 @@ def leokmei_print(br, run, base, slug, keys, a):
                 continue
             # dry=1: בלי מכסת "פרק אחד ביום" ובלי רישום במונה ההדפסות (החוקר אינו מבקר; 17 "כשלים" ב-28.11 היו המכסה)
             q = {'print': '1', 'pk': key, 'tos': '1', 'duplex': '0', 'dry': '1', 'profile': 'a4lg' if prof == 'book' else prof}
+            if rng and key in rng:
+                q['from'], q['to'] = rng[key][0], rng[key][1]
             if prof == 'book':
                 q['lay'] = 'book'
             from urllib.parse import urlencode
@@ -305,7 +311,7 @@ def measure_pdf(pdf, out, prefix):
     from PIL import Image
     d = fitz.open(pdf)
     m = {'pages': len(d), 'size_mm': [round(d[0].rect.width / 72 * 25.4, 1), round(d[0].rect.height / 72 * 25.4, 1)] if len(d) else None,
-         'empty_pages': [], 'em_dash': 0, 'en_dash': 0, 'latin': [], 'white_gaps': [], 'balance_last': None, 'fonts': {}, 'thumbs': []}
+         'empty_pages': [], 'em_dash': 0, 'en_dash': 0, 'latin': [], 'white_gaps': [], 'balance_last': None, 'fonts': {}, 'thumbs': [], 'fallback': {}}
     latin_ok = re.compile(r'leokmei\.com|PDF|QR|B5|A4', re.I)
     # החוקר 29.11.2026: סוף הפרק הוא העמוד שבו "הדרן עלך" (אחריו בא עמוד "שיננא" - סיכום הפרק). חלל אחרי ההדרן
     # הוא סוף טבעי ולא "חלל לבן", ואיזון הטורים נמדד בעמוד ההדרן ולא בעמוד הסיכום.
@@ -313,12 +319,26 @@ def measure_pdf(pdf, out, prefix):
     endp = max([i for i, t in enumerate(texts) if 'הדרן' in t] or [len(d) - 1])
     import collections as _c
     _sz = _c.Counter()
-    for pp in d:
+    fallback = {}
+    for pi_, pp in enumerate(d):
         for b in pp.get_text('dict')['blocks']:
             for ln in b.get('lines', []):
                 for sp in ln['spans']:
                     _sz[round(sp['size'], 1)] += len(sp['text'])
+                    # השובר 14.12.2026 (P09): אות שאין בגופני הדפוס (וילנא, פרנק ריהל) נכתבת בגופן מערכת חלופי (נמצא: ◦ במגילה בגופן Liberation)
+                    fn_ = sp.get('font') or ''
+                    if sp['text'].strip() and not fn_.startswith('Type3') and not re.search(r'Vilna|Frank', fn_):
+                        for ch_ in set(sp['text']):
+                            if not ch_.isspace():
+                                fallback.setdefault('U+%04X' % ord(ch_), [pi_ + 1, fn_.split('+')[-1]])
     body = _sz.most_common(1)[0][0] if _sz else 10
+    m['fallback'] = fallback
+    # P10 (השובר 14.12.2026): הדפסת פרק היא פרק אחד. כמה שורות "הדרן עלך" שונות = הודפסו כמה פרקים (נמצא: מסכת שלמה כשחסר from/to)
+    _hd = set()
+    for t_ in texts:
+        for mm_ in re.finditer(r'הדרן עלך ([^\n]{2,40})', t_):
+            _hd.add(re.sub(r'[^א-ת ]', '', mm_.group(1)).strip())
+    m['hadran_distinct'] = sorted(_hd)
     for i, p in enumerate(d):
         t = p.get_text()
         if not t.strip():

@@ -70,6 +70,13 @@ def collect(w):
         if p.get('measure_error'):
             out.append(('E02-walk', '*', '*', 'walk', 'מדידת ה-PDF נכשלה (תקלה בחוקר): %s' % p['measure_error'][-150:], {}))
         m = p.get('measure') or {}
+        # P10: הדפסת פרק שמכילה יותר מפרק אחד (שורות "הדרן עלך" שונות)
+        if len(m.get('hadran_distinct') or []) > 1:
+            out.append(('P10-print-multi-chapter', p['site'], p['page'], sc, 'הדפסת פרק אחד הכילה כמה פרקים (הדרן: %s)' % ' | '.join(m['hadran_distinct'][:4]), {}))
+        # P09: אות בגופן חלופי בהדפסה. מותר: ◦ (U+25E6, תבליט רשימה בטקסט הסכם, נמדד ב-14.12: מגילה, בגופן Liberation) - מקרה ידוע ומוסכם.
+        fb_ = {k: v for k, v in (m.get('fallback') or {}).items() if k not in ('U+25E6',)}
+        if fb_:
+            out.append(('P09-print-fallback-font', p['site'], p['page'], sc, 'בהדפסה אות בגופן חלופי (אינה בגופני הדפוס): %s' % ', '.join('%s (%s, עמוד %s)' % (k, v[1], v[0]) for k, v in sorted(fb_.items())[:6]), {}))
         if m.get('empty_pages'):
             out.append(('P02-empty-page', p['site'], p['page'], sc, 'עמודים ריקים: %s' % m['empty_pages'], {}))
         if m.get('em_dash') or m.get('en_dash'):

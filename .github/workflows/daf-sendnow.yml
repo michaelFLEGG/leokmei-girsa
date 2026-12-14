@@ -1,0 +1,31 @@
+# הדף היומי בווטסאפ - "שלח עכשיו" מן הענן (14.12.2026, באישור בעל הפרויקט). אותה פעולה כמו הכפתור "שלח עכשיו" בלוח
+# (leokmei.com/daf-board), דרך /sendnow עם מפתח המנהל שבסודות המאגר. השרת מסרב אם ההודעה של היום כבר נשלחה (אין שליחה כפולה),
+# בשבת וביום טוב, ואם התמונה חסרה או הכיתוב ארוך. רק מסמנת בשרת "לשלוח"; השליחה עצמה בידי השולח הקיים
+# (zyomi-wa.yml במאגר zohar-nikud, מצב leokmei). הפעלה ידנית בלבד.
+name: daf-sendnow
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'YYYY-MM-DD (ריק = היום לפי שעון ירושלים)'
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  sendnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: שלח עכשיו
+        env:
+          K: ${{ secrets.LEOKMEI_ADMIN_KEY }}
+          DAY: ${{ github.event.inputs.day }}
+        run: |
+          set -e
+          d="$DAY"; [ -n "$d" ] || d=$(TZ=Asia/Jerusalem date +%F)
+          echo "$d" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' || { echo "יום לא תקין: $d"; exit 1; }
+          r=$(curl -s --max-time 20 -X POST https://leokmei-daf.m7654301.workers.dev/sendnow \
+            -H "x-admin-key: $K" -H 'content-type: application/json' --data "{\"d\":\"$d\"}")
+          echo "$d: $r"
+          echo "$r" | grep -q '"ok":true'

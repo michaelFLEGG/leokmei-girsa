@@ -13,7 +13,7 @@
   tzSides.forEach(function(s,i){tzIdx[s.daf]=i});
   function tzGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
   function tzSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  var TZ={open:false,i:-1,ref:'',track:tzGet('tz-track','1')!=='0',inten:tzGet('tz-int','mid'),style:tzGet('tz-style','dim'),
+  var TZ={open:false,i:-1,ref:'',row:'',par:-1,track:tzGet('tz-track','1')!=='0',inten:tzGet('tz-int','mid'),style:tzGet('tz-style','dim'),
           zoom:+tzGet('tz-zoom','1')||1,data:null,img:null,imgKind:'',token:null,tokenAt:0};
   var tzCache={};      /* f -> json הנתונים */
   var tzBmp={};        /* f.kind -> ImageBitmap */
@@ -75,7 +75,7 @@
       if(!b){b=document.createElement('button');b.className='tzb';b.type='button';b.textContent='צ';b.tabIndex=-1;
         b.setAttribute('aria-label','צורת הדף');b.title='צורת הדף (Alt+צ)';
         b.addEventListener('mousedown',function(ev){ev.preventDefault()});
-        b.addEventListener('click',function(){tzOpen(ref)});
+        b.addEventListener('click',function(){tzOpen(ref,k.split('|')[1]||'')});
         tzL.appendChild(b);TZPOOL.set(k,b)}
       var tight=e.classList.contains('tight');
       var l=parseFloat(e.style.left)||0;
@@ -111,7 +111,9 @@
 
   /* ---- פתיחה וסגירה ---- */
   function tzBox(){return document.getElementById('tzx')}
-  function tzOpen(ref){
+  function tzOpen(ref,row,par){
+    TZ.row=row||'';TZ.par=(par>=0?par:-1);
+    var u0=tzUnit(TZ.row);if(u0&&u0.tz&&tzSideOf(u0.tz[0])>=0)ref=u0.tz[0];
     var i=tzSideOf(ref);if(i<0)return;
     if(typeof closeSrc==='function')closeSrc();
     barH();
@@ -201,6 +203,29 @@
       var bd2=document.getElementById('tzbd');if(bd2)bd2.innerHTML='<div class="tzmsg">לא הצלחתי לטעון את הדף ('+esc(String(e.message||e))+').</div>'})}
 
   /* ---- ציור: התמונה, העמעום והמיקום ---- */
+  /* (14.12.2026) עיגון למילים: כל יחידה נושאת tz=[ref,מילה,ref,מילה] וכל שורה בה tzl (tools/tzura/rowspan.py),
+     וכל קטע בצד נושא w = מלבן לכל מילה (tools/tzura/build.py מן ה-PDF, או approx_words.py משוער).
+     יש שניהם - מדגישים בדיוק את המילים שהיחידה (או השורה שבמרכז) מביאה. אין - ההתנהגות הקודמת. */
+  var TZU=null;
+  function tzUnit(id){
+    if(!id)return null;
+    if(!TZU){TZU={};try{D.pages.forEach(function(p){p.units.forEach(function(u){if(u.id!=null)TZU['u'+u.id]=u})})}catch(e){}}
+    return TZU[id]||null}
+  function tzSpanRects(sp,d){
+    var kA=refKey(sp[0]),kB=refKey(sp[2]);if(kA===null||kB===null)return[];
+    var bx=[];
+    Object.keys(d.segs).forEach(function(r){
+      var k=refKey(r),s=d.segs[r];if(k===null||k<kA||k>kB||!s.w)return;
+      var i0=(k===kA?sp[1]:0),i1=(k===kB?sp[3]:s.w.length-1);
+      for(var i=i0;i<=i1&&i<s.w.length;i++)if(s.w[i])bx.push(s.w[i])});
+    /* מאחדים לפי שורה: מלבן אחד לכל שורה בעמוד */
+    bx.sort(function(a,b){return a[1]-b[1]});
+    var out=[];
+    bx.forEach(function(b){
+      var L=out.length?out[out.length-1]:null;
+      if(L&&Math.abs(L[1]-b[1])<0.006){L[0]=Math.min(L[0],b[0]);L[2]=Math.max(L[2],b[2]);L[3]=Math.max(L[3],b[3])}
+      else out.push(b.slice())});
+    return out}
   function tzCover(ref){
     /* כל קטעי הגמרא שהיחידה מכסה: מקטע היחידה ועד שלפני ההפניה של היחידה הבאה */
     var out=new Set([ref]),k=refKey(ref);
@@ -213,6 +238,11 @@
   function tzRects(){
     /* מחזיר {rects:[[x0,y0,x1,y1]...], exact:true|false} במנות של 0..1 */
     var d=TZ.data;if(!d)return{rects:[],exact:false};
+    var u=tzUnit(TZ.row);
+    if(u&&u.tz){
+      var sp=(TZ.par>=0&&u.tzl&&u.tzl[TZ.par])||u.tz,wr=tzSpanRects(sp,d);
+      if(!wr.length&&sp!==u.tz)wr=tzSpanRects(u.tz,d);
+      if(wr.length)return{rects:wr,exact:true,own:true,words:true}}
     var cov=tzCover(TZ.ref),rs=[],strong=false;
     cov.forEach(function(r){var s=d.segs[r];if(s&&s.c!=='weak'){s.l.forEach(function(l){rs.push(l)});strong=true}});
     /* חלק מן ההיקף עלול לשבת בצד אחר: אם הקטע שבראש היחידה אינו בצד הזה - אין מיקום, לא ממציאים */
@@ -287,11 +317,28 @@
     el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
 
   /* ---- מעקב אחרי השורה שבטקסט ---- */
+  /* השורה שבמרכז המסך (או שבסמן): היחידה, מספר הפסקה בה, וה-ref לבחירת הצד */
+  function tzCenter(){
+    var row=null,pe=null,f=document.getElementById('flow');
+    try{var sel=getSelection();if(EDIT&&sel&&sel.rangeCount){var n=sel.anchorNode;if(n&&n.nodeType===3)n=n.parentElement;
+      if(n&&n.closest&&f.contains(n)){row=n.closest('.row');pe=n.closest('.main > p')}}}catch(e){}
+    if(!row&&f){
+      var fr=f.getBoundingClientRect(),cx=fr.left+fr.width/2,cy=fr.top+fr.height/2;
+      var xs=[0,-40,40,-90,90,-160,160];
+      for(var q=0;q<xs.length;q++){var e=document.elementFromPoint(cx+xs[q],cy);
+        row=e&&e.closest?e.closest('.row'):null;if(row){pe=e.closest('.main > p');break}}}
+    var par=-1;
+    if(row&&pe){var ps=row.querySelectorAll('.main > p');for(var j=0;j<ps.length;j++)if(ps[j]===pe){par=j;break}}
+    var rr=row;while(rr&&!rr.dataset.ref)rr=rr.previousElementSibling;
+    return{ref:rr&&rr.dataset.ref||'',row:row&&row.id||'',par:par}}
   var TZ_FT=0;
   function tzFollow(){
     if(!TZ.open||!TZ.track)return;
-    var r=curFlowRef();if(!r||r===TZ.ref)return;
-    TZ.ref=r;var i=tzSideOf(r);
+    var c=tzCenter(),r=c.ref;
+    var u=tzUnit(c.row);if(u&&u.tz&&tzSideOf(u.tz[0])>=0)r=u.tz[0];
+    if(!r)return;
+    if(r===TZ.ref&&c.row===TZ.row&&c.par===TZ.par)return;
+    TZ.ref=r;TZ.row=c.row;TZ.par=c.par;var i=tzSideOf(r);
     if(i>=0&&i!==TZ.i)tzShow(i,false);else tzDraw(false)}
   document.addEventListener('DOMContentLoaded',function(){
     var f=document.getElementById('flow');if(!f)return;
@@ -302,8 +349,10 @@
   document.addEventListener('keydown',function(ev){
     if(!(ev.altKey&&!ev.ctrlKey&&!ev.metaKey&&(ev.key==='צ'||ev.code==='KeyM')))return;
     if(TZ.open){tzClose();ev.preventDefault();return}
-    var r=null;try{r=(typeof HOVER!=='undefined'&&HOVER&&HOVER.dataset&&HOVER.dataset.ref)||curFlowRef()}catch(e){r=curFlowRef()}
-    if(r&&tzSideOf(r)>=0){tzOpen(r);ev.preventDefault()}});
+    var r=null,rw='',pr=-1;
+    try{if(typeof HOVER!=='undefined'&&HOVER&&HOVER.dataset&&HOVER.dataset.ref){r=HOVER.dataset.ref;rw=HOVER.id||''}}catch(e){}
+    if(!r){var c=tzCenter();r=c.ref;rw=c.row;pr=c.par}
+    if(r&&tzSideOf(r)>=0){tzOpen(r,rw,pr);ev.preventDefault()}});
   /* קישור עמוק: ‎#tz=<ref>‎ */
   document.addEventListener('DOMContentLoaded',function(){
     var m=/[#&]tz=([^&]+)/.exec(location.hash||'');if(m)setTimeout(function(){tzOpen(decodeURIComponent(m[1]))},900)});

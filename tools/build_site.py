@@ -2417,6 +2417,16 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       qa.append(('מקור מן הגמרא',
                  '%d יחידות מתוך %d הוצמדו למקטע בגמרא; %d לא עברו את הסף ואין להן כפתור "מקור"'
                  % (st['matched'],st['eligible'],st['low'])))
+      # צורת הדף (14.12.2026): כל יחידה ושורה מעוגנת למילים המדויקות שבגמרא, כדי שההדגשה בצורת הדף
+      # תהיה לפי המילים ולא לפי קטע ספריא שלם. רק למסכת שיש לה צורת הדף. tools/tzura/rowspan.py
+      # רק למסכת שקובצי צורת הדף שלה כבר נושאים מיקום לכל מילה (wq) - כך מרחיבים מסכת אחר מסכת
+      _tzd=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','tzura',srcmeta['slug'])
+      _tzf=sorted(f for f in os.listdir(_tzd) if f.endswith('.json')) if os.path.isdir(_tzd) else []
+      if _tzf and '"wq":' in io.open(os.path.join(_tzd,_tzf[0]),encoding='utf-8').read():
+          sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'tzura'))
+          import rowspan
+          rs=rowspan.attach(pages,sources)
+          qa.append(('צורת הדף: עיגון למילים','%d יחידות מתוך %d עוגנו למילים בגמרא, ו-%d שורות בתוכן'%(rs['spans'],rs['units'],rs['lines'])))
   # ---------- מספור קטעי המשנה באותיות (6.10.2026) ----------
   # האותיות הן אלה שבפירוש הגמרא, והן מועתקות ולא מחושבות. הצמדה מכנית
   # (ref ומילים); מה שלא הותאם נרשם בבקרה ואינו מנוחש.

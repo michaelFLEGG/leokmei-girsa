@@ -14,6 +14,7 @@ import sys, os, re, json, glob, io, difflib, collections, argparse
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
 from PIL import Image
+from approx_words import approx
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
@@ -137,21 +138,27 @@ def main():
         if pn > 0 and src['pages'][keys[pn - 1]]['gemara']:
             pp = src['pages'][keys[pn - 1]]
             n = len(pp['gemara']) - 1
-            for w in seg_words(pp['gemara'][n]):
-                S.append((skel(w), pp['refs'][n]))
+            for wi, w in enumerate(seg_words(pp['gemara'][n])):
+                S.append((skel(w), pp['refs'][n], wi))
         for i, g in enumerate(pg['gemara']):
-            for w in seg_words(g):
-                S.append((skel(w), refs_here[i]))
+            for wi, w in enumerate(seg_words(g)):
+                S.append((skel(w), refs_here[i], wi))
         if pn + 1 < len(keys) and src['pages'][keys[pn + 1]]['gemara']:
             nn = src['pages'][keys[pn + 1]]
-            for w in seg_words(nn['gemara'][0]):
-                S.append((skel(w), nn['refs'][0]))
+            for wi, w in enumerate(seg_words(nn['gemara'][0])):
+                S.append((skel(w), nn['refs'][0], wi))
         A = []
         Am = []
-        for k, m in S:
+        Aw = []   # מספר המילה בקטע ספריא (כמו seg_words) לכל אות
+        nw = collections.Counter()
+        WL = collections.defaultdict(list)
+        for k, m, wi in S:
+            WL[m].append(k or '-')
+            nw[m] = max(nw[m], wi + 1)
             if k:
                 A.extend(k)
                 Am.extend([m] * len(k))
+                Aw.extend([wi] * len(k))
         B = []
         Bw = []
         for wi, (k, li, wj) in enumerate(seq):
@@ -198,6 +205,13 @@ def main():
                 rec[m] = {'a': lo + 1, 'b': hi - 1, 'c': 'int'}
             else:
                 rec.pop(m, None)
+        wbox = {}
+        for ai, m in enumerate(Am):
+            if ai in pos:
+                _, li, wj = seq[Bw[pos[ai]]]
+                w = Ls[li]['w'][wj]
+                e = wbox.setdefault(m, {}).setdefault(Aw[ai], [w[1], w[2], w[3], w[4]])
+                e[0] = min(e[0], w[1]); e[1] = min(e[1], w[2]); e[2] = max(e[2], w[3]); e[3] = max(e[3], w[4])
         out = {}
         for m, r in rec.items():
             if m not in ownrefs and r['c'] != 'ok':
@@ -209,9 +223,19 @@ def main():
                 e = lines.setdefault(li, [w[1], w[2], w[3], w[4]])
                 e[0] = min(e[0], w[1]); e[1] = min(e[1], w[2]); e[2] = max(e[2], w[3]); e[3] = max(e[3], w[4])
             out[m] = {'c': r['c'], 'l': [[round(v / s, 4) for v, s in zip(lines[li], (W, H, W, H))] for li in sorted(lines)]}
+            # (14.12.2026) מיקום כל מילה של ספריא בעמוד: ההדגשה יורדת מקטע שלם לשורה ולמילה שביחידה.
+            # מילה בלי התאמה = 0 (התצוגה מדלגת עליה).
+            if r['c'] == 'int':   # קטע שמקומו נגזר משכניו: המילים לפי אורכן בתוך השורות (כמו approx_words)
+                out[m]['w'] = approx(out[m]['l'], WL[m])
+            elif m in wbox:
+                ws = []
+                for wi in range(nw[m]):
+                    bx = wbox[m].get(wi)
+                    ws.append([round(v / s, 4) for v, s in zip(bx, (W, H, W, H))] if bx else 0)
+                out[m]['w'] = ws
         colx0 = min(w[1] for w in gw); colx1 = max(w[3] for w in gw)
         coly0 = min(w[2] for w in gw); coly1 = max(w[4] for w in gw)
-        data = {'side': exp, 'daf': daf, 'ar': round(W / H, 5),
+        data = {'side': exp, 'daf': daf, 'ar': round(W / H, 5), 'wq': 'x',
                 'col': [round(colx0 / W, 4), round(coly0 / H, 4), round(colx1 / W, 4), round(coly1 / H, 4)], 'segs': out}
         json.dump(data, open(os.path.join(pub, f + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
         report[daf] = {'label': exp, 'own': len(refs_here),

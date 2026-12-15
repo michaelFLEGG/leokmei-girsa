@@ -1,6 +1,6 @@
 {
  "slug": "arakhin",
- "made": "2026-12-15 10:27",
+ "made": "2026-12-15 13:41",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -116,15 +116,15 @@
    "sugg": 0
   },
   "פרק שמיני": {
-   "lines": 203,
-   "half": 30,
-   "tail": 11,
-   "ptail": 11,
-   "paras": 132,
-   "lines2": 203,
-   "half2": 30,
-   "tail2": 11,
-   "ptail2": 11,
+   "lines": 202,
+   "half": 28,
+   "tail": 9,
+   "ptail": 9,
+   "paras": 133,
+   "lines2": 202,
+   "half2": 28,
+   "tail2": 9,
+   "ptail2": 9,
    "safe": 0,
    "sugg": 2
   },

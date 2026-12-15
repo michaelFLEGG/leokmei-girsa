@@ -1,6 +1,6 @@
 {
  "slug": "nazir",
- "made": "2026-12-14 22:48",
+ "made": "2026-12-15 14:48",
  "profile": "a4-large",
  "pages": {
   "a4": 45,
@@ -24,9 +24,7 @@
  "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 42,
- "stale": [
-  "u2291.1"
- ],
+ "stale": [],
  "unplaced": [],
  "heads": {
   "count": 25,

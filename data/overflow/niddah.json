@@ -1,6 +1,6 @@
 {
  "slug": "niddah",
- "made": "2026-12-15 10:29",
+ "made": "2026-12-15 18:46",
  "profile": "a4-large",
  "pages": {
   "a4": 74,
@@ -25,7 +25,7 @@
  "ctlMismatch": [
   "u3053.1"
  ],
- "rejected": 187,
+ "rejected": 188,
  "stale": [
   "u2813.1",
   "u2894.1"

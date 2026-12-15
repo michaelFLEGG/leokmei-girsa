@@ -215,7 +215,7 @@
     /* ציוני הדף: רצף בלי קפיצות */
     var dafs = [].slice.call(document.querySelectorAll('#flow .dafmark')).map(function (d) { return txt(d); }).filter(Boolean);
     function dafNum(s) { var g = { 'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, 'ל': 30, 'מ': 40, 'נ': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'צ': 90, 'ק': 100, 'ר': 200, 'ש': 300, 'ת': 400 }; var n = 0, side = /:/.test(s) ? 1 : 0; s.replace(/[א-ת]/g, function (c) { n += g[c] || 0; }); return n * 2 + side; }
-    for (var di = 1; di < dafs.length; di++) { var a0 = dafNum(dafs[di - 1]), a1 = dafNum(dafs[di]); if (a1 && a0 && (a1 < a0 || a1 - a0 > 2)) add('L21-daf-jump', 'high', null, 'רצף ציוני הדף נשבר: ' + dafs[di - 1] + ' ← ' + dafs[di]); }
+    for (var di = 1; di < dafs.length; di++) { var a0 = dafNum(dafs[di - 1].split('-').pop()), a1 = dafNum(dafs[di].split('-')[0]); /* 15.12: תווית טווח (יג.-יג:) - מול הקודם נלקח קצה התחלתי, ומול הבא קצה סופי */ if (a1 && a0 && (a1 < a0 || a1 - a0 > 2)) add('L21-daf-jump', 'high', null, 'רצף ציוני הדף נשבר: ' + dafs[di - 1] + ' ← ' + dafs[di]); }
     /* פרקים: כל פרק נגמר בהדרן */
     var pn = [].slice.call(document.querySelectorAll('#flow .row.perek-name')).length;
     var hadran = (T.match(/הדרן עלך/g) || []).length;

@@ -167,6 +167,15 @@ def leokmei_masechet(br, run, base, slug, parts, a):
                 # החוקר 14.12.2026: חלון ההדפסה מעביר עם pk גם from/to (דף הפתיחה והסיום של הפרק). בלי אלה הפרק האחרון בתענית (ועוד 15 פרקים) הודפס כמסכת שלמה:
                 # 26 עמודים במקום 7, עימוד איטי (P06/P08 כוזבים). הטווח נגזר כאן כמו בחלון.
                 perek_rng = pg.evaluate("""()=>{try{var r={};D.pages.forEach(function(p){if(!p.perek||!p.units||!p.units.length)return;var x=(p.perek||'')+'|'+(p.perekName||'');if(!r[x])r[x]=[p.daf,p.daf];r[x][1]=p.daf});return r}catch(e){}return {}}""")
+            if 'daf_order' not in run.res:
+                run.res['daf_order'] = {}
+            if name == 'desktop' and slug not in run.res['daf_order']:
+                # השובר 15.12.2026 (D01): תווית דף שנשברה בתוך המסכת (נידה פרק ז: מז. בין נה: ל-נז:) שברה את טווח ההדפסה של הפרק
+                run.res['daf_order'][slug] = pg.evaluate("""()=>{try{var V={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100,'ר':200,'ש':300,'ת':400};
+                  function k(d){var m=/^\\s*([א-ת]+)\\s*([.:])\\s*$/.exec(d||'');if(!m)return null;var n=0;for(var i=0;i<m[1].length;i++)n+=V[m[1][i]]||0;return n*2+(m[2]===':'?1:0)}
+                  var o=[],prev=null,seen={};D.pages.forEach(function(p,i){var c=k(p.daf);if(c===null)return;if((/^[א-ת]+/.exec(p.daf)||[''])[0].length>3){o.push([i,prev?prev[1]:'',p.daf,'תווית שאינה דף']);return}
+                    if(prev!==null&&c<prev[0]-3&&p.daf.length<=6)o.push([i,prev[1],p.daf,'חזרה אחורה']);
+                    seen[p.daf]=i;prev=[c,p.daf]});return o.slice(0,10)}catch(e){return []}}""")
             rec['errors'] = errs[:]
             run.res['screens'].append(rec)
             # תצוגת ספר
@@ -334,11 +343,16 @@ def measure_pdf(pdf, out, prefix):
     body = _sz.most_common(1)[0][0] if _sz else 10
     m['fallback'] = fallback
     # P10 (השובר 14.12.2026): הדפסת פרק היא פרק אחד. כמה שורות "הדרן עלך" שונות = הודפסו כמה פרקים (נמצא: מסכת שלמה כשחסר from/to)
-    _hd = set()
-    for t_ in texts:
+    _hd = set(); _hd_late = set()
+    for ti_, t_ in enumerate(texts):
         for mm_ in re.finditer(r'הדרן עלך ([^\n]{2,40})', t_):
-            _hd.add(re.sub(r'[^א-ת ]', '', mm_.group(1)).strip())
+            nm_ = re.sub(r'[^א-ת ]', '', mm_.group(1)).strip()
+            _hd.add(nm_)
+            if ti_ > 0:
+                _hd_late.add(nm_)
     m['hadran_distinct'] = sorted(_hd)
+    # תיקון 15.12.2026: ההדפסה מתחילה בראש הדף, ולכן עמוד 1 נושא את הדרן הפרק הקודם (נמדד ב-27 הדפסות: מבנה, לא תקלה). רק הדרן זר אחרי עמוד 1 מעיד על כמה פרקים.
+    m['hadran_late'] = sorted(_hd_late)
     for i, p in enumerate(d):
         t = p.get_text()
         if not t.strip():

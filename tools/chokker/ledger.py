@@ -49,6 +49,9 @@ def collect(w):
             out.append(('S01-slow-first', s['site'], s['page'], scope, 'השורה הראשונה הופיעה אחרי %.1f שניות' % s['t_first_row'], {}))
         if s.get('t_load') and s['t_load'] > 6:
             out.append(('S01-slow-first', s['site'], s['page'], scope, 'טעינה %.1f שניות' % s['t_load'], {}))
+    for slug_, lst_ in (w.get('daf_order') or {}).items():
+        for i_, a_, b_, why_ in lst_:
+            out.append(('D01-daf-order', 'leokmei', slug_, 'flow', 'תווית דף שבורה (%s): %s אחרי %s (עמוד %s)' % (why_, b_, a_, i_), {}))
     for b in w.get('buttons', []):
         sc = '%s/btn' % b['vp']
         if b.get('fail'):
@@ -71,7 +74,7 @@ def collect(w):
             out.append(('E02-walk', '*', '*', 'walk', 'מדידת ה-PDF נכשלה (תקלה בחוקר): %s' % p['measure_error'][-150:], {}))
         m = p.get('measure') or {}
         # P10: הדפסת פרק שמכילה יותר מפרק אחד (שורות "הדרן עלך" שונות)
-        if len(m.get('hadran_distinct') or []) > 1:
+        if len(m.get('hadran_late') or []) > 1 if 'hadran_late' in m else len(m.get('hadran_distinct') or []) > 2:
             out.append(('P10-print-multi-chapter', p['site'], p['page'], sc, 'הדפסת פרק אחד הכילה כמה פרקים (הדרן: %s)' % ' | '.join(m['hadran_distinct'][:4]), {}))
         # P09: אות בגופן חלופי בהדפסה. מותר: ◦ (U+25E6, תבליט רשימה בטקסט הסכם, נמדד ב-14.12: מגילה, בגופן Liberation) - מקרה ידוע ומוסכם.
         fb_ = {k: v for k, v in (m.get('fallback') or {}).items() if k not in ('U+25E6',)}

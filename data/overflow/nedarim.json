@@ -1,6 +1,6 @@
 {
  "slug": "nedarim",
- "made": "2026-12-14 11:05",
+ "made": "2026-12-15 14:48",
  "profile": "a4-large",
  "pages": {
   "a4": 51,
@@ -24,10 +24,7 @@
  "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 28,
- "stale": [
-  "u1920.1",
-  "u2026.1"
- ],
+ "stale": [],
  "unplaced": [],
  "heads": {
   "count": 16,

@@ -1,6 +1,6 @@
 {
  "slug": "bava-kamma",
- "made": "2026-12-16 10:03",
+ "made": "2026-12-16 10:47",
  "profile": "a4-large",
  "pages": {
   "a4": 94,
@@ -12,7 +12,7 @@
  },
  "count": 166,
  "firstTool": {
-  "3": 7,
+  "3": 9,
   "2": 9,
   "5": 99
  },
@@ -24,10 +24,7 @@
  "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 116,
- "stale": [
-  "u5746.1",
-  "u6248.1"
- ],
+ "stale": [],
  "unplaced": [],
  "heads": {
   "count": 29,
@@ -1710,9 +1707,25 @@
    "miss": 12,
    "long": true,
    "tail": true,
-   "sug": [],
-   "tool6": true,
-   "leave": true
+   "sug": [
+    {
+     "tool": 3,
+     "find": "ובסיפא - לא כולו באיסור",
+     "replace": "ובסיפא - לא",
+     "why": "השמטת הכפל, מובן מן הרישא",
+     "kind": "replace",
+     "html": "בין רישא לסיפא? ברישא - <i class=\"ps\">&#x27;וטבחו&#x27;</i> כולו באיסור, ובסיפא - לא.",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u5366.3",
@@ -2684,9 +2697,25 @@
    "miss": 12,
    "long": true,
    "tail": false,
-   "sug": [],
-   "tool6": true,
-   "leave": true
+   "sug": [
+    {
+     "tool": 3,
+     "find": "שיושב ומסיים לתלמידים את שיעור היום",
+     "replace": "שמסיים שיעורו",
+     "why": "השמטת לשון יתרה",
+     "kind": "replace",
+     "html": "<i class=\"am\">הלך ומצא את ר&quot;ל</i> שמסיים שיעורו, <i class=\"am\">ושאל:</i> היכן ר&quot;ל? <i class=\"am\">אמרו לו:</i> למה? <i class=\"am\">אמר להם:</i> קושיה זו וקושיה זו, ותירוץ זה ותירוץ זה.",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u9191.2",

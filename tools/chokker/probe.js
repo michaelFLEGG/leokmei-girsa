@@ -233,6 +233,8 @@
     });
     /* זנב הפרק שלא נפרס */
     var lz = document.querySelectorAll('#flow .row.lz').length; if (lz) add('L24-lazy-left', 'info', null, 'שורות שלא נפרסו בסוף הסריקה: ' + lz);
+    /* L26 (16.12.2026): מסך ראשון ריק - בפסחים בטלפון נפתח עמוד עם שורה אחת (עמוד בלי ציון דף), כל השאר ריק */
+    if (rows.length < 4) add('L26-first-screen-empty', 'high', null, 'בדף נפרסו רק ' + rows.length + ' שורות - מסך ריק לגולש');
   }
   return { v: V, counts: cnt, rows: rows.length, fonts: fams, url: location.href, w: innerWidth, h: innerHeight };
 })

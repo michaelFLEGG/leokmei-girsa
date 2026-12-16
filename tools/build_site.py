@@ -2146,7 +2146,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   # הדף ממשיך אותו. הפתיחה מתחילה בכותרת הפרק, במשנה או בד"ה. מה שלפניה
   # (דף שער, רשימת ספרים, קטעי "דפים בפרק") אינו מוצג, חוץ משורת "דפים
   # בפרק" האחרונה שלפני הפתיחה. מזהי הפסקאות אינם משתנים.
-  _fb=next((x for x in blocks if role_of(x)=='daf'),None)
+  _fb=next((x for x in blocks if role_of(x)=='daf' and x['text'].strip()),None)   # 16.12.2026 (החוקר): פסקת דף ריקה בראש הוורד (פסחים) אינה ציון דף
   _first=_fb['text'].strip() if _fb else ''
   _fk=_daf_key(_first)
   if not _first or not _fk: pre_daf=''
@@ -2194,6 +2194,8 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       if r=='perek-name': perekName=t
       if r=='perek-start' and b['style']=='פתיחת פרק':
           _pp=t.split(' - ',1); perek=_pp[0].strip(); perekName=(_pp[1].strip() if len(_pp)>1 else '')
+      if r=='daf' and not t and cur is None:
+          n_pre_drop+=1; continue   # 16.12.2026 (החוקר): ציון דף ריק לפני העמוד הראשון לא פותח עמוד (בפסחים יצר עמוד בלי ציון וטלפון נפתח על מסך ריק)
       if r=='daf':
           # ז (6.11.2026): הפתיחה שלפני ציון הדף הראשון (ראה למטה) כבר פתחה
           # את העמוד הזה. ציון הדף הממשי ממשיך אותו, ואינו פותח עמוד כפול.

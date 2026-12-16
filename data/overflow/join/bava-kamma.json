@@ -1,6 +1,6 @@
 {
  "slug": "bava-kamma",
- "made": "2026-12-16 09:22",
+ "made": "2026-12-16 10:03",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -132,14 +132,14 @@
   },
   "פרק תשיעי": {
    "lines": 1003,
-   "half": 107,
-   "tail": 28,
-   "ptail": 18,
-   "paras": 817,
+   "half": 105,
+   "tail": 26,
+   "ptail": 16,
+   "paras": 819,
    "lines2": 1002,
-   "half2": 106,
-   "tail2": 27,
-   "ptail2": 18,
+   "half2": 104,
+   "tail2": 25,
+   "ptail2": 16,
    "safe": 1,
    "sugg": 12
   },

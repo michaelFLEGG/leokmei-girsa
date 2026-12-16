@@ -299,6 +299,10 @@ def markers(blocks):
     dk = [k for k, x in enumerate(blocks) if SM.role_of(x) == 'daf']
     # ציון דף שנכתב פעמיים ברצף (סנהדרין לג.) - הבנייה רואה בו עמוד אחד, וכך גם כאן
     dk = [k for j, k in enumerate(dk) if not (j and dk[j - 1] == k - 1 and blocks[k]['text'].strip() == blocks[k - 1]['text'].strip())]
+    # 16.12.2026 (הרכז): פסקת דף ריקה לפני ציון הדף הראשון (בראש הוורד של פסחים) אינה פותחת עמוד בבנייה
+    # (build_site, החוקר 16.12 09:44), ולכן אינה ציון דף גם כאן. בלי זה השער נכשל: 239 ציונים מול 238 עמודים.
+    while dk and not blocks[dk[0]]['text'].strip():
+        dk = dk[1:]
 
     def has_text(lo, hi):
         for x in blocks[lo:hi]:

@@ -1,6 +1,6 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-16 10:49",
+ "made": "2026-12-16 14:02",
  "profile": "a4-large",
  "pages": {
   "a4": 108,
@@ -10,22 +10,23 @@
   "a4": 150,
   "a4-large": 402
  },
- "count": 351,
+ "count": 352,
  "firstTool": {
   "3": 11,
   "5": 171,
-  "2": 29
+  "2": 29,
+  "4": 1
  },
- "joinCands": 161,
+ "joinCands": 162,
  "halfJoin": {
   "n": 93,
   "stale": 0
  },
- "mechSplitCands": 0,
+ "mechSplitCands": 3,
  "ctlMismatch": [
   "u1796057068544.9"
  ],
- "rejected": 317,
+ "rejected": 318,
  "stale": [
   "u5470.1",
   "u8089.1",
@@ -6344,6 +6345,50 @@
       ],
       "a4": [
        3
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u9206.2",
+   "id": "1b3c3a4c39555e47",
+   "u": 9206,
+   "li": 2,
+   "daf": "קג:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "רי&quot;ו ור&quot;אואעפ&quot;כ כתבי&#x27; מפני כבודו של <i class=\"am\">א.</i> דוד, <i class=\"am\">ב.</i> של נחמיה בן חכליה.",
+   "ph": "רי&quot;ו ור&quot;אואעפ&quot;כ כתבי&#x27; מפני כבודו של <i class=\"am\">א.</i> דוד, <i class=\"am\">ב.</i> של נחמיה בן חכליה.",
+   "text": "רי\"ו ור\"אואעפ\"כ כתבי' מפני כבודו של א. דוד, ב. של נחמיה בן חכליה.",
+   "over": "בן חכליה.",
+   "nA4": 1,
+   "nLarge": 2,
+   "missPx": 45.8,
+   "miss": 8,
+   "long": false,
+   "tail": false,
+   "sug": [
+    {
+     "tool": 4,
+     "split_before": "דוד, ב",
+     "side": "",
+     "kind": "split",
+     "parts": [
+      "רי&quot;ו ור&quot;אואעפ&quot;כ כתבי&#x27; מפני כבודו של <i class=\"am\">א.</i>",
+      "דוד, <i class=\"am\">ב.</i> של נחמיה בן חכליה."
+     ],
+     "why": "חיתוך אחרי סימן פיסוק",
+     "src": "mech",
+     "ok": {
+      "large": [
+       1,
+       1
+      ],
+      "a4": [
+       1,
+       1
       ]
      }
     }

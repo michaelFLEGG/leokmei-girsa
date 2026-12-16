@@ -199,6 +199,51 @@ def main():
             hits.append({'rule': 'R11-run-artifacts-tracked', 'page': 'git', 'text': 'תוצרי ביניים של הליכה (צילומים, PDF) נכנסו ל-git: %d קבצים, למשל %s' % (len(bad_), bad_[0]), 'n': len(bad_)})
     except Exception:
         pass
+    # R12 (החוקר, 16.12.2026): ספירת ציוני הדף במסכת עלתה על הבסיס. זו אותה בדיקה ששער הקיפול עושה בלילה, אבל כאן היא רצה
+    # מדי יום ובלי לחכות לקיפול: ב-15.12 השער נכשל בנדה, והממצא נראה רק כ"זרימה נכשלה" בלי שם המסכת.
+    try:
+        _b = json.load(io.open(os.path.join(ROOT, 'data', 'daf-check', '_base.json'), encoding='utf-8'))
+        _over = []
+        for _m, _v in _b.items():
+            _c = json.load(io.open(os.path.join(ROOT, 'data', 'daf-check', _m + '.json'), encoding='utf-8'))
+            for _k, _n in (('missing', 'n_missing'), ('dup', 'n_dup'), ('back', 'n_back')):
+                if (_c.get(_n) or 0) > _v.get(_k, 0):
+                    _over.append('%s %s %s>%s' % (_m, _k, _c.get(_n), _v.get(_k, 0)))
+        if _over:
+            hits.append({'rule': 'R12-daf-over-base', 'page': 'daf-check', 'text': 'ספירת ציוני הדף עלתה על הבסיס (שער הקיפול ייכשל)', 'n': len(_over), 'sample': '; '.join(_over[:6])})
+    except Exception:
+        pass
+    # R13: קיפול ישן - אין שורה בלוג הקיפול ב-40 השעות האחרונות (הקיפול נכשל בשקט או אינו מתוזמן).
+    try:
+        import datetime as _dt4
+        _last = None
+        for _l in io.open(os.path.join(FOLD, 'log.jsonl'), encoding='utf-8'):
+            _l = _l.strip()
+            if _l:
+                _last = json.loads(_l).get('when') or _last
+        if _last:
+            _age = (_dt4.datetime.utcnow() - _dt4.datetime.strptime(_last, '%Y-%m-%dT%H:%M:%SZ')).total_seconds() / 3600.0
+            if _age > 40:
+                hits.append({'rule': 'R13-fold-stale', 'page': 'fold', 'text': 'הקיפול האחרון נרשם לפני %d שעות (%s)' % (_age, _last), 'n': 1})
+    except Exception:
+        pass
+    # R14: findings.json גדל ללא גבול (4.3 מ"ב ב-16.12.2026, כמעט כולו ממצאי "נעלם"/"כוזב" ישנים): מעל 12 מ"ב - לארכב.
+    try:
+        _sz = os.path.getsize(os.path.join(ROOT, 'data', 'chokker', 'findings.json'))
+        if _sz > 12 * 1024 * 1024:
+            hits.append({'rule': 'R14-findings-bloat', 'page': 'findings', 'text': 'יומן הממצאים כבד: %.1f מ"ב - לארכב ממצאים סגורים ישנים' % (_sz / 1048576.0), 'n': 1})
+    except Exception:
+        pass
+    # R15: הממציא - בכל לילה לפחות חמישה רעיונות חדשים: הכותרת האחרונה ב-breaker-log.md נושאת פחות מחמש שורות ממוספרות.
+    try:
+        _t = io.open(os.path.join(ROOT, 'data', 'chokker', 'breaker-log.md'), encoding='utf-8').read()
+        _parts = re.split(r'\n## ', _t)
+        _lastsec = _parts[-1]
+        _n = len(re.findall(r'^\d+\.', _lastsec, flags=re.M))
+        if _n < 5:
+            hits.append({'rule': 'R15-breaker-thin', 'page': 'breaker-log', 'text': 'בסבב האחרון של השובר רק %d רעיונות (נדרשים חמישה)' % _n, 'n': 1})
+    except Exception:
+        pass
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))
     print('reportscan:', len(hits))
 

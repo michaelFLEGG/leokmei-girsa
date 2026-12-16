@@ -1740,6 +1740,46 @@
    "src": "השובר 15.12.2026 (נידה פרק ז: מז. בין נה: ל-נז:)",
    "check": "walk.py+ledger.py",
    "fix": "daf-fix"
+  },
+  {
+   "id": "R12-daf-over-base",
+   "site": "leokmei",
+   "layer": "דוחות",
+   "sev": "med",
+   "text": "ספירת ציוני הדף בכל מסכת אינה עולה על הבסיס (data/daf-check/_base.json)",
+   "src": "16.12.2026",
+   "check": "reportscan",
+   "fix": "לפי הממצא"
+  },
+  {
+   "id": "R13-fold-stale",
+   "site": "leokmei",
+   "layer": "דוחות",
+   "sev": "med",
+   "text": "הקיפול הלילי רץ ונרשם בלוג ב-40 השעות האחרונות",
+   "src": "16.12.2026",
+   "check": "reportscan",
+   "fix": "לפי הממצא"
+  },
+  {
+   "id": "R14-findings-bloat",
+   "site": "leokmei",
+   "layer": "דוחות",
+   "sev": "med",
+   "text": "יומן הממצאים אינו גדל מעל 12 מ\"ב",
+   "src": "16.12.2026",
+   "check": "reportscan",
+   "fix": "לפי הממצא"
+  },
+  {
+   "id": "R15-breaker-thin",
+   "site": "leokmei",
+   "layer": "דוחות",
+   "sev": "med",
+   "text": "בכל סבב של השובר לפחות חמישה רעיונות חדשים ביומן",
+   "src": "16.12.2026",
+   "check": "reportscan",
+   "fix": "לפי הממצא"
   }
  ]
 }

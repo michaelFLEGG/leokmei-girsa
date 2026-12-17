@@ -1,11 +1,4 @@
 {
  "date": "2026-12-17",
- "hits": [
-  {
-   "rule": "X32-bare-path",
-   "site": "leokmei",
-   "page": "/berakhot",
-   "text": "הכתובת בלי .html עונה 503"
-  }
- ]
+ "hits": []
 }

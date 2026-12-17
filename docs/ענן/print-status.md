@@ -1,6 +1,6 @@
 # מצב ההדפסה המוכנה מראש (פרומפט 115)
 
-עודכן: 17.12.2026 18:31 (שעון ישראל). נכתב אוטומטית בידי `tools/print/ready.py status` בסוף כל סבב של `print-prerender.yml`.
+עודכן: 17.12.2026 18:42 (שעון ישראל). נכתב אוטומטית בידי `tools/print/ready.py status` בסוף כל סבב של `print-prerender.yml`.
 
 **מוכנים: 1270 מתוך 1271 קבצים (100%).** נפח במאגר: 293.8 מ"ב ב-1270 קבצים. זמן ממוצע לעימוד וריאנט: 10.7 שניות.
 
@@ -54,4 +54,5 @@
 
 ## סריקות שנכשלו בסבב האחרון
 
-- beitzah: טביעה: The read operation timed out
+- berakhot: טביעה: The read operation timed out
+- rosh-hashanah: טביעה: The read operation timed out

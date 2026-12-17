@@ -182008,7 +182008,7 @@
     ]
    },
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "לבעלים",
    "sev": "high",
    "title": "מקף בינוני אסור",
    "scopes": [
@@ -182022,6 +182022,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "לבעלים: נ\"ך: מקף בציטוט רש\"י, מאגר nach-hameforash, כלל נ\"ך יב ל-nach; נרשם למאגר הנך"
     ]
    ],
    "last": "2026-12-17",
@@ -182060,7 +182064,7 @@
    "text": "הכתובת בלי .html עונה 503",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "med",
    "title": "כל מסכת עונה גם בכתובת בלי .html (כך נשלחים קישורים בווטסאפ)",
    "scopes": [
@@ -182070,6 +182074,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182082,7 +182090,7 @@
    "text": "console.error: Access to XMLHttpRequest at 'https://n.clarity.ms/collect' from origin 'https://xn--8dbacdxfna0hp.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the reques",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "med",
    "title": "אין שגיאות JavaScript",
    "scopes": [
@@ -182092,6 +182100,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182104,7 +182116,7 @@
    "text": "console.error: Failed to load resource: net::ERR_FAILED",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "med",
    "title": "אין שגיאות JavaScript",
    "scopes": [
@@ -182114,6 +182126,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182126,7 +182142,7 @@
    "text": "console.error: Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "med",
    "title": "אין שגיאות JavaScript",
    "scopes": [
@@ -182136,6 +182152,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182148,7 +182168,7 @@
    "text": "console.error: Access to XMLHttpRequest at 'https://n.clarity.ms/collect' from origin 'https://nach.leokmei.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested r",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "med",
    "title": "אין שגיאות JavaScript",
    "scopes": [
@@ -182158,6 +182178,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182170,7 +182194,7 @@
    "text": "console.error: Failed to load resource: net::ERR_FAILED",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "med",
    "title": "אין שגיאות JavaScript",
    "scopes": [
@@ -182180,6 +182204,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182192,7 +182220,7 @@
    "text": "console.error: Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "med",
    "title": "אין שגיאות JavaScript",
    "scopes": [
@@ -182202,6 +182230,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182214,7 +182246,7 @@
    "text": "console.error: Access to XMLHttpRequest at 'https://n.clarity.ms/collect' from origin 'https://nach.leokmei.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested r",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "med",
    "title": "אין שגיאות JavaScript",
    "scopes": [
@@ -182224,6 +182256,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182236,7 +182272,7 @@
    "text": "console.error: Failed to load resource: net::ERR_FAILED",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "med",
    "title": "אין שגיאות JavaScript",
    "scopes": [
@@ -182246,6 +182282,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182258,7 +182298,7 @@
    "text": "console.error: Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "med",
    "title": "אין שגיאות JavaScript",
    "scopes": [
@@ -182268,6 +182308,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182280,7 +182324,7 @@
    "text": "צורת הדף (Alt+צ): console.error: Access to XMLHttpRequest at 'https://n.clarity.ms/collect' from origin 'https://leokmei.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resour",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "high",
    "title": "לחיצה על כפתור אינה זורקת שגיאה",
    "scopes": [
@@ -182290,6 +182334,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182302,7 +182350,7 @@
    "text": "צורת הדף (Alt+צ): console.error: Failed to load resource: net::ERR_FAILED",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "high",
    "title": "לחיצה על כפתור אינה זורקת שגיאה",
    "scopes": [
@@ -182312,6 +182360,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182324,7 +182376,7 @@
    "text": "צורת הדף (Alt+צ): console.error: Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "high",
    "title": "לחיצה על כפתור אינה זורקת שגיאה",
    "scopes": [
@@ -182334,6 +182386,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",
@@ -182346,7 +182402,7 @@
    "text": "503 https://leokmei.com/shas.json",
    "evidence": {},
    "first": "2026-12-17",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "high",
    "title": "אין בקשה שנכשלת (404/500)",
    "scopes": [
@@ -182356,6 +182412,10 @@
     [
      "2026-12-17",
      "נמצא"
+    ],
+    [
+     "2026-12-17",
+     "כוזב: רעש ארגז הענן: איסוף Clarity נחסם וגורר שגיאות גנריות, 503 חולף (200 בבדיקה חוזרת). הבדיקה תוקנה ב-ledger.py/netcheck.py 17.12.2026"
     ]
    ],
    "last": "2026-12-17",

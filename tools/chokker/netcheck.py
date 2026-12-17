@@ -26,6 +26,16 @@ CFG = json.load(io.open(os.path.join(HERE, 'sites.json'), encoding='utf-8'))
 
 
 def get(url, enc=True, method='GET'):
+    # החוקר 17.12.2026: 5xx או כשל חיבור חולפים (503 על /berakhot ו-shas.json הלילה, ואחר כך 200): ניסיון חוזר אחד לפני דיווח
+    r = _get1(url, enc, method)
+    if r[0] == 0 or r[0] >= 500:
+        import time; time.sleep(3); r2 = _get1(url, enc, method)
+        if r2[0] < 500 and r2[0] != 0:
+            return r2
+    return r
+
+
+def _get1(url, enc=True, method='GET'):
     rq = urllib.request.Request(url, method=method, headers={'User-Agent': 'LeokmeiChokker/1.0', 'Accept-Encoding': 'gzip' if enc else 'identity'})
     try:
         r = urllib.request.urlopen(rq, timeout=30)

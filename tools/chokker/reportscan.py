@@ -244,6 +244,60 @@ def main():
             hits.append({'rule': 'R15-breaker-thin', 'page': 'breaker-log', 'text': 'בסבב האחרון של השובר רק %d רעיונות (נדרשים חמישה)' % _n, 'n': 1})
     except Exception:
         pass
+    # R16 (החוקר, 17.12.2026): שלמות שכבת העריכה - כל data/edits/*.json נטען, רשימת edits תקינה, ואין מפתח k כפול בקובץ.
+    try:
+        _bad = []
+        _ed = os.path.join(ROOT, 'data', 'edits')
+        for _fn in sorted(os.listdir(_ed)):
+            if not _fn.endswith('.json'):
+                continue
+            try:
+                _d = json.load(io.open(os.path.join(_ed, _fn), encoding='utf-8'))
+                _l = _d.get('edits')
+                if not isinstance(_l, list):
+                    _bad.append(_fn + ': edits אינו רשימה'); continue
+                _ks = [e.get('k') for e in _l if isinstance(e, dict) and e.get('k')]
+                if len(_ks) != len(set(_ks)):
+                    _bad.append(_fn + ': מפתח כפול')
+            except Exception as _e:
+                _bad.append(_fn + ': ' + str(_e)[:60])
+        if _bad:
+            hits.append({'rule': 'R16-edits-integrity', 'page': 'data/edits', 'text': 'שכבת העריכה פגומה', 'n': len(_bad), 'sample': '; '.join(_bad[:5])})
+    except Exception:
+        pass
+    # R17: עובד סכם דומם - הקובץ האחרון ב-data/sakem/accept ישן מ-40 שעות.
+    try:
+        import time as _tm
+        _acc = os.path.join(ROOT, 'data', 'sakem', 'accept')
+        _newest = max(os.path.getmtime(os.path.join(_acc, x)) for x in os.listdir(_acc))
+        if _tm.time() - _newest > 40 * 3600:
+            hits.append({'rule': 'R17-sakem-silent', 'page': 'sakem', 'text': 'אין קבלת סכם חדשה ב-%d שעות' % ((_tm.time() - _newest) / 3600), 'n': 1})
+    except Exception:
+        pass
+    # R18: תיקון שלא אומת - ממצא במצב "תוקן" יותר משלושה ימים בלי שהליכה אישרה (אין "נעלם"/"אומת"): התיקון אולי לא עלה.
+    try:
+        import datetime as _dt5
+        _today = _dt5.date.today()
+        _stale = []
+        for _id, _i in json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'findings.json'), encoding='utf-8'))['findings'].items():
+            if _i.get('status') == 'תוקן':
+                _h = [h for h in _i.get('history', []) if h[1].startswith('תוקן')]
+                if _h and (_today - _dt5.date.fromisoformat(_h[-1][0])).days > 3:
+                    _stale.append(_id)
+        if _stale:
+            hits.append({'rule': 'R18-fixed-unverified', 'page': 'findings', 'text': 'ממצאים במצב תוקן מעל שלושה ימים בלי אימות', 'n': len(_stale), 'sample': ', '.join(_stale[:6])})
+    except Exception:
+        pass
+    # R19: הודעה יומית חסרה - בתיקיית הריצה הקודמת אין message.md (או שהוא ריק).
+    try:
+        import datetime as _dt6
+        _y = os.path.join(ROOT, 'data', 'chokker', 'runs', (_dt6.date.today() - _dt6.timedelta(days=1)).isoformat())
+        if os.path.isdir(_y):
+            _m = os.path.join(_y, 'message.md')
+            if not os.path.exists(_m) or os.path.getsize(_m) < 20:
+                hits.append({'rule': 'R19-message-missing', 'page': 'runs', 'text': 'בריצת אתמול אין הודעה יומית (message.md)', 'n': 1})
+    except Exception:
+        pass
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))
     print('reportscan:', len(hits))
 

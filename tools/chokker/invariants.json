@@ -1780,6 +1780,46 @@
    "src": "16.12.2026",
    "check": "reportscan",
    "fix": "לפי הממצא"
+  },
+  {
+   "id": "R16-edits-integrity",
+   "site": "leokmei",
+   "layer": "דוחות",
+   "sev": "high",
+   "text": "שכבת העריכה data/edits שלמה: כל קובץ נטען, edits רשימה, בלי מפתח כפול",
+   "src": "17.12.2026",
+   "check": "reportscan",
+   "fix": "לפי הממצא"
+  },
+  {
+   "id": "R17-sakem-silent",
+   "site": "leokmei",
+   "layer": "דוחות",
+   "sev": "med",
+   "text": "עובד סכם פעיל: קבלה חדשה ב-data/sakem/accept בכל 40 שעות",
+   "src": "17.12.2026",
+   "check": "reportscan",
+   "fix": "לפי הממצא"
+  },
+  {
+   "id": "R18-fixed-unverified",
+   "site": "leokmei",
+   "layer": "דוחות",
+   "sev": "med",
+   "text": "ממצא שסומן תוקן מאומת בהליכה תוך שלושה ימים",
+   "src": "17.12.2026",
+   "check": "reportscan",
+   "fix": "לפי הממצא"
+  },
+  {
+   "id": "R19-message-missing",
+   "site": "leokmei",
+   "layer": "דוחות",
+   "sev": "low",
+   "text": "בכל ריצה של המוח נשמרת הודעה יומית message.md",
+   "src": "17.12.2026",
+   "check": "reportscan",
+   "fix": "לפי הממצא"
   }
  ]
 }

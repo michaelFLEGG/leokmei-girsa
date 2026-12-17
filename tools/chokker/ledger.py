@@ -19,6 +19,36 @@ RULE = {r['id']: r for r in INV['rules']}
 SITES = json.load(io.open(os.path.join(HERE, 'sites.json'), encoding='utf-8'))
 
 
+
+def _analytics_noise(errs):
+    """החוקר 17.12.2026: Clarity/Cloudflare Analytics נחסמים בארגז הענן (CORS, 502, ERR_FAILED בלי כתובת): לא תקלה באתר. אם ברשימה שגיאת איסוף כזו, גם 'Failed to load resource' הגנרית שלצדה נשמטת."""
+    has = any(re.search(r'(clarity\.ms|cloudflareinsights\.com)', e) for e in errs)
+    out = []
+    for e in errs:
+        if re.search(r'(clarity\.ms|cloudflareinsights\.com)', e):
+            continue
+        if has and re.search(r'Failed to load resource: (net::ERR_FAILED|the server responded with a status of (502|503|400))', e):
+            continue
+        out.append(e)
+    return out
+
+
+def _still_bad(k):
+    """N02: בקשה שנכשלה ב-5xx נבדקת שוב; אם עכשיו תקינה זו תקלה חולפת של הרשת (החוקר 17.12.2026)."""
+    m = re.match(r'^(5\d\d) (https?://\S+)', k)
+    if not m:
+        return True
+    import urllib.request
+    for _ in range(2):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(m.group(2), headers={'User-Agent': 'LeokmeiChokker/1.0'}), timeout=25)
+            if r.status < 400:
+                return False
+        except Exception:
+            pass
+    return True
+
+
 def key(*parts):
     s = '|'.join(str(p) for p in parts)
     return hashlib.sha1(s.encode('utf-8')).hexdigest()[:12]
@@ -35,7 +65,7 @@ def collect(w):
         scope = '%s/%s' % (s.get('vp'), s.get('mode'))
         if s.get('fatal'):
             out.append(('E00-fatal', s['site'], s['page'], scope, s['fatal'][-200:], {}))
-        for e in s.get('errors') or []:
+        for e in _analytics_noise(s.get('errors') or []):
             # החוקר 29.11.2026: 403 בממלכת הזוהר הוא הגנת הגירוד שחוסמת את הדפדפן של החוקר, לא תקלה של גולש (נספר ב-N03)
             if s['site'] == 'zohar' and 'status of 403' in e:
                 continue
@@ -56,7 +86,7 @@ def collect(w):
         sc = '%s/btn' % b['vp']
         if b.get('fail'):
             out.append(('B01-btn-fail', b['site'], b['page'], sc, '%s: %s' % (b['btn'], b['fail'][:100]), {}))
-        for e in b.get('errors') or []:
+        for e in _analytics_noise(b.get('errors') or []):
             out.append(('B02-btn-error', b['site'], b['page'], sc, '%s: %s' % (b['btn'], e), {}))
         for v in (b.get('probe') or {}).get('v') or []:
             if v['rule'].startswith('G'):
@@ -127,6 +157,8 @@ def collect(w):
                 continue
             # החוקר 13.12.2026: בקשת איסוף של שירות חיצוני מאושר (Clarity / Cloudflare Analytics) נדחית בדפדפן אוטומטי (400): אינה תקלה באתר
             if re.search(r'^\d+ https?://[^/]*(clarity\.ms|cloudflareinsights\.com)/', k):
+                continue
+            if not _still_bad(k):
                 continue
             out.append(('N02-http-error', '*', '*', 'net', k, {}))
     for e in w.get('errors') or []:

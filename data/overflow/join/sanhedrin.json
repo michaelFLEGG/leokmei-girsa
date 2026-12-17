@@ -1,6 +1,6 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-17 02:48",
+ "made": "2026-12-17 06:46",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -9,7 +9,7 @@
   "label_only": true
  },
  "safe_ok": true,
- "n_pairs": 2215,
+ "n_pairs": 2216,
  "n_measured": 188,
  "n_safe": 0,
  "n_sugg": 117,

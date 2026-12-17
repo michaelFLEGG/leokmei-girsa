@@ -1,6 +1,6 @@
 {
  "slug": "shabbat",
- "made": "2026-12-17 09:14",
+ "made": "2026-12-17 10:49",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -92,15 +92,15 @@
    "sugg": 1
   },
   "פרק שישי": {
-   "lines": 641,
-   "half": 100,
-   "tail": 44,
-   "ptail": 18,
-   "paras": 504,
-   "lines2": 641,
-   "half2": 100,
-   "tail2": 44,
-   "ptail2": 18,
+   "lines": 639,
+   "half": 98,
+   "tail": 42,
+   "ptail": 16,
+   "paras": 505,
+   "lines2": 639,
+   "half2": 98,
+   "tail2": 42,
+   "ptail2": 16,
    "safe": 0,
    "sugg": 16
   },

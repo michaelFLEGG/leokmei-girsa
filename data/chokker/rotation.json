@@ -1,6 +1,6 @@
 {
  "order": "book.json",
- "next": "moed-katan",
+ "next": "chagigah",
  "done": [
   "bava-batra",
   "berakhot",
@@ -12,7 +12,8 @@
   "beitzah",
   "rosh-hashanah",
   "taanit",
-  "megillah"
+  "megillah",
+  "moed-katan"
  ],
  "log": [
   {
@@ -103,6 +104,13 @@
    "masechet": "(ללא הליכה ממוקדת)",
    "screens": 0,
    "note": "מיון הליכת הלילה וניקוי רעש הבדיקות; moed-katan נשארת הבאה בתור"
+  },
+  {
+   "date": "2026-12-18",
+   "masechet": "moed-katan",
+   "screens": 10,
+   "print_pages": 7,
+   "note": "הליכה ממוקדת (flow+book, כל הגדלים, 7 פרקי הדפסה): L21 ציוני דף חסרים (ג. ה: ו. ו: ח.), T08 בכותרת פרק שני, G07 ידוע. 160 גיליונות נקראו בשישה סוכני haiku: רק דלילות הטאבלט (מתוכנן, L27)."
   }
  ]
 }

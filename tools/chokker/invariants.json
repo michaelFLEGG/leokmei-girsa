@@ -1820,6 +1820,66 @@
    "src": "17.12.2026",
    "check": "reportscan",
    "fix": "לפי הממצא"
+  },
+  {
+   "id": "L27-first-screen-sparse",
+   "site": "leokmei",
+   "layer": "מכני",
+   "sev": "medium",
+   "text": "המסך הראשון של מסכת נושא לפחות שלוש שורות נראות בכל גודל מסך (יבמות ומגילה בטאבלט נפתחות על כותרת וריק)",
+   "src": "המוח 18.12.2026 (עיני haiku בגיליון, אומת בחי)",
+   "check": "probe",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R20-rule-without-check",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "medium",
+   "text": "כל כלל בקטלוג עם סוג בדיקה מכני מופיע במזהה שלו בקוד של החוקר, ואין מזהה כפול",
+   "src": "המוח 18.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R21-rotation-broken",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "medium",
+   "text": "rotation.json תואם את book.json (ה\"הבאה\" קיימת ואינה גמורה)",
+   "src": "המוח 18.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R22-finding-status-unknown",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "כל ממצא ביומן במצב מן המילון (פתוח, תוקן, אומת, נעלם, חזר, לבעלים, הוכרע, כוזב)",
+   "src": "המוח 18.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R23-edits-shrank",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "high",
+   "text": "מספר העריכות בשכבת data/edits אינו יורד בין לילות (אובדן עבודה של מיכאל)",
+   "src": "המוח 18.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R24-human-tlusha-recent",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "medium",
+   "text": "עריכת אדם שנרשמה תלושה בארבעת הימים האחרונים מאומתת מול הדף",
+   "src": "המוח 18.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
   }
  ]
 }

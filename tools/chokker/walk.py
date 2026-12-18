@@ -679,7 +679,8 @@ def main():
     ap.add_argument('--breaker-missing', default='כ.', help='דף שאין לו יחידה משלו במסכת השובר (data/daf-check)')
     a = ap.parse_args()
     day = datetime.date.today().isoformat()
-    out = a.out or os.path.join(ROOT, 'data', 'chokker', 'runs', day)
+    # 18.12.2026: הליכה ממוקדת (--only) בלי --out דרסה את walk.json.gz של ההליכה הלילית המלאה (קובץ במעקב). ברירת המחדל שלה: תיקיית <יום>-brain.
+    out = a.out or os.path.join(ROOT, 'data', 'chokker', 'runs', day + ('-brain' if a.only else ''))
     run = Run(out, seed=day)
     parts = a.parts.split(',')
     from playwright.sync_api import sync_playwright

@@ -298,6 +298,76 @@ def main():
                 hits.append({'rule': 'R19-message-missing', 'page': 'runs', 'text': 'בריצת אתמול אין הודעה יומית (message.md)', 'n': 1})
     except Exception:
         pass
+    # R20 (18.12.2026): כלל בקטלוג בלי מימוש - כל כלל מכני חייב להופיע במזהה שלו באחד הכלים (אחרת הוא הצהרה בלי בדיקה).
+    try:
+        _inv = json.load(io.open(os.path.join(ROOT, 'tools', 'chokker', 'invariants.json'), encoding='utf-8'))['rules']
+        _code = ''.join(io.open(os.path.join(ROOT, 'tools', 'chokker', _f), encoding='utf-8').read() for _f in os.listdir(os.path.join(ROOT, 'tools', 'chokker')) if _f.endswith(('.py', '.js')))
+        _no = [r['id'] for r in _inv if r.get('check') in ('probe', 'ledger', 'netcheck', 'netcheck.py', 'reportscan', 'reportscan.py', 'walk.py', 'walk.py+ledger.py', 'ledger.py') and r['id'] not in _code]
+        _ids = [r['id'] for r in _inv]
+        _dup = sorted(set(i for i in _ids if _ids.count(i) > 1))
+        if _no or _dup:
+            hits.append({'rule': 'R20-rule-without-check', 'page': 'invariants', 'text': 'כלל בקטלוג בלי מימוש או מזהה כפול', 'n': len(_no) + len(_dup), 'sample': ', '.join((_no + _dup)[:6])})
+    except Exception:
+        pass
+    # R21: רשימת הסבב בעיניים (rotation.json) שלמה - ה"הבאה" קיימת בספר ואינה ברשימת הגמורות, וכל גמורה קיימת בספר.
+    try:
+        _slugs = json.load(io.open(os.path.join(ROOT, 'data', 'book.json'), encoding='utf-8'))['slugs']
+        _rot = json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'rotation.json'), encoding='utf-8'))
+        _bad = [x for x in _rot.get('done', []) if x not in _slugs]
+        if _rot.get('next') not in _slugs or _rot.get('next') in _rot.get('done', []):
+            _bad.append('next=%s' % _rot.get('next'))
+        if _bad:
+            hits.append({'rule': 'R21-rotation-broken', 'page': 'rotation', 'text': 'rotation.json אינו תואם את book.json', 'n': len(_bad), 'sample': ', '.join(_bad[:6])})
+    except Exception:
+        pass
+    # R22: מילון מצבי הממצאים - מצב שאינו מוכר (שגיאת כתיב ברישום ידני) מעלים ממצא מן המנין.
+    try:
+        _ok = set(['פתוח', 'תוקן', 'אומת', 'נעלם', 'חזר', 'לבעלים', 'הוכרע', 'כוזב'])
+        _st = [i for i, v in json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'findings.json'), encoding='utf-8'))['findings'].items() if v.get('status') not in _ok]
+        if _st:
+            hits.append({'rule': 'R22-finding-status-unknown', 'page': 'findings', 'text': 'ממצאים במצב שאינו במילון', 'n': len(_st), 'sample': ', '.join(_st[:6])})
+    except Exception:
+        pass
+    # R23: מספר עריכות שכבת העריכה אינו יורד בין לילות (עריכה שנעלמה = אובדן עבודה). נשמר ב-data/chokker/edits-count.json.
+    try:
+        _ed = os.path.join(ROOT, 'data', 'edits')
+        _cnt = {}
+        for _f in sorted(os.listdir(_ed)):
+            if _f.endswith('.json'):
+                _d = json.load(io.open(os.path.join(_ed, _f), encoding='utf-8'))
+                _e = _d.get('edits', _d) if isinstance(_d, dict) else _d
+                _cnt[_f] = len(_e)
+        _cp = os.path.join(ROOT, 'data', 'chokker', 'edits-count.json')
+        _prev = json.load(io.open(_cp, encoding='utf-8')) if os.path.exists(_cp) else {}
+        _drop = ['%s %d>%d' % (k, _prev[k], v) for k, v in _cnt.items() if k in _prev and v < _prev[k]]
+        _drop += ['%s נעלם' % k for k in _prev if k not in _cnt]
+        io.open(_cp, 'w', encoding='utf-8').write(json.dumps(_cnt, ensure_ascii=False, indent=0))
+        if _drop:
+            hits.append({'rule': 'R23-edits-shrank', 'page': 'edits', 'text': 'מספר העריכות בשכבה ירד מאז הריצה הקודמת (ייתכן קיפול תקין; לוודא)', 'n': len(_drop), 'sample': ', '.join(_drop[:6])})
+    except Exception:
+        pass
+    # R24: עריכת אדם שהקיפול רשם כתלושה (לא נראתה בדף) ב-4 הימים האחרונים - ייתכן שאבדה. לא נבדקה עד 18.12 (נדחה שלושה לילות).
+    try:
+        import datetime as _dt7, glob as _gl
+        _lim = (_dt7.date.today() - _dt7.timedelta(days=4)).isoformat()
+        _tl = []
+        for _f in _gl.glob(os.path.join(ROOT, 'data', 'fold', 'tlushot', '*.json')):
+            _d = json.load(io.open(_f, encoding='utf-8'))
+            for _e in _d.get('edits', []):
+                if _e.get('by') is None and _e.get('op') is None and 'was' in _e and (_e.get('folded') or '')[:10] >= _lim:
+                    # תלושה שעדיין בשכבת העריכה החיה (data/edits) מוגשת לגולש ואינה אבודה; ממצא רק אם המפתח נעלם משם
+                    try:
+                        _L = json.load(io.open(os.path.join(ROOT, 'data', 'edits', '%s.json' % _d.get('slug')), encoding='utf-8'))
+                        _L = _L.get('edits', _L)
+                        _lk = set(_L if isinstance(_L, dict) else [x.get('k') for x in _L])
+                    except Exception:
+                        _lk = set()
+                    if _e.get('k') not in _lk:
+                        _tl.append('%s %s' % (_d.get('slug'), _e.get('daf')))
+        if _tl:
+            hits.append({'rule': 'R24-human-tlusha-recent', 'page': 'tlushot', 'text': 'עריכות אדם שנרשמו תלושות בימים האחרונים (לאמת מול הדף שהן אינן אבודות)', 'n': len(_tl), 'sample': ', '.join(sorted(set(_tl))[:6])})
+    except Exception:
+        pass
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))
     print('reportscan:', len(hits))
 

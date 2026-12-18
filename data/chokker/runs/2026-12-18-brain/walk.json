@@ -1,0 +1,3528 @@
+{
+ "started": "2026-12-18T09:28:20.450041Z",
+ "screens": [
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "mode": "flow",
+   "t_dom": 1.2,
+   "t_first_row": 1.47,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       352,
+       1960,
+       13,
+       8
+      ],
+      "daf": "ד.",
+      "sample": "ונחלקו",
+      "px": 7.1
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2,
+     "L21-daf-jump": 1
+    },
+    "rows": 252,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/moed-katan/phone/flow-0000.jpg",
+     "dh": "090f1b27273b3b05"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/moed-katan/phone/flow-0001.jpg",
+     "dh": "090f1b27273b3b05"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "tablet-p",
+   "mode": "flow",
+   "t_dom": 0.38,
+   "t_first_row": 0.63,
+   "t_reveal": 0.1,
+   "probe": {
+    "v": [
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "L21-daf-jump": 1
+    },
+    "rows": 252,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/moed-katan/tablet-p/flow-0000.jpg",
+     "dh": "0f1f8f0f07070f8e"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/moed-katan/tablet-p/flow-0001.jpg",
+     "dh": "0f1f8f0f07070f8e"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "tablet-p",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "L21-daf-jump": 1
+    },
+    "rows": 253,
+    "fonts": {
+     "Vilna": 301,
+     "VilnaG": 18,
+     "Frank": 186
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/moed-katan/tablet-p/book-0000.jpg",
+     "dh": "08860e0e2e9e1eac"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/moed-katan/tablet-p/book-0001.jpg",
+     "dh": "08860e0e2e9e1eac"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "tablet-l",
+   "mode": "flow",
+   "t_dom": 0.54,
+   "t_first_row": 0.69,
+   "t_reveal": 0.2,
+   "probe": {
+    "v": [
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "L21-daf-jump": 1
+    },
+    "rows": 253,
+    "fonts": {
+     "Vilna": 296,
+     "VilnaG": 14,
+     "Frank": 182
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/moed-katan/tablet-l/flow-0000.jpg",
+     "dh": "4a4a0a4e4e5e1ea2"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/moed-katan/tablet-l/flow-0001.jpg",
+     "dh": "4a4a0a4e4e5e1ea2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "tablet-l",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "L21-daf-jump": 1
+    },
+    "rows": 253,
+    "fonts": {
+     "Vilna": 297,
+     "VilnaG": 14,
+     "Frank": 182
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/moed-katan/tablet-l/book-0000.jpg",
+     "dh": "4a4a0a4e4e5e1ea2"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/moed-katan/tablet-l/book-0001.jpg",
+     "dh": "4a4a0a4e4e5e1ea2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "mode": "flow",
+   "t_dom": 0.44,
+   "t_first_row": 0.63,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       10593,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 410,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/moed-katan/desktop/flow-0000.jpg",
+     "dh": "4e4c4e4c4e4e0e8c"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/moed-katan/desktop/flow-0001.jpg",
+     "dh": "4e4c4e4c4e4e0e8c"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "L21-daf-jump": 1
+    },
+    "rows": 254,
+    "fonts": {
+     "Vilna": 298,
+     "VilnaG": 16,
+     "Frank": 185
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/moed-katan/desktop/book-0000.jpg",
+     "dh": "33333337373b33a5"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/moed-katan/desktop/book-0001.jpg",
+     "dh": "33333337373b33a5"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "wide",
+   "mode": "flow",
+   "t_dom": 0.36,
+   "t_first_row": 0.42,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       711,
+       10593,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 410,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/moed-katan/wide/flow-0000.jpg",
+     "dh": "4c4c4c4c4c4c4c0e"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/moed-katan/wide/flow-0001.jpg",
+     "dh": "4c4c4c4c4c4c4c0c"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "wide",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "L21-daf-jump": 1
+    },
+    "rows": 254,
+    "fonts": {
+     "Vilna": 298,
+     "VilnaG": 16,
+     "Frank": 185
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/moed-katan/wide/book-0000.jpg",
+     "dh": "3732363636363616"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/moed-katan/wide/book-0001.jpg",
+     "dh": "3732363636363616"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "breaker",
+   "vp": "mixed",
+   "mode": "breaker",
+   "probe": {
+    "v": []
+   },
+   "errors": []
+  }
+ ],
+ "print": [
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "perek": "פרק ראשון|משקין",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/moed-katan.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%9E%D7%A9%D7%A7%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%91.&to=%D7%99%3A",
+   "state": "done",
+   "t_layout": 8.7,
+   "report": {
+    "warn": [
+     "29 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ו', י', י\"א, י\"ב, י\"ג, ט\"ו, י\"ח, ל', ל\"ה, ל\"ו, מ', מ\"ו, מ\"ח, מ\"ט, נ', נ\"א, נ\"ב, נ\"ג, נ\"ו, נ\"ח, ס\"א, ס\"ג, ס\"ז, ס\"ח, ס\"ט, ע', צ\"ה, ק', ק\"ח"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/moed-katan-1-a4lg.pdf",
+   "measure": {
+    "pages": 8,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 7,
+     "right_bottom_mm": 126.1,
+     "left_bottom_mm": 109.8,
+     "diff_mm": 16.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 8,
+     "BAAAAA+BAWVilna-Bold": 8,
+     "CAAAAA+BAVilna-Regular": 8,
+     "DAAAAA+FrankRuehl": 8,
+     "EAAAAA+PFTFrank-Bold": 8
+    },
+    "thumbs": [
+     "shots/moed-katan/print/1-a4lg-p001.jpg",
+     "shots/moed-katan/print/1-a4lg-p002.jpg",
+     "shots/moed-katan/print/1-a4lg-p003.jpg",
+     "shots/moed-katan/print/1-a4lg-p004.jpg",
+     "shots/moed-katan/print/1-a4lg-p005.jpg",
+     "shots/moed-katan/print/1-a4lg-p006.jpg",
+     "shots/moed-katan/print/1-a4lg-p007.jpg",
+     "shots/moed-katan/print/1-a4lg-p008.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "משקין בית השלחין"
+    ],
+    "hadran_late": [
+     "משקין בית השלחין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "perek": "פרק ראשון|משקין",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/moed-katan.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%9E%D7%A9%D7%A7%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%91.&to=%D7%99%3A",
+   "state": "done",
+   "t_layout": 9.5,
+   "report": {
+    "warn": [
+     "29 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ו', י', י\"א, י\"ב, י\"ג, ט\"ו, י\"ח, ל', ל\"ה, ל\"ו, מ', מ\"ו, מ\"ח, מ\"ט, נ', נ\"א, נ\"ב, נ\"ג, נ\"ו, נ\"ח, ס\"א, ס\"ג, ס\"ז, ס\"ח, ס\"ט, ע', צ\"ה, ק', ק\"ח"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/moed-katan-1-b5lg.pdf",
+   "measure": {
+    "pages": 8,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 7,
+     "right_bottom_mm": 107.0,
+     "left_bottom_mm": 93.8,
+     "diff_mm": 13.2
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 8,
+     "BAAAAA+BAWVilna-Bold": 8,
+     "CAAAAA+BAVilna-Regular": 8,
+     "DAAAAA+FrankRuehl": 8,
+     "EAAAAA+PFTFrank-Bold": 8
+    },
+    "thumbs": [
+     "shots/moed-katan/print/1-b5lg-p001.jpg",
+     "shots/moed-katan/print/1-b5lg-p002.jpg",
+     "shots/moed-katan/print/1-b5lg-p003.jpg",
+     "shots/moed-katan/print/1-b5lg-p004.jpg",
+     "shots/moed-katan/print/1-b5lg-p005.jpg",
+     "shots/moed-katan/print/1-b5lg-p006.jpg",
+     "shots/moed-katan/print/1-b5lg-p007.jpg",
+     "shots/moed-katan/print/1-b5lg-p008.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "משקין בית השלחין"
+    ],
+    "hadran_late": [
+     "משקין בית השלחין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "perek": "פרק ראשון|משקין",
+   "profile": "book",
+   "url": "https://leokmei.com/moed-katan.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%9E%D7%A9%D7%A7%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%91.&to=%D7%99%3A&lay=book",
+   "state": "done",
+   "t_layout": 9.6,
+   "report": {
+    "warn": [
+     "29 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ו', י', י\"א, י\"ב, י\"ג, ט\"ו, י\"ח, ל', ל\"ה, ל\"ו, מ', מ\"ו, מ\"ח, מ\"ט, נ', נ\"א, נ\"ב, נ\"ג, נ\"ו, נ\"ח, ס\"א, ס\"ג, ס\"ז, ס\"ח, ס\"ט, ע', צ\"ה, ק', ק\"ח"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/moed-katan-1-book.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     297.0,
+     209.9
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 2,
+     "right_bottom_mm": 193.9,
+     "left_bottom_mm": 89.2,
+     "diff_mm": 104.8
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 8,
+     "BAAAAA+BAWVilna-Bold": 8,
+     "CAAAAA+BAVilna-Regular": 8,
+     "DAAAAA+FrankRuehl": 8,
+     "EAAAAA+PFTFrank-Bold": 8
+    },
+    "thumbs": [
+     "shots/moed-katan/print/1-book-p001.jpg",
+     "shots/moed-katan/print/1-book-p002.jpg",
+     "shots/moed-katan/print/1-book-p003.jpg",
+     "shots/moed-katan/print/1-book-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "משקין בית השלחין"
+    ],
+    "hadran_late": [
+     "משקין בית השלחין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "perek": "פרק שני :|מי שהפך",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/moed-katan.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99+%3A%7C%D7%9E%D7%99+%D7%A9%D7%94%D7%A4%D7%9A&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%99%D7%90.&to=%D7%99%D7%92.",
+   "state": "done",
+   "t_layout": 2.1,
+   "report": {
+    "warn": [
+     "9 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: א', ב', ג', ד', ה', ו', י', י\"א, ט\"ו"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "pooled",
+     "balMid"
+    ],
+    "error": null
+   },
+   "pdf": "print/moed-katan-2-a4lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 40.2,
+     "left_bottom_mm": 53.2,
+     "diff_mm": 13.0
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 4
+    },
+    "thumbs": [
+     "shots/moed-katan/print/2-a4lg-p001.jpg",
+     "shots/moed-katan/print/2-a4lg-p002.jpg",
+     "shots/moed-katan/print/2-a4lg-p003.jpg",
+     "shots/moed-katan/print/2-a4lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "מי שהפך"
+    ],
+    "hadran_late": [
+     "מי שהפך"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "perek": "פרק שני :|מי שהפך",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/moed-katan.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99+%3A%7C%D7%9E%D7%99+%D7%A9%D7%94%D7%A4%D7%9A&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%99%D7%90.&to=%D7%99%D7%92.",
+   "state": "done",
+   "t_layout": 2.4,
+   "report": {
+    "warn": [
+     "9 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: א', ב', ג', ד', ה', ו', י', י\"א, ט\"ו"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "pooled"
+    ],
+    "error": null
+   },
+   "pdf": "print/moed-katan-2-b5lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 37.5,
+     "left_bottom_mm": 48.0,
+     "diff_mm": 10.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 4
+    },
+    "thumbs": [
+     "shots/moed-katan/print/2-b5lg-p001.jpg",
+     "shots/moed-katan/print/2-b5lg-p002.jpg",
+     "shots/moed-katan/print/2-b5lg-p003.jpg",
+     "shots/moed-katan/print/2-b5lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "מי שהפך"
+    ],
+    "hadran_late": [
+     "מי שהפך"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "perek": "פרק שלישי|ואלו מגלחין",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/moed-katan.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%95%D7%90%D7%9C%D7%95+%D7%9E%D7%92%D7%9C%D7%97%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%99%D7%92%3A&to=%D7%9B%D7%97%3A",
+   "state": "done",
+   "t_layout": 12.9,
+   "report": {
+    "warn": [
+     "62 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ט\"ו, י', י\"א, י\"ב, י\"ג, ט\"ו, ט\"ז, י\"ז, כ\"א, כ\"ב, כ\"ד, כ\"ה, כ\"ו, כ\"ח, ל\"ב, ל\"ג, ל\"ד, ל\"ה, ל\"ח, ל\"ט, מ', מ\"א, מ\"ב, מ\"ג, מ\"ד, מ\"ט, נ', נ\"א, נ\"ד, נ\"ח, נ\"ט, ס', ס\"א, ס\"ג, ס\"ו, ס\"ט, ע', צ\"ב, צ\"ז, צ\"ח, צ\"ט, ק\"א, ק\"ט, קי\"ג, קי\"ד, קי\"ט, ק\"כ, קכ\"ב, קכ\"ה, קכ\"ו, קכ\"ח, קל\"ה, קמ\"ב, קמ\"ד, קמ\"ה, ק\"ס, קס\"ד, קס\"ה, קס\"ו, ק\"ע, קע\"א, קע\"ג"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ppFast",
+     "balMid",
+     "pooled",
+     "balDbg"
+    ],
+    "error": null
+   },
+   "pdf": "print/moed-katan-3-a4lg.pdf",
+   "measure": {
+    "pages": 18,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [
+     [
+      1,
+      135.1
+     ]
+    ],
+    "balance_last": {
+     "page": 17,
+     "right_bottom_mm": 30.2,
+     "left_bottom_mm": 42.9,
+     "diff_mm": 12.7
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 18,
+     "BAAAAA+BAWVilna-Bold": 18,
+     "CAAAAA+FrankRuehl": 17,
+     "DAAAAA+PFTFrank-Bold": 18,
+     "EAAAAA+BAVilna-Regular": 18
+    },
+    "thumbs": [
+     "shots/moed-katan/print/3-a4lg-p001.jpg",
+     "shots/moed-katan/print/3-a4lg-p002.jpg",
+     "shots/moed-katan/print/3-a4lg-p003.jpg",
+     "shots/moed-katan/print/3-a4lg-p004.jpg",
+     "shots/moed-katan/print/3-a4lg-p005.jpg",
+     "shots/moed-katan/print/3-a4lg-p006.jpg",
+     "shots/moed-katan/print/3-a4lg-p007.jpg",
+     "shots/moed-katan/print/3-a4lg-p008.jpg",
+     "shots/moed-katan/print/3-a4lg-p009.jpg",
+     "shots/moed-katan/print/3-a4lg-p010.jpg",
+     "shots/moed-katan/print/3-a4lg-p011.jpg",
+     "shots/moed-katan/print/3-a4lg-p012.jpg",
+     "shots/moed-katan/print/3-a4lg-p013.jpg",
+     "shots/moed-katan/print/3-a4lg-p014.jpg",
+     "shots/moed-katan/print/3-a4lg-p015.jpg",
+     "shots/moed-katan/print/3-a4lg-p016.jpg",
+     "shots/moed-katan/print/3-a4lg-p017.jpg",
+     "shots/moed-katan/print/3-a4lg-p018.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ואלו מגלחין",
+     "מי שהפך"
+    ],
+    "hadran_late": [
+     "ואלו מגלחין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "perek": "פרק שלישי|ואלו מגלחין",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/moed-katan.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%95%D7%90%D7%9C%D7%95+%D7%9E%D7%92%D7%9C%D7%97%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%99%D7%92%3A&to=%D7%9B%D7%97%3A",
+   "state": "done",
+   "t_layout": 12.6,
+   "report": {
+    "warn": [
+     "62 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ט\"ו, י', י\"א, י\"ב, י\"ג, ט\"ו, ט\"ז, י\"ז, כ\"א, כ\"ב, כ\"ד, כ\"ה, כ\"ו, כ\"ח, ל\"ב, ל\"ג, ל\"ד, ל\"ה, ל\"ח, ל\"ט, מ', מ\"א, מ\"ב, מ\"ג, מ\"ד, מ\"ט, נ', נ\"א, נ\"ד, נ\"ח, נ\"ט, ס', ס\"א, ס\"ג, ס\"ו, ס\"ט, ע', צ\"ב, צ\"ז, צ\"ח, צ\"ט, ק\"א, ק\"ט, קי\"ג, קי\"ד, קי\"ט, ק\"כ, קכ\"ב, קכ\"ה, קכ\"ו, קכ\"ח, קל\"ה, קמ\"ב, קמ\"ד, קמ\"ה, ק\"ס, קס\"ד, קס\"ה, קס\"ו, ק\"ע, קע\"א, קע\"ג"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ppFast",
+     "balMid",
+     "pooled"
+    ],
+    "error": null
+   },
+   "pdf": "print/moed-katan-3-b5lg.pdf",
+   "measure": {
+    "pages": 18,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [
+     [
+      1,
+      113.3
+     ],
+     [
+      2,
+      148.8
+     ]
+    ],
+    "balance_last": {
+     "page": 17,
+     "right_bottom_mm": 29.3,
+     "left_bottom_mm": 39.6,
+     "diff_mm": 10.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 18,
+     "BAAAAA+BAWVilna-Bold": 18,
+     "CAAAAA+FrankRuehl": 17,
+     "DAAAAA+PFTFrank-Bold": 18,
+     "EAAAAA+BAVilna-Regular": 18
+    },
+    "thumbs": [
+     "shots/moed-katan/print/3-b5lg-p001.jpg",
+     "shots/moed-katan/print/3-b5lg-p002.jpg",
+     "shots/moed-katan/print/3-b5lg-p003.jpg",
+     "shots/moed-katan/print/3-b5lg-p004.jpg",
+     "shots/moed-katan/print/3-b5lg-p005.jpg",
+     "shots/moed-katan/print/3-b5lg-p006.jpg",
+     "shots/moed-katan/print/3-b5lg-p007.jpg",
+     "shots/moed-katan/print/3-b5lg-p008.jpg",
+     "shots/moed-katan/print/3-b5lg-p009.jpg",
+     "shots/moed-katan/print/3-b5lg-p010.jpg",
+     "shots/moed-katan/print/3-b5lg-p011.jpg",
+     "shots/moed-katan/print/3-b5lg-p012.jpg",
+     "shots/moed-katan/print/3-b5lg-p013.jpg",
+     "shots/moed-katan/print/3-b5lg-p014.jpg",
+     "shots/moed-katan/print/3-b5lg-p015.jpg",
+     "shots/moed-katan/print/3-b5lg-p016.jpg",
+     "shots/moed-katan/print/3-b5lg-p017.jpg",
+     "shots/moed-katan/print/3-b5lg-p018.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ואלו מגלחין",
+     "מי שהפך"
+    ],
+    "hadran_late": [
+     "ואלו מגלחין"
+    ]
+   },
+   "errors": []
+  }
+ ],
+ "buttons": [
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "לדף הבית",
+   "i": 0,
+   "key": "לדף הבית#1",
+   "shot": "shots/moed-katan/phone/btn-000.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilna": 7,
+     "LGVilnaXB": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "בחירת מסכת או דף",
+   "i": 1,
+   "key": "בחירת מסכת או דף#1",
+   "shot": "shots/moed-katan/phone/btn-001.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       352,
+       1960,
+       13,
+       8
+      ],
+      "daf": "ד.",
+      "sample": "ונחלקו",
+      "px": 7.1
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2,
+     "L21-daf-jump": 1
+    },
+    "rows": 252,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "חזרה מהירה",
+   "i": 2,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/moed-katan/phone/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       312,
+       1184,
+       13,
+       8
+      ],
+      "daf": "ד.",
+      "sample": "ונחלקו",
+      "px": 7.1
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       11,
+       3608,
+       367,
+       28
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2,
+     "L11-dup-row": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 246,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "חיפוש",
+   "i": 3,
+   "key": "חיפוש#1",
+   "shot": "shots/moed-katan/phone/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       313,
+       1165,
+       12,
+       7
+      ],
+      "daf": "ד.",
+      "sample": "ונחלקו",
+      "px": 6.5
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       11,
+       3549,
+       367,
+       28
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2,
+     "L11-dup-row": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 246,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "הש\"ס",
+   "i": 4,
+   "key": "הש\"ס#1",
+   "shot": "shots/moed-katan/phone/btn-004.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "Vilna": 46,
+     "LGVilnaXB": 1,
+     "LGVilna": 8
+    },
+    "url": "https://leokmei.com/masechet.html?m=moed-katan",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "דף קודם",
+   "i": 5,
+   "key": "דף קודם#1",
+   "shot": "shots/moed-katan/phone/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       43,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       313,
+       1126,
+       12,
+       7
+      ],
+      "daf": "ד.",
+      "sample": "ונחלקו",
+      "px": 6.5
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       11,
+       3510,
+       367,
+       28
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2,
+     "L11-dup-row": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 246,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0&daf=%D7%91.",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "דף הבא",
+   "i": 6,
+   "key": "דף הבא#1",
+   "shot": "shots/moed-katan/phone/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       -270,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       313,
+       813,
+       12,
+       7
+      ],
+      "daf": "ד.",
+      "sample": "ונחלקו",
+      "px": 6.5
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       11,
+       3197,
+       367,
+       28
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2,
+     "L11-dup-row": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 246,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "גמרא",
+   "i": 7,
+   "key": "גמרא#1",
+   "shot": "shots/moed-katan/phone/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       53,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       313,
+       1136,
+       12,
+       7
+      ],
+      "daf": "ד.",
+      "sample": "ונחלקו",
+      "px": 6.5
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       11,
+       3520,
+       367,
+       28
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2,
+     "L11-dup-row": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 246,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "תוס'",
+   "i": 8,
+   "key": "תוס'#1",
+   "shot": "shots/moed-katan/phone/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G04-tap-small",
+      "sev": "low",
+      "text": "כפתור קטן מדי למגע (63x20): חזרה לדף המלא",
+      "rect": [
+       85,
+       735,
+       63,
+       20
+      ]
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       313,
+       1165,
+       12,
+       7
+      ],
+      "daf": "ד.",
+      "sample": "ונחלקו",
+      "px": 6.5
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       11,
+       3549,
+       367,
+       28
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "G04-tap-small": 1,
+     "G07-tiny-text": 2,
+     "L11-dup-row": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 246,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "עוד",
+   "i": 9,
+   "key": "עוד#1",
+   "shot": "shots/moed-katan/phone/btn-009.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G04-tap-small",
+      "sev": "low",
+      "text": "כפתור קטן מדי למגע (63x20): חזרה לדף המלא",
+      "rect": [
+       85,
+       735,
+       63,
+       20
+      ]
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       313,
+       1165,
+       12,
+       7
+      ],
+      "daf": "ד.",
+      "sample": "ונחלקו",
+      "px": 6.5
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       11,
+       3549,
+       367,
+       28
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "G04-tap-small": 1,
+     "G07-tiny-text": 2,
+     "L11-dup-row": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 246,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "phone",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 10,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/moed-katan/phone/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G04-tap-small",
+      "sev": "low",
+      "text": "כפתור קטן מדי למגע (63x20): חזרה לדף המלא",
+      "rect": [
+       85,
+       735,
+       63,
+       20
+      ]
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       313,
+       1165,
+       12,
+       7
+      ],
+      "daf": "ד.",
+      "sample": "ונחלקו",
+      "px": 6.5
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       11,
+       3549,
+       367,
+       28
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "G04-tap-small": 1,
+     "G07-tiny-text": 2,
+     "L11-dup-row": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 246,
+    "fonts": {
+     "Vilna": 282,
+     "Frank": 169
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "נ״ך המפורש",
+   "i": 1,
+   "key": "נ״ך המפורש#1",
+   "shot": "shots/moed-katan/desktop/btn-001.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       10593,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מסכת",
+   "i": 2,
+   "key": "מסכת#1",
+   "shot": "shots/moed-katan/desktop/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       10593,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "דף קודם (Ctrl+חץ ימינה)",
+   "i": 3,
+   "key": "דף קודם (Ctrl+חץ ימינה)#1",
+   "shot": "shots/moed-katan/desktop/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       10564,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0&daf=%D7%91.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "דף",
+   "i": 4,
+   "key": "דף#1",
+   "shot": "shots/moed-katan/desktop/btn-004.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       10593,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "דף הבא (Ctrl+חץ שמאלה)",
+   "i": 5,
+   "key": "דף הבא (Ctrl+חץ שמאלה)#1",
+   "shot": "shots/moed-katan/desktop/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       9802,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "הגמרא בצד הדף (מ)",
+   "i": 6,
+   "key": "הגמרא בצד הדף (מ)#1",
+   "shot": "shots/moed-katan/desktop/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       831,
+       10593,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א",
+   "i": 7,
+   "key": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א#1",
+   "shot": "shots/moed-katan/desktop/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       10593,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "תצוגה",
+   "i": 8,
+   "key": "תצוגה#1",
+   "shot": "shots/moed-katan/desktop/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       10593,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "שיתוף",
+   "i": 9,
+   "key": "שיתוף#1",
+   "shot": "shots/moed-katan/desktop/btn-009.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       10593,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L21-daf-jump": 1
+    },
+    "rows": 365,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "חזרה מהירה",
+   "i": 10,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/moed-katan/desktop/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       8220,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       471,
+       5221,
+       498,
+       34
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מקבלין לאחר המועד, ובלבד שלא ימדוד ושלא ",
+      "rect": [
+       471,
+       8939,
+       498,
+       28
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: חמורה שתבעה - מרביעין עליה שלא תצטנן, וש",
+      "rect": [
+       471,
+       8995,
+       498,
+       28
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: אף בשכר יש הפסד, כאביי: אמרה לי אם: שש ס",
+      "rect": [
+       471,
+       9314,
+       498,
+       28
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מועד כשבת: יש פטור אבל אסור, ויש מותר לכ",
+      "rect": [
+       471,
+       9425,
+       498,
+       28
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תנאי היא: אין מערימין, ולריב\"י מערימין.ה",
+      "rect": [
+       471,
+       9679,
+       498,
+       28
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תמה: הרי טבעות ככלים הניטלים בחצר, והנאכ",
+      "rect": [
+       471,
+       9819,
+       498,
+       28
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L11-dup-row": 1,
+     "L18-heading-no-space": 6,
+     "L21-daf-jump": 1
+    },
+    "rows": 356,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "עוד",
+   "i": 11,
+   "key": "עוד#1",
+   "shot": "shots/moed-katan/desktop/btn-011.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       6521,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       471,
+       4093,
+       498,
+       34
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מקבלין לאחר המועד, ובלבד שלא ימדוד ושלא ",
+      "rect": [
+       471,
+       7099,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: חמורה שתבעה - מרביעין עליה שלא תצטנן, וש",
+      "rect": [
+       471,
+       7140,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: אף בשכר יש הפסד, כאביי: אמרה לי אם: שש ס",
+      "rect": [
+       471,
+       7388,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מועד כשבת: יש פטור אבל אסור, ויש מותר לכ",
+      "rect": [
+       471,
+       7468,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תנאי היא: אין מערימין, ולריב\"י מערימין.ה",
+      "rect": [
+       471,
+       7660,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תמה: הרי טבעות ככלים הניטלים בחצר, והנאכ",
+      "rect": [
+       471,
+       7760,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L11-dup-row": 1,
+     "L18-heading-no-space": 6,
+     "L21-daf-jump": 1
+    },
+    "rows": 356,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "הצג או הסתר את פסקאות הסיכום בסוגיות (נש",
+   "i": 12,
+   "key": "הצג או הסתר את פסקאות הסיכום בסוגיות (נש#1",
+   "shot": "shots/moed-katan/desktop/btn-012.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       6521,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       471,
+       4093,
+       498,
+       34
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מקבלין לאחר המועד, ובלבד שלא ימדוד ושלא ",
+      "rect": [
+       471,
+       7099,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: חמורה שתבעה - מרביעין עליה שלא תצטנן, וש",
+      "rect": [
+       471,
+       7140,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: אף בשכר יש הפסד, כאביי: אמרה לי אם: שש ס",
+      "rect": [
+       471,
+       7388,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מועד כשבת: יש פטור אבל אסור, ויש מותר לכ",
+      "rect": [
+       471,
+       7468,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תנאי היא: אין מערימין, ולריב\"י מערימין.ה",
+      "rect": [
+       471,
+       7660,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תמה: הרי טבעות ככלים הניטלים בחצר, והנאכ",
+      "rect": [
+       471,
+       7760,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L11-dup-row": 1,
+     "L18-heading-no-space": 6,
+     "L21-daf-jump": 1
+    },
+    "rows": 356,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 14,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#1",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 15,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#2",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 16,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#3",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 17,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#4",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 18,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#5",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 19,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#6",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 20,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#7",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 21,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#8",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 22,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#9",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 23,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#10",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 24,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#11",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 25,
+   "key": "צורת הדף (Alt+צ)#1",
+   "shot": "shots/moed-katan/desktop/btn-025.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       802,
+       6521,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       802,
+       4093,
+       498,
+       34
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מקבלין לאחר המועד, ובלבד שלא ימדוד ושלא ",
+      "rect": [
+       802,
+       7099,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: חמורה שתבעה - מרביעין עליה שלא תצטנן, וש",
+      "rect": [
+       802,
+       7140,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: אף בשכר יש הפסד, כאביי: אמרה לי אם: שש ס",
+      "rect": [
+       802,
+       7388,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מועד כשבת: יש פטור אבל אסור, ויש מותר לכ",
+      "rect": [
+       802,
+       7468,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תנאי היא: אין מערימין, ולריב\"י מערימין.ה",
+      "rect": [
+       802,
+       7660,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תמה: הרי טבעות ככלים הניטלים בחצר, והנאכ",
+      "rect": [
+       802,
+       7760,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L11-dup-row": 1,
+     "L18-heading-no-space": 6,
+     "L21-daf-jump": 1
+    },
+    "rows": 356,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 26,
+   "key": "צורת הדף (Alt+צ)#2",
+   "shot": "shots/moed-katan/desktop/btn-026.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       802,
+       6521,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       802,
+       4093,
+       498,
+       34
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מקבלין לאחר המועד, ובלבד שלא ימדוד ושלא ",
+      "rect": [
+       802,
+       7099,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: חמורה שתבעה - מרביעין עליה שלא תצטנן, וש",
+      "rect": [
+       802,
+       7140,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: אף בשכר יש הפסד, כאביי: אמרה לי אם: שש ס",
+      "rect": [
+       802,
+       7388,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מועד כשבת: יש פטור אבל אסור, ויש מותר לכ",
+      "rect": [
+       802,
+       7468,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תנאי היא: אין מערימין, ולריב\"י מערימין.ה",
+      "rect": [
+       802,
+       7660,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תמה: הרי טבעות ככלים הניטלים בחצר, והנאכ",
+      "rect": [
+       802,
+       7760,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L11-dup-row": 1,
+     "L18-heading-no-space": 6,
+     "L21-daf-jump": 1
+    },
+    "rows": 356,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 27,
+   "key": "צורת הדף (Alt+צ)#3",
+   "shot": "shots/moed-katan/desktop/btn-027.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       802,
+       6521,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       802,
+       4093,
+       498,
+       34
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מקבלין לאחר המועד, ובלבד שלא ימדוד ושלא ",
+      "rect": [
+       802,
+       7099,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: חמורה שתבעה - מרביעין עליה שלא תצטנן, וש",
+      "rect": [
+       802,
+       7140,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: אף בשכר יש הפסד, כאביי: אמרה לי אם: שש ס",
+      "rect": [
+       802,
+       7388,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מועד כשבת: יש פטור אבל אסור, ויש מותר לכ",
+      "rect": [
+       802,
+       7468,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תנאי היא: אין מערימין, ולריב\"י מערימין.ה",
+      "rect": [
+       802,
+       7660,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תמה: הרי טבעות ככלים הניטלים בחצר, והנאכ",
+      "rect": [
+       802,
+       7760,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L11-dup-row": 1,
+     "L18-heading-no-space": 6,
+     "L21-daf-jump": 1
+    },
+    "rows": 356,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 28,
+   "key": "צורת הדף (Alt+צ)#4",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 29,
+   "key": "צורת הדף (Alt+צ)#5",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 30,
+   "key": "צורת הדף (Alt+צ)#6",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 31,
+   "key": "צורת הדף (Alt+צ)#7",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 32,
+   "key": "צורת הדף (Alt+צ)#8",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 33,
+   "key": "צורת הדף (Alt+צ)#9",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 34,
+   "key": "צורת הדף (Alt+צ)#10",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 35,
+   "key": "צורת הדף (Alt+צ)#11",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "moed-katan",
+   "vp": "desktop",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 36,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/moed-katan/desktop/btn-036.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …פרק שני : - מי שהפך…",
+      "rect": [
+       471,
+       6521,
+       498,
+       71
+      ],
+      "daf": "יא."
+     },
+     {
+      "rule": "L11-dup-row",
+      "sev": "high",
+      "text": "שורה כפולה: אֵין חוֹפְרִין כּוּכִין וּקְבָרוֹת",
+      "rect": [
+       471,
+       4093,
+       498,
+       34
+      ],
+      "daf": "ח:"
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מקבלין לאחר המועד, ובלבד שלא ימדוד ושלא ",
+      "rect": [
+       471,
+       7099,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: חמורה שתבעה - מרביעין עליה שלא תצטנן, וש",
+      "rect": [
+       471,
+       7140,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: אף בשכר יש הפסד, כאביי: אמרה לי אם: שש ס",
+      "rect": [
+       471,
+       7388,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: מועד כשבת: יש פטור אבל אסור, ויש מותר לכ",
+      "rect": [
+       471,
+       7468,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תנאי היא: אין מערימין, ולריב\"י מערימין.ה",
+      "rect": [
+       471,
+       7660,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L18-heading-no-space",
+      "sev": "med",
+      "text": "כותרת בלי רווח לפניה: תמה: הרי טבעות ככלים הניטלים בחצר, והנאכ",
+      "rect": [
+       471,
+       7760,
+       498,
+       20
+      ],
+      "daf": "יב."
+     },
+     {
+      "rule": "L21-daf-jump",
+      "sev": "high",
+      "text": "רצף ציוני הדף נשבר: ה. ← ז."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 1,
+     "L11-dup-row": 1,
+     "L18-heading-no-space": 6,
+     "L21-daf-jump": 1
+    },
+    "rows": 356,
+    "fonts": {
+     "Vilna": 411,
+     "Frank": 262
+    },
+    "url": "https://leokmei.com/moed-katan.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  }
+ ],
+ "net": {
+  "phone": {
+   "foreign": {
+    "static.cloudflareinsights.com": 25,
+    "leokmei-suggest.m7654301.workers.dev": 64,
+    "www.clarity.ms": 13,
+    "scripts.clarity.ms": 13,
+    "c.clarity.ms": 2,
+    "c.bing.com": 1,
+    "t.clarity.ms": 5,
+    "f.clarity.ms": 8,
+    "cloudflareinsights.com": 1,
+    "i.clarity.ms": 2,
+    "e.clarity.ms": 5,
+    "s.clarity.ms": 2,
+    "p.clarity.ms": 6,
+    "a.clarity.ms": 3,
+    "h.clarity.ms": 3
+   },
+   "bad": {},
+   "requests": 573
+  },
+  "tablet-p": {
+   "foreign": {
+    "static.cloudflareinsights.com": 2,
+    "leokmei-suggest.m7654301.workers.dev": 6,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "c.clarity.ms": 2,
+    "p.clarity.ms": 3,
+    "c.bing.com": 1
+   },
+   "bad": {},
+   "requests": 68
+  },
+  "tablet-l": {
+   "foreign": {
+    "static.cloudflareinsights.com": 2,
+    "leokmei-suggest.m7654301.workers.dev": 6,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "c.clarity.ms": 2,
+    "c.bing.com": 1,
+    "i.clarity.ms": 3
+   },
+   "bad": {},
+   "requests": 68
+  },
+  "desktop": {
+   "foreign": {
+    "static.cloudflareinsights.com": 42,
+    "leokmei-suggest.m7654301.workers.dev": 124,
+    "www.clarity.ms": 21,
+    "scripts.clarity.ms": 21,
+    "c.clarity.ms": 16,
+    "f.clarity.ms": 3,
+    "c.bing.com": 8,
+    "l.clarity.ms": 7,
+    "j.clarity.ms": 6,
+    "cloudflareinsights.com": 1,
+    "b.clarity.ms": 14,
+    "o.clarity.ms": 9,
+    "s.clarity.ms": 3,
+    "u.clarity.ms": 7,
+    "q.clarity.ms": 7,
+    "i.clarity.ms": 6,
+    "t.clarity.ms": 2,
+    "e.clarity.ms": 3
+   },
+   "bad": {},
+   "requests": 1174
+  },
+  "wide": {
+   "foreign": {
+    "static.cloudflareinsights.com": 2,
+    "leokmei-suggest.m7654301.workers.dev": 6,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "c.clarity.ms": 2,
+    "c.bing.com": 1,
+    "r.clarity.ms": 3
+   },
+   "bad": {},
+   "requests": 68
+  }
+ },
+ "errors": [],
+ "daf_order": {
+  "moed-katan": []
+ },
+ "breaker_metrics": {
+  "slow3g": {
+   "first_row_s": 18.0,
+   "kb": 1526
+  },
+  "sitemap_urls": 5056,
+  "contrast_dark": 16.34138284684401,
+  "contrast_hc": 21,
+  "text200_overflow": 0,
+  "nojs_text": 107
+ },
+ "finished": "2026-12-18T09:34:08.419743Z",
+ "args": {
+  "site": "leokmei",
+  "only": "moed-katan",
+  "out": "",
+  "parts": "flow,buttons,print",
+  "viewports": "",
+  "print_profiles": "a4lg,b5lg,book",
+  "all_booklets": false,
+  "max_tiles": 400,
+  "sample": 24,
+  "max_buttons": 60,
+  "max_pages": 40,
+  "pause": 1.5,
+  "shard": "",
+  "no_breaker": false,
+  "breaker_slug": "bava-batra",
+  "breaker_missing": "כ."
+ }
+}

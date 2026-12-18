@@ -235,6 +235,14 @@
     var lz = document.querySelectorAll('#flow .row.lz').length; if (lz) add('L24-lazy-left', 'info', null, 'שורות שלא נפרסו בסוף הסריקה: ' + lz);
     /* L26 (16.12.2026): מסך ראשון ריק - בפסחים בטלפון נפתח עמוד עם שורה אחת (עמוד בלי ציון דף), כל השאר ריק */
     if (rows.length < 4) add('L26-first-screen-empty', 'high', null, 'בדף נפרסו רק ' + rows.length + ' שורות - מסך ריק לגולש');
+    /* L27 (18.12.2026): מסך ראשון דליל - הוורד נפתח על שורה בודדת והשאר מתחת לקפל / בעמוד הבא (יבמות ומגילה בטאבלט: כותרת ואז לבן).
+       נמדד במה שנראה בפועל בחלון, רק כשהדף בראשו ויש מעל 20 שורות בפריסה */
+    if (rows.length > 20 && (window.scrollY || 0) < 50) {
+      var inView = rows.filter(function (r) { var b = r.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight && txt(r).length > 3; });
+      /* בתצוגת ספר פרק נפתח בעמוד חדש (תכנון): עמוד שלפני פתיחת פרק דליל בכוונה */
+      var opener = rows.some(function (r) { return /perek-start/.test(r.className) && inView.indexOf(r) < 0 && r.getBoundingClientRect().left < 0 === false || /perek-start/.test(r.className) && inView.indexOf(r) < 0; });
+      if (inView.length < 3 && !(document.querySelector('#flow.book') && opener)) add('L27-first-screen-sparse', 'medium', null, 'במסך הראשון נראות רק ' + inView.length + ' שורות מתוך ' + rows.length + ' (' + innerWidth + 'x' + innerHeight + ')');
+    }
   }
   return { v: V, counts: cnt, rows: rows.length, fonts: fams, url: location.href, w: innerWidth, h: innerHeight };
 })

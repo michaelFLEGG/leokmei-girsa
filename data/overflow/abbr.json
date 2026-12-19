@@ -110,8 +110,8 @@
   {
    "long": "כל שכן",
    "short": "כ\"ש",
-   "nLong": 25,
-   "nShort": 421,
+   "nLong": 23,
+   "nShort": 423,
    "kind": "abbr"
   },
   {
@@ -300,7 +300,7 @@
    "long": "דבר אחר",
    "short": "ד\"א",
    "nLong": 122,
-   "nShort": 125,
+   "nShort": 124,
    "kind": "abbr"
   },
   {

@@ -58,8 +58,9 @@ jobs:
             python tools/overflow/learn.py --slug $s || echo "::warning::הלמידה נכשלה ב-$s"
           done
           # 17.11.2026: הכרעות העימוד של מיכאל במצב דפוס (pm-<מסכת>) - חומר הלימוד של כללי העימוד, לכל המסכתות שיש להן
-          for s in $(python -c "import json;print(' '.join(json.load(open('data/overflow/config.json')).get('all') or []))" 2>/dev/null || echo berakhot); do
-            python tools/overflow/pm_learn.py --slug $s || true
+          # 20.12.2026: הרשימה מ-plan.py --all. קודם נקרא מפתח "all" שאינו ב-config.json, הלולאה הייתה ריקה ולא נמשך דבר מאז 17.11
+          for s in $(python tools/overflow/plan.py --all | python -c "import json,sys;print(' '.join(json.load(sys.stdin)))"); do
+            python tools/overflow/pm_learn.py --slug $s || echo "::warning::משיכת הכרעות מצב דפוס נכשלה ב-$s"
           done
           python tools/overflow/abbr.py || echo "::warning::רשימת הקיצורים לא נבנתה מחדש (אין קובצי וורד בענן), נשארת הקודמת"
           git config user.name "leokmei-overflow"

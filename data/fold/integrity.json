@@ -1,5 +1,5 @@
 {
- "when": "2026-12-19T07:21:02Z",
+ "when": "2026-12-20T07:27:27Z",
  "masechtot": {
   "berakhot": {
    "tos": {
@@ -21559,7 +21559,7 @@
     "L20261201-makkot-2": {
      "n": 1,
      "certain": 1,
-     "applied": 0,
+     "applied": 1,
      "sample": [
       {
        "daf": "סג.",
@@ -67668,7 +67668,7 @@
     "p98b": {
      "n": 7,
      "certain": 7,
-     "applied": 0,
+     "applied": 7,
      "sample": [
       {
        "daf": "ז:",
@@ -67723,7 +67723,7 @@
     "p98d": {
      "n": 6,
      "certain": 6,
-     "applied": 0,
+     "applied": 6,
      "sample": [
       {
        "daf": "ח.",
@@ -662036,8 +662036,8 @@
    "rules": {
     "17": {
      "n": 16,
-     "certain": 0,
-     "applied": 0,
+     "certain": 1,
+     "applied": 1,
      "sample": [
       {
        "daf": "ב.",
@@ -662178,8 +662178,8 @@
        "daf": "לא:",
        "ek": "u2632.1",
        "t": "כראב\"מ: מה מכר ראשון לשני? כל זכות שתבוא לידו ובכללה שיחלט לו",
-       "certain": false,
-       "why": "נערך לאחרונה",
+       "certain": true,
+       "why": "",
        "side": "לרי\"ו",
        "x": "כראב\"מ:"
       }
@@ -841488,7 +841488,7 @@
     "L20261127-bava-b-4": {
      "n": 1,
      "certain": 1,
-     "applied": 0,
+     "applied": 1,
      "sample": [
       {
        "daf": "לב:",

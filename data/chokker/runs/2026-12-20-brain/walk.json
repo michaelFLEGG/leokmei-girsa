@@ -1,0 +1,5234 @@
+{
+ "started": "2026-12-20T09:31:57.439892Z",
+ "screens": [
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "mode": "flow",
+   "t_dom": 1.69,
+   "t_first_row": 2.03,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "6",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       333,
+       802,
+       45,
+       19
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       333,
+       2141,
+       45,
+       19
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       333,
+       2793,
+       45,
+       19
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       333,
+       3949,
+       45,
+       19
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       333,
+       4419,
+       45,
+       19
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       333,
+       4584,
+       45,
+       19
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1,
+     "L13-side-long": 6
+    },
+    "rows": 82,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 124
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/meilah/phone/flow-0000.jpg",
+     "dh": "0b371f350f273f47"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/meilah/phone/flow-0001.jpg",
+     "dh": "0b371f350f273f47"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "tablet-p",
+   "mode": "flow",
+   "t_dom": 0.73,
+   "t_first_row": 0.76,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       543,
+       948,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       543,
+       2542,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       543,
+       3319,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       543,
+       4695,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       543,
+       5255,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       543,
+       5452,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 82,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 124
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/meilah/tablet-p/flow-0000.jpg",
+     "dh": "1f0f1f0f0f070f86"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/meilah/tablet-p/flow-0001.jpg",
+     "dh": "1f0f1f0f0f070f86"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "tablet-p",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       -106,
+       537,
+       104,
+       45
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       -2331,
+       673,
+       117,
+       19
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       -3814,
+       374,
+       115,
+       19
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       -6039,
+       119,
+       114,
+       19
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       -6780,
+       181,
+       135,
+       19
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       -6780,
+       466,
+       124,
+       19
+      ]
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 88,
+    "fonts": {
+     "Vilna": 98,
+     "VilnaG": 12,
+     "Frank": 137
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/meilah/tablet-p/book-0000.jpg",
+     "dh": "4886be8e8e961eec"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/meilah/tablet-p/book-0001.jpg",
+     "dh": "4886be8e8e961eec"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "tablet-l",
+   "mode": "flow",
+   "t_dom": 0.72,
+   "t_first_row": 0.77,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       257,
+       326,
+       92,
+       11
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       -809,
+       505,
+       84,
+       14
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       -1342,
+       604,
+       83,
+       14
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       -2408,
+       529,
+       82,
+       14
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       -2941,
+       349,
+       97,
+       14
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       -2941,
+       565,
+       89,
+       14
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 90,
+    "fonts": {
+     "Vilna": 97,
+     "VilnaG": 9,
+     "Frank": 132
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/meilah/tablet-l/flow-0000.jpg",
+     "dh": "5a5e5e4a4e1e4ee2"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/meilah/tablet-l/flow-0001.jpg",
+     "dh": "5a5e5e4a4e1e4ee2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "tablet-l",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       257,
+       326,
+       92,
+       11
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       -809,
+       505,
+       84,
+       14
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       -1342,
+       604,
+       83,
+       14
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       -2408,
+       529,
+       82,
+       14
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       -2941,
+       349,
+       97,
+       14
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       -2941,
+       565,
+       89,
+       14
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 90,
+    "fonts": {
+     "Vilna": 97,
+     "VilnaG": 9,
+     "Frank": 134
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/meilah/tablet-l/book-0000.jpg",
+     "dh": "5a5e5e4a4e1e4ee2"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/meilah/tablet-l/book-0001.jpg",
+     "dh": "5a5e5e4a4e1e4ee2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "mode": "flow",
+   "t_dom": 0.65,
+   "t_first_row": 0.87,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       471,
+       7268,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       853,
+       1120,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       853,
+       2714,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       853,
+       3491,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       853,
+       4867,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       853,
+       5427,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       853,
+       5623,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/meilah/desktop/flow-0000.jpg",
+     "dh": "0c4e4e4e4e4c0094"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/meilah/desktop/flow-0001.jpg",
+     "dh": "0c4e4e4e4e4c0094"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       590,
+       486,
+       82,
+       41
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       1226,
+       2062,
+       100,
+       16
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       590,
+       2311,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       590,
+       3404,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       1226,
+       4321,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       590,
+       3823,
+       106,
+       16
+      ]
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 89,
+    "fonts": {
+     "Vilna": 98,
+     "VilnaG": 10,
+     "Frank": 135
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/meilah/desktop/book-0000.jpg",
+     "dh": "3333333333332bcd"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/meilah/desktop/book-0001.jpg",
+     "dh": "3333333333332bcd"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "wide",
+   "mode": "flow",
+   "t_dom": 0.78,
+   "t_first_row": 0.82,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       711,
+       7268,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       1093,
+       1120,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       1093,
+       2714,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       1093,
+       3491,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       1093,
+       4867,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       1093,
+       5427,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       1093,
+       5623,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 172
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/meilah/wide/flow-0000.jpg",
+     "dh": "4c4c4c0c4c4c0c12"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/meilah/wide/flow-0001.jpg",
+     "dh": "4c4c4c0c4c4c0c12"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "wide",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       830,
+       486,
+       82,
+       41
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       1466,
+       2062,
+       100,
+       16
+      ]
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       830,
+       2311,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       830,
+       3404,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       1466,
+       4321,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       830,
+       3823,
+       106,
+       16
+      ]
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 89,
+    "fonts": {
+     "Vilna": 98,
+     "VilnaG": 10,
+     "Frank": 135
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/meilah/wide/book-0000.jpg",
+     "dh": "373636373636360e"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/meilah/wide/book-0001.jpg",
+     "dh": "373636373636360e"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "breaker",
+   "vp": "mixed",
+   "mode": "breaker",
+   "probe": {
+    "v": []
+   },
+   "errors": []
+  }
+ ],
+ "print": [
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק ראשון|קדשי קדשים",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%A7%D7%93%D7%A9%D7%99+%D7%A7%D7%93%D7%A9%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%91.&to=%D7%96%3A",
+   "state": "done",
+   "t_layout": 8.1,
+   "report": {
+    "warn": [
+     "5 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ט', י', י\"א, י\"ב, י\"ג"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-1-a4lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 216.6,
+     "left_bottom_mm": 206.3,
+     "diff_mm": 10.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+PFTFrank-Bold": 5,
+     "EAAAAA+FrankRuehl": 4
+    },
+    "thumbs": [
+     "shots/meilah/print/1-a4lg-p001.jpg",
+     "shots/meilah/print/1-a4lg-p002.jpg",
+     "shots/meilah/print/1-a4lg-p003.jpg",
+     "shots/meilah/print/1-a4lg-p004.jpg",
+     "shots/meilah/print/1-a4lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "קדשי קדשים"
+    ],
+    "hadran_late": [
+     "קדשי קדשים"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק ראשון|קדשי קדשים",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%A7%D7%93%D7%A9%D7%99+%D7%A7%D7%93%D7%A9%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%91.&to=%D7%96%3A",
+   "state": "done",
+   "t_layout": 8.5,
+   "report": {
+    "warn": [
+     "5 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ט', י', י\"א, י\"ב, י\"ג"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-1-b5lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 180.3,
+     "left_bottom_mm": 171.9,
+     "diff_mm": 8.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+PFTFrank-Bold": 5,
+     "EAAAAA+FrankRuehl": 4
+    },
+    "thumbs": [
+     "shots/meilah/print/1-b5lg-p001.jpg",
+     "shots/meilah/print/1-b5lg-p002.jpg",
+     "shots/meilah/print/1-b5lg-p003.jpg",
+     "shots/meilah/print/1-b5lg-p004.jpg",
+     "shots/meilah/print/1-b5lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "קדשי קדשים"
+    ],
+    "hadran_late": [
+     "קדשי קדשים"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק ראשון|קדשי קדשים",
+   "profile": "book",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%A7%D7%93%D7%A9%D7%99+%D7%A7%D7%93%D7%A9%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%91.&to=%D7%96%3A&lay=book",
+   "state": "done",
+   "t_layout": 8.9,
+   "report": {
+    "warn": [
+     "5 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ט', י', י\"א, י\"ב, י\"ג"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-1-book.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     297.0,
+     209.9
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 153.2,
+     "left_bottom_mm": 59.2,
+     "diff_mm": 94.0
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+PFTFrank-Bold": 5,
+     "EAAAAA+FrankRuehl": 4
+    },
+    "thumbs": [
+     "shots/meilah/print/1-book-p001.jpg",
+     "shots/meilah/print/1-book-p002.jpg",
+     "shots/meilah/print/1-book-p003.jpg",
+     "shots/meilah/print/1-book-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "קדשי קדשים"
+    ],
+    "hadran_late": [
+     "קדשי קדשים"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק שני|חטאת העוף",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99%7C%D7%97%D7%98%D7%90%D7%AA+%D7%94%D7%A2%D7%95%D7%A3&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%97.&to=%D7%99.",
+   "state": "done",
+   "t_layout": 4.6,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-2-a4lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 30.2,
+     "left_bottom_mm": 54.2,
+     "diff_mm": 24.0
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 3,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/meilah/print/2-a4lg-p001.jpg",
+     "shots/meilah/print/2-a4lg-p002.jpg",
+     "shots/meilah/print/2-a4lg-p003.jpg",
+     "shots/meilah/print/2-a4lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "חטאת העוף"
+    ],
+    "hadran_late": [
+     "חטאת העוף"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק שני|חטאת העוף",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99%7C%D7%97%D7%98%D7%90%D7%AA+%D7%94%D7%A2%D7%95%D7%A3&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%97.&to=%D7%99.",
+   "state": "done",
+   "t_layout": 4.6,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-2-b5lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 29.3,
+     "left_bottom_mm": 48.7,
+     "diff_mm": 19.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 3,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/meilah/print/2-b5lg-p001.jpg",
+     "shots/meilah/print/2-b5lg-p002.jpg",
+     "shots/meilah/print/2-b5lg-p003.jpg",
+     "shots/meilah/print/2-b5lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "חטאת העוף"
+    ],
+    "hadran_late": [
+     "חטאת העוף"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק שלישי|ולד חטאת",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%95%D7%9C%D7%93+%D7%97%D7%98%D7%90%D7%AA&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%99%3A&to=%D7%99%D7%93%3A",
+   "state": "done",
+   "t_layout": 8.0,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ל'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-3-a4lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 269.6,
+     "left_bottom_mm": 274.8,
+     "diff_mm": 5.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+FrankRuehl": 4,
+     "EAAAAA+PFTFrank-Bold": 4
+    },
+    "thumbs": [
+     "shots/meilah/print/3-a4lg-p001.jpg",
+     "shots/meilah/print/3-a4lg-p002.jpg",
+     "shots/meilah/print/3-a4lg-p003.jpg",
+     "shots/meilah/print/3-a4lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ולד חטאת"
+    ],
+    "hadran_late": [
+     "ולד חטאת"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק שלישי|ולד חטאת",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%95%D7%9C%D7%93+%D7%97%D7%98%D7%90%D7%AA&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%99%3A&to=%D7%99%D7%93%3A",
+   "state": "done",
+   "t_layout": 8.3,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ל'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-3-b5lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 223.2,
+     "left_bottom_mm": 230.2,
+     "diff_mm": 7.1
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+FrankRuehl": 4,
+     "EAAAAA+PFTFrank-Bold": 4
+    },
+    "thumbs": [
+     "shots/meilah/print/3-b5lg-p001.jpg",
+     "shots/meilah/print/3-b5lg-p002.jpg",
+     "shots/meilah/print/3-b5lg-p003.jpg",
+     "shots/meilah/print/3-b5lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ולד חטאת"
+    ],
+    "hadran_late": [
+     "ולד חטאת"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק ד|קדשי מזבח",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%93%7C%D7%A7%D7%93%D7%A9%D7%99+%D7%9E%D7%96%D7%91%D7%97&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%98%D7%95.&to=%D7%99%D7%96%3A",
+   "state": "done",
+   "t_layout": 5.3,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: כ\"ה"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-4-a4lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 172.4,
+     "left_bottom_mm": 161.3,
+     "diff_mm": 11.1
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/meilah/print/4-a4lg-p001.jpg",
+     "shots/meilah/print/4-a4lg-p002.jpg",
+     "shots/meilah/print/4-a4lg-p003.jpg",
+     "shots/meilah/print/4-a4lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "קדשי מזבח"
+    ],
+    "hadran_late": [
+     "קדשי מזבח"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק ד|קדשי מזבח",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%93%7C%D7%A7%D7%93%D7%A9%D7%99+%D7%9E%D7%96%D7%91%D7%97&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%98%D7%95.&to=%D7%99%D7%96%3A",
+   "state": "done",
+   "t_layout": 5.4,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: כ\"ה"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-4-b5lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 144.5,
+     "left_bottom_mm": 135.5,
+     "diff_mm": 9.0
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/meilah/print/4-b5lg-p001.jpg",
+     "shots/meilah/print/4-b5lg-p002.jpg",
+     "shots/meilah/print/4-b5lg-p003.jpg",
+     "shots/meilah/print/4-b5lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "קדשי מזבח"
+    ],
+    "hadran_late": [
+     "קדשי מזבח"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק חמישי|הנהנה מן ההקדש",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%97%D7%9E%D7%99%D7%A9%D7%99%7C%D7%94%D7%A0%D7%94%D7%A0%D7%94+%D7%9E%D7%9F+%D7%94%D7%94%D7%A7%D7%93%D7%A9&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%99%D7%97.&to=%D7%99%D7%98%3A",
+   "state": "done",
+   "t_layout": 4.5,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: י\"א"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-5-a4lg.pdf",
+   "measure": {
+    "pages": 3,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 2,
+     "right_bottom_mm": 175.4,
+     "left_bottom_mm": 161.9,
+     "diff_mm": 13.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 3,
+     "BAAAAA+BAWVilna-Bold": 3,
+     "CAAAAA+BAVilna-Regular": 3,
+     "DAAAAA+PFTFrank-Bold": 3,
+     "EAAAAA+FrankRuehl": 2
+    },
+    "thumbs": [
+     "shots/meilah/print/5-a4lg-p001.jpg",
+     "shots/meilah/print/5-a4lg-p002.jpg",
+     "shots/meilah/print/5-a4lg-p003.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הנהנה"
+    ],
+    "hadran_late": [
+     "הנהנה"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק חמישי|הנהנה מן ההקדש",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%97%D7%9E%D7%99%D7%A9%D7%99%7C%D7%94%D7%A0%D7%94%D7%A0%D7%94+%D7%9E%D7%9F+%D7%94%D7%94%D7%A7%D7%93%D7%A9&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%99%D7%97.&to=%D7%99%D7%98%3A",
+   "state": "done",
+   "t_layout": 4.5,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: י\"א"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-5-b5lg.pdf",
+   "measure": {
+    "pages": 3,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 2,
+     "right_bottom_mm": 146.9,
+     "left_bottom_mm": 135.9,
+     "diff_mm": 10.9
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 3,
+     "BAAAAA+BAWVilna-Bold": 3,
+     "CAAAAA+BAVilna-Regular": 3,
+     "DAAAAA+PFTFrank-Bold": 3,
+     "EAAAAA+FrankRuehl": 2
+    },
+    "thumbs": [
+     "shots/meilah/print/5-b5lg-p001.jpg",
+     "shots/meilah/print/5-b5lg-p002.jpg",
+     "shots/meilah/print/5-b5lg-p003.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הנהנה"
+    ],
+    "hadran_late": [
+     "הנהנה"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק שישי|השליח שעשה",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%99%D7%A9%D7%99%7C%D7%94%D7%A9%D7%9C%D7%99%D7%97+%D7%A9%D7%A2%D7%A9%D7%94&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9B.&to=%D7%9B%D7%91.",
+   "state": "done",
+   "t_layout": 3.4,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ח'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "balMid",
+     "pooled",
+     "balDbg",
+     "perekBalanced",
+     "ySlices"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-6-a4lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [
+     [
+      1,
+      142.7
+     ]
+    ],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 155.0,
+     "left_bottom_mm": 182.5,
+     "diff_mm": 27.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+FrankRuehl": 3,
+     "EAAAAA+PFTFrank-Bold": 5
+    },
+    "thumbs": [
+     "shots/meilah/print/6-a4lg-p001.jpg",
+     "shots/meilah/print/6-a4lg-p002.jpg",
+     "shots/meilah/print/6-a4lg-p003.jpg",
+     "shots/meilah/print/6-a4lg-p004.jpg",
+     "shots/meilah/print/6-a4lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הנהנה",
+     "השליח שעשה שליחותו"
+    ],
+    "hadran_late": [
+     "השליח שעשה שליחותו"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "perek": "פרק שישי|השליח שעשה",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/meilah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%99%D7%A9%D7%99%7C%D7%94%D7%A9%D7%9C%D7%99%D7%97+%D7%A9%D7%A2%D7%A9%D7%94&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9B.&to=%D7%9B%D7%91.",
+   "state": "done",
+   "t_layout": 3.3,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ח'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "balMid",
+     "pooled",
+     "balDbg",
+     "perekBalanced"
+    ],
+    "error": null
+   },
+   "pdf": "print/meilah-6-b5lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [
+     [
+      1,
+      119.4
+     ],
+     [
+      2,
+      168.1
+     ]
+    ],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 130.4,
+     "left_bottom_mm": 152.7,
+     "diff_mm": 22.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+FrankRuehl": 3,
+     "EAAAAA+PFTFrank-Bold": 5
+    },
+    "thumbs": [
+     "shots/meilah/print/6-b5lg-p001.jpg",
+     "shots/meilah/print/6-b5lg-p002.jpg",
+     "shots/meilah/print/6-b5lg-p003.jpg",
+     "shots/meilah/print/6-b5lg-p004.jpg",
+     "shots/meilah/print/6-b5lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הנהנה",
+     "השליח שעשה שליחותו"
+    ],
+    "hadran_late": [
+     "השליח שעשה שליחותו"
+    ]
+   },
+   "errors": []
+  }
+ ],
+ "buttons": [
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "לדף הבית",
+   "i": 0,
+   "key": "לדף הבית#1",
+   "shot": "shots/meilah/phone/btn-000.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilna": 7,
+     "LGVilnaXB": 4,
+     "Vilna": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "בחירת מסכת או דף",
+   "i": 1,
+   "key": "בחירת מסכת או דף#1",
+   "shot": "shots/meilah/phone/btn-001.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "6",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       333,
+       802,
+       45,
+       19
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       333,
+       2141,
+       45,
+       19
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       333,
+       2793,
+       45,
+       19
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       333,
+       3949,
+       45,
+       19
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       333,
+       4419,
+       45,
+       19
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       333,
+       4584,
+       45,
+       19
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1,
+     "L13-side-long": 6
+    },
+    "rows": 82,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 126
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "חזרה מהירה",
+   "i": 2,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/meilah/phone/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "6",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       254,
+       314,
+       72,
+       9
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       269,
+       728,
+       57,
+       9
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       270,
+       989,
+       55,
+       9
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       271,
+       1337,
+       55,
+       9
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       260,
+       1499,
+       65,
+       9
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       265,
+       1562,
+       60,
+       9
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1,
+     "L13-side-long": 6
+    },
+    "rows": 74,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 126
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "חיפוש",
+   "i": 3,
+   "key": "חיפוש#1",
+   "shot": "shots/meilah/phone/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "6",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       259,
+       312,
+       66,
+       9
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       273,
+       721,
+       52,
+       9
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       274,
+       979,
+       51,
+       9
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       275,
+       1323,
+       51,
+       9
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       265,
+       1482,
+       60,
+       9
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       270,
+       1544,
+       55,
+       9
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1,
+     "L13-side-long": 6
+    },
+    "rows": 74,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 126
+    },
+    "url": "https://leokmei.com/meilah.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "הש\"ס",
+   "i": 4,
+   "key": "הש\"ס#1",
+   "shot": "shots/meilah/phone/btn-004.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "Vilna": 45,
+     "LGVilnaXB": 1,
+     "LGVilna": 8
+    },
+    "url": "https://leokmei.com/masechet.html?m=meilah",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "דף קודם",
+   "i": 5,
+   "key": "דף קודם#1",
+   "shot": "shots/meilah/phone/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       71,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "6",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       259,
+       279,
+       66,
+       9
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       273,
+       688,
+       52,
+       9
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       274,
+       946,
+       51,
+       9
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       275,
+       1290,
+       51,
+       9
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       265,
+       1449,
+       60,
+       9
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       270,
+       1511,
+       55,
+       9
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1,
+     "L13-side-long": 6
+    },
+    "rows": 74,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 126
+    },
+    "url": "https://leokmei.com/meilah.html#p=0&daf=%D7%91.",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "דף הבא",
+   "i": 6,
+   "key": "דף הבא#1",
+   "shot": "shots/meilah/phone/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       -199,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "6",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       259,
+       9,
+       66,
+       9
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       273,
+       418,
+       52,
+       9
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       274,
+       676,
+       51,
+       9
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       275,
+       1020,
+       51,
+       9
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       265,
+       1179,
+       60,
+       9
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       270,
+       1241,
+       55,
+       9
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1,
+     "L13-side-long": 6
+    },
+    "rows": 74,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 126
+    },
+    "url": "https://leokmei.com/meilah.html#p=0&daf=%D7%92.",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "גמרא",
+   "i": 7,
+   "key": "גמרא#1",
+   "shot": "shots/meilah/phone/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "6",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       259,
+       312,
+       66,
+       9
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       273,
+       721,
+       52,
+       9
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       274,
+       979,
+       51,
+       9
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       275,
+       1323,
+       51,
+       9
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       265,
+       1482,
+       60,
+       9
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       270,
+       1544,
+       55,
+       9
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1,
+     "L13-side-long": 6
+    },
+    "rows": 74,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 126
+    },
+    "url": "https://leokmei.com/meilah.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": [
+    "console.error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+   ]
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "תוס'",
+   "i": 8,
+   "key": "תוס'#1",
+   "shot": "shots/meilah/phone/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "6",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       259,
+       312,
+       66,
+       9
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       273,
+       721,
+       52,
+       9
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       274,
+       979,
+       51,
+       9
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       275,
+       1323,
+       51,
+       9
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       265,
+       1482,
+       60,
+       9
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       270,
+       1544,
+       55,
+       9
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1,
+     "L13-side-long": 6
+    },
+    "rows": 74,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 126
+    },
+    "url": "https://leokmei.com/meilah.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "עוד",
+   "i": 9,
+   "key": "עוד#1",
+   "shot": "shots/meilah/phone/btn-009.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "6",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       259,
+       312,
+       66,
+       9
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       273,
+       721,
+       52,
+       9
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       274,
+       979,
+       51,
+       9
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       275,
+       1323,
+       51,
+       9
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       265,
+       1482,
+       60,
+       9
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       270,
+       1544,
+       55,
+       9
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1,
+     "L13-side-long": 6
+    },
+    "rows": 74,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 126
+    },
+    "url": "https://leokmei.com/meilah.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "phone",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 10,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/meilah/phone/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "6",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       259,
+       312,
+       66,
+       9
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       273,
+       721,
+       52,
+       9
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       274,
+       979,
+       51,
+       9
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       275,
+       1323,
+       51,
+       9
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       265,
+       1482,
+       60,
+       9
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       270,
+       1544,
+       55,
+       9
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1,
+     "L13-side-long": 6
+    },
+    "rows": 74,
+    "fonts": {
+     "Vilna": 89,
+     "Frank": 126
+    },
+    "url": "https://leokmei.com/meilah.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "נ״ך המפורש",
+   "i": 1,
+   "key": "נ״ך המפורש#1",
+   "shot": "shots/meilah/desktop/btn-001.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       471,
+       7268,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       853,
+       1120,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       853,
+       2714,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       853,
+       3491,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       853,
+       4867,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       853,
+       5427,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       853,
+       5623,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "מסכת",
+   "i": 2,
+   "key": "מסכת#1",
+   "shot": "shots/meilah/desktop/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       471,
+       7268,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       853,
+       1120,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       853,
+       2714,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       853,
+       3491,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       853,
+       4867,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       853,
+       5427,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       853,
+       5623,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "דף קודם (Ctrl+חץ ימינה)",
+   "i": 3,
+   "key": "דף קודם (Ctrl+חץ ימינה)#1",
+   "shot": "shots/meilah/desktop/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       471,
+       7246,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       853,
+       1098,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       853,
+       2692,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       853,
+       3469,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       853,
+       4845,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       853,
+       5405,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       853,
+       5601,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0&daf=%D7%91.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "דף",
+   "i": 4,
+   "key": "דף#1",
+   "shot": "shots/meilah/desktop/btn-004.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       471,
+       7268,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       853,
+       1120,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       853,
+       2714,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       853,
+       3491,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       853,
+       4867,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       853,
+       5427,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       853,
+       5623,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "דף הבא (Ctrl+חץ שמאלה)",
+   "i": 5,
+   "key": "דף הבא (Ctrl+חץ שמאלה)#1",
+   "shot": "shots/meilah/desktop/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       471,
+       6452,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       853,
+       304,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       853,
+       1898,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       853,
+       2675,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       853,
+       4051,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       853,
+       4611,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       853,
+       4807,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "הגמרא בצד הדף (מ)",
+   "i": 6,
+   "key": "הגמרא בצד הדף (מ)#1",
+   "shot": "shots/meilah/desktop/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       831,
+       7268,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       1213,
+       1120,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       1213,
+       2714,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       1213,
+       3491,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       1213,
+       4867,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       1213,
+       5427,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       1213,
+       5623,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א",
+   "i": 7,
+   "key": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א#1",
+   "shot": "shots/meilah/desktop/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       471,
+       7268,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       853,
+       1120,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       853,
+       2714,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       853,
+       3491,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       853,
+       4867,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       853,
+       5427,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       853,
+       5623,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "תצוגה",
+   "i": 8,
+   "key": "תצוגה#1",
+   "shot": "shots/meilah/desktop/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       471,
+       7268,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       853,
+       1120,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       853,
+       2714,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       853,
+       3491,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       853,
+       4867,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       853,
+       5427,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       853,
+       5623,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "שיתוף",
+   "i": 9,
+   "key": "שיתוף#1",
+   "shot": "shots/meilah/desktop/btn-009.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L03-yesh-beineihem",
+      "sev": "med",
+      "text": "\"נפק\"מ\" ולא \"יש ביניהם\": …ואר\"פ: יש ביניהם: מיצוי חטאת העוף - ש…",
+      "rect": [
+       471,
+       7268,
+       498,
+       41
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       853,
+       1120,
+       82,
+       36
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       853,
+       2714,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       853,
+       3491,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       853,
+       4867,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       853,
+       5427,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       853,
+       5623,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L03-yesh-beineihem": 1,
+     "L13-side-long": 6
+    },
+    "rows": 130,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "חזרה מהירה",
+   "i": 10,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/meilah/desktop/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       727,
+       494,
+       118,
+       15
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       745,
+       1105,
+       100,
+       16
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       747,
+       1488,
+       98,
+       16
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       748,
+       1983,
+       97,
+       16
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       729,
+       2218,
+       115,
+       16
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       738,
+       2305,
+       106,
+       16
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 117,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "עוד",
+   "i": 11,
+   "key": "עוד#1",
+   "shot": "shots/meilah/desktop/btn-011.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       753,
+       546,
+       91,
+       11
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       773,
+       1066,
+       72,
+       11
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       774,
+       1386,
+       71,
+       11
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       775,
+       1795,
+       70,
+       11
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       762,
+       1991,
+       83,
+       11
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       768,
+       2062,
+       76,
+       11
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 117,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "הצג או הסתר את פסקאות הסיכום בסוגיות (נש",
+   "i": 12,
+   "key": "הצג או הסתר את פסקאות הסיכום בסוגיות (נש#1",
+   "shot": "shots/meilah/desktop/btn-012.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       753,
+       546,
+       91,
+       11
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       773,
+       1066,
+       72,
+       11
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       774,
+       1386,
+       71,
+       11
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       775,
+       1795,
+       70,
+       11
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       762,
+       1991,
+       83,
+       11
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       768,
+       2062,
+       76,
+       11
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 117,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 14,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#1",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 15,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#2",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 16,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#3",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 17,
+   "key": "צורת הדף (Alt+צ)#1",
+   "shot": "shots/meilah/desktop/btn-017.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       1084,
+       546,
+       91,
+       11
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       1104,
+       1066,
+       72,
+       11
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       1105,
+       1386,
+       71,
+       11
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       1106,
+       1795,
+       70,
+       11
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       1093,
+       1991,
+       83,
+       11
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       1099,
+       2062,
+       76,
+       11
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 117,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 18,
+   "key": "צורת הדף (Alt+צ)#2",
+   "shot": "shots/meilah/desktop/btn-018.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       1084,
+       546,
+       91,
+       11
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       1104,
+       1066,
+       72,
+       11
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       1105,
+       1386,
+       71,
+       11
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       1106,
+       1795,
+       70,
+       11
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       1093,
+       1991,
+       83,
+       11
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       1099,
+       2062,
+       76,
+       11
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 117,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 19,
+   "key": "צורת הדף (Alt+צ)#3",
+   "shot": "shots/meilah/desktop/btn-019.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       1084,
+       546,
+       91,
+       11
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       1104,
+       1066,
+       72,
+       11
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       1105,
+       1386,
+       71,
+       11
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       1106,
+       1795,
+       70,
+       11
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       1093,
+       1991,
+       83,
+       11
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       1099,
+       2062,
+       76,
+       11
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 117,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "meilah",
+   "vp": "desktop",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 20,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/meilah/desktop/btn-020.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ויש מעילה מדרבנן דארי\"ו",
+      "rect": [
+       753,
+       546,
+       91,
+       11
+      ],
+      "daf": "ב:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: כלל אמר רבי יהושע",
+      "rect": [
+       773,
+       1066,
+       72,
+       11
+      ],
+      "daf": "ד:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והך דבעא ר\"ל מרי\"ו",
+      "rect": [
+       774,
+       1386,
+       71,
+       11
+      ],
+      "daf": "ה:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: והא דבעי ר\"א מרי\"ו",
+      "rect": [
+       775,
+       1795,
+       70,
+       11
+      ],
+      "daf": "ז."
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אר\"ל משום רב אושעיא",
+      "rect": [
+       762,
+       1991,
+       83,
+       11
+      ],
+      "daf": "ז:"
+     },
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: אישתיק, אמר ר' יוחנן",
+      "rect": [
+       768,
+       2062,
+       76,
+       11
+      ],
+      "daf": "ז:"
+     }
+    ],
+    "counts": {
+     "L13-side-long": 6
+    },
+    "rows": 117,
+    "fonts": {
+     "Vilna": 161,
+     "Frank": 174
+    },
+    "url": "https://leokmei.com/meilah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  }
+ ],
+ "net": {
+  "phone": {
+   "foreign": {
+    "static.cloudflareinsights.com": 25,
+    "leokmei-suggest.m7654301.workers.dev": 65,
+    "www.clarity.ms": 13,
+    "scripts.clarity.ms": 13,
+    "c.clarity.ms": 2,
+    "c.bing.com": 1,
+    "r.clarity.ms": 5,
+    "h.clarity.ms": 7,
+    "cloudflareinsights.com": 1,
+    "k.clarity.ms": 2,
+    "g.clarity.ms": 3,
+    "s.clarity.ms": 8,
+    "u.clarity.ms": 3,
+    "i.clarity.ms": 3,
+    "b.clarity.ms": 3
+   },
+   "bad": {
+    "503 https://leokmei.com/sources/meilah.json": 2
+   },
+   "requests": 571
+  },
+  "tablet-p": {
+   "foreign": {
+    "static.cloudflareinsights.com": 2,
+    "leokmei-suggest.m7654301.workers.dev": 6,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "c.clarity.ms": 2,
+    "c.bing.com": 1,
+    "o.clarity.ms": 3
+   },
+   "bad": {},
+   "requests": 68
+  },
+  "tablet-l": {
+   "foreign": {
+    "static.cloudflareinsights.com": 2,
+    "leokmei-suggest.m7654301.workers.dev": 6,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "c.clarity.ms": 2,
+    "b.clarity.ms": 3,
+    "c.bing.com": 1
+   },
+   "bad": {},
+   "requests": 68
+  },
+  "desktop": {
+   "foreign": {
+    "static.cloudflareinsights.com": 54,
+    "leokmei-suggest.m7654301.workers.dev": 168,
+    "www.clarity.ms": 27,
+    "scripts.clarity.ms": 27,
+    "c.clarity.ms": 28,
+    "j.clarity.ms": 6,
+    "c.bing.com": 14,
+    "f.clarity.ms": 4,
+    "l.clarity.ms": 8,
+    "cloudflareinsights.com": 1,
+    "o.clarity.ms": 3,
+    "b.clarity.ms": 3,
+    "p.clarity.ms": 6,
+    "s.clarity.ms": 5,
+    "u.clarity.ms": 9,
+    "n.clarity.ms": 3,
+    "q.clarity.ms": 6,
+    "e.clarity.ms": 6,
+    "k.clarity.ms": 3,
+    "h.clarity.ms": 3,
+    "a.clarity.ms": 7,
+    "g.clarity.ms": 2,
+    "t.clarity.ms": 6
+   },
+   "bad": {},
+   "requests": 1597
+  },
+  "wide": {
+   "foreign": {
+    "static.cloudflareinsights.com": 2,
+    "leokmei-suggest.m7654301.workers.dev": 6,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "c.clarity.ms": 2,
+    "q.clarity.ms": 3,
+    "c.bing.com": 1
+   },
+   "bad": {},
+   "requests": 68
+  }
+ },
+ "errors": [],
+ "daf_order": {
+  "meilah": []
+ },
+ "breaker_metrics": {
+  "slow3g": {
+   "first_row_s": 18.1,
+   "kb": 1526
+  },
+  "sitemap_urls": 5056,
+  "contrast_dark": 16.34138284684401,
+  "contrast_hc": 21,
+  "text200_overflow": 0,
+  "nojs_text": 107
+ },
+ "finished": "2026-12-20T09:38:05.773414Z",
+ "args": {
+  "site": "leokmei",
+  "only": "meilah",
+  "out": "",
+  "parts": "flow,buttons,print",
+  "viewports": "",
+  "print_profiles": "a4lg,b5lg,book",
+  "all_booklets": false,
+  "max_tiles": 40,
+  "sample": 24,
+  "max_buttons": 60,
+  "max_pages": 40,
+  "pause": 1.5,
+  "shard": "",
+  "no_breaker": false,
+  "breaker_slug": "bava-batra",
+  "breaker_missing": "כ."
+ }
+}

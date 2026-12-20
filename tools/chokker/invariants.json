@@ -1880,6 +1880,56 @@
    "src": "המוח 18.12.2026",
    "check": "reportscan.py",
    "fix": "בדיקה"
+  },
+  {
+   "id": "R25-rotation-stale",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "סבב העיניים (rotation.json) מתקדם לפחות אחת לשישה ימים",
+   "src": "המוח 20.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R26-ledger-spike",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "medium",
+   "text": "מספר הממצאים הייחודיים בלילה אינו קופץ יותר מפי 2.5 מהקודם (רעש או שבר)",
+   "src": "המוח 20.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R27-walk-shrank",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "medium",
+   "text": "ההליכה אינה מכסה פחות מ-70% מהמסכים, ההדפסות או הכפתורים של הריצה הקודמת",
+   "src": "המוח 20.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R28-walk-missing",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "high",
+   "text": "יש סיכום הליכה לפחות לאחד משני הימים האחרונים",
+   "src": "המוח 20.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R29-high-aged",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "medium",
+   "text": "אין ממצא high פתוח חמישה לילות ומעלה בלי תיקון או הכרעה",
+   "src": "המוח 20.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
   }
  ]
 }

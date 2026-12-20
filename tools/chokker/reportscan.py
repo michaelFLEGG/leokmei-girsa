@@ -368,6 +368,48 @@ def main():
             hits.append({'rule': 'R24-human-tlusha-recent', 'page': 'tlushot', 'text': 'עריכות אדם שנרשמו תלושות בימים האחרונים (לאמת מול הדף שהן אינן אבודות)', 'n': len(_tl), 'sample': ', '.join(sorted(set(_tl))[:6])})
     except Exception:
         pass
+    # R25-R29 (המוח 20.12.2026): בדיקות על החוקר עצמו
+    try:
+        import datetime as _d7
+        _runs = os.path.join(ROOT, 'data', 'chokker', 'runs')
+        _today7 = _d7.date.today()
+        def _stats(day):
+            try:
+                return json.load(io.open(os.path.join(_runs, day.isoformat(), 'stats.json'), encoding='utf-8'))
+            except Exception:
+                return None
+        _prev = None
+        for _k in range(1, 5):
+            _prev = _stats(_today7 - _d7.timedelta(days=_k))
+            if _prev: break
+        _cur = _stats(_today7)
+        # R25: סבב העיניים (rotation.json) לא התקדם 6 ימים
+        try:
+            _rot = json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'rotation.json'), encoding='utf-8'))
+            _ld = (_rot.get('log') or [{}])[-1].get('date')
+            if _ld and (_today7 - _d7.date.fromisoformat(_ld)).days > 6:
+                hits.append({'rule': 'R25-rotation-stale', 'page': 'rotation', 'text': 'סבב העיניים לא התקדם %s ימים (אחרון: %s)' % ((_today7 - _d7.date.fromisoformat(_ld)).days, _ld), 'n': 1})
+        except Exception:
+            pass
+        # R26: קפיצת ממצאים ייחודיים (יותר מפי 2.5 מאתמול ומעל 150) - רעש או שבר
+        if _cur and _prev and _cur.get('unique_tonight', 0) > max(150, 2.5 * _prev.get('unique_tonight', 1)):
+            hits.append({'rule': 'R26-ledger-spike', 'page': 'findings', 'text': 'קפיצת ממצאים ייחודיים: %s מול %s בריצה הקודמת' % (_cur.get('unique_tonight'), _prev.get('unique_tonight')), 'n': 1})
+        # R27: ירידת מספר המסכים או ההדפסות מתחת ל-70% מהריצה הקודמת (הליכה חלקית)
+        if _cur and _prev:
+            for _f in ('screens', 'prints', 'buttons'):
+                if _prev.get(_f, 0) > 50 and _cur.get(_f, 0) < 0.7 * _prev[_f]:
+                    hits.append({'rule': 'R27-walk-shrank', 'page': _f, 'text': 'הליכה חלקית: %s %s מול %s' % (_f, _cur.get(_f), _prev.get(_f)), 'n': 1})
+        # R28: אין stats.json לאחד משני הימים האחרונים (ההליכה לא רצה)
+        _missing = [str(_today7 - _d7.timedelta(days=k)) for k in (0, 1) if _stats(_today7 - _d7.timedelta(days=k)) is None]
+        if len(_missing) == 2:
+            hits.append({'rule': 'R28-walk-missing', 'page': 'runs', 'text': 'אין סיכום הליכה לשני הימים האחרונים', 'n': 2})
+        # R29: ממצא high פתוח יותר מחמישה לילות
+        _fdb = json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'findings.json'), encoding='utf-8')).get('findings', {})
+        _old = [k for k, v in _fdb.items() if v.get('status') in ('פתוח', 'חזר') and v.get('sev') == 'high' and int(v.get('nights') or 0) >= 5 and not v.get('rule', '').startswith(('E06', 'R29'))]
+        if _old:
+            hits.append({'rule': 'R29-high-aged', 'page': 'findings', 'text': 'ממצאי high פתוחים חמישה לילות ומעלה', 'n': len(_old), 'sample': ', '.join(_old[:6])})
+    except Exception:
+        pass
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))
     print('reportscan:', len(hits))
 

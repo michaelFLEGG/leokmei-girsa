@@ -1,6 +1,6 @@
 {
  "slug": "shekalim",
- "made": "2026-12-17 06:44",
+ "made": "2026-12-20 13:45",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -48,15 +48,15 @@
    "sugg": 0
   },
   "פרק שלישי": {
-   "lines": 161,
-   "half": 15,
-   "tail": 3,
-   "ptail": 2,
+   "lines": 163,
+   "half": 16,
+   "tail": 4,
+   "ptail": 3,
    "paras": 116,
-   "lines2": 161,
-   "half2": 15,
-   "tail2": 3,
-   "ptail2": 2,
+   "lines2": 163,
+   "half2": 16,
+   "tail2": 4,
+   "ptail2": 3,
    "safe": 0,
    "sugg": 1
   },

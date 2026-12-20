@@ -1,32 +1,32 @@
 {
  "slug": "shabbat",
- "made": "2026-12-17 10:50",
+ "made": "2026-12-20 13:49",
  "profile": "a4-large",
  "pages": {
   "a4": 137,
   "a4-large": 151
  },
  "sq25": {
-  "a4": 89,
-  "a4-large": 405
+  "a4": 91,
+  "a4-large": 404
  },
- "count": 398,
+ "count": 400,
  "firstTool": {
-  "5": 288,
-  "2": 14,
+  "5": 289,
+  "2": 15,
   "3": 21
  },
- "joinCands": 50,
+ "joinCands": 51,
  "halfJoin": {
-  "n": 256,
+  "n": 257,
   "stale": 15
  },
- "mechSplitCands": 0,
+ "mechSplitCands": 1,
  "ctlMismatch": [
   "u845.1",
   "u9187.1"
  ],
- "rejected": 126,
+ "rejected": 127,
  "stale": [
   "u1965.2"
  ],
@@ -2080,6 +2080,65 @@
    "sug": [],
    "tool6": true,
    "leave": true
+  },
+  {
+   "key": "u5416.3",
+   "id": "b6d0eebd9f2fd090",
+   "u": 5416,
+   "li": 3,
+   "daf": "עט:",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "ויקשהשנינו: קלף - לפרשה קטנה שבתפילין, קלף ולא דוכסוסטוס!",
+   "ph": "ויקשהשנינו: קלף - לפרשה קטנה שבתפילין, קלף ולא דוכסוסטוס!",
+   "text": "ויקשהשנינו: קלף - לפרשה קטנה שבתפילין, קלף ולא דוכסוסטוס!",
+   "over": "ולא דוכסוסטוס!",
+   "nA4": 1,
+   "nLarge": 2,
+   "missPx": 29.4,
+   "miss": 5,
+   "long": false,
+   "tail": false,
+   "sug": [
+    {
+     "tool": 2,
+     "kind": "replace",
+     "html": "ויקשהשנינו: קלף לפרשה קטנה שבתפילין, קלף ולא דוכסוסטוס!",
+     "why": "מקף שיצא לאיחוי השורה",
+     "type": "dash",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    },
+    {
+     "tool": 4,
+     "split_before": "קלף ול",
+     "side": "",
+     "kind": "split",
+     "parts": [
+      "ויקשהשנינו: קלף - לפרשה קטנה שבתפילין,",
+      "קלף ולא דוכסוסטוס!"
+     ],
+     "why": "חיתוך אחרי סימן פיסוק",
+     "src": "mech",
+     "ok": {
+      "large": [
+       1,
+       1
+      ],
+      "a4": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u5637.1",
@@ -8204,6 +8263,50 @@
       ],
       "a4": [
        3
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "u5475.4",
+   "id": "9924f6a1da37657f",
+   "u": 5475,
+   "li": 4,
+   "daf": "פ.",
+   "cls": "b0 a0",
+   "mc": "main",
+   "html": "כוחלים",
+   "ph": "כוחלים",
+   "text": "כוחלים",
+   "over": "כוחלים",
+   "nA4": 1,
+   "nLarge": 1,
+   "missPx": 0,
+   "miss": 0,
+   "long": false,
+   "tail": false,
+   "half": true,
+   "level": "sugg",
+   "save": 1,
+   "sug": [
+    {
+     "tool": 5,
+     "kind": "join",
+     "target": "prev",
+     "html": "<i class=\"b\">אחת</i> - וכי כוחלים",
+     "targetOrig": "<i class=\"b\">אחת</i> - וכי",
+     "targetLines": 1,
+     "targetLarge": 1,
+     "level": "sugg",
+     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
       ]
      }
     }

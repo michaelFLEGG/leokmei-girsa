@@ -1,0 +1,100 @@
+{
+ "slugs": {
+  "sukkah": {
+   "slug": "sukkah",
+   "jobs": [
+    {
+     "jid": "sukkah-s1-mxxk6xkq",
+     "before": 23,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 23,
+     "after": 23,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "sukkah-s1013-mxxk6zq2",
+     "before": 28,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 28,
+     "after": 28,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "sukkah-s1551-mxxk70lc",
+     "before": 14,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 14,
+     "after": 14,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "sukkah-s1880-mxxk71g6",
+     "before": 24,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 24,
+     "after": 24,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "sukkah-s594-mxxk6yur",
+     "before": 23,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 23,
+     "after": 23,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-21 19:57",
+   "all": [
+    "sukkah-s1-mxxk6xkq:ready:4/27",
+    "sukkah-s1013-mxxk6zq2:ready:2/30",
+    "sukkah-s1551-mxxk70lc:ready:1/15",
+    "sukkah-s1880-mxxk71g6:ready:0/24",
+    "sukkah-s594-mxxk6yur:ready:1/24"
+   ],
+   "after": [
+    "sukkah-s1-mxxk6xkq:ready:4/27",
+    "sukkah-s1013-mxxk6zq2:ready:2/30",
+    "sukkah-s1551-mxxk70lc:ready:1/15",
+    "sukkah-s1880-mxxk71g6:ready:0/24",
+    "sukkah-s594-mxxk6yur:ready:1/24"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "sukkah-s1-mxxk6xkq",
+    "sukkah-s1013-mxxk6zq2",
+    "sukkah-s1551-mxxk70lc",
+    "sukkah-s1880-mxxk71g6",
+    "sukkah-s594-mxxk6yur"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-21 19:57",
+ "reconcile": true
+}

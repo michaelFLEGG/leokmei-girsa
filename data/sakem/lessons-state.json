@@ -417,15 +417,15 @@
   "arakhin-s1673-mxcz74w4@1796630141285",
   "arakhin-s1735-mxcz75hk@1796630142034"
  ],
- "learnT": 1797789281994,
+ "learnT": 1797814488523,
  "post": {
   "bava-batra": 9654,
   "bekhorot": 12115,
-  "berakhot": 16419,
+  "berakhot": 16418,
   "ketubot": 5449,
-  "kiddushin": 657,
+  "kiddushin": 644,
   "shabbat": 26405,
-  "sukkah": 9182,
+  "sukkah": 9181,
   "bava-kamma": 18019,
   "beitzah": 108,
   "chagigah": 366,
@@ -434,7 +434,7 @@
   "megillah": 2413,
   "temurah": 38,
   "yoma": 5041,
-  "arakhin": 2869,
+  "arakhin": 2867,
   "avodah-zarah": 198,
   "bava-metzia": 9367,
   "nedarim": 48,
@@ -455,6 +455,6 @@
   "zevachim": 131,
   "makkot": 862,
   "meilah": 11,
-  "shekalim": 461
+  "shekalim": 460
  }
 }

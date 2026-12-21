@@ -7775,7 +7775,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     const ro=rsOn();
     const one=n=>{const rs=ro?rsSeg(heb,pg.refs[n]):null,hr=!!(rs&&rs.length);
       return (wantG?'<p class="g">'+mnl(n)+(hr?rsMarkHTML(pg.gemara[n]||'',rs):(pg.gemara[n]||''))+'</p>':'')+
-      (hr?rsBlockHTML(rs):'')+
+      (hr?rsBlockHTML(rs,heb):'')+
       (wantP&&per&&per[n]?'<div class="prs">'+per[n]+'</div>':'')};
     return '<section class="spg" data-i="'+i+'"><h4>דף '+esc(heb)+'</h4>'+
       pg.gemara.map((g,n)=>'<div class="sgx" data-n="'+n+'" data-ref="'+esc(pg.refs[n]||'')+'">'+
@@ -7836,8 +7836,8 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       for(let i=0;i<t.length;i++){const x=marks[pi][i];
         if(x!==m){if(m>-1)o+='</span>';if(x>-1)o+='<span class="rdhm" data-c="'+x+'">';m=x}o+=t[i]}
       if(m>-1)o+='</span>';return o}).join('')}
-  function rsBlockHTML(list){
-    return '<div class="rsb"><span class="rlb">רש״י</span>'+list.map((c,j)=>{const [dh,rest]=rsSplit(c);
+  function rsBlockHTML(list,heb){
+    return '<div class="rsb"><span class="rlb">'+((RS&&RS.by&&RS.by[heb])||'רש״י')+'</span>'+list.map((c,j)=>{const [dh,rest]=rsSplit(c);
       return '<p class="rshc" data-c="'+j+'">'+(dh?'<b class="rdh">'+esc(dh)+'</b> ':'')+esc(rest)+'</p>'}).join('')+'</div>'}
   function rsFlash(els){els.forEach(e=>{e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')});
     setTimeout(()=>els.forEach(e=>e.classList.remove('fl')),1600)}
@@ -8003,7 +8003,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       '<span class="srcsep"></span>'+
       '<button id="ss-prev" class="sic-b" title="הקטע הקודם בגמרא" aria-label="הקטע הקודם">›</button>'+
       '<button id="ss-next" class="sic-b" title="הקטע הבא בגמרא" aria-label="הקטע הבא">‹</button>'+
-      (typeof RASHI_OK!=='undefined'&&RASHI_OK?'<span class="srcsep"></span><button id="srsb" class="rsbtn'+(RSON?' on':'')+'" aria-pressed="'+(RSON?'true':'false')+'" title="רש״י שזור בגמרא: כל דיבור מתחת לשורה שהוא מפרש">רש״י</button>':'')+
+      (typeof RASHI_OK!=='undefined'&&RASHI_OK?'<span class="srcsep"></span><button id="srsb" class="rsbtn'+(RSON?' on':'')+'" aria-pressed="'+(RSON?'true':'false')+'" title="רש״י שזור בגמרא: כל דיבור מתחת לשורה שהוא מפרש (בבבא בתרא ובסוף פסחים - רשב״ם)">רש״י</button>':'')+
       '<span class="sp"></span>'+
       '<button id="ssync" class="sic-b" title="צמוד לטקסט: המגירה עוקבת אחרי הסמן. דפדוף חופשי: אפשר לגלול בה בלי שתזוז">'+SVI('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')+'</button>'+
       '<button id="sback" class="sic-b" style="display:none" title="חזור למקום: מחזיר את המגירה לקטע של הסמן ומחזיר את הצמידות" aria-label="חזור למקום">'+SVI('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')+'</button>'+

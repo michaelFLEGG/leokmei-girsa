@@ -1866,6 +1866,7 @@ def bar_html(masechet, tzbtn='', tosbtn='', altbtn='', bkbtn='', hgbtn=''):
   '<div class="ddp morep">'
   '<button onclick="panel(\'toc\')" title="נושאי הסוגיות">' + ic('list') + 'תוכן העניינים</button>'
   '<button onclick="panel(\'am\')" title="אמוראים ותנאים">' + ic('users') + 'אמוראים</button>'
+  '<button id="rsmenu" style="display:none" onclick="rashiOpen()" title="רש״י שזור בגמרא המנוקדת, כל דיבור מתחת לשורה שהוא מפרש">' + ic('book') + 'רש״י על הגמרא</button>'
   '<button id="prbtn" onclick="prnOpen()" title="הדפסה לקובץ PDF">' + ic('print') + 'הדפסה</button>'
   '<style>#prallbtn{display:none}body.adm #prallbtn{display:flex}</style><button id="prallbtn" onclick="if(window.prnWholeQuick)prnWholeQuick()" title="כל המסכת בקובץ אחד: A4, עם תוס\', השיננא בסוף. אם יש קובץ מוכן מן הנוסח הנוכחי - הוא יורד מיד (מנהל)">' + ic('print') + 'הפק מסכת שלמה</button>'
   + altbtn +
@@ -1897,6 +1898,8 @@ def bar_html(masechet, tzbtn='', tosbtn='', altbtn='', bkbtn='', hgbtn=''):
   # פרומפט 40: "עריכה" ראשון באזור (הקרוב למרכז), כדי שלעולם לא יידחק אל מחוץ למסך
   '<button id="edbtn" class="tgl" role="switch" aria-checked="false" onclick="editBtn()" title="עריכה (F2 או Ctrl+Alt+ק)">עריכה</button>'
   '<span class="admlbl" aria-hidden="true">מנהל</span>'
+  # 21.12.2026: תור ההצעות של הגולשים - כפתור גלוי באזור המנהל (לא רק בתוך "כלים"), עם מונה
+  '<button id="sqtop" class="ib" style="display:none" onclick="sqOpen()" title="הצעות תיקון שהגולשים שלחו וממתינות להכרעתך">' + ic('inbox') + '<span class="t">הצעות</span><span class="badge" id="sqtopn"></span></button>'
   '<span class="admslot" id="admslot"></span>'
   '<span class="dd admdd"><button id="admbtn" class="ddb ib" onclick="ddToggle(this)" aria-haspopup="menu" title="כלי המנהל">' + ic('gear') + '<span class="t">כלים</span></button>'
   '<div class="ddp admp">'
@@ -3432,6 +3435,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   /* ד4: שורה שיש עליה הצעה ממתינה - צהוב עדין, רק במצב מנהל */
   .sgp{background:rgba(255,226,122,.38);border-radius:2px}
   #sqbtn.on{background:#a83c2f;color:#fff}
+  #sqtop.on{background:#a83c2f;color:#fff;border-color:#a83c2f}#sqtop .badge:empty{display:none}
   /* ---- מגירת "מקור": הגמרא המנוקדת ---- */
   /* סימון "מקור": שכבה צפה מחוץ ל-#flow. לא בזרימה, לא בעריכה, לא בסמן, לא בהעתקה. */
   #srcl{position:fixed;left:0;top:0;width:0;height:0;z-index:5;pointer-events:none}
@@ -3474,6 +3478,18 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   .spg .sgx.cov{background:#fdf7e8;box-shadow:inset 3px 0 0 #e3d3a6}
   .spg .sgx.hit{background:#f8e6b8;box-shadow:inset 4px 0 0 var(--gold)}
   .sdaf{font-family:'VilnaG','Vilna',serif;font-size:17px;min-width:2.4em;text-align:center}
+  /* רש"י שזור בגמרא (21.12.2026) */
+  #srcx .srchd>button.rsbtn{font-family:'Frank',serif;font-size:14px;font-weight:700;height:24px;padding:0 12px!important;border-radius:999px!important;border:1px solid currentColor!important;background:transparent!important;color:inherit;opacity:.85}
+  #srcx .srchd>button.rsbtn.on{background:#b0863a!important;border-color:#b0863a!important;color:#fff!important;opacity:1}
+  .rsb{position:relative;margin:0 4px 12px 14px;padding:6px 12px 6px 4px;border-right:2px solid #c9a96a;
+       font-family:'Frank',serif;font-size:.8em;line-height:1.6;color:#4e4236}
+  .rsb .rlb{display:inline-block;font-size:.78em;font-weight:700;color:#9a7a3e;letter-spacing:.02em;margin:0 0 2px}
+  .spg .rsb p.rshc{margin:0 0 .2em;padding:1px 4px;border-radius:3px;cursor:default}
+  .rdh{font-weight:700;color:#7a4a1e}
+  .rdhm{background:linear-gradient(transparent 64%,rgba(201,169,106,.38) 0);border-radius:2px;cursor:pointer}
+  .rdhm.hv,.spg .rsb p.rshc.hv{background:#f3e3bb}
+  .rdhm.fl,.spg .rsb p.rshc.fl{background:#efd28f;transition:background .25s}
+  @media print{.rsb{display:none}}
   .smenu{position:relative}
   .smpop{display:none;position:absolute;top:100%;left:0;z-index:20;background:#2b2620;border-radius:6px;padding:8px;min-width:190px;box-shadow:0 6px 22px rgba(0,0,0,.35)}
   .smpop.open{display:block}
@@ -7756,12 +7772,100 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     const heb=SX.keys[i],pg=SRC.pages[heb];
     const per=pg.perush||null,wantP=srcView()!=='gem',wantG=srcView()!=='per';
     const mnl=n=>MNSEG[pg.refs[n]]?'<i class="mk">'+esc(MNSEG[pg.refs[n]])+'.</i> ':'';
-    const one=n=>(wantG?'<p class="g">'+mnl(n)+(pg.gemara[n]||'')+'</p>':'')+
-      (wantP&&per&&per[n]?'<div class="prs">'+per[n]+'</div>':'');
+    const ro=rsOn();
+    const one=n=>{const rs=ro?rsSeg(heb,pg.refs[n]):null,hr=!!(rs&&rs.length);
+      return (wantG?'<p class="g">'+mnl(n)+(hr?rsMarkHTML(pg.gemara[n]||'',rs):(pg.gemara[n]||''))+'</p>':'')+
+      (hr?rsBlockHTML(rs):'')+
+      (wantP&&per&&per[n]?'<div class="prs">'+per[n]+'</div>':'')};
     return '<section class="spg" data-i="'+i+'"><h4>דף '+esc(heb)+'</h4>'+
       pg.gemara.map((g,n)=>'<div class="sgx" data-n="'+n+'" data-ref="'+esc(pg.refs[n]||'')+'">'+
         (one(n)||('<p class="g">'+mnl(n)+g+'</p>'))+'</div>').join('')+
       (wantP&&!per?'<div class="ld">אין פירוש לדף הזה.</div>':'')+'</section>'}
+  /* =================== רש"י שזור בגמרא (21.12.2026, בקשת המנהל) ===================
+     דפוס וילנא דרך ספריא, נחלת הכלל (data/rashi, tools/fetch_rashi_site.py). כפתור "רש״י" בכותרת המגירה
+     (וגם בתפריט "עוד"): כל דיבור המתחיל מופיע מתחת לקטע הגמרא שהוא מפרש, והמילים שהוא מפרש מסומנות
+     בגמרא בקו זהב עדין. לחיצה על המילים בגמרא מאירה את הדיבור, ולחיצה על הדיבור מאירה את המילים.
+     הקובץ נטען רק בהדלקה הראשונה. הבחירה נשמרת במכשיר. */
+  let RS=null,RSLOAD=null,RSON=(()=>{try{return localStorage.getItem('lg-rashi')==='1'}catch(e){return false}})();
+  function rsOn(){return typeof RASHI_OK!=='undefined'&&RASHI_OK&&RSON&&!!RS}
+  function rsLoad(){
+    if(RS)return Promise.resolve(RS);if(RSLOAD)return RSLOAD;
+    RSLOAD=fetch('rashi/'+SLUG+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(j=>{RS=j;return j}).catch(e=>{RSLOAD=null;toast('רש״י לא נטען ('+String(e.message||e)+')',5000);return null});
+    return RSLOAD}
+  function rsSeg(heb,ref){
+    const pg=RS&&RS.pages&&RS.pages[heb];if(!pg)return null;
+    const m=/\.(\d+)$/.exec(ref||'');return m?(pg[+m[1]-1]||null):null}
+  const RS_FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+  function rsNorm(t){let o='';for(const ch of String(t||'')){
+      if(ch>='א'&&ch<='ת'){o+=RS_FIN[ch]||ch}
+      else if(/[\u0591-\u05BD\u05BF-\u05C7'"׳״]/.test(ch)){}
+      else if(o&&o[o.length-1]!==' ')o+=' '}
+    return o.trim()}
+  function rsSplit(c){const m=/ [-–—] /.exec(c),i=m?m.index:-1;return i>0&&i<160?[c.slice(0,i),c.slice(i+3)]:['',c]}
+  /* מילות הדיבור לחיפוש בגמרא: בלי "מתני'"/"גמ'" שבראשו ובלי "וכו'" שבסופו, עד ארבע מילים */
+  function rsKey(dh){let w=rsNorm(dh).split(' ').filter(Boolean);
+    if(w[0]==='הכי'&&w[1]==='גרסינן')w.splice(0,2);
+    while(w.length&&/^(מתני|מתניתין|גמ|גמרא|הג|גרסינן|גרס)$/.test(w[0]))w.shift();
+    const k=w.findIndex(x=>/^(וכו|כו|וגו|גו)$/.test(x));if(k>-1)w=w.slice(0,k);
+    return w.slice(0,4)}
+  /* סימון המילים שרש"י מפרש, בתוך ה-HTML של הקטע (טקסט בלבד, בלי לשבור תגיות) */
+  function rsMarkHTML(h,list){
+    const parts=String(h).split(/(<[^>]*>)/),idx=[];let nrm='';
+    parts.forEach((t,pi)=>{if(pi%2)return;for(let o=0;o<t.length;o++){const ch=t[o];
+      if(ch>='א'&&ch<='ת'){nrm+=RS_FIN[ch]||ch;idx.push([pi,o])}
+      else if(/[\u0591-\u05BD\u05BF-\u05C7'"׳״]/.test(ch)){}
+      else if(nrm&&nrm[nrm.length-1]!==' '){nrm+=' ';idx.push([pi,o])}}});
+    const marks=parts.map(t=>new Array(t.length).fill(-1));let cur=0,any=false;
+    list.forEach((c,j)=>{const w=rsKey(rsSplit(c)[0]);let k='',s=-1;
+      /* תחילת מילה, או אחרי אות שימוש אחת (ו, ד, ה, ב, ל, מ, ש, כ) שבגמרא ואינה בדיבור */
+      const find=from=>{let i=from;while((i=nrm.indexOf(k,i))>-1){
+        if(i===0||nrm[i-1]===' '||('ודהבלמשכ'.indexOf(nrm[i-1])>-1&&(i===1||nrm[i-2]===' ')))return i;i++}return -1};
+      /* הדיבור כולו, ואם אינו רצוף בגמרא (רש"י מקצר) - פחות מילים, עד מילה אחת של שלוש אותיות לפחות.
+         ו' החיבור שבראש הדיבור ואינה בגמרא - נסיון נוסף בלעדיה */
+      const tries=[w];if(w.length&&w[0].length>2&&w[0][0]==='ו')tries.push([w[0].slice(1)].concat(w.slice(1)));
+      for(const ww of tries)for(let n=ww.length;n>0&&s<0;n--){k=ww.slice(0,n).join(' ');if(n===1&&k.length<3)break;
+        s=find(cur);if(s<0)s=find(0)}
+      if(s<0)return;
+      const e=s+k.length-1;cur=e+1;any=true;
+      const [ps,os]=idx[s],[pe,oe0]=idx[e];let oe=oe0;
+      while(oe+1<parts[pe].length&&/[\u0591-\u05BD\u05BF-\u05C7]/.test(parts[pe][oe+1]))oe++;
+      for(let pi=ps;pi<=pe;pi+=2){const a=pi===ps?os:0,b=pi===pe?oe:parts[pi].length-1;for(let o=a;o<=b;o++)marks[pi][o]=j}});
+    if(!any)return h;
+    return parts.map((t,pi)=>{if(pi%2)return t;let o='',m=-1;
+      for(let i=0;i<t.length;i++){const x=marks[pi][i];
+        if(x!==m){if(m>-1)o+='</span>';if(x>-1)o+='<span class="rdhm" data-c="'+x+'">';m=x}o+=t[i]}
+      if(m>-1)o+='</span>';return o}).join('')}
+  function rsBlockHTML(list){
+    return '<div class="rsb"><span class="rlb">רש״י</span>'+list.map((c,j)=>{const [dh,rest]=rsSplit(c);
+      return '<p class="rshc" data-c="'+j+'">'+(dh?'<b class="rdh">'+esc(dh)+'</b> ':'')+esc(rest)+'</p>'}).join('')+'</div>'}
+  function rsFlash(els){els.forEach(e=>{e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')});
+    setTimeout(()=>els.forEach(e=>e.classList.remove('fl')),1600)}
+  function rsWire(box){
+    const bd=box.querySelector('.srcbody');if(!bd||bd._rs)return;bd._rs=1;
+    const pair=t=>{const g=t.closest('.sgx');if(!g)return null;const c=t.dataset.c;
+      return [g.querySelectorAll('.rdhm[data-c="'+c+'"]'),g.querySelector('.rshc[data-c="'+c+'"]')]};
+    bd.addEventListener('click',ev=>{
+      const m=ev.target.closest('.rdhm');
+      if(m){const p=pair(m);if(!p||!p[1])return;const r=p[1].getBoundingClientRect(),br=bd.getBoundingClientRect();
+        if(r.top<br.top||r.bottom>br.bottom){srcFree();p[1].scrollIntoView({block:'nearest',behavior:'smooth'})}
+        rsFlash([p[1],...p[0]]);return}
+      const r=ev.target.closest('.rshc');
+      if(r){const p=pair(r);if(p&&p[0].length)rsFlash([r,...p[0]])}});
+    const hov=(ev,on)=>{const t=ev.target.closest('.rdhm,.rshc');if(!t)return;const p=pair(t);if(!p)return;
+      p[0].forEach(e=>e.classList.toggle('hv',on));if(p[1])p[1].classList.toggle('hv',on)};
+    bd.addEventListener('mouseover',ev=>hov(ev,true));bd.addEventListener('mouseout',ev=>hov(ev,false))}
+  function srcRerender(){const bd=srcBody();if(!bd||!SX||!SRC||SX.hi<SX.lo)return;
+    let h='';for(let i=SX.lo;i<=SX.hi;i++)h+=srcPageHTML(i);bd.innerHTML=h;srcMark(true,false)}
+  function rsUi(){const b=$('#srsb');if(b){b.classList.toggle('on',RSON);b.setAttribute('aria-pressed',RSON?'true':'false')}}
+  function rashiToggle(v){
+    RSON=v===undefined?!RSON:!!v;try{localStorage.setItem('lg-rashi',RSON?'1':'0')}catch(e){}
+    rsUi();
+    if(RSON)rsLoad().then(j=>{if(j)srcRerender()});else srcRerender()}
+  function rashiOpen(){try{ddClose()}catch(e){}
+    if(!$('#srcx'))gemaraBtn();
+    rashiToggle(true)}
+  setTimeout(()=>{const m=$('#rsmenu');if(m&&typeof RASHI_OK!=='undefined'&&RASHI_OK)m.style.display=''},0);
   function srcBody(){return document.querySelector('#srcx .srcbody')}
   /* הדף שנראה בראש המגירה */
   function srcTopPage(){
@@ -7899,6 +8003,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       '<span class="srcsep"></span>'+
       '<button id="ss-prev" class="sic-b" title="הקטע הקודם בגמרא" aria-label="הקטע הקודם">›</button>'+
       '<button id="ss-next" class="sic-b" title="הקטע הבא בגמרא" aria-label="הקטע הבא">‹</button>'+
+      (typeof RASHI_OK!=='undefined'&&RASHI_OK?'<span class="srcsep"></span><button id="srsb" class="rsbtn'+(RSON?' on':'')+'" aria-pressed="'+(RSON?'true':'false')+'" title="רש״י שזור בגמרא: כל דיבור מתחת לשורה שהוא מפרש">רש״י</button>':'')+
       '<span class="sp"></span>'+
       '<button id="ssync" class="sic-b" title="צמוד לטקסט: המגירה עוקבת אחרי הסמן. דפדוף חופשי: אפשר לגלול בה בלי שתזוז">'+SVI('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')+'</button>'+
       '<button id="sback" class="sic-b" style="display:none" title="חזור למקום: מחזיר את המגירה לקטע של הסמן ומחזיר את הצמידות" aria-label="חזור למקום">'+SVI('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')+'</button>'+
@@ -7910,6 +8015,8 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     srcSyncUi();
     $('#sp-prev').onclick=()=>{if(!hvTabPage(-1))srcPage(-1)};$('#sp-next').onclick=()=>{if(!hvTabPage(1))srcPage(1)};
     $('#ss-prev').onclick=()=>srcSeg(-1);$('#ss-next').onclick=()=>srcSeg(1);
+    if($('#srsb'))$('#srsb').onclick=()=>rashiToggle();
+    rsWire(box);
     $('#ssync').onclick=()=>{SRCSYNC=!SRCSYNC;try{localStorage.setItem('lg-srcsync',SRCSYNC?'1':'0')}catch(e){}
       srcSyncUi();if(SRCSYNC)srcSyncNow()};
     $('#sback').onclick=()=>{SRCSYNC=true;try{localStorage.setItem('lg-srcsync','1')}catch(e){}
@@ -7967,7 +8074,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
           const pct=pctOf(e2);setH(pct);try{localStorage.setItem('lg-srch',pct.toFixed(1))}catch(e){}};
         dv.addEventListener('pointermove',mv);dv.addEventListener('pointerup',up);dv.addEventListener('pointercancel',up)});
       dv.addEventListener('dblclick',()=>{setH(38);try{localStorage.setItem('lg-srch','38')}catch(e){}})}
-    loadSrc().then(j=>{
+    Promise.all([loadSrc(),RSON&&typeof RASHI_OK!=='undefined'&&RASHI_OK?rsLoad():null]).then(([j])=>{
       SX.keys=Object.keys(j.pages);
       const i=srcPageOf(j.pages,SX.keys,ref);
       if(i<0){srcBody().innerHTML='<div class="ld">הקטע אינו בגמרא שנטענה.</div>';return}
@@ -8717,7 +8824,15 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     except OSError:pass
     io.open(fp,'wb').write(b)
     return
-  _data_js='const DATA='+J+',SLUG="'+slug+'",COMMENTARY_PUBLIC='+('true' if perush_store.commentary_public() else 'false')+';'
+  # רש"י שזור בגמרא (21.12.2026): דפוס וילנא דרך ספריא, נחלת הכלל (tools/fetch_rashi_site.py). מועתק לאתר
+  # כקובץ נפרד שנטען רק כשהגולש מדליק את "רש״י" במגירת המקור.
+  _rp=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data','rashi',slug+'.json')
+  _rtxt=io.open(_rp,encoding='utf-8').read() if os.path.exists(_rp) else ''
+  _rashi_ok=bool(_rtxt and json.loads(_rtxt).get('pages'))   # תמיד: אין רש"י, ואין כפתור
+  if _rashi_ok:
+    os.makedirs(os.path.join(_outdir,'rashi'),exist_ok=True)
+    _wr(os.path.join('rashi',slug+'.json'),_rtxt)
+  _data_js='const DATA='+J+',SLUG="'+slug+'",COMMENTARY_PUBLIC='+('true' if perush_store.commentary_public() else 'false')+',RASHI_OK='+('true' if _rashi_ok else 'false')+';'
   _wr(slug+'.data.js',_data_js); _wr('mas.js',_SHARED_BODY+chr(10))
   # גבולות הפרקים להדפסה (13.10.2026): ה-Worker של ההדפסה קורא אותם כדי לדחות
   # בקשה של מבקר שחורגת מפרק אחד. מפתח הפרק זהה לזה שבחלון ההדפסה (perek|perekName).

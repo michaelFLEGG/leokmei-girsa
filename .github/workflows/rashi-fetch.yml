@@ -1,0 +1,53 @@
+name: רש"י לאתר - משיכה מספריא
+# 21.12.2026 (בקשת המנהל): רש"י שזור בגמרא שבמגירת "מקור". הטקסט: דפוס וילנא דרך ספריא, נחלת הכלל.
+# נשמר ב-data/rashi/<מסכת>.json. מסכת שכבר נמשכה מדולגת; force=כן מושך הכל מחדש.
+# רץ ידנית, ובדחיפה לענף עבודה ששינתה את הכלי או את הקובץ הזה (כדי למשוך לפני המיזוג).
+on:
+  workflow_dispatch:
+    inputs:
+      slugs: { description: 'מסכתות (ריק = הכל)', required: false, default: '' }
+      force: { description: 'למשוך מחדש גם מה שקיים (כן/לא)', required: false, default: 'לא' }
+  push:
+    branches: ['claude/**']
+    paths: ['tools/fetch_rashi_site.py', '.github/workflows/rashi-fetch.yml']
+permissions:
+  contents: write
+concurrency:
+  group: rashi-fetch-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: משיכה
+        env:
+          SLUGS: ${{ github.event.inputs.slugs }}
+          FORCE: ${{ github.event.inputs.force }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          args="--budget 4800"
+          if [ -n "$SLUGS" ]; then args="$args $SLUGS"; else args="$args --all"; fi
+          if [ "$FORCE" = "כן" ]; then args="$args --force"; fi
+          python tools/fetch_rashi_site.py $args || echo "FAILED=1" >> "$GITHUB_ENV"
+      - name: שמירה
+        run: |
+          git config user.name "leokmei-rashi"
+          git config user.email "rashi@leokmei.com"
+          git add data/rashi
+          if git diff --cached --quiet; then echo "אין שינוי"; exit 0; fi
+          git commit -q -m "רש\"י לאתר: משיכה מספריא (דפוס וילנא, נחלת הכלל) [skip ci]"
+          ok=0
+          for i in 1 2 3 4; do
+            if git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin HEAD:"$GITHUB_REF_NAME"; then ok=1; break; fi
+            sleep $((i*5))
+          done
+          [ "$ok" = 1 ] || { echo "::error::הדחיפה נכשלה"; exit 1; }
+      - name: תוצאה
+        if: env.FAILED == '1'
+        run: |
+          echo "::error::חלק מהמסכתות לא נמשכו (פרטים בשלב המשיכה)"
+          exit 1

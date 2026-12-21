@@ -383,9 +383,16 @@
     catch(e){QQERR=e.message||'שגיאה'}
     sqBadge();sqMark();
     if($('#sgq')&&$('#sgq').classList.contains('open'))drawSq()}
-  function sqBadge(){const b=$('#sqbtn');if(!b)return;
+  function sqBadge(){const n=SQCNT[SLUG]||0;
+    /* 21.12.2026: הכפתור הגלוי באזור המנהל (ליד "עריכה"), עם מספר ההצעות הממתינות במסכת */
+    const tp=$('#sqtop');
+    if(tp){if(!isAdmin())tp.style.display='none';
+      else{tp.style.display='';const c=$('#sqtopn');if(c)c.textContent=admKey()&&n?String(n):'';
+        tp.title=admKey()?('הצעות תיקון מהגולשים: '+n+' ממתינות במסכת הזו'+(QQTOT>n?', '+QQTOT+' בכל המסכתות':'')):'הצעות הגולשים - צריך להזין את מפתח המנהל במכשיר הזה';
+        tp.classList.toggle('on',n>0)}}
+    const b=$('#sqbtn');if(!b)return;
     if(!isAdmin()){b.style.display='none';return}
-    b.style.display='';const n=SQCNT[SLUG]||0;
+    b.style.display='';
     b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg>'+(admKey()?('הצעות ממתינות<span class="badge">'+n+'</span>'+(QQTOT>n?' <small>(בכל המסכתות: '+QQTOT+')</small>':'')):'הצעות ממתינות - הזן מפתח');
     b.classList.toggle('on',n>0)}
   function sqFilterBar(){

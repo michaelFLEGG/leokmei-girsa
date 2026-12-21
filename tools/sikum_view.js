@@ -1,10 +1,13 @@
 /* ===== תוספת סיכום: מתג "סיכומים" לגולש, והסתרה בהדפסה (פרומפט 99, 29.11.2026) =====
    פסקת סיכום היא שורה שהטקסט שלה מתחיל ב"לסיכום:" (נכנסת לאתר כ"השלמה" שאושרה בסקירה).
    הגולש רואה אותה כברירת מחדל; מתג "סיכומים" בסרגל מסתיר אותה ונשמר בדפדפן.
-   בהדפסה: הדף מסמן את השורות בתוך .sikum-row, וההדפסה נעשית בלי אותן שורות כשהמתג כבוי. */
+   בהדפסה: הדף מסמן את השורות בתוך .sikum-row, וההדפסה נעשית בלי אותן שורות כשהמתג כבוי.
+   21.12.2026 (בקשת המנהל): שני הכפתורים, "סיכומים" ו"תוספת סיכום", הם למנהל בלבד. גולש רגיל אינו רואה אותם,
+   והסיכומים מוצגים לו תמיד (גם אם כיבה אותם פעם בדפדפן). */
 (function(){
   var KEY='lk-sikum', CSS_ID='lk-sikum-css';
-  function on(){try{return localStorage.getItem(KEY)!=='0'}catch(e){return true}}
+  function adm(){try{return typeof isAdmin==='function'&&!!isAdmin()}catch(e){return false}}
+  function on(){if(!adm())return true;try{return localStorage.getItem(KEY)!=='0'}catch(e){return true}}
   function setOn(v){try{localStorage.setItem(KEY,v?'1':'0')}catch(e){}}
   function ensureCss(){
     if(document.getElementById(CSS_ID))return;
@@ -29,6 +32,7 @@
     ensureCss();mark();
     document.body.classList.toggle('lk-sikum-off',!on());
     var b=document.getElementById('sikumtog');
+    if(b)b.style.display=adm()?'':'none';
     if(b){b.setAttribute('aria-pressed',on()?'true':'false');b.textContent=on()?'סיכומים: מוצגים':'סיכומים: מוסתרים'}
   }
   function addButton(){
@@ -53,7 +57,7 @@
       b.addEventListener('click',function(){if(window.skmSikum)window.skmSikum()});
       anchor.after(b);
     }
-    b.style.display=document.body.classList.contains('ed')?'':'none';
+    b.style.display=(adm()&&document.body.classList.contains('ed'))?'':'none';
   }
   function init(){
     addButton();addSikumBtn();apply();

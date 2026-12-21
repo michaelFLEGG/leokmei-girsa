@@ -1897,6 +1897,8 @@ def bar_html(masechet, tzbtn='', tosbtn='', altbtn='', bkbtn='', hgbtn=''):
   # פרומפט 40: "עריכה" ראשון באזור (הקרוב למרכז), כדי שלעולם לא יידחק אל מחוץ למסך
   '<button id="edbtn" class="tgl" role="switch" aria-checked="false" onclick="editBtn()" title="עריכה (F2 או Ctrl+Alt+ק)">עריכה</button>'
   '<span class="admlbl" aria-hidden="true">מנהל</span>'
+  # 21.12.2026: תור ההצעות של הגולשים - כפתור גלוי באזור המנהל (לא רק בתוך "כלים"), עם מונה
+  '<button id="sqtop" class="ib" style="display:none" onclick="sqOpen()" title="הצעות תיקון שהגולשים שלחו וממתינות להכרעתך">' + ic('inbox') + '<span class="t">הצעות</span><span class="badge" id="sqtopn"></span></button>'
   '<span class="admslot" id="admslot"></span>'
   '<span class="dd admdd"><button id="admbtn" class="ddb ib" onclick="ddToggle(this)" aria-haspopup="menu" title="כלי המנהל">' + ic('gear') + '<span class="t">כלים</span></button>'
   '<div class="ddp admp">'
@@ -3432,6 +3434,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   /* ד4: שורה שיש עליה הצעה ממתינה - צהוב עדין, רק במצב מנהל */
   .sgp{background:rgba(255,226,122,.38);border-radius:2px}
   #sqbtn.on{background:#a83c2f;color:#fff}
+  #sqtop.on{background:#a83c2f;color:#fff;border-color:#a83c2f}#sqtop .badge:empty{display:none}
   /* ---- מגירת "מקור": הגמרא המנוקדת ---- */
   /* סימון "מקור": שכבה צפה מחוץ ל-#flow. לא בזרימה, לא בעריכה, לא בסמן, לא בהעתקה. */
   #srcl{position:fixed;left:0;top:0;width:0;height:0;z-index:5;pointer-events:none}

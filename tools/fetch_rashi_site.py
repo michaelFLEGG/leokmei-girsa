@@ -8,6 +8,9 @@
 המבנה: {"pages": {"ב.": [[רש"י על קטע 1], [רש"י על קטע 2], ...]}} - האינדקס הוא מספר הקטע
 של הגמרא המנוקדת (Sukkah.2a.<n>), כמו ב-data/sources. כך האתר שוזר כל דיבור במקומו.
 בירושלמי (שקלים) אין רש"י, והמסכת מדולגת.
+רשב"ם (21.12.2026, בקשת המנהל): בבבא בתרא מדף כט: ובסוף פסחים אין רש"י, ובדפוס וילנא מפרש שם רשב"ם
+(Rashbam on <Tractate>, Vilna Edition, Public Domain). עמוד כזה נמשך מרשב"ם ונרשם ב-"by" ("רשב״ם"),
+והאתר כותב "רשב״ם" במקום "רש״י" בראש הפירוש.
 
     python tools/fetch_rashi_site.py --all            מסכת שכבר נמשכה מדולגת
     python tools/fetch_rashi_site.py sukkah --force
@@ -18,6 +21,9 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, 'data', 'rashi')
 UA = {'user-agent': 'leokmei-site/1.0'}
+# fill: רשב"ם רק בעמוד שאין בו רש"י (בבא בתרא). prefer: רשב"ם קודם - בספריא פרק ערבי פסחים (מצט:) רשום גם
+# כ"רש"י", אבל בדפוס וילנא הוא רשב"ם
+RASHBAM = {'bava-batra': 'fill', 'pesachim': 'prefer'}
 
 
 def clean(t):
@@ -25,8 +31,8 @@ def clean(t):
     return re.sub(r'\s+', ' ', html.unescape(t)).strip()
 
 
-def fetch(tractate, daf):
-    url = 'https://www.sefaria.org/api/v3/texts/' + urllib.parse.quote('Rashi_on_%s.%s' % (tractate.replace(' ', '_'), daf))
+def fetch(tractate, daf, book='Rashi'):
+    url = 'https://www.sefaria.org/api/v3/texts/' + urllib.parse.quote('%s_on_%s.%s' % (book, tractate.replace(' ', '_'), daf))
     for i in range(5):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
@@ -55,7 +61,7 @@ def fetch(tractate, daf):
 
 def one(slug, force=False):
     p = os.path.join(OUT, slug + '.json')
-    if os.path.exists(p) and not force:
+    if os.path.exists(p) and not force and not (slug in RASHBAM and json.load(io.open(p, encoding='utf-8')).get('by_v') != 2):
         print('%-14s קיים, מדולג' % slug)
         return 0
     src = json.load(io.open(os.path.join(HERE, 'data', 'sources', slug + '.json'), encoding='utf-8'))
@@ -76,6 +82,26 @@ def one(slug, force=False):
             out['missing'].append(k)
         elif any(t):
             out['pages'][k] = t
+    if slug in RASHBAM:
+        out['by'] = {}
+        out['by_v'] = 2
+        out['attribution'] = 'רש"י ורשב"ם: דפוס וילנא, דרך ספריא (נחלת הכלל)'
+        if RASHBAM[slug] == 'prefer':
+            rest = list(labs)
+            out['missing'] = []
+        else:
+            rest = [k for k in labs if k not in out['pages'] and k not in out['missing']]
+        with ThreadPoolExecutor(4) as ex:
+            rb = list(ex.map(lambda k: fetch(tr, pages[k]['daf'], 'Rashbam'), rest))
+        for k, t in zip(rest, rb):
+            if t is None:
+                if k not in out['pages']:
+                    out['missing'].append(k)
+            elif any(t):
+                out['pages'][k] = t
+                out['by'][k] = 'רשב״ם'
+        out['pages'] = {k: out['pages'][k] for k in labs if k in out['pages']}
+        print('%-14s רשב"ם ב-%d עמודים' % (slug, len(out['by'])))
     if out['missing'] and len(out['missing']) > len(labs) // 10:
         print('%-14s נכשל: %d עמודים לא נמשכו, לא נשמר' % (slug, len(out['missing'])))
         return 1

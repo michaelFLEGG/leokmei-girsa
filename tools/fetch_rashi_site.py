@@ -21,7 +21,9 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, 'data', 'rashi')
 UA = {'user-agent': 'leokmei-site/1.0'}
-RASHBAM = {'bava-batra', 'pesachim'}
+# fill: רשב"ם רק בעמוד שאין בו רש"י (בבא בתרא). prefer: רשב"ם קודם - בספריא פרק ערבי פסחים (מצט:) רשום גם
+# כ"רש"י", אבל בדפוס וילנא הוא רשב"ם
+RASHBAM = {'bava-batra': 'fill', 'pesachim': 'prefer'}
 
 
 def clean(t):
@@ -59,7 +61,7 @@ def fetch(tractate, daf, book='Rashi'):
 
 def one(slug, force=False):
     p = os.path.join(OUT, slug + '.json')
-    if os.path.exists(p) and not force and not (slug in RASHBAM and 'by' not in json.load(io.open(p, encoding='utf-8'))):
+    if os.path.exists(p) and not force and not (slug in RASHBAM and json.load(io.open(p, encoding='utf-8')).get('by_v') != 2):
         print('%-14s קיים, מדולג' % slug)
         return 0
     src = json.load(io.open(os.path.join(HERE, 'data', 'sources', slug + '.json'), encoding='utf-8'))
@@ -82,13 +84,19 @@ def one(slug, force=False):
             out['pages'][k] = t
     if slug in RASHBAM:
         out['by'] = {}
+        out['by_v'] = 2
         out['attribution'] = 'רש"י ורשב"ם: דפוס וילנא, דרך ספריא (נחלת הכלל)'
-        rest = [k for k in labs if k not in out['pages'] and k not in out['missing']]
+        if RASHBAM[slug] == 'prefer':
+            rest = list(labs)
+            out['missing'] = []
+        else:
+            rest = [k for k in labs if k not in out['pages'] and k not in out['missing']]
         with ThreadPoolExecutor(4) as ex:
             rb = list(ex.map(lambda k: fetch(tr, pages[k]['daf'], 'Rashbam'), rest))
         for k, t in zip(rest, rb):
             if t is None:
-                out['missing'].append(k)
+                if k not in out['pages']:
+                    out['missing'].append(k)
             elif any(t):
                 out['pages'][k] = t
                 out['by'][k] = 'רשב״ם'

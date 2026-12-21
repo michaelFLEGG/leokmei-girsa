@@ -24,7 +24,7 @@
       '<button type="button" class="msr" id="msr" aria-label="חיפוש">' + ic('search') + '</button>';
     var p0 = document.createElement('div'); p0.id = 'mprog'; p0.innerHTML = '<i></i>';
     var b0 = document.createElement('nav'); b0.id = 'mbot'; b0.setAttribute('aria-label', 'ניווט');
-    var BTN0 = [['shas', 'home', 'הש"ס'], ['prev', 'right', 'דף קודם'], ['next', 'left', 'דף הבא'], ['src', 'book', 'גמרא'], ['tos', 'list', 'תוס&#39;'], ['more', 'dots', 'עוד']];
+    var BTN0 = [['shas', 'home', 'בית'], ['prev', 'right', 'דף קודם'], ['next', 'left', 'דף הבא'], ['src', 'book', 'גמרא'], ['tos', 'list', 'תוס&#39;'], ['more', 'dots', 'עוד']];
     b0.innerHTML = BTN0.map(function (b) { return '<button type="button" data-a="' + b[0] + '">' + ic(b[1]) + '<span>' + b[2] + '</span></button>'; }).join('');
     var s0 = document.createElement('div'); s0.id = 'mscrim';
     var h0 = document.createElement('div'); h0.id = 'msheet'; h0.setAttribute('role', 'dialog'); h0.setAttribute('aria-modal', 'true');
@@ -261,7 +261,7 @@
   bot.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; flash(b);
     var a = b.dataset.a;
-    if (a === 'shas') location.href = 'masechet.html?m=' + SLUG;
+    if (a === 'shas') location.href = 'index.html';   /* 21.12.2026: "בית" - תמיד למסך הראשי (בקשת המנהל) */
     else if (a === 'prev') goDaf(-1);
     else if (a === 'next') goDaf(1);
     else if (a === 'src') { gemaraBtn(); setTimeout(syncPerush, 120); }

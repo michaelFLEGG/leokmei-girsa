@@ -155,7 +155,7 @@
   }
   function startAnalytics() {
     lastKey = location.pathname + location.hash;
-    if (ADMIN) return;                       /* מנהל: אין אף כלי ניתוח */
+    if (ADMIN || robot()) return;            /* מנהל: אין אף כלי ניתוח. רובוט (שירות ההדפסה, סורק): גם לא */
     startCF();
     if (!editing()) startClarity();
     maskInputs();
@@ -191,8 +191,22 @@
     }
     return name;
   }
+  /* 21.12.2026: רובוטים אינם נספרים. הספירה רצה בדפדפן, ולכן כל דפדפן אוטומטי שפותח דף נספר כמבקר חדש - בעיקר שירות
+     ההדפסה (leokmei-print, דפדפן של Cloudflare שפותח את הדף עם ?print=1 בכל קובץ PDF, ומשרתים בארה"ב), וגם סורקי חיפוש
+     שמריצים את הדף. זה ניפח את המונה לעשרות אלפים "מארה"ב". מסומנים לפי navigator.webdriver (דפדפן בשליטת תוכנה),
+     הדפדפן או סימן ההדפסה שבכתובת. */
+  function robot() {
+    try {
+      if (navigator.webdriver) return true;
+      if (/bot|crawl|spider|slurp|headless|lighthouse|prerender|puppeteer|playwright|phantom|preview/i.test(navigator.userAgent || '')) return true;
+      var q = new URLSearchParams(location.search);
+      if (q.has('print') || q.has('qrend') || q.has('autoprint') || q.has('prnchk')) return true;
+    } catch (e) { }
+    return false;
+  }
+  LK.robot = robot;
   function startViews() {
-    if (ADMIN || !/(^|\.)leokmei\.com$/.test(location.hostname)) return;
+    if (ADMIN || robot() || !/(^|\.)leokmei\.com$/.test(location.hostname)) return;
     var sid;
     try { sid = sessionStorage.getItem('lsid'); if (!sid) { sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4); sessionStorage.setItem('lsid', sid); } }
     catch (e) { sid = 'anon' + Math.random().toString(36).slice(2, 8); }

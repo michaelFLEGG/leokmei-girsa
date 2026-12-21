@@ -12,7 +12,7 @@
     python tools/fetch_rashi_site.py --all            מסכת שכבר נמשכה מדולגת
     python tools/fetch_rashi_site.py sukkah --force
 """
-import os, sys, json, io, re, time, html, argparse, urllib.request, urllib.parse
+import os, sys, json, io, re, time, html, argparse, urllib.request, urllib.parse, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +44,10 @@ def fetch(tractate, daf):
             return []
         except SystemExit:
             raise
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404):      # אין רש"י לעמוד הזה (למשל בבא בתרא אחרי כט. - שם רשב"ם; תמיד)
+                return []
+            time.sleep(2 * (i + 1))
         except Exception:
             time.sleep(2 * (i + 1))
     return None

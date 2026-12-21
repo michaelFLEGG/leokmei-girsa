@@ -7802,10 +7802,11 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       else if(/[\u0591-\u05BD\u05BF-\u05C7'"׳״]/.test(ch)){}
       else if(o&&o[o.length-1]!==' ')o+=' '}
     return o.trim()}
-  function rsSplit(c){const i=c.indexOf(' - ');return i>0&&i<160?[c.slice(0,i),c.slice(i+3)]:['',c]}
+  function rsSplit(c){const m=/ [-–—] /.exec(c),i=m?m.index:-1;return i>0&&i<160?[c.slice(0,i),c.slice(i+3)]:['',c]}
   /* מילות הדיבור לחיפוש בגמרא: בלי "מתני'"/"גמ'" שבראשו ובלי "וכו'" שבסופו, עד ארבע מילים */
   function rsKey(dh){let w=rsNorm(dh).split(' ').filter(Boolean);
-    while(w.length&&/^(מתני|מתניתין|גמ|גמרא)$/.test(w[0]))w.shift();
+    if(w[0]==='הכי'&&w[1]==='גרסינן')w.splice(0,2);
+    while(w.length&&/^(מתני|מתניתין|גמ|גמרא|הג|גרסינן|גרס)$/.test(w[0]))w.shift();
     const k=w.findIndex(x=>/^(וכו|כו|וגו|גו)$/.test(x));if(k>-1)w=w.slice(0,k);
     return w.slice(0,4)}
   /* סימון המילים שרש"י מפרש, בתוך ה-HTML של הקטע (טקסט בלבד, בלי לשבור תגיות) */
@@ -7817,9 +7818,13 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       else if(nrm&&nrm[nrm.length-1]!==' '){nrm+=' ';idx.push([pi,o])}}});
     const marks=parts.map(t=>new Array(t.length).fill(-1));let cur=0,any=false;
     list.forEach((c,j)=>{const w=rsKey(rsSplit(c)[0]);let k='',s=-1;
-      const find=from=>{let i=from;while((i=nrm.indexOf(k,i))>-1){if(i===0||nrm[i-1]===' ')return i;i++}return -1};
-      /* הדיבור כולו, ואם אינו רצוף בגמרא (רש"י מקצר) - פחות מילים, עד מילה אחת של שלוש אותיות לפחות */
-      for(let n=w.length;n>0&&s<0;n--){k=w.slice(0,n).join(' ');if(n===1&&k.length<3)break;
+      /* תחילת מילה, או אחרי אות שימוש אחת (ו, ד, ה, ב, ל, מ, ש, כ) שבגמרא ואינה בדיבור */
+      const find=from=>{let i=from;while((i=nrm.indexOf(k,i))>-1){
+        if(i===0||nrm[i-1]===' '||('ודהבלמשכ'.indexOf(nrm[i-1])>-1&&(i===1||nrm[i-2]===' ')))return i;i++}return -1};
+      /* הדיבור כולו, ואם אינו רצוף בגמרא (רש"י מקצר) - פחות מילים, עד מילה אחת של שלוש אותיות לפחות.
+         ו' החיבור שבראש הדיבור ואינה בגמרא - נסיון נוסף בלעדיה */
+      const tries=[w];if(w.length&&w[0].length>2&&w[0][0]==='ו')tries.push([w[0].slice(1)].concat(w.slice(1)));
+      for(const ww of tries)for(let n=ww.length;n>0&&s<0;n--){k=ww.slice(0,n).join(' ');if(n===1&&k.length<3)break;
         s=find(cur);if(s<0)s=find(0)}
       if(s<0)return;
       const e=s+k.length-1;cur=e+1;any=true;

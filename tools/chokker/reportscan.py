@@ -341,8 +341,19 @@ def main():
         _prev = json.load(io.open(_cp, encoding='utf-8')) if os.path.exists(_cp) else {}
         _drop = ['%s %d>%d' % (k, _prev[k], v) for k, v in _cnt.items() if k in _prev and v < _prev[k]]
         _drop += ['%s נעלם' % k for k in _prev if k not in _cnt]
+        # 21.12.2026: ירידה מוסברת אם קיפול לילי נגע בשכבה מאז שנשמר המונה הקודם (הקיפול מרוקן את השכבה בכוונה, השער שלו מבטיח שהעריכות נכנסו לספר)
+        _fold = ''
+        try:
+            import subprocess as _sp
+            _ts = _sp.run(['git', '-C', ROOT, 'log', '-1', '--format=%ct', '--', 'data/chokker/edits-count.json'], capture_output=True, text=True, timeout=60).stdout.strip()
+            if _ts and _drop:
+                _fold = _sp.run(['git', '-C', ROOT, 'log', '--since=@' + _ts, '--grep=הקיפול הלילי', '-n1', '--format=%h', '--', 'data/edits'], capture_output=True, text=True, timeout=60).stdout.strip()
+        except Exception:
+            _fold = ''
         io.open(_cp, 'w', encoding='utf-8').write(json.dumps(_cnt, ensure_ascii=False, indent=0))
-        if _drop:
+        if _drop and _fold:
+            print('R23: ירידה מוסברת בקיפול ' + _fold + ': ' + ', '.join(_drop[:6]))
+        elif _drop:
             hits.append({'rule': 'R23-edits-shrank', 'page': 'edits', 'text': 'מספר העריכות בשכבה ירד מאז הריצה הקודמת (ייתכן קיפול תקין; לוודא)', 'n': len(_drop), 'sample': ', '.join(_drop[:6])})
     except Exception:
         pass
@@ -410,6 +421,49 @@ def main():
             hits.append({'rule': 'R29-high-aged', 'page': 'findings', 'text': 'ממצאי high פתוחים חמישה לילות ומעלה', 'n': len(_old), 'sample': ', '.join(_old[:6])})
     except Exception:
         pass
+    # R30-R34 (המוח 21.12.2026): משקל המאגר ושלמות שכבות החוקר
+    try:
+        import subprocess as _sp5
+        _tr = _sp5.run(['git', '-C', ROOT, 'ls-files', '-z'], capture_output=True, text=True, timeout=120).stdout.split('\0')
+        _big = []
+        _tot = 0
+        for _p in _tr:
+            _fp = os.path.join(ROOT, _p)
+            if _p and os.path.isfile(_fp):
+                _sz = os.path.getsize(_fp)
+                if _sz > 40 * 1024 * 1024:
+                    _big.append('%s %dMB' % (_p, _sz // 1048576))
+        # R30: קובץ במעקב מעל 40MB (מגבלת GitHub 100MB; ענן שמושך קבצים כאלה מתעכב)
+        if _big:
+            hits.append({'rule': 'R30-large-tracked-file', 'page': 'repo', 'text': 'קובץ במעקב מעל 40MB', 'n': len(_big), 'sample': ', '.join(_big[:5])})
+        # R31: תיקיית ריצות החוקר גדלה מעל 150MB (כל לילה מוסיף ל-git לתמיד)
+        _rs = sum(os.path.getsize(os.path.join(dp, f)) for dp, _d, fs2 in os.walk(os.path.join(ROOT, 'data', 'chokker', 'runs')) for f in fs2)
+        if _rs > 150 * 1048576:
+            hits.append({'rule': 'R31-runs-bloat', 'page': 'repo', 'text': 'data/chokker/runs מעל 150MB', 'n': _rs // 1048576})
+        # R32: findings.json מעל 20MB (נטען בכל כלי)
+        _fz = os.path.getsize(os.path.join(ROOT, 'data', 'chokker', 'findings.json'))
+        if _fz > 20 * 1048576:
+            hits.append({'rule': 'R32-findings-bloat', 'page': 'findings', 'text': 'findings.json מעל 20MB', 'n': _fz // 1048576})
+        # R33: קובץ עריכות למסכת שאינה בספר (עריכות שאיש לא יגיש)
+        _bk = json.load(io.open(os.path.join(ROOT, 'data', 'book.json'), encoding='utf-8'))
+        _slugs = set((_bk.get('parts') or {}).keys()) | set((_bk.get('masechtot') or {}).keys() if isinstance(_bk.get('masechtot'), dict) else [])
+        _ed2 = [f[:-5] for f in os.listdir(os.path.join(ROOT, 'data', 'edits')) if f.endswith('.json')]
+        _orph = [f for f in _ed2 if _slugs and f not in _slugs and f not in set(os.path.splitext(x)[0] for x in os.listdir(os.path.join(ROOT, 'data')) if x.endswith('.json'))]
+        if _orph and len(_slugs) > 20:
+            hits.append({'rule': 'R33-edits-orphan', 'page': 'edits', 'text': 'קובץ עריכות למסכת שאינה במבנה הספר', 'n': len(_orph), 'sample': ', '.join(_orph[:6])})
+        # R34: נעילה בלי תאריך קריא (לא ניתן להכריז עליה מתה)
+        import re as _re5
+        _ld = os.path.join(ROOT, '.locks')
+        _badlock = []
+        if os.path.isdir(_ld):
+            for _f in os.listdir(_ld):
+                _tx = io.open(os.path.join(_ld, _f), encoding='utf-8', errors='replace').read()
+                if not _re5.search(r'20\d\d[-./]\d\d[-./]\d\d|\d{1,2}\.\d{1,2}\.20\d\d', _tx):
+                    _badlock.append(_f)
+        if _badlock:
+            hits.append({'rule': 'R34-lock-undated', 'page': 'locks', 'text': 'קובץ נעילה בלי תאריך', 'n': len(_badlock), 'sample': ', '.join(_badlock[:6])})
+    except Exception as _e5:
+        print('R30-34 skipped:', _e5)
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))
     print('reportscan:', len(hits))
 

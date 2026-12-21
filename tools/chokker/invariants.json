@@ -1930,6 +1930,56 @@
    "src": "המוח 20.12.2026",
    "check": "reportscan.py",
    "fix": "בדיקה"
+  },
+  {
+   "id": "R30-large-tracked-file",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "אין קובץ במעקב מעל 40MB",
+   "src": "המוח 21.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R31-runs-bloat",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "תיקיית ריצות החוקר אינה מעל 150MB",
+   "src": "המוח 21.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R32-findings-bloat",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "findings.json אינו מעל 20MB",
+   "src": "המוח 21.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R33-edits-orphan",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "כל קובץ עריכות שייך למסכת שבספר",
+   "src": "המוח 21.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R34-lock-undated",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "כל נעילה נושאת תאריך קריא",
+   "src": "המוח 21.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "order": "book.json",
- "next": "chagigah",
+ "next": "yevamot",
  "done": [
   "bava-batra",
   "berakhot",
@@ -13,7 +13,8 @@
   "rosh-hashanah",
   "taanit",
   "megillah",
-  "moed-katan"
+  "moed-katan",
+  "chagigah"
  ],
  "log": [
   {
@@ -111,6 +112,11 @@
    "screens": 10,
    "print_pages": 7,
    "note": "הליכה ממוקדת (flow+book, כל הגדלים, 7 פרקי הדפסה): L21 ציוני דף חסרים (ג. ה: ו. ו: ח.), T08 בכותרת פרק שני, G07 ידוע. 160 גיליונות נקראו בשישה סוכני haiku: רק דלילות הטאבלט (מתוכנן, L27)."
+  },
+  {
+   "date": "2026-12-21",
+   "slug": "chagigah",
+   "note": "הליכה ממוקדת, אין ממצא חדש"
   }
  ]
 }

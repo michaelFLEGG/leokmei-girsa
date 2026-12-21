@@ -510,6 +510,12 @@ if (cmd === 'status') {
   if (part) console.log('פרק ארוך (' + o.total + ' קטעים, ' + part.n + ' חלקים): בהרצה הזאת רק החלק ' + (part.p + 1) + ' - קטעים ' + (part.s0 + 1) + ' עד ' + (part.s1 + 1) + '. החומר לקריאה הוא של החלק בלבד (והסוגיה השלמה בקצוות), ו-context.md נותן את מהלך הפרק כולו. בסוף החלק: pause --reason=סוף-חלק --push, וצא.');
   console.log('פרק אחד בהרצה: אחרי finish (או pause בסוף חלק) - צא. הפרק הבא בהרצה הבאה, בשיחה חדשה.');
   console.log('עצירה לפני סוף החלק (זמן / הקשר / שגיאה): pause ' + jid + ' --reason=<זמן|הקשר|שגיאה|אחר> --push - הסיבה נרשמת ביומן ההרצות.');
+} else if (cmd === 'rules' && process.argv.some((x) => /^--kit=/.test(x))) {
+  /* ערכה ממוקדת (21.12.2026): במקום כל ספר הכללים - רק הערכה (docs/sakem-lean/kit-<שם>.md), לסבב ממוקד על מסכת או פרק */
+  const kit = process.argv.find((x) => /^--kit=/.test(x)).slice(6).replace(/[^a-z0-9-]/gi, '');
+  const kf = path.join(ROOT, 'docs', 'sakem-lean', 'kit-' + kit + '.md');
+  if (!fs.existsSync(kf)) die('אין ערכה בשם ' + kit + ' (docs/sakem-lean/kit-' + kit + '.md)');
+  console.log(fs.readFileSync(kf, 'utf8'));
 } else if (cmd === 'rules') {
   /* פרומפט 69 (19.11.2026): בתענית הכותבים קראו רק חלק מן הלקחים (שורות 1-170), ושלושה כללי צורה שמחוץ לטווח לא הוחלו.
      לכן בראש הפלט - חובות הצורה שהקוד אינו אוכף (או אוכף רק בחלקן), כדי שגם קריאה חלקית תראה אותן */

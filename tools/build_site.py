@@ -8827,10 +8827,11 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   # רש"י שזור בגמרא (21.12.2026): דפוס וילנא דרך ספריא, נחלת הכלל (tools/fetch_rashi_site.py). מועתק לאתר
   # כקובץ נפרד שנטען רק כשהגולש מדליק את "רש״י" במגירת המקור.
   _rp=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data','rashi',slug+'.json')
-  _rashi_ok=os.path.exists(_rp)
+  _rtxt=io.open(_rp,encoding='utf-8').read() if os.path.exists(_rp) else ''
+  _rashi_ok=bool(_rtxt and json.loads(_rtxt).get('pages'))   # תמיד: אין רש"י, ואין כפתור
   if _rashi_ok:
     os.makedirs(os.path.join(_outdir,'rashi'),exist_ok=True)
-    _wr(os.path.join('rashi',slug+'.json'),io.open(_rp,encoding='utf-8').read())
+    _wr(os.path.join('rashi',slug+'.json'),_rtxt)
   _data_js='const DATA='+J+',SLUG="'+slug+'",COMMENTARY_PUBLIC='+('true' if perush_store.commentary_public() else 'false')+',RASHI_OK='+('true' if _rashi_ok else 'false')+';'
   _wr(slug+'.data.js',_data_js); _wr('mas.js',_SHARED_BODY+chr(10))
   # גבולות הפרקים להדפסה (13.10.2026): ה-Worker של ההדפסה קורא אותם כדי לדחות

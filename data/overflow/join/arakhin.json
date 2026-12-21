@@ -1,6 +1,6 @@
 {
  "slug": "arakhin",
- "made": "2026-12-21 13:56",
+ "made": "2026-12-21 14:46",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -130,15 +130,15 @@
    "sugg": 2
   },
   "פרק תשיעי": {
-   "lines": 393,
-   "half": 40,
-   "tail": 7,
-   "ptail": 6,
+   "lines": 392,
+   "half": 39,
+   "tail": 6,
+   "ptail": 5,
    "paras": 228,
-   "lines2": 393,
-   "half2": 40,
-   "tail2": 7,
-   "ptail2": 6,
+   "lines2": 392,
+   "half2": 39,
+   "tail2": 6,
+   "ptail2": 5,
    "safe": 0,
    "sugg": 5
   }

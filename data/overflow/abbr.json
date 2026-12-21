@@ -110,8 +110,8 @@
   {
    "long": "כל שכן",
    "short": "כ\"ש",
-   "nLong": 23,
-   "nShort": 423,
+   "nLong": 18,
+   "nShort": 428,
    "kind": "abbr"
   },
   {
@@ -363,14 +363,14 @@
    "long": "ארבע",
    "short": "ד'",
    "nLong": 433,
-   "nShort": 625,
+   "nShort": 624,
    "kind": "num"
   },
   {
    "long": "ארבעה",
    "short": "ד'",
    "nLong": 377,
-   "nShort": 625,
+   "nShort": 624,
    "kind": "num"
   },
   {
@@ -419,7 +419,7 @@
    "long": "עשרה",
    "short": "י'",
    "nLong": 617,
-   "nShort": 188,
+   "nShort": 189,
    "kind": "num"
   },
   {

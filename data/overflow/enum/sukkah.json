@@ -1,21 +1,8 @@
 {
  "slug": "sukkah",
- "made": "2026-12-21 13:41",
+ "made": "2026-12-21 14:45",
  "found": 3,
- "applied": 2,
- "liveSkipped": 1,
- "examples": [
-  {
-   "daf": "ז:",
-   "key": "u182.4",
-   "before": "ז. <i class=\"am\">ר&quot;א</i> - פוסל בצריף ובסמוכה לכותל, ח. <i class=\"am\">ואחרים</i> - בעשויה כשובך.",
-   "after": "<i class=\"am\">ז.</i> <i class=\"am\">ר\"א</i> - פוסל בצריף ובסמוכה לכותל, <i class=\"am\">ח.</i> <i class=\"am\">ואחרים</i> - בעשויה כשובך."
-  },
-  {
-   "daf": "מז.",
-   "key": "u1771.2",
-   "before": "ב. בש&quot;ע <i class=\"ps\">&#x27;ביום&#x27;</i>, ובסוכות <i class=\"ps\">וביום</i>,",
-   "after": "<i class=\"am\">ב.</i> בש\"ע <i class=\"ps\">'ביום'</i>, ובסוכות <i class=\"ps\">וביום</i>,"
-  }
- ]
+ "applied": 0,
+ "liveSkipped": 3,
+ "examples": []
 }

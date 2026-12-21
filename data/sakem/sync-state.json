@@ -546,6 +546,11 @@
   "rosh-hashanah-p4-p107.json": "rosh-hashanah-p4",
   "arakhin-p5-p118.json": "arakhin-p5",
   "arakhin-p7-p118.json": "arakhin-p7",
-  "arakhin-p9-p118.json": "arakhin-p9"
+  "arakhin-p9-p118.json": "arakhin-p9",
+  "sukkah-p1-bahirut.json": "sukkah-s1-mxxk6xkq",
+  "sukkah-p2-bahirut.json": "sukkah-s594-mxxk6yur",
+  "sukkah-p3-bahirut.json": "sukkah-s1013-mxxk6zq2",
+  "sukkah-p4-bahirut.json": "sukkah-s1551-mxxk70lc",
+  "sukkah-p5-bahirut.json": "sukkah-s1880-mxxk71g6"
  }
 }

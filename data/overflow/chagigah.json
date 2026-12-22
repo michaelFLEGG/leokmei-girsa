@@ -1,6 +1,6 @@
 {
  "slug": "chagigah",
- "made": "2026-12-22 07:38",
+ "made": "2026-12-22 18:07",
  "profile": "a4-large",
  "pages": {
   "a4": 17,
@@ -8,7 +8,7 @@
  },
  "sq25": {
   "a4": 7,
-  "a4-large": 40
+  "a4-large": 42
  },
  "count": 15,
  "firstTool": {
@@ -26,24 +26,24 @@
  "stale": [],
  "unplaced": [],
  "heads": {
-  "count": 1,
-  "withSug": 0,
-  "rejected": 1,
+  "count": 3,
+  "withSug": 1,
+  "rejected": 4,
   "ctlMismatch": [],
   "stale": [],
   "unplaced": [],
   "engine": {
    "a4": {
-    "before": 1,
-    "after": 1,
-    "squeezed": 0,
-    "broken": 0
+    "before": 8,
+    "after": 3,
+    "squeezed": 5,
+    "broken": 1
    },
    "a4-large": {
-    "before": 1,
-    "after": 1,
+    "before": 3,
+    "after": 3,
     "squeezed": 0,
-    "broken": 0
+    "broken": 1
    }
   }
  },
@@ -566,6 +566,64 @@
    "long": false,
    "sug": [],
    "tool6": true
+  },
+  {
+   "key": "h409",
+   "id": "ed729129301ea9ba",
+   "u": 409,
+   "li": 0,
+   "head": "nose",
+   "daf": "ט.",
+   "cls": "",
+   "mc": "main nose b1 a0",
+   "html": "'מעוות לא יוכל לתקון' - מיהו <i class=\"hs\">- ת\"ח שפירש, או ביטול ק\"ש ותפלה</i>",
+   "ph": "'מעוות לא יוכל לתקון' - מיהו <i class=\"hs\">- ת\"ח שפירש, או ביטול ק\"ש ותפלה</i>",
+   "text": "'מעוות לא יוכל לתקון' - מיהו - ת\"ח שפירש, או ביטול ק\"ש ותפלה",
+   "over": "",
+   "nA4": 2,
+   "nLarge": 2,
+   "missPx": 15.0,
+   "miss": 3,
+   "long": false,
+   "sug": [],
+   "tool6": true
+  },
+  {
+   "key": "h730",
+   "id": "060c96f4b1c5301f",
+   "u": 730,
+   "li": 0,
+   "head": "nose",
+   "daf": "יד.",
+   "cls": "",
+   "mc": "main nose b1 a0",
+   "html": "שמונה עשרה קללות שקילל ישעיה את ישראל <i class=\"hs\">- וחתימתן 'ירהבו'</i>",
+   "ph": "שמונה עשרה קללות שקילל ישעיה את ישראל <i class=\"hs\">- וחתימתן 'ירהבו'</i>",
+   "text": "שמונה עשרה קללות שקילל ישעיה את ישראל - וחתימתן 'ירהבו'",
+   "over": "",
+   "nA4": 2,
+   "nLarge": 2,
+   "missPx": 24.9,
+   "miss": 4,
+   "long": false,
+   "sug": [
+    {
+     "tool": 2,
+     "kind": "replace",
+     "html": "ח' י' קללות שקילל ישעיה את ישראל <i class=\"hs\">- וחתימתן 'ירהבו'</i>",
+     "why": "ח' במקום שמונה + י' במקום עשרה",
+     "type": "multi",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
   }
  ]
 }

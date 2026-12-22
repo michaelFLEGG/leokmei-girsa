@@ -1,6 +1,6 @@
 {
  "slug": "chagigah",
- "made": "2026-12-22 07:38",
+ "made": "2026-12-22 18:07",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -24,25 +24,25 @@
  },
  "perek": {
   "פרק ראשון": {
-   "lines": 348,
-   "half": 51,
+   "lines": 355,
+   "half": 50,
    "tail": 13,
    "ptail": 10,
-   "paras": 282,
-   "lines2": 348,
-   "half2": 51,
+   "paras": 290,
+   "lines2": 355,
+   "half2": 50,
    "tail2": 13,
    "ptail2": 10,
    "safe": 0,
    "sugg": 2
   },
   "פרק שני": {
-   "lines": 423,
+   "lines": 432,
    "half": 39,
    "tail": 8,
    "ptail": 5,
-   "paras": 373,
-   "lines2": 423,
+   "paras": 383,
+   "lines2": 432,
    "half2": 39,
    "tail2": 8,
    "ptail2": 5,
@@ -50,12 +50,12 @@
    "sugg": 5
   },
   "פרק שלישי": {
-   "lines": 219,
+   "lines": 221,
    "half": 7,
    "tail": 1,
    "ptail": 0,
-   "paras": 202,
-   "lines2": 219,
+   "paras": 204,
+   "lines2": 221,
    "half2": 7,
    "tail2": 1,
    "ptail2": 0,

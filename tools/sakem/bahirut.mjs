@@ -2,7 +2,7 @@
 // bahirut.mjs - סבב "בהירות הסוגיה" על מסכת שלמה מן הענן (22.12.2026). הנוהל: docs/bahirut-shas.md
 //
 //   read <slug> <log>            פענוח יומן dump-pages (rules=PACKETS) אל _work/bahirut/<slug>.json
-//   order <slug> [1-6]           הזמנת עבודה לכל פרק מן הנוסח החי, ב-data/sakem/jobs-put (הנוסח שבהן הוא גם הגיבוי)
+//   order <slug> [1-6] [--until=<דף>]  הזמנת עבודה לכל פרק מן הנוסח החי, ב-data/sakem/jobs-put (הנוסח שבהן הוא גם הגיבוי)
 //   scan <slug> [פרק]            מועמדים לתיקון שהקוד מוצא לבד: כותרות כפולות, תירוץ בשם אמורא באמצע שורה, שם לא מסומן
 //   build <jid> <edits.json>     הרכבת plan.json ו-batch.json (ל-runner plan / put) מן העריכות בלבד
 //   verify <slug>                אחרי הקבלה: כל שורה שהוצעה נמצאת בנוסח החי שנמשך מחדש ב-read
@@ -39,7 +39,7 @@ function read(slug, log) {
   console.log(open.length ? 'עבודות פתוחות במסכת: ' + open.map(j => j.jid + ' · ' + j.title).join(' | ') : 'אין עבודות פתוחות במסכת');
 }
 
-function order(slug, range) {
+function order(slug, range, until) {
   const R = live(slug), stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
   const open = R.jobs.filter(j => j.st === 'ready' && !(j.title || '').includes(MARK));
   if (open.length) die('יש במסכת הצעות שממתינות לסקירת המנהל, ואין לגעת בה: ' + open.map(j => j.jid).join(', '));
@@ -52,6 +52,13 @@ function order(slug, range) {
     const first = packet.units.findIndex(u => Number(u.id) < 1e9);
     if (first > 0) console.log(`פרק ${p.perek}: ${first} יחידות בראש הפרק אינן בסבב (מזהה ארוך)`);
     packet.units = packet.units.slice(first);
+    // --until=<דף>: דף אחרון שאין לו פירוש במאגר הפרטי (הוריות יד.) נשאר מחוץ לסבב, במקום לעקוף את בדיקת המקורות (22.12.2026)
+    if (until) {
+      const k = packet.units.findIndex(u => u.daf === until);
+      if (k <= 0) die('אין בפרק יחידה שמתחילה בדף ' + until);
+      console.log(`פרק ${p.perek}: ${packet.units.length - k} יחידות מדף ${until} ואילך אינן בסבב`);
+      packet.units = packet.units.slice(0, k);
+    }
     const f = `data/sakem/jobs-put/${slug}-p${p.perek}-bshas-${stamp}.json`;
     fs.writeFileSync(path.join(ROOT, f), JSON.stringify({ slug, kind: 'seg', perek: p.perek, title: `${p.title.replace(/\.$/, '')} · ${MARK}`, packet }));
     console.log(f);
@@ -223,7 +230,11 @@ function verify(slug) {
   for (const p of live(slug).packets) {
     const f = fs.readdirSync(DONE).filter(f => f.startsWith(`${slug}-p${p.perek}-bshas-`)).sort().pop();
     if (!f) continue;
-    const was = text(json(path.join(DONE, f)).packet.units), now = text(p.packet.units), lost = minus(was, now), added = minus(now, was);
+    // כשרק חלק מן הפרק הוזמן, משווים את אותו טווח יחידות בלבד
+    const J = json(path.join(DONE, f)).packet.units, P = p.packet.units, at = id => P.findIndex(u => String(u.id) === String(id));
+    const a = at(J[0].id), z = at(J[J.length - 1].id);
+    if (a < 0 || z < 0) console.log(`פרק ${p.perek}: יחידת הקצה של ההזמנה אינה בנוסח החי - משווים את הפרק כולו`);
+    const was = text(J), now = text(a < 0 || z < 0 ? P : P.slice(a, z + 1)), lost = minus(was, now), added = minus(now, was);
     console.log(`פרק ${p.perek}: ${was.length} מילים לפני, ${now.length} אחרי` + (lost.length ? ' · נעלמו: ' + lost.join(' ') : '') + (added.length ? ' · נוספו: ' + added.join(' ') : ''));
     if (lost.length || added.length) bad++;
   }
@@ -231,7 +242,8 @@ function verify(slug) {
   process.exit(bad ? 1 : 0);
 }
 
-const [cmd, a, b] = process.argv.slice(2);
+const until = (process.argv.find(x => x.startsWith('--until=')) || '').slice(8);
+const [cmd, a, b] = process.argv.slice(2).filter(x => !x.startsWith('--until='));
 const run = { read, order, scan, build, gate, verify }[cmd];
 if (!run || !a || ((cmd === 'read' || cmd === 'build') && !b)) die('שימוש: read <slug> <log> | order <slug> | scan <slug> [פרק] | build <jid> <edits.json> | gate <jid|all> | verify <slug>');
-run(a, b);
+run(a, b, until);

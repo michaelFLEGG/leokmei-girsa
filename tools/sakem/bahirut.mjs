@@ -207,7 +207,8 @@ function gate(what) {
 }
 
 function verify(slug) {
-  const norm = s => plain(s).replace(/[\s*]+/g, ' ').trim();
+  // הסימון נבדק יחד עם המילים: סימון שם הוא חלק מן הסבב
+  const norm = s => s.replace(/\s+/g, ' ').trim();
   const have = new Set(live(slug).packets.flatMap(p => inter(p.packet.units).split('\n').map(norm)));
   let bad = 0, all = 0;
   for (const f of fs.readdirSync(path.join(ROOT, 'data/sakem/out')).filter(f => f.startsWith(slug + '-') && f.endsWith('.json'))) {

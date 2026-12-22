@@ -17,7 +17,22 @@ on:
 permissions:
   contents: read
 jobs:
+  packets:
+    # rules=PACKETS: חבילות סכם מן הדף החי, ליומן (קריאה בלבד)
+    if: github.event.inputs.rules == 'PACKETS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
+      - env:
+          LEOKMEI_ADMIN_KEY: ${{ secrets.LEOKMEI_ADMIN_KEY }}
+          ONLY: ${{ github.event.inputs.only }}
+        run: python tools/sakem/live_packets.py --slug "$ONLY" --b64
   dump:
+    if: github.event.inputs.rules != 'PACKETS'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -652,7 +652,13 @@
   "arakhin-p6-live6.json": "arakhin-s1873-mxyiordh",
   "arakhin-p9-live6.json": "arakhin-s2809-mxyiorw1",
   "temurah-p1-live6.json": "temurah-s2-mxyiosed",
-  "temurah-p1-live7.json": "temurah-s81-mxyioszx"
+  "temurah-p1-live7.json": "temurah-s81-mxyioszx",
+  "arakhin-p1-hozer.json": "arakhin-s59-mxykqzjv",
+  "arakhin-p2-hozer.json": "arakhin-s520-mxykr0kg",
+  "arakhin-p3-hozer.json": "arakhin-s923-mxykr1fp",
+  "arakhin-p5-hozer.json": "arakhin-s1507-mxykr27v",
+  "arakhin-p6-hozer.json": "arakhin-s1739-mxykr33d",
+  "arakhin-p8-hozer.json": "arakhin-s2205-mxykr3uj"
  },
  "replaces": {
   "arakhin-s545-mxyhld8o": "arakhin-s545-mxyiopn3",

@@ -710,7 +710,10 @@
   "berakhot-p5-shemot.json": "berakhot-s2563-mxymnxzy",
   "berakhot-p6-shemot.json": "berakhot-s3250-mxymnyov",
   "berakhot-p7-shemot.json": "berakhot-s4100-mxymnzbj",
-  "berakhot-p9-shemot.json": "berakhot-s5281-mxymnzz1"
+  "berakhot-p9-shemot.json": "berakhot-s5281-mxymnzz1",
+  "berakhot-p2-shemot2.json": "berakhot-s1049-mxymuezh",
+  "berakhot-p3-shemot2.json": "berakhot-s1946-mxymufp0",
+  "berakhot-p4-shemot2.json": "berakhot-s2253-mxymugbb"
  },
  "replaces": {
   "arakhin-s545-mxyhld8o": "arakhin-s545-mxyiopn3",

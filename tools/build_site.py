@@ -1829,6 +1829,8 @@ def bar_html(masechet, tzbtn='', tosbtn='', altbtn='', bkbtn='', hgbtn=''):
   '<div class="bar" id="bar">'
   # ---- ימין: היכן אני
   '<div class="bg loc" data-pri="0">'
+  # 21.12.2026 (בקשת המנהל): כפתור בית קבוע - תמיד גלוי, גם במצב עריכה וגם כשהשם של הלוגו מוסתר
+  '<button type="button" id="homebtn" class="ib stk" onclick="location.href=\'index.html\'" title="דף הבית" aria-label="דף הבית">' + ic('home') + '</button>'
   '<a href="index.html" class="brand" title="דף הבית" style="text-decoration:none"><img class="lg" src="brand/shaar-v2/shaar-zohar-96.webp" alt="" width="20" height="30"><span class="nm">לאוקמי גירסא</span></a>'
   '<a id="wajoin" class="tbpill tbwa" href="' + WA_JOIN + '" target="_blank" rel="noopener" data-join="bar" title="הצטרפות לקיצור הדף היומי בווטסאפ" aria-label="הצטרפות לקיצור הדף היומי בווטסאפ">' + ic('wa') + '<span class="t"><span class="lng">הצטרפות לקיצור הדף היומי</span><span class="sht">הצטרפות</span></span></a>'
   '<a class="tbpill tbnach rs-sis" href="' + NACH_URL + '" target="_blank" rel="noopener" data-rs="נך-סרגל" title="נ״ך המפורש" aria-label="נ״ך המפורש">' + ic('nach') + '<span class="t">נ״ך המפורש</span></a>'
@@ -1904,9 +1906,11 @@ def bar_html(masechet, tzbtn='', tosbtn='', altbtn='', bkbtn='', hgbtn=''):
   '<span class="dd admdd"><button id="admbtn" class="ddb ib" onclick="ddToggle(this)" aria-haspopup="menu" title="כלי המנהל">' + ic('gear') + '<span class="t">כלים</span></button>'
   '<div class="ddp admp">'
   '<button id="sqbtn" style="display:none" onclick="sqOpen()" title="הצעות שממתינות להכרעתך">' + ic('inbox') + 'הצעות ממתינות</button>'
+  # 21.12.2026: הנתונים בראש התפריט, כדי שיימצאו
+  '<button onclick="location.href=\'admin-prints.html\'" title="כמה הדפיסו והורידו להדפסה: מה, מתי, מאיזו עיר והאם הושלם">' + ic('print') + 'נתוני הדפסות והורדות</button>'
+  '<button onclick="location.href=\'admin-stats.html\'" title="כמה נכנסו, לאילו דפים ומאיפה">' + ic('users') + 'נתוני גלישה</button>'
   '<button onclick="prnOpenBook()" title="חוברת A5 להדפסה וקיפול">' + ic('print') + 'הדפס לחוברת</button>'
   '<button onclick="toPdf()" title="כל המסכת ל-PDF">' + ic('print') + 'כל המסכת ל-PDF</button>'
-  '<button onclick="location.href=\'admin-prints.html\'" title="כמה הודפס, מה, מתי ומאיפה (פרומפט 86)">' + ic('print') + 'נתוני הדפסות</button>'
   # פרומפט 51: הוורד הוא תוצר, מופק בדפדפן מן הדף כפי שהוא עכשיו (כולל עריכות היום), בסגנונות הספר
   '<button onclick="wordExport(this)" title="הוורד של המסכת כפי שהיא עכשיו, כולל עריכות היום">הורד וורד</button>'
   '<button id="lnbtn" onclick="lnOpen()" title="מה נלמד מהתיקונים שלך">הלמידה היומית</button>'
@@ -8807,7 +8811,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
             '<button type="button" class="mttl" id="mttl" aria-label="בחירת מסכת או דף"><span class="mmn">'+masechet+'</span><span class="mdf" id="mdf"></span>'+_ic('down')+'</button>'
             '<button type="button" class="msr" id="msr" aria-label="חיפוש">'+_ic('search')+'</button></div><div id="mprog"><i></i></div>'
             '<nav id="mbot" aria-label="ניווט">'+''.join('<button type="button" data-a="%s">%s<span>%s</span></button>'%(a,_ic(i),t) for a,i,t in
-            [('shas','home','הש"ס'),('prev','right','דף קודם'),('next','left','דף הבא'),('src','book','גמרא'),('tos','list','תוס&#39;'),('more','dots','עוד')])+'</nav>'
+            [('shas','home','בית'),('prev','right','דף קודם'),('next','left','דף הבא'),('src','book','גמרא'),('tos','list','תוס&#39;'),('more','dots','עוד')])+'</nav>'
             '<div id="mscrim"></div><div id="msheet" role="dialog" aria-modal="true"></div>')
   LJV=build_lamed.js_hash()
   # קוד ונתונים מחוץ לדף (11.10.2026): הדף היה 1.1MB מוטבעים ולא נשמרו במטמון.

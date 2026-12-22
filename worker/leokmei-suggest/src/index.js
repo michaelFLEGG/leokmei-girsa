@@ -1696,6 +1696,8 @@ function stIlHour() {
 }
 async function statsHit(req, env) {
   if (!env.LSTATS) return json({ ok: false, error: 'no-db' }, 503);
+  /* 21.12.2026: דפדפן רובוטי אינו נספר (כמו ב-prnLog וב-qzLog). הדף עצמו כבר אינו שולח מרובוט (LK.robot) */
+  if (BOT.test(req.headers.get('user-agent') || '')) return json({ ok: true, skipped: 1 });
   let b;
   try { b = JSON.parse(await req.text()); } catch (e) { return bad('גוף הבקשה אינו JSON'); }
   if (!b || typeof b !== 'object') return bad('גוף הבקשה אינו JSON');

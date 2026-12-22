@@ -40,7 +40,7 @@
   function nachUrl(p) { return NACH + '/?p=' + encodeURIComponent(p.he) + '&e=' + p.c + '&v=' + p.v; }
   function admin() { try { return !!(W.LK && LK.isAdminDevice && LK.isAdminDevice()); } catch (e) { return false; } }
   function count(what) {
-    if (admin() || !/(^|\.)leokmei\.com$/.test(location.hostname)) return;
+    if (admin() || (W.LK && LK.robot && LK.robot()) || !/(^|\.)leokmei\.com$/.test(location.hostname)) return;
     try {
       var api = (W.LK && LK.cfg && LK.cfg.api) || 'https://leokmei-suggest.m7654301.workers.dev';
       var body = JSON.stringify({ ev: 'רשת|' + what });

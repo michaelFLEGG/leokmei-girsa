@@ -1,0 +1,47 @@
+{
+ "slug": "horayot",
+ "jobs": [
+  {
+   "jid": "horayot-s1-mxypz6mx",
+   "before": 4,
+   "accept": 0,
+   "applied": 4,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "horayot-s422-mxyq5sp7",
+   "before": 4,
+   "accept": 0,
+   "applied": 4,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-22 13:27",
+ "all": [
+  "horayot-s252-mxynskgq:done:4/4",
+  "horayot-s1-mxypz6mx:ready:0/4",
+  "horayot-s422-mxypz7n8:sent:0/0",
+  "horayot-s422-mxyq5sp7:ready:0/4"
+ ],
+ "after": [
+  "horayot-s252-mxynskgq:done:4/4",
+  "horayot-s1-mxypz6mx:done:4/4",
+  "horayot-s422-mxypz7n8:sent:0/0",
+  "horayot-s422-mxyq5sp7:done:4/4"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

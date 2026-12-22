@@ -1,0 +1,81 @@
+{
+ "slug": "rosh-hashanah",
+ "jobs": [
+  {
+   "jid": "rosh-hashanah-s0-mxyx4v5j",
+   "before": 24,
+   "accept": 0,
+   "applied": 24,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "rosh-hashanah-s1257-mxyx4w6c",
+   "before": 9,
+   "accept": 0,
+   "applied": 9,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "rosh-hashanah-s1581-mxyx4x3y",
+   "before": 9,
+   "accept": 0,
+   "applied": 9,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "rosh-hashanah-s1885-mxyx4y2c",
+   "before": 11,
+   "accept": 0,
+   "applied": 11,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-22 17:25",
+ "all": [
+  "rosh-hashanah-s0-mxyx4v5j:ready:0/24",
+  "rosh-hashanah-s1257-mxyx4w6c:ready:0/9",
+  "rosh-hashanah-s1581-mxyx4x3y:ready:0/9",
+  "rosh-hashanah-s1885-mxyx4y2c:ready:0/11",
+  "rosh-hashanah-s0-mxyxb6tz:sent:0/0",
+  "rosh-hashanah-s1257-mxyxb7qn:sent:0/0",
+  "rosh-hashanah-s1581-mxyxb8ir:sent:0/0",
+  "rosh-hashanah-s1885-mxyxb9hs:sent:0/0"
+ ],
+ "after": [
+  "rosh-hashanah-s0-mxyx4v5j:done:24/24",
+  "rosh-hashanah-s1257-mxyx4w6c:done:9/9",
+  "rosh-hashanah-s1581-mxyx4x3y:done:9/9",
+  "rosh-hashanah-s1885-mxyx4y2c:done:11/11",
+  "rosh-hashanah-s0-mxyxb6tz:sent:0/0",
+  "rosh-hashanah-s1257-mxyxb7qn:sent:0/0",
+  "rosh-hashanah-s1581-mxyxb8ir:sent:0/0",
+  "rosh-hashanah-s1885-mxyxb9hs:sent:0/0"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

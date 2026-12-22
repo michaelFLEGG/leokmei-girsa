@@ -194,8 +194,6 @@ def items_of_page(pg):
                 if cls == 'hatz':
                     if plain(h): out.append({'t': 'X:חציצה', 'm': to_inter(h), 'ps': 'חציצה'})
                     continue
-                if not plain(h):
-                    continue            # שורת משנה ריקה: אין לה פסקה בוורד (סנהדרין פד.)
                 out.append({'t': 'L', 'm': to_inter(h), 'ps': 'משניות'})
         elif k in ('hatz', 'perek-range', 'perek-start', 'hadran'):
             st = {'hatz': 'חציצה', 'perek-range': 'דפים בפרק ב', 'perek-start': 'פתיחת פרק', 'hadran': 'הדרן'}[k]

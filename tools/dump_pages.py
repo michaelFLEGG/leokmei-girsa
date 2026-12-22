@@ -64,6 +64,15 @@ for s in a.only.split(','):
             for h in res.get(rid) or []:
                 ek = h.get('ek') or ''
                 print('RULEHIT', json.dumps({'r': rid, 'daf': h.get('daf'), 'ek': ek, 'c': h.get('certain'), 'h': H.get(ek, '')}, ensure_ascii=False))
+    if a.grep == 'UNITS':
+        # כל יחידה בשורה אחת ובמלואה, וכל עריכה שבשכבה החיה - לקריאה מיומן ההרצה
+        for pg in pages:
+            print('PAGE', json.dumps({k: v for k, v in pg.items() if k != 'units'}, ensure_ascii=False)[:3000])
+            for u in pg.get('units') or []:
+                print('UNIT', json.dumps(u, ensure_ascii=False))
+        for e in srv.get('edits') or []:
+            print('EDIT', json.dumps(e, ensure_ascii=False)[:4000])
+        continue
     if a.grep:
         import re
         U = [(pg.get('daf'), u) for pg in pages for u in pg.get('units') or []]

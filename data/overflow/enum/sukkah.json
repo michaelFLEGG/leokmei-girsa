@@ -1,15 +1,8 @@
 {
  "slug": "sukkah",
- "made": "2026-12-22 09:15",
+ "made": "2026-12-22 09:31",
  "found": 1,
- "applied": 1,
- "liveSkipped": 0,
- "examples": [
-  {
-   "daf": "כח:",
-   "key": "u992.2",
-   "before": "ב. <i class=\"am\">ר' שמעון:</i> שנעור משנתו ואינו קורא אמא אמא.",
-   "after": "<i class=\"am\">ב.</i> <i class=\"am\">ר' שמעון:</i> שנעור משנתו ואינו קורא אמא אמא."
-  }
- ]
+ "applied": 0,
+ "liveSkipped": 1,
+ "examples": []
 }

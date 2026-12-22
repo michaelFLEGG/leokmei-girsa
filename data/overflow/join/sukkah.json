@@ -1,6 +1,6 @@
 {
  "slug": "sukkah",
- "made": "2026-12-22 09:15",
+ "made": "2026-12-22 09:31",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -26,15 +26,15 @@
  },
  "perek": {
   "פרק ראשון": {
-   "lines": 390,
-   "half": 31,
-   "tail": 7,
-   "ptail": 3,
-   "paras": 354,
-   "lines2": 390,
-   "half2": 31,
-   "tail2": 7,
-   "ptail2": 3,
+   "lines": 389,
+   "half": 29,
+   "tail": 5,
+   "ptail": 1,
+   "paras": 355,
+   "lines2": 389,
+   "half2": 29,
+   "tail2": 5,
+   "ptail2": 1,
    "safe": 0,
    "sugg": 6
   },

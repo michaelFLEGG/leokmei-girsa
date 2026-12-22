@@ -15,6 +15,7 @@
 """
 import argparse, json, os, sys, time
 from playwright.sync_api import sync_playwright
+from edits_guard import guard
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--slug', required=True)
@@ -42,6 +43,7 @@ for SLUG_ in SLUGS:
   with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('PRINT_CHROMIUM') or None)
     c = b.new_context(viewport={'width': 1400, 'height': 900})
+    guard(c, KEY)
     c.add_init_script("localStorage.setItem('lg-admin','1');localStorage.setItem('lg-adm'," + json.dumps(KEY) + ");")
     pg = c.new_page()
     errs = []

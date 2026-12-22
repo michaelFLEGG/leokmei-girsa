@@ -1,0 +1,27 @@
+name: סכם - חזרה לאחור מסבב בהירות הש"ס
+# 22.12.2026: מחזיר מסכת למה שהייתה לפני קבלה אוטומטית אחת (tools/sakem/bahirut_restore.py). הפעלה ידנית בלבד.
+on:
+  workflow_dispatch:
+    inputs:
+      backup:
+        description: 'שם הצילום ב-data/sakem/bahirut-backup, למשל horayot-202612221230'
+        required: true
+      dry:
+        description: '1 = רק דוח'
+        required: false
+        default: '1'
+permissions:
+  contents: read
+concurrency:
+  group: sakem-sync
+  cancel-in-progress: false
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          LEOKMEI_ADMIN_KEY: ${{ secrets.LEOKMEI_ADMIN_KEY }}
+          BACKUP: ${{ inputs.backup }}
+          DRY: ${{ inputs.dry }}
+        run: python3 tools/sakem/bahirut_restore.py "data/sakem/bahirut-backup/$BACKUP.json" $([ "$DRY" = 1 ] || echo --apply)

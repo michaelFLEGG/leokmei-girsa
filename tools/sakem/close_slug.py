@@ -13,7 +13,7 @@
 מה שכבר בנוסח נרשם accept, מה שערך אחריו - keep, מה שאינו מאותר - stale; עבודה שלא נשאר בה דבר פתוח יוצאת מן התור.
 --slug all - כל מסכת שיש בה עבודה "מוכנה" בתור. רץ בכל סנכרון (sakem-sync.yml) על כל המסכתות.
 """
-import argparse, json, os, sys, time
+import argparse, json, os, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 from edits_guard import guard
 
@@ -23,13 +23,23 @@ ap.add_argument('--dry', action='store_true', help='רק ספירה')
 ap.add_argument('--out', default='close-report.json')
 ap.add_argument('--reconcile', action='store_true', help='יישור בלבד: רק מה שכבר הגיע לנוסח יוצא מן התור, בלי להחיל הצעות')
 ap.add_argument('--marker', default='', help='רק עבודות שהמחרוזת הזאת בשמן; עם --slug all - רק מסכתות שיש בהן עבודה כזאת')
+ap.add_argument('--gate-file', default='', help='רשימת מזהים שעברו את שער הבטיחות (bahirut.mjs gate all). עבודה שאינה בה נשארת ממתינה')
+ap.add_argument('--backup', default='', help='תיקייה: שכבת העריכות של המסכת כפי שהיא בשרת, לפני הקבלה (לשחזור: bahirut_restore.py)')
 a = ap.parse_args()
 KEY = os.environ.get('LEOKMEI_ADMIN_KEY', '')
+
+
+def layer(slug):
+    """שכבת העריכות של המסכת כפי שהיא בשרת עכשיו"""
+    rq = urllib.request.Request(API + '/edits?slug=' + slug, headers={'x-admin-key': KEY, 'user-agent': 'leokmei-sakem'})
+    with urllib.request.urlopen(rq, timeout=60) as f:
+        return (json.load(f).get('doc') or {}).get('edits') or []
+
+
 if not KEY:
     sys.exit('עצירה: אין מפתח מנהל')
 API = 'https://leokmei-suggest.m7654301.workers.dev'
 if a.slug == 'all':
-    import urllib.request
     rq = urllib.request.Request(API + '/sakem/jobs', headers={'x-admin-key': KEY, 'user-agent': 'leokmei-sakem'})
     J = json.load(urllib.request.urlopen(rq, timeout=60))
     SLUGS = sorted({x['slug'] for x in J.get('items', []) if x.get('st') == 'ready' and a.marker in (x.get('title') or '')})
@@ -39,6 +49,7 @@ if a.marker and not SLUGS:
     print('אין עבודות מוכנות של', a.marker)
     sys.exit(0)
 print('מסכתות:', SLUGS, '(יישור בלבד)' if a.reconcile else '')
+HELD = []
 ALL = {'slugs': {}, 'started': time.strftime('%Y-%m-%d %H:%M'), 'reconcile': a.reconcile}
 for SLUG_ in SLUGS:
   a.slug = SLUG_
@@ -72,11 +83,33 @@ for SLUG_ in SLUGS:
     # פרומפט 76 (22.11.2026): סבב כלל 30 (מילת המקף ו"והקשה") נועד לסקירה של מיכאל - אינו נסגר אוטומטית גם במסכת שב-auto-accept
     if a.marker:
         jobs = [x for x in jobs if a.marker in (x.get('title') or '')]
+    if a.gate_file:
+        ok = set(json.load(open(a.gate_file, encoding='utf-8')))
+        held = [x['jid'] for x in jobs if x.get('st') == 'ready' and x['jid'] not in ok]
+        if held:
+            print('לא עברו את שער הבטיחות, ואינן מתקבלות:', held)
+            HELD += held
+        jobs = [x for x in jobs if x['jid'] in ok]
     if not a.reconcile:
         jobs = [x for x in jobs if 'פרומפט 76' not in (x.get('title') or '')]
         # סבב "בהירות הסוגיה" על ברכות (22.12.2026) עולה כהצעות לסקירה של מיכאל, ולכן גם הוא אינו נסגר אוטומטית
         if a.slug == 'berakhot' and not a.marker:
             jobs = [x for x in jobs if 'בהירות הסוגיה' not in (x.get('title') or '')]
+    snap = ''
+    if a.backup:
+        # אם המנהל ערך במסכת בחצי השעה האחרונה - לא נוגעים בה עכשיו: השרת קורא רשומה ישנה עד כדקה,
+        # וכתיבה בזמן שהוא עובד יכולה למחוק את עריכתו. הסנכרון הבא (חצי שעה) ינסה שוב
+        lay = layer(a.slug)
+        ago = (time.time() * 1000 - max([e.get('t') or 0 for e in lay] or [0])) / 60000
+        if ago < 30:
+            print('דילוג: עריכה במסכת %s לפני %d דקות' % (a.slug, ago))
+            rep['skipped'] = 'recent-edit'
+            b.close()
+            continue
+        if any(x['st'] == 'ready' for x in jobs):
+            os.makedirs(a.backup, exist_ok=True)
+            snap = os.path.join(a.backup, '%s-%s.json' % (a.slug, time.strftime('%Y%m%d%H%M', time.gmtime())))
+            json.dump({'slug': a.slug, 'before': lay}, open(snap, 'w', encoding='utf-8'), ensure_ascii=False)
     todo = [x['jid'] for x in jobs if x['st'] != 'wait' and (x['st'] == 'ready' or (x.get('dec') or 0) < (x.get('shown') or 0))]
     for jid in todo:
         r = {'jid': jid}
@@ -113,6 +146,13 @@ for SLUG_ in SLUGS:
     print('אחרי:', rep['after'])
     rep['errors'] = errs[:20]
     b.close()
+    if snap:
+        # הצילום המלא מצטמצם למה שהקבלה שינתה, רשומה מול רשומה. ההמתנה: השרת מגיש רשומה ישנה עד כדקה אחרי כתיבה
+        time.sleep(75)
+        was, now = {e['k']: e for e in lay}, {e['k']: e for e in layer(a.slug)}
+        diff = [{'k': k, 'before': was.get(k), 'after': now.get(k)} for k in sorted(set(was) | set(now)) if was.get(k) != now.get(k)]
+        json.dump({'slug': a.slug, 'jobs': todo, 'changed': diff}, open(snap, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        print('לשחזור: %s (%d רשומות)' % (snap, len(diff)))
 json.dump(ALL if len(SLUGS) > 1 or a.reconcile else rep, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 bad, left, n = [], [], 0
 for R_ in ALL['slugs'].values():
@@ -121,6 +161,8 @@ for R_ in ALL['slugs'].values():
     for j in R_['jobs']:
         if j.get('error') or (not a.reconcile and ((j.get('after') or 0) != 0 or (j.get('pending_after') or 0) > 0)):
             bad.append(j['jid'])
+if HELD:
+    print('::warning::עבודות שלא עברו את שער הבטיחות ולא התקבלו: ' + ', '.join(HELD))
 if bad and not a.dry:
     sys.exit('עצירה: עבודות שלא נסגרו עד הסוף: ' + ', '.join(bad))
 print('%s %d עבודות. מוכנות לסקירה שנשארו: %s' % ('יושרו' if a.reconcile else 'נסגרו', n, left or 'אין'))

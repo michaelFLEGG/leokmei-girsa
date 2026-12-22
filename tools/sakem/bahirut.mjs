@@ -6,6 +6,7 @@
 //   scan <slug> [פרק]            מועמדים לתיקון שהקוד מוצא לבד: כותרות כפולות, תירוץ בשם אמורא באמצע שורה, שם לא מסומן
 //   build <jid> <edits.json>     הרכבת plan.json ו-batch.json (ל-runner plan / put) מן העריכות בלבד
 //   verify <slug>                אחרי הקבלה: כל שורה שהוצעה נמצאת בנוסח החי שנמשך מחדש ב-read
+//   gate <jid|all>               שער הבטיחות: בסבב הזה גוף הסיכום אינו משתנה במילה. רץ אצל הכותב לפני finish, ושוב בשרת לפני הקבלה
 //
 // עריכה: {"u":<מזהה>,"old":"...","new":"...","why":"בה1: ..."} · {"before":<מזהה>,"text":"...","why":"..."} · {"after":<מזהה>,"text":"...","why":"..."}
 import fs from 'fs';
@@ -39,7 +40,7 @@ function read(slug, log) {
 }
 
 function order(slug, range) {
-  const R = live(slug), day = new Date().toISOString().slice(0, 10);
+  const R = live(slug), stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
   const open = R.jobs.filter(j => j.st === 'ready' && !(j.title || '').includes(MARK));
   if (open.length) die('יש במסכת הצעות שממתינות לסקירת המנהל, ואין לגעת בה: ' + open.map(j => j.jid).join(', '));
   const [lo, hi] = (range || '1-999').split('-').map(Number);
@@ -51,7 +52,7 @@ function order(slug, range) {
     const first = packet.units.findIndex(u => Number(u.id) < 1e9);
     if (first > 0) console.log(`פרק ${p.perek}: ${first} יחידות בראש הפרק אינן בסבב (מזהה ארוך)`);
     packet.units = packet.units.slice(first);
-    const f = `data/sakem/jobs-put/${slug}-p${p.perek}-bshas-${day}.json`;
+    const f = `data/sakem/jobs-put/${slug}-p${p.perek}-bshas-${stamp}.json`;
     fs.writeFileSync(path.join(ROOT, f), JSON.stringify({ slug, kind: 'seg', perek: p.perek, title: `${p.title.replace(/\.$/, '')} · ${MARK}`, packet }));
     console.log(f);
   }
@@ -124,6 +125,87 @@ function build(jid, file) {
   console.log(`${dir}: ${S.length} קטעים, ${batch.filter(x => !x.nochange).length} עם שינוי`);
 }
 
+// ---- שער הבטיחות (22.12.2026). הסבב מתקבל בלי סקירה, ולכן מה שמותר לו נאכף כאן ולא רק בהוראות:
+// מותר: כותרות נושא, סימון שם, העברת שם לכותרת הצד, חלוקת שורה, ושורת "העולה". אסור: כל שינוי אחר במילים.
+const words = s => plain(s).replace(/\((?:רווח|נקודה|מעוין|תשובה|רקע|משנה|דה)\)/g, ' ').replace(/[^א-תa-z0-9"'\s]/gi, ' ').replace(/''/g, '"').split(/\s+/).filter(w => /[א-ת0-9a-z]/i.test(w));
+const bag = a => a.reduce((m, w) => m.set(w, (m.get(w) || 0) + 1), new Map());
+const minus = (a, b) => { const m = bag(b); return a.filter(w => { const n = m.get(w) || 0; if (n) m.set(w, n - 1); return !n; }); };
+function parts(text) {
+  const r = { body: [], side: [], olam: [], titles: [], mishna: [], marks: [], names: [] };
+  let inOlam = false, inMishna = false;
+  for (const l of text.split('\n')) {
+    r.marks.push(...(l.match(/\[(?:תוס'|מס|דף|משנה|קבוע)[^\]]*\]/g) || []));
+    if (/^\[משנה/.test(l)) { inMishna = true; inOlam = false; continue; }
+    if (/^\[גמרא/.test(l)) { inMishna = false; inOlam = false; continue; }
+    if (/^\[(?:דף|מקור|קבוע)/.test(l)) continue;
+    if (/^(?:\[כותרת-|\(נושא\))/.test(l)) { r.titles.push(l); inOlam = false; continue; }
+    const m = /^\[צד:(.*)\]\s*$/.exec(l);
+    if (inMishna) { r.mishna.push(l); continue; }
+    if (m) { inOlam = /^\s*העולה/.test(m[1]); if (!inOlam) r.side.push(m[1]); continue; }
+    if (inOlam) { r.olam.push(l); inOlam = false; continue; }
+    r.body.push(l);
+    r.names.push(...[...l.matchAll(/\{אם:([^{}]*)\}/g)].map(x => x[1]));
+  }
+  return r;
+}
+function gateOne(jid) {
+  const O = json(path.join(ROOT, `data/sakem/out/${jid}.json`)), q = path.join(ROOT, `data/sakem/queue/${jid}.json`);
+  const src = json(path.join(ROOT, `data/sources/${O.slug}.json`)).pages, U = fs.existsSync(q) ? json(q).units || [] : [];
+  const E = [], items = O.items.filter(x => !x.nochange);
+  let olam = 0;
+  if (O.status !== 'ready') E.push('העבודה אינה גמורה');
+  if (!U.length) E.push('חבילת העבודה חסרה בתור');
+  for (const x of items) {
+    const e = m => E.push(`${x.iid}: ${m}`), a = parts(x.orig), b = parts(x.text);
+    if ((x.adds || []).length || /\{\+:/.test(x.text)) e('השלמה (adds) אינה חלק מן הסבב');
+    if (a.marks.join('|') !== b.marks.join('|')) e('סימני תוס\', דף או משנה השתנו');
+    if (words(a.mishna.join('\n')).join(' ') !== words(b.mishna.join('\n')).join(' ')) e('לשון המשנה השתנתה');
+    const wa = words(a.body.join('\n')), wb = words(b.body.join('\n')), sa = words(a.side.join('\n')), sb = words(b.side.join('\n'));
+    const lost = minus([...wa, ...sa], [...wb, ...sb]), added = minus([...wb, ...sb], [...wa, ...sa]);
+    const nameWords = new Set(words([...a.names, ...a.side].join(' ')));
+    const lostBody = lost.filter(w => !nameWords.has(w));
+    if (lostBody.length) e('מילים שנעלמו מן הגוף: ' + lostBody.join(' '));
+    const sideNew = bag(minus(sb, sa)), addedBody = added.filter(w => { const n = sideNew.get(w) || 0; if (n) sideNew.set(w, n - 1); return !n; });
+    if (addedBody.length) e('מילים חדשות בגוף: ' + addedBody.join(' '));
+    if (added.length && !lost.length) e('כותרת צד עם מילה שאינה בנוסח: ' + added.join(' '));
+    if (Math.max(lost.length, added.length) > 6) e('שמות שהשתנו יתר על המידה: ' + lost.join(' ') + ' > ' + added.join(' '));
+    // הסדר: הגוף החדש, אחרי הוצאת המילים שעברו לכותרת הצד, הוא תת-סדרה של הנוסח המקורי
+    const all = words([x.orig].join('').split('\n').filter(l => !/^(?:\[(?:כותרת-|מקור|דף|משנה|גמרא|קבוע)|\(נושא\))/.test(l)).map(l => l.replace(/^\[צד:(.*)\]\s*$/, '$1')).join('\n'));
+    let k = 0;
+    for (const w of [...wb]) { const j = all.indexOf(w, k); if (j < 0) { if (!addedBody.length) e('סדר המילים בגוף השתנה, ליד: ' + w); break; } k = j + 1; }
+    for (const t of b.titles.filter(t => !a.titles.includes(t))) {
+      const p = plain(t.replace(/^\(נושא\) |^\[כותרת-[^:]*:|\]$/g, '')).trim();
+      if (p.length > 62) e(`כותרת ארוכה משורה (${p.length}): ${p}`);
+      if (/ולכן|הסיבה|דיון ב|שיטות התנאים|שיטות האמוראים/.test(p)) e('לשון שאינה של הערכה בכותרת: ' + p);
+    }
+    if (b.titles.length < a.titles.length) e('כותרת קיימת נעלמה');
+    const newOlam = b.olam.filter(l => !a.olam.includes(l));
+    if (b.olam.length < a.olam.length) e('שורת "העולה" קיימת נעלמה');
+    if (newOlam.length) {
+      olam += newOlam.length;
+      const dafs = new Set(U.filter(u => (x.ids || []).includes(u.id)).map(u => u.daf || u.a).filter(Boolean));
+      const gem = JSON.stringify([...dafs].map(d => (src[d] || {}).gemara || '')).replace(/[\u0591-\u05c7]/g, '');
+      for (const l of newOlam) {
+        const p = plain(l);
+        if (p.length > 140) e('"העולה" ארוכה: ' + p);
+        for (const [re, g] of [[/תיקו/, /תיקו/], [/תיובת/, /תיובת/], [/קשיא/, /קשיא|קשי/], [/הלכ/, /הי?לכ/]]) if (re.test(p) && !g.test(gem)) e(`"העולה" אומרת ${re.source}, והמילה אינה בגמרא של הקטע: ${p}`);
+      }
+    }
+  }
+  const cap = Math.max(1, Math.ceil(O.total / 6));
+  if (olam > cap) E.push(`"העולה" יתר על המידה: ${olam} בפרק של ${O.total} קטעים (עד ${cap})`);
+  return { jid, n: items.length, olam, errs: E };
+}
+function gate(what) {
+  const ids = what === 'all'
+    ? fs.readdirSync(path.join(ROOT, 'data/sakem/out')).filter(f => f.endsWith('.json') && !f.endsWith('.old.json') && (json(path.join(ROOT, 'data/sakem/out', f)).title || '').includes(MARK)).map(f => f.slice(0, -5))
+    : [what];
+  const R = ids.map(gateOne);
+  R.forEach(r => { console.log(`${r.errs.length ? 'נעצר' : 'עבר'} · ${r.jid}: ${r.n} שינויים, ${r.olam} "העולה"`); r.errs.forEach(e => console.log('   ' + e)); });
+  if (what === 'all') fs.writeFileSync(path.join(ROOT, '_gate-ok.json'), JSON.stringify(R.filter(r => !r.errs.length).map(r => r.jid)));
+  else process.exit(R[0].errs.length ? 1 : 0);
+}
+
 function verify(slug) {
   const norm = s => plain(s).replace(/[\s*]+/g, ' ').trim();
   const have = new Set(live(slug).packets.flatMap(p => inter(p.packet.units).split('\n').map(norm)));
@@ -142,6 +224,6 @@ function verify(slug) {
 }
 
 const [cmd, a, b] = process.argv.slice(2);
-const run = { read, order, scan, build, verify }[cmd];
-if (!run || !a || ((cmd === 'read' || cmd === 'build') && !b)) die('שימוש: read <slug> <log> | order <slug> | scan <slug> [פרק] | build <jid> <edits.json> | verify <slug>');
+const run = { read, order, scan, build, gate, verify }[cmd];
+if (!run || !a || ((cmd === 'read' || cmd === 'build') && !b)) die('שימוש: read <slug> <log> | order <slug> | scan <slug> [פרק] | build <jid> <edits.json> | gate <jid|all> | verify <slug>');
 run(a, b);

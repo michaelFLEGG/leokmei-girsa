@@ -45,10 +45,14 @@ jobs:
         env:
           LEOKMEI_ADMIN_KEY: ${{ secrets.LEOKMEI_ADMIN_KEY }}
         run: |
+          [ ! -f data/sakem/bahirut-stop ] || { echo "הסבב עצור (data/sakem/bahirut-stop)"; exit 0; }
+          # בזמן הקיפול הלילי לא מתקבל דבר: הקיפול קורא את העריכות ומרוקן את השכבה
+          H=$(TZ=Asia/Jerusalem date +%-H); if [ "$H" -ge 1 ] && [ "$H" -lt 10 ]; then echo "שעות הקיפול - הקבלה תהיה אחרי עשר"; exit 0; fi
+          node tools/sakem/bahirut.mjs gate all
           python -c "import playwright" 2>/dev/null || pip install -q playwright
           python -m playwright install --with-deps chromium >/dev/null
           mkdir -p data/sakem/accept
-          python tools/sakem/close_slug.py --slug all --marker 'בהירות הש"ס (קבלה אוטומטית)' --out "data/sakem/accept/bahirut-shas-$(TZ=Asia/Jerusalem date +%Y%m%d-%H%M).json"
+          python tools/sakem/close_slug.py --slug all --marker 'בהירות הש"ס (קבלה אוטומטית)' --gate-file _gate-ok.json --backup data/sakem/bahirut-backup --out "data/sakem/accept/bahirut-shas-$(TZ=Asia/Jerusalem date +%Y%m%d-%H%M).json"
       # 29.11.2026 (מיכאל: "ברגע שקיבלתי שינויים, זה צריך לצאת מהתור"): יישור בכל המסכתות - הצעה שכבר בנוסח, או שהמנהל
       # ערך את הקטע אחריה, נרשמת כמוכרעת; עבודה שלא נשאר בה דבר פתוח יוצאת מ"מוכן לסקירה". שום הצעה אינה מוחלת כאן
       - name: יישור התור (מה שכבר התקבל יוצא)

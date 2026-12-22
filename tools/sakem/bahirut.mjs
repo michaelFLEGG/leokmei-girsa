@@ -89,7 +89,7 @@ function split(U) {
 function build(jid, file) {
   const q = path.join(ROOT, `data/sakem/queue/${jid}.json`);
   if (!fs.existsSync(q)) die('העבודה עוד לא ירדה לתור: ' + jid);
-  const U = json(q).packet.units, E = json(file), err = [], by = new Map();
+  const U = json(q).units, E = json(file), err = [], by = new Map();
   const S = split(U).map(([a, b], n) => {
     const units = U.slice(a, b + 1), T = new Map();
     let prev = 0;

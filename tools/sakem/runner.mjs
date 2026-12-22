@@ -196,6 +196,14 @@ function mishnaOf(pk) {
     return [C[n - 2], C[n - 1], C[n]].filter(Boolean).map((ch) => ch.join(' ')).join(' ');
   } catch (e) { return ''; }
 }
+/* סבב בהירות הש"ס (docs/bahirut-shas.md): הסימון שבשם העבודה */
+const isShas = (pk) => /בהירות הש"ס/.test((pk && pk.title) || '');
+/* מן הליקויים של ההצעה - רק אלה שאינם בנוסח הקיים, לפי סוג הליקוי ומספר הפעמים */
+function onlyNew(errs, base) {
+  const kind = (e) => String(e).split(':')[0].replace(/\d+/g, '#').split(' בשורה ')[0].trim(), m = {};
+  base.forEach((e) => { m[kind(e)] = (m[kind(e)] || 0) + 1; });
+  return errs.filter((e) => { const k = kind(e); if (m[k]) { m[k]--; return false; } return true; });
+}
 function origOf(pk, from, to) {
   const a = pk.units.findIndex((u) => u.id === +from), b = pk.units.findIndex((u) => u.id === +to);
   if (a < 0 || b < 0 || b < a) die('טווח לא תקין: ' + from + '-' + to);
@@ -619,27 +627,30 @@ if (cmd === 'status') {
   if (PB) { const part = partIx(PB, si) + 1; if (!rs.part) { rs.part = part; saveRun(jid, rs); }
     else if (rs.part !== part) die('הקטע ' + (si + 1) + ' שייך לחלק ' + part + ' מתוך ' + (PB.length - 1) + ' של הפרק, וההרצה הזאת עובדת על החלק ' + rs.part + ' (קטעים ' + (PB[rs.part - 1] + 1) + ' עד ' + PB[rs.part] + ').\nסיים את ההרצה (node tools/sakem/runner.mjs pause ' + jid + ' --reason=סוף-חלק --push) וצא. החלק האחר - בהרצה הבאה, בשיחה חדשה.'); }
   const cx = ctxOf(pk, r);
+  /* 22.12.2026 (docs/bahirut-shas.md): סבב בהירות הש"ס אינו משנה את מילות הגוף, ורוב המסכתות לא עברו סכם. ליקוי שכבר עומד בנוסח
+     הקיים (תבליט, ארמית, הדגשת משנה) אינו חוסם בו, ושום תיקון אוטומטי אינו רץ; חוסם רק ליקוי שההצעה מוסיפה */
+  const LITE = isShas(pk);
   /* פרומפט 33 (12.11.2026): רשימת הבדיקה העצמית - מה שאי אפשר לבדוק בקוד. הכותב עובר עליה בכל קטע (גם "ללא שינוי")
      ומאשר כל סעיף בשדה check של seg.json. סעיף שחסר - put נעצר */
   { const miss = SKC.selfCheckMissing(s.check);
     if (miss.length) die('רשימת הבדיקה העצמית לא אושרה (פרומפט 33). עבור על כל סעיף בקטע הזה, תקן מה שצריך, והוסף ל-seg.json:\n"check": {' + SKC.SELF_CHECK.map((x) => '"' + x[0] + '": true').join(', ') + '}\nהסעיפים שחסרים:\n' + miss.map((x) => '- ' + x[0] + ': ' + x[1]).join('\n')); }
   if (s.nochange) {
     /* 1.12.2026 (הכרעת בעל הפרויקט): עבודת סיכום היא תוספת על הדף בלבד - הנוסח הקיים אינו נבדק ואינו חוסם; נבדקת רק פסקת הסיכום */
-    const q0 = pk.sikum ? [] : SKC.quality(r.text, { mishna });
+    const q0 = pk.sikum || LITE ? [] : SKC.quality(r.text, { mishna });
     if (q0.length) die('אי אפשר "ללא שינוי": הנוסח הקיים פגום - ' + q0.slice(0, 6).join(' · ') + '\nתקן בהצעה.');
     /* פרומפט 28: גם "ללא שינוי" עובר את בודק הציות (משנה בלי הדגשת עיקר); פרומפט 29: במצב המשימה (עיטור, רווח, מקף) */
     const c0 = SKC.comply(r.text, r.text, Object.assign({ strict: true, keep: s.keep }, cx));
-    if (c0.errs.length && !pk.sikum) die('אי אפשר "ללא שינוי": ' + c0.errs.join(' · ') + '\nתקן בהצעה.');
+    if (c0.errs.length && !pk.sikum && !LITE) die('אי אפשר "ללא שינוי": ' + c0.errs.join(' · ') + '\nתקן בהצעה.');
     if (DRY) { console.log('השומר: עבר (ללא שינוי). לא נשמר דבר (--dry).'); process.exit(0); }
     o.items.push({ iid: 's' + (si + 1), kind: 'seg', seg: si, sugya: seg.sugya, ids: r.ids, nochange: true, keep: s.keep || [], stat: c0.stat }); /* פרומפט 58: הנימוק נשמר, כדי ש-finish לא ייעצר על מה שכבר נומק */
   } else {
     let text = String(s.text || '').replace(/\r/g, '').trim();
     if (!text) die('אין text');
     /* פרומפט 22: כותרת צד ארוכה וכפילות ברורה אחרי כותרת - תיקון אוטומטי לפני השומר */
-    { const af = SKC.autofixTitles(text); if (af.changed) { text = af.text; s.changes = (s.changes || []).concat(af.notes.map((x) => 'אוטומטי: ' + x)); } }
+    if (!LITE) { const af = SKC.autofixTitles(text); if (af.changed) { text = af.text; s.changes = (s.changes || []).concat(af.notes.map((x) => 'אוטומטי: ' + x)); } }
     /* פרומפט 28 (9.11.2026): כללי צורה של בעל הפרויקט, בקוד ולא רק בהנחיה - דובר בפתח שורה לכותרת צד, אות ומילה
        נסמכות לשם בסגנון האמורא, רווח לפני גופא / ת"ר / אמר מר. אינם משנים מילה בנוסח */
-    { const ff = SKC.autofixForm(text, { orig: r.text }); if (ff.changed) { text = ff.text; s.changes = (s.changes || []).concat(ff.notes.map((x) => 'אוטומטי: ' + x)); } }
+    if (!LITE) { const ff = SKC.autofixForm(text, { orig: r.text }); if (ff.changed) { text = ff.text; s.changes = (s.changes || []).concat(ff.notes.map((x) => 'אוטומטי: ' + x)); } }
     let gem = (pk.pages || []).filter((p) => r.ids.some((id) => (pk.units.find((u) => u.id === id) || {}).daf === p.daf)).map((p) => (p.g || []).map(strip).join(' ')).join(' ');
     /* 1.12.2026 (פסחים מח:): עמוד שאין לו [דף:] בספר - יחידותיו רשומות בעמוד הקודם, ולשונו אינה בחבילה. לבדיקת השמות - גם העמוד הבא מ-data/sources */
     try {
@@ -665,7 +676,7 @@ if (cmd === 'status') {
     if (r.a === 0 && n0 > 1) before = 'אבגדהוזחטי'[n0 - 2] + '. ';
     /* פרומפט 113 (6.12.2026): השכבה המכנית (SKC.mechFix) - סוגריים מרובעים ל-{הס:}, עיטור צמוד לכותרת נמחק, (נושא) ואחריה (דה)
        מתחלפות. רץ על כל הצעה לפני השומר, ומה שנשאר אחריו (mechIssues) - שגיאה קשה. הכותב אינו צריך לטפל בזה בעצמו */
-    { const mf = SKC.mechFix(text, { hatz: cx.hatz, heads: cx.heads, before, after });
+    if (!LITE) { const mf = SKC.mechFix(text, { hatz: cx.hatz, heads: cx.heads, before, after });
       if (mf.changed) { text = mf.text; s.changes = (s.changes || []).filter((c) => !/^מכני:/.test(c)).concat(mf.notes); s._mech = mf.n; }
       const mi = SKC.mechIssues(text, { hatz: cx.hatz, heads: cx.heads, before, after });
       if (mi.length) die('השומר דחה: ' + mi.join(' · ') + '\nתקן והרץ שוב.');
@@ -690,6 +701,10 @@ if (cmd === 'status') {
     const hatzIds = cx.hatz.filter((id) => !hd.ids.includes(id));
     const cp = SKC.comply(rT, tT, Object.assign({}, cx, { strict: true, keep: s.keep, changes: s.changes, hatz: hatzIds, hatzDel: hd.ids.length }));
     ck.errs = ck.errs.concat(cp.errs);
+    if (LITE) { const b0 = SKC.check(rT, rT, { gemara: gem, mishna, before, after });
+      const c0 = SKC.comply(rT, rT, Object.assign({}, cx, { strict: true }));
+      ck.errs = onlyNew(ck.errs, b0.errs.concat(c0.errs));
+      ck.warns = onlyNew(ck.warns || [], b0.warns || []); cp.warns = onlyNew(cp.warns, c0.warns); }
     ck.warns = (ck.warns || []).concat(cp.warns.map((x) => 'ציות: ' + x));
     /* אורך: בסכם פרק השלמה מהגמרא, גזע שנכתב או מספור עשויים להאריך - אזהרה למנהל, לא חסימה */
     const LEN = /קצר מהמקור|ארוך מהמקור/;
@@ -805,6 +820,7 @@ if (cmd === 'status') {
     const r = origOf(pk, pk.units.find((u) => u.id === x.ids[0]).id, x.ids[x.ids.length - 1]), cx = ctxOf(pk, r);
     const t = x.nochange ? r.text : x.text, hd = SKC.hatzDel(r.text, t);
     const c = SKC.comply(hd.orig, hd.text, Object.assign({}, cx, { strict: true, keep: x.keep, changes: x.changes, hatz: cx.hatz.filter((id) => !hd.ids.includes(id)), hatzDel: hd.ids.length }));
+    if (isShas(pk)) c.errs = onlyNew(c.errs, SKC.comply(hd.orig, hd.orig, Object.assign({}, cx, { strict: true })).errs);
     if (c.errs.length && !(pk.sikum && x.nochange)) blockers.push('קטע ' + (x.seg + 1) + ': ' + c.errs.join(' · '));
     x.stat = c.stat; x.abs = SKC.absStat(hd.text); });
   if (blockers.length && !process.argv.includes('--allow-old')) die('בפרק נשארו ' + blockers.length + ' קטעים עם ליקוי חוסם - put מחדש לכל אחד מהם:\n' + blockers.join('\n'));
@@ -813,7 +829,7 @@ if (cmd === 'status') {
   o.items.forEach((x) => { if (x.kind !== 'seg') return;
     if (x.stat) for (const k in S) S[k] += +x.stat[k] || 0;
     else { const t = x.nochange ? SKC.toInter(pk.units.filter((u) => x.ids.includes(u.id))).text : x.text; const c = SKC.comply(t, t, {}); S.space += c.stat.space; S.dash += c.stat.dash; S.bold += c.stat.bold; } });
-  if (!S.space && !process.argv.includes('--no-space-ok')) die('בפרק כולו אין אף (רווח). כלל קבוע של בעל הפרויקט: רווח לפני גופא / ת"ר / אמר מר ובפתיחת יחידה חדשה בלי כותרת.\nהוסף (רווח) בקטעים המתאימים (put מחדש לקטעים האלה) והרץ finish שוב. (--no-space-ok רק אם באמת אין שום מקום כזה בפרק.)');
+  if (!S.space && !isShas(pk) && !process.argv.includes('--no-space-ok')) die('בפרק כולו אין אף (רווח). כלל קבוע של בעל הפרויקט: רווח לפני גופא / ת"ר / אמר מר ובפתיחת יחידה חדשה בלי כותרת.\nהוסף (רווח) בקטעים המתאימים (put מחדש לקטעים האלה) והרץ finish שוב. (--no-space-ok רק אם באמת אין שום מקום כזה בפרק.)');
   o.summary = 'בפרק: ' + S.bold + ' הדגשות במשנה, ' + S.space + ' רווחים, ' + S.dash + ' מקפי תירוץ, ' + S.side + ' כותרות צד חדשות, ' + S.hatz + ' עיטורים נמחקו';
   o.compliance = S;
   /* מה סכם למד מאז הפרק הקודם (המקליט, פרומפט 28) */

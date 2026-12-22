@@ -1,0 +1,122 @@
+{
+ "slugs": {
+  "beitzah": {
+   "slug": "beitzah",
+   "jobs": [
+    {
+     "jid": "beitzah-s2-mxyxazjl",
+     "before": 22,
+     "accept": 0,
+     "applied": 22,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-s1964-mxyxb26m",
+     "before": 11,
+     "accept": 0,
+     "applied": 11,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-s2364-mxyxb30u",
+     "before": 9,
+     "accept": 0,
+     "applied": 9,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-s1504-mxyxb1gk",
+     "before": 13,
+     "accept": 0,
+     "applied": 13,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "beitzah-s891-mxyxb0ld",
+     "before": 19,
+     "accept": 0,
+     "applied": 19,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-22 17:44",
+   "all": [
+    "beitzah-s2-mxyxazjl:ready:0/22",
+    "beitzah-s1964-mxyxb26m:ready:0/11",
+    "beitzah-s2364-mxyxb30u:ready:0/9",
+    "beitzah-s1504-mxyxb1gk:ready:0/13",
+    "beitzah-s891-mxyxb0ld:ready:0/19"
+   ],
+   "after": [
+    "beitzah-s2-mxyxazjl:done:22/22",
+    "beitzah-s1964-mxyxb26m:done:11/11",
+    "beitzah-s2364-mxyxb30u:done:9/9",
+    "beitzah-s1504-mxyxb1gk:done:13/13",
+    "beitzah-s891-mxyxb0ld:done:19/19"
+   ],
+   "emptied": [],
+   "ready_after": [],
+   "errors": []
+  },
+  "meilah": {
+   "slug": "meilah",
+   "jobs": [
+    {
+     "jid": "meilah-s363-mxysn4ld",
+     "before": 1,
+     "accept": 0,
+     "applied": 1,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-22 17:47",
+   "all": [
+    "meilah-s363-mxysn4ld:ready:0/1"
+   ],
+   "after": [
+    "meilah-s363-mxysn4ld:done:1/1"
+   ],
+   "emptied": [],
+   "ready_after": [],
+   "errors": []
+  }
+ },
+ "started": "2026-12-22 17:44",
+ "reconcile": false
+}

@@ -278,10 +278,7 @@ body #bkp .it:hover{background:var(--blue-soft)}
 body #bkp .it .mk{color:var(--tx)}
 body #bkbtn2.on{background:var(--blue-soft);color:var(--blue)}
 
-/* ---------- הצעות תיקון: מגירה בצד שמאל, לא מעל טור הגמרא ---------- */
-#sgq{right:auto;left:0;width:min(460px,100vw);border-inline-start:0;border-right:1px solid var(--line)}
-body:has(#sgq.open) .flow{width:calc(100vw - min(460px,100vw));margin-left:auto}
-@media (max-width:760px){body:has(#sgq.open) .flow{width:auto;margin-left:0}#sgq{width:100vw}}
+/* ---------- הצעות תיקון: מסך מלא (22.12.2026), המראה ב-suggest_queue.js ---------- */
 .sgbar{align-items:center}
 .sgrow{border-bottom-color:var(--line)}
 .sgrow q{color:var(--tx2)}.sgrow small{color:var(--tx2)}

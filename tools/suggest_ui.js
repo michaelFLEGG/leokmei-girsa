@@ -25,17 +25,12 @@
     '.stchip{display:inline-block;background:var(--tx2);color:var(--sheet);border-radius:999px;padding:0 10px;font-size:12px;margin-left:6px}'+
     '.tychip{display:inline-block;border:1px solid;border-radius:999px;padding:0 8px;font-size:12px;margin-left:6px}'+
     '.sgthr{margin:6px 0;padding:4px 10px;border-inline-start:3px solid var(--line);font-size:14px}.sgthr .m{color:var(--blue)}.sgthr .p{color:var(--tx2)}'+
-    '.sgrow .why{color:var(--rd);font-size:14px}.sgrow.cur{border-color:var(--blue)!important;box-shadow:0 0 0 2px var(--blue-soft)}.sgrow.trust{background:var(--blue-soft)}'+
-    '.sgconf{display:flex;gap:8px;flex-wrap:wrap}.sgconf>.sgrow{flex:1 1 45%}'+
+    '.sgrow .why{color:var(--rd);font-size:14px}'+
     '.sgrep{display:flex;gap:6px;margin-top:6px}.sgrep input{flex:1;font-size:14px}.sgbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;align-items:center}'+
     '.sgbar select{font-size:14px!important}.sgbar button{font-size:14px!important;min-height:34px!important}'+
     '.sgbell{background:var(--rd);color:var(--sheet);border-radius:999px;padding:0 7px;margin-right:4px;font-size:12px}'+
-    '#sgq .sgrow{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:block}'+
-    '.sgact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}'+
-    '.sgact>button{flex:1 1 90px;min-height:44px!important;font-size:16px!important;font-weight:700}'+
-    '.sgact>button.ok{background:var(--gn)!important;border-color:var(--gn)!important;color:var(--sheet)!important}'+
-    '.sgact>button.ok kbd{color:var(--sheet);border-color:var(--sheet);background:transparent}'+
-    '.sgmore{flex:0 0 100%}.sgmore>summary{cursor:pointer;color:var(--blue);font-weight:600;list-style:none;padding:6px 2px;width:fit-content}'+
+    '.sgact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}'+
+    '.sgmore>summary{cursor:pointer;color:var(--blue);font-weight:600;list-style:none;padding:6px 2px;width:fit-content}'+
     '.sgmore>summary::-webkit-details-marker{display:none}.sgmore>summary::after{content:" ▾"}.sgmore[open]>summary::after{content:" ▴"}'+
     '.sgmore>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.sgmore>div button{min-height:34px!important;font-size:14px!important}'+
     '.sgbulk{position:sticky;top:0;z-index:2;background:var(--blue-soft);border:1px solid var(--blue);border-radius:12px;padding:8px 12px}'+
@@ -365,10 +360,11 @@
   setTimeout(()=>{mineLoad(false)},3000);setInterval(()=>{if(!document.hidden)mineLoad(false).then(()=>{if(myOpen()&&!MED)mineList()})},180000);
 
   /* ---- המנהל: תור ההצעות ---- */
+  /* המסך עצמו (רשימה, כרטיס, הסוגיה, כניסה לסוגיה): suggest_queue.js. כאן: הנתונים וההכרעות */
   let SQCUR=0,SQUNDO=null,SQSKIP=new Set();
   /* תור גדול: דף אחד בכל פעם מן הנקודה, עם סינון (מציע / דף / סוג / עודכנה) */
   let SQF={pid:'',daf:'',ty:'',up:0},SQPAGE=0,SQMATCH=0,SQPROPS=[],SQSIZE=25,SQCNT={},SQBULK=false,SQMSG=[];
-  function sqAlert(m){if(SQBULK)SQMSG.push(m);else alert(m)}
+  function sqAlert(m){if(SQBULK)SQMSG.push(m);else if(sqIsOpen()){SQNOTE=m;drawSq()}else toast(m,7000)}
   async function queueLoad(){
     if(!isAdmin()||!admKey()){sqBadge();return}
     try{const p=['slug='+SLUG,'page='+SQPAGE,'size='+SQSIZE];
@@ -378,11 +374,11 @@
       if(SQF.up)p.push('up=1');
       if(SQF.ord)p.push('ord='+SQF.ord);
       const j=await api('/queue?'+p.join('&'));
-      QQ=j.items||[];QQTOT=j.total||0;SQMATCH=j.matched||0;SQPROPS=j.proposers||[];SQCNT=j.counts||{};QQERR='';
-      if(SQPAGE>0&&!QQ.length&&SQMATCH>0){SQPAGE=Math.max(0,Math.ceil(SQMATCH/SQSIZE)-1);return queueLoad()}}
+      const fr=sqFresh(j.items);QQ=fr.items;QQTOT=Math.max(0,(j.total||0)-fr.hid);SQMATCH=Math.max(0,(j.matched||0)-fr.hid);SQPROPS=j.proposers||[];SQCNT=j.counts||{};if(fr.hid&&SQCNT[SLUG])SQCNT[SLUG]=Math.max(0,SQCNT[SLUG]-fr.hid);QQERR='';
+      if(SQPAGE>0&&!(j.items||[]).length&&SQMATCH>0){SQPAGE=Math.max(0,Math.ceil(SQMATCH/SQSIZE)-1);return queueLoad()}}
     catch(e){QQERR=e.message||'שגיאה'}
     sqBadge();sqMark();
-    if($('#sgq')&&$('#sgq').classList.contains('open'))drawSq()}
+    if(sqIsOpen())sqRefresh()}
   function sqBadge(){const n=SQCNT[SLUG]||0;
     /* 21.12.2026: הכפתור הגלוי באזור המנהל (ליד "עריכה"), עם מספר ההצעות הממתינות במסכת */
     const tp=$('#sqtop');
@@ -404,7 +400,8 @@
       '<label><input type="checkbox" '+(SQF.up?'checked ':'')+'onchange="SQF.up=this.checked?1:0;SQPAGE=0;queueLoad()"> עודכנו בלבד</label>'+
       sel('sqfo',[['','לפי זמן ההצעה'],['loc','לפי דף ומיקום']],SQF.ord||'',"SQF.ord=this.value;SQPAGE=0;queueLoad()")+
       '<button onclick="sqArchive()" title="הצעות שהמציע משך">נמחקו על ידי המציע</button>'+
-      '<button class="'+(SQF.ty==='style'?'on':'')+'" onclick="sqStyleFilter()" title="כל ההצעות לשינוי סגנון מרוכזות יחד: אשר אחת-אחת (Enter), או את כל ההצעות מאותו סוג של אותו מציע">הצעות סגנון'+(SQF.ty==='style'?' ✓':'')+'</button></div>'}
+      '<button class="'+(SQF.ty==='style'?'on':'')+'" onclick="sqStyleFilter()" title="רק הצעות לשינוי עיצוב">הצעות סגנון'+(SQF.ty==='style'?' ✓':'')+'</button>'+
+      '<button onclick="sqBulkPage()">אשר או דחה דף שלם</button><button onclick="sqBulkWho()">דחה את כל ההצעות של מציע</button></div>'}
   async function sqArchive(){
     try{const j=await api('/queue?deleted=1');
       const rows=(j.items||[]).map(g=>'<div class="sgrow"><small>'+esc(g.masechet||'')+' '+esc(g.daf||'')+' · '+esc(g.name||'בלי שם')+' · נמחקה '+HD.dateTime(g.deletedAt||g.t)+'</small><q>'+esc((g.was||'').slice(0,120))+'</q><div>'+esc(g.note||'')+'</div></div>').join('')||'<div class="edsum">אין הצעות שנמחקו.</div>';
@@ -437,69 +434,7 @@
       const part=ids.slice(i,i+25);
       try{await api('/bulk',{method:'POST',body:JSON.stringify({ids:part,st:'rejected',reason})})}catch(e){alert('הדחייה נעצרה: '+e.message);break}
       jrLog(QQ.filter(g=>part.indexOf(g.id)>-1).map(g=>({id:'sg-'+g.id,t:Date.now(),slug:SLUG,daf:g.daf,k:g.k,src:'suggest',was:g.was,now:g.note,neg:1,why:reason,ctx:g.ctx})))}
-    toast('נדחו '+ids.length+' הצעות.');queueLoad()}
-  /* הצעה שהמציע עדכן: הגרסה הקודמת מול הנוכחית */
-  function sqUpd(g){
-    if(!g.up||!(g.vers&&g.vers.length))return '';
-    const prev=g.vers[g.vers.length-1];
-    return '<span class="stchip" style="background:#b0721a">עודכנה</span><div class="sqctx"><small>הגרסה הקודמת ('+HD.dateTime(prev.t)+'):</small> <del style="color:#a83c2f;background:#fbe5e1">'+esc(prev.note)+'</del><br><small>עכשיו:</small> <ins style="color:#2e6b3f;background:#e3f3e6;text-decoration:none">'+esc(g.note)+'</ins></div>'}
-  function sqOrdered(){const S=slotsFull(),ok=[],lost=[];
-    QQ.forEach(g=>{if(SQSKIP.has(g.id))return;const s=sqLocate(g,S);(s?ok:lost).push([g,s])});
-    return {S,ok,lost}}
-  function drawSq(){const box=$('#sgqb');if(!box)return;
-    const {ok,lost}=sqOrdered();let h='';
-    if(QQERR)h+='<div class="edsum" style="color:#a83c2f">לא ניתן לקרוא את התור: '+esc(QQERR)+'</div>';
-    h+=sqFilterBar()+sqBulkBar();
-    h+='<div class="sgbar"><button onclick="sqBulkPage()">אשר/דחה לפי דף</button><button onclick="sqBulkWho()">דחה את כל הצעות מציע</button>'+
-       '<button onclick="sqUndo()" title="Ctrl+ז">בטל פעולה אחרונה</button></div><div class="sgkeys dr">מקשים: <kbd>↑</kbd><kbd>↓</kbd> מעבר · אשר <kbd>A</kbd> · דחה <kbd>D</kbd> · דלג <kbd>S</kbd> · ערוך <kbd>E</kbd> · השב <kbd>R</kbd></div>';
-    if(SQSKIP.size)h+='<div class="dr">'+SQSKIP.size+' הצעות נדחו לאחר כך <button onclick="SQSKIP.clear();drawSq()">הצג שוב</button></div>';
-    if(lost.length){h+='<h3>התיישנו או לא אותרו</h3><div class="dr">הטקסט השתנה מאז ההצעה, או שהמקום לא נמצא. אינן נכנסות בעיוורון.</div>';
-      lost.forEach(([g])=>{h+=sqRow(g,null)})}
-    /* הצעות סותרות: כמה הצעות על אותו מקום, זו לצד זו */
-    const by={};ok.forEach(([g,s])=>{(by[s.k]=by[s.k]||[]).push([g,s])});
-    h+='<h3>'+SQMATCH+' הצעות ממתינות ב'+esc(D.masechet)+' · מוצגות '+ok.length+'</h3>';
-    if(!ok.length&&!lost.length)h+='<div class="edsum">אין הצעות ממתינות.</div>';
-    let n=0;
-    for(const k in by){const grp=by[k];
-      if(grp.length>1){h+='<div class="dr">הצעות סותרות על אותו מקום:</div><div class="sgconf">'+grp.map(([g,s])=>sqRow(g,s,n++)).join('')+'</div>'}
-      else h+=sqRow(grp[0][0],grp[0][1],n++)}
-    h+=sqPager();
-    box.innerHTML=h;sqCurPaint()}
-  function sqCurPaint(){const rows=[...document.querySelectorAll('#sgqb .sgrow[data-id]')];
-    rows.forEach((r,i)=>r.classList.toggle('cur',i===SQCUR));
-    const c=rows[SQCUR];if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest'})}
-  function sqRow(g,s,n){
-    const when=HD.dateTime(g.t),id=esc(g.id);
-    const st=STYPES[g.type]||STYPES.nusach;
-    /* בהצעה על הנוסח: מחוק באדום ומוסף בירוק, בהקשר השורה, כמו עקוב אחר שינויים */
-    let ctx='';
-    if(g.edit&&s){ctx=sqEditCtx(g,s)}
-    else if(g.edit){ctx='<q>'+esc((g.was||'').slice(0,120))+'</q><small>לא אותר בקובץ הנוכחי: הטקסט השתנה מאז ההצעה</small>'}
-    else if(s&&g.type==='nusach'&&s.t.indexOf(g.was)>-1){
-      const i=s.t.indexOf(g.was);
-      ctx='<div class="sqctx">'+esc(s.t.slice(Math.max(0,i-60),i))+'<del style="color:#a83c2f;background:#fbe5e1">'+esc(g.was)+'</del><ins style="color:#2e6b3f;background:#e3f3e6;text-decoration:none">'+esc(g.note)+'</ins>'+esc(s.t.slice(i+g.was.length,i+g.was.length+60))+'</div>';
-    }else if(s){ctx='<div class="sqctx">'+esc(s.t).replace(esc(g.was),'<mark>'+esc(g.was)+'</mark>')+'</div>'}
-    else ctx='<q>'+esc((g.was||'').slice(0,120))+'</q><small>לא אותר בקובץ הנוכחי</small>';
-    const known=g.pid?true:false;
-    return '<div class="sgrow'+(g.tr?' trust':'')+(s?'':' edlost')+'" data-id="'+id+'" data-n="'+(n===undefined?-1:n)+'" style="border-right:4px solid '+st[2]+'">'+
-      '<label class="sqck"><input type="checkbox" class="sqsel" data-id="'+id+'" aria-label="סמן הצעה"> </label><small>'+esc(g.daf||'')+(g.name?' · '+esc(g.name):' · בלי שם')+' · '+when+'</small> '+tyChip(g.type)+(g.tr?'<span class="stchip" style="background:#c9a24a">מהימן</span>':'')+
-      (g.mnew?'<span class="stchip" style="background:#a83c2f">הודעה חדשה</span>':'')+(g.sk?'<span class="stchip" style="background:#6a4a8f">'+esc(SKL[g.sk]||'')+'</span>':'')+sqUpd(g)+ctx+
-      ((g.type==='nusach'&&!g.edit)?'':'<b>'+esc(g.note)+'</b>')+thrHTML(g,true)+
-      '<div class="sgact">'+(s?'<button class="ok" onclick="sqDecide(\''+id+'\',\'accepted\')">אשר <kbd>A</kbd></button>':
-        '<button onclick="sqDecide(\''+id+'\',\'stale\')">סמן כהתיישנה</button>')+
-      '<button class="no" onclick="sqDecide(\''+id+'\',\'rejected\')">דחה <kbd>D</kbd></button>'+
-      '<details class="sgmore"><summary>עוד</summary><div>'+
-      (s&&g.type==='nusach'&&!g.edit?'<button onclick="sqDecide(\''+id+'\',\'edited\')">ערוך ואשר <kbd>E</kbd></button>':'')+
-      (s&&g.edit&&g.pid?'<button onclick="sqSame(\''+id+'\')" title="כל ההצעות של המציע הזה מהסוג הזה, עם תצוגה מקדימה">אשר את כל מאותו סוג</button>':'')+
-      (s?'<button onclick="sqJump(\''+id+'\')">הצג בדף</button>':'')+
-      '<button onclick="sqSkip(\''+id+'\')">דלג <kbd>S</kbd></button><button onclick="sqReply(\''+id+'\')">השב <kbd>R</kbd></button>'+
-      (known?'<button onclick="sqTrust(\''+esc(g.pid)+'\','+(g.tr?0:1)+')" title="הצעותיו יופיעו ראשונות בתור">'+(g.tr?'בטל מהימנות':'סמן כמהימן')+'</button>':'')+
-      '</div></details></div></div>'}
-  function sqSkip(id){SQSKIP.add(id);drawSq()}
-  async function sqReply(id){const t=prompt('תשובה קצרה למציע (בלי להכריע):');if(!t||!t.trim())return;
-    try{const j=await api('/reply',{method:'POST',body:JSON.stringify({id,text:t.trim()})});
-      const i=QQ.findIndex(x=>x.id===id);if(i>-1)QQ[i]=j.rec;drawSq();toast('התשובה נשלחה למציע.')}
-    catch(e){alert(e.message)}}
+    toast('נדחו '+ids.length+' הצעות.');ids.forEach(sqGone);sqBadge();drawSq();queueLoad()}
   async function sqTrust(pid,on){try{await api('/trust',{method:'POST',body:JSON.stringify({pid,on})});await queueLoad();toast(on?'המציע סומן כמהימן.':'המהימנות בוטלה.')}catch(e){alert(e.message)}}
   /* יומן התיקונים: חומר הלמידה. נכתב לנקודת הקליטה בלבד (פרטי), בלי לעצור את המנהל */
   function jrLog(items){try{api('/journal',{method:'POST',body:JSON.stringify({items})}).catch(()=>{})}catch(e){}}
@@ -512,13 +447,12 @@
       const s=sqLocate(g,slotsFull());
       if(!s){sqAlert('ההצעה לא אותרה בקובץ הנוכחי ואי אפשר להחיל אותה.');return}
       now=g.note;
-      if(st==='edited'){const v=prompt('הנוסח שייכנס במקום הקטע המסומן:',g.note);if(v===null)return;now=v.trim();if(!now)return}
       const old=ED.find(x=>x.k===s.k);
       const curT=old?old.now:s.t, curH=old?(old.nowH!==undefined?old.nowH:esc(old.now)):s.h;
       const wasT=old?old.was:s.t, wasH=old?(old.wasH!==undefined?old.wasH:s.h):s.h;
       if(curT.indexOf(g.was)<0){sqAlert('הקטע שהוצע עליו התיקון כבר אינו בשורה הזאת.');return}
       const nowH=replaceInHTML(curH,g.was,now);
-      const nowT=curT.replace(g.was,now);
+      const nowT=curT.replace(g.was,()=>now);
       const cls=(s.c||'').split(' ').filter(c=>PCLS.indexOf(c)>-1).join(' ');
       edit={k:s.k,was:wasT,now:nowT,wasH,nowH:nowH!==null?nowH:esc(nowT),wasP:old?old.wasP:cls,
             daf:s.daf,ctx:{b:'',a:''},t:Date.now(),pub:0,by:'הצעה מהאתר'+(g.name?' - '+g.name:''),sg:g.id};
@@ -528,20 +462,23 @@
       ED.push(edit);saveED();
     }else if(accept){SQUNDO={id,g,prev:null,k:'',wasH:''};now=g.note}
     else{
-      reason=reasonIn!==undefined?reasonIn:(prompt(st==='stale'?'סיבה קצרה (לא חובה):':'סיבת הדחייה (בשורה אחת, לא חובה - המציע יראה אותה):','')||'');
+      if(st==='rejected'&&reasonIn===undefined&&sqIsOpen()){SQID=id;sqMode('rej');return}   /* שדה הסיבה נפתח במסך עצמו */
+      reason=reasonIn||'';
       SQUNDO={id,g,prev:null,k:'',wasH:''};
     }
     try{await api('/decide',{method:'POST',body:JSON.stringify({id,st,now,reason,edit,sty:D.sty})})}
     catch(e){if(edit){ED=ED.filter(x=>x!==edit);saveED();if(SQUNDO&&SQUNDO.prev)ED.push(SQUNDO.prev)}sqAlert('ההכרעה לא נרשמה: '+e.message);return}
     if(!accept)jrLog([{id:'sg-'+id,t:Date.now(),slug:SLUG,daf:g.daf,k:g.k,src:'suggest',was:g.was,now:g.note,neg:1,why:reason,ctx:g.ctx}]);   /* הדחייה היא דוגמה שלילית; האישור נרשם בצד השרת מן העריכה עצמה */
-    QQ=QQ.filter(x=>x.id!==id);QQTOT=Math.max(0,QQTOT-1);
-    if(edit){applyTextNow(edit);drawEd();pubSoon();syncSoon();toast('התיקון הוחל. Ctrl+ז מבטל.')}
-    else toast(accept?'ההצעה סומנה כמאושרת. ההחלה ידנית.':st==='stale'?'ההצעה סומנה כהתיישנה.':'ההצעה נדחתה והמציע יראה את הסיבה.');
-    sqBadge();drawSq()}
+    sqGone(id);SQM='';SQDRAFT='';SQNOTE='';
+    if(edit){applyTextNow(edit);drawEd();pubSoon();syncSoon();toast('אושר. התיקון כבר באתר.')}
+    else toast(accept?'ההצעה סומנה כטופלה.':st==='stale'?'ההצעה סומנה כהתיישנה.':'ההצעה נדחתה והמציע יראה את הסיבה.');
+    if(SQIN&&SQIN.id===id){SQIN.done=edit?'אושר. התיקון כבר באתר.':'ההצעה טופלה.';sqInBar()}
+    sqBadge();sqMark();drawSq()}
   async function sqUndo(){
     const u=SQUNDO;if(!u){toast('אין מה לבטל.');return}
     SQUNDO=null;
-    try{await api('/decide',{method:'POST',body:JSON.stringify({id:u.id,st:'pending'})})}catch(e){alert('הביטול לא נרשם: '+e.message);return}
+    try{await api('/decide',{method:'POST',body:JSON.stringify({id:u.id,st:'pending'})})}catch(e){SQUNDO=u;sqAlert('הביטול לא נרשם: '+e.message);return}
+    sqUngone(u.id);
     if(u.struct){
       /* ביטול שינוי מבנה: מחזירים את הנתונים למקורם בטעינה מחדש של הדף */
       edKeys();tomb(u.struct.k);ED=ED.filter(x=>x!==u.struct);saveED();
@@ -554,7 +491,8 @@
       dataSet(u.k,u.wasH);SLOTS=null;saveED();
       const el=$('#flow').querySelector('[data-ek="'+u.k+'"]');if(el)setHTML(el,u.wasH);
       drawEd();pubSoon();syncSoon()}
-    QQ.push(Object.assign({},u.g,{st:'pending'}));QQTOT++;
+    if(!QQ.some(x=>x.id===u.id)){QQ.unshift(Object.assign({},u.g,{st:'pending'}));QQTOT++;SQMATCH++;SQCNT[SLUG]=(SQCNT[SLUG]||0)+1}
+    SQID=u.id;SQM='';
     sqBadge();sqMark();drawSq();toast('הפעולה בוטלה וההצעה חזרה לתור.')}
   /* הכרעה בצרור: לפי דף, או כל הצעות מציע אחד */
   async function sqBulkPage(){
@@ -572,25 +510,7 @@
   async function sqBulkReject(ids,reason){
     try{await api('/bulk',{method:'POST',body:JSON.stringify({ids,st:'rejected',reason})})}catch(e){alert(e.message);return}
     jrLog(QQ.filter(g=>ids.indexOf(g.id)>-1).map(g=>({id:'sg-'+g.id,t:Date.now(),slug:SLUG,daf:g.daf,k:g.k,src:'suggest',was:g.was,now:g.note,neg:1,why:reason,ctx:g.ctx})));
-    QQ=QQ.filter(g=>ids.indexOf(g.id)<0);QQTOT=Math.max(0,QQTOT-ids.length);sqBadge();drawSq();toast('נדחו '+ids.length+' הצעות.')}
-  /* מקשים בתור: חצים, A אשר, D דחה, S דלג, E ערוך ואשר, R השב, Ctrl+ז ביטול */
-  document.addEventListener('keydown',e=>{
-    const p=$('#sgq');if(!p||!p.classList.contains('open')||!isAdmin())return;
-    const t=e.target;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)return;
-    const rows=[...document.querySelectorAll('#sgqb .sgrow[data-id]')];if(!rows.length&&!(e.ctrlKey&&e.code==='KeyZ'))return;
-    const cur=rows[SQCUR],id=cur&&cur.dataset.id;
-    if(e.ctrlKey&&!e.altKey&&e.code==='KeyZ'){e.preventDefault();sqUndo();return}
-    if(e.ctrlKey||e.altKey||e.metaKey)return;
-    if(e.key==='ArrowDown'||e.key==='j'||e.key==='ח'){e.preventDefault();SQCUR=Math.min(rows.length-1,SQCUR+1);sqCurPaint()}
-    else if(e.key==='ArrowUp'||e.key==='k'||e.key==='ל'){e.preventDefault();SQCUR=Math.max(0,SQCUR-1);sqCurPaint()}
-    else if(!id)return;
-    else if(e.code==='KeyA'||(e.key==='Enter'&&SQF.ty==='style')){e.preventDefault();sqDecide(id,'accepted')}
-    else if(e.code==='KeyD'){e.preventDefault();sqDecide(id,'rejected')}
-    else if(e.code==='KeyS'){e.preventDefault();sqSkip(id)}
-    else if(e.code==='KeyE'){e.preventDefault();sqDecide(id,'edited')}
-    else if(e.code==='KeyR'){e.preventDefault();sqReply(id)}
-  },true);
-
+    ids.forEach(sqGone);sqBadge();drawSq();toast('נדחו '+ids.length+' הצעות.')}
   /* ---- הלמידה היומית: סיכום קצר פעם ביום, רק אם נלמד משהו. בלי בקשת אישור. ---- */
   let LN=null;
   async function lnLoad(){if(!isAdmin()||!admKey())return;

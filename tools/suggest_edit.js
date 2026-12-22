@@ -11,11 +11,6 @@
   STYPES.struct=['שינוי מבנה','⇅','#2a7a7a'];
   const SKL={text:'נוסח',create:'יצירת סגנון',remove:'הסרת סגנון',replace:'החלפת סגנון',para:'סגנון פסקה',struct:'שינוי מבנה',mixed:'כמה שינויים'};
   (function(){const st=document.createElement('style');st.textContent=
-    '.sqba{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0}.sqba>div{border-radius:5px;padding:3px 8px;font-size:15px;line-height:1.55}'+
-    '.sqba .o{background:#fdf0ee;border:1px solid #e9b8b0}.sqba .n{background:#eef8f0;border:1px solid #b7dcc0}'+
-    '.sqba small{display:block;color:#7a6f5c;font-size:12px}.sqba p{margin:0}'+
-    '.chg-o{background:#f3b5ab;border-radius:2px}.chg-n{background:#9ed4ab;border-radius:2px}'+
-    '.sqwarn{background:#fff3d6;border:1px solid #e3c277;border-radius:5px;padding:2px 8px;margin:4px 0;font-size:14px}'+
     '.sugbadge{background:#2e5b8a!important;color:#fff!important}'+
     
     '.sgmodal .box{max-width:460px}.sgmodal input[type=text]{width:100%;font:inherit;box-sizing:border-box;margin:4px 0 8px}';
@@ -274,29 +269,16 @@
         for(const a of add)if(tk.indexOf(a)<0)tk.push(a);
         cl.l[i]=tk.sort().join(' ')}}
     return lbHtml(cl.t,cl.l)}
-  /* תצוגת הצעה בתור: לפני ואחרי, בצבעים */
-  function sqEditCtx(g,s){
-    const E=g.edit;
-    const warn=(s&&s.rebase)?'<div class="sqwarn">הטקסט בשורה השתנה מאז שההצעה נכתבה. האישור יחיל אותה על הנוסח הנוכחי, אחרי שאלה.</div>':'';
-    if(E.op==='struct'){
-      return warn+'<div class="sqba"><div class="o"><small>לפני</small>'+esc((E.texts||[]).join(' ⟂ '))+'</div>'+
-        '<div class="n"><small>אחרי ('+esc(structName(E))+')</small>'+esc(structShow(E))+'</div></div>'}
-    const bt=E.bt!==undefined?E.bt:E.was,bh=E.bh!==undefined?E.bh:esc(bt);
-    const textCh=bt!==E.now;
-    const effP=E.ps!==undefined?E.ps:E.wasP,paraCh=(effP||'')!==(E.bp||'');
-    let bHtml,nHtml;
-    const lb=lbOf(bh),ln=lbOf(E.nowH!==undefined?E.nowH:esc(E.now));
-    if(textCh){
-      const fr=sugFrag(bt,E.now);
-      const pre=bt.slice(Math.max(0,fr.s-60),fr.s),post=bt.slice(fr.ea,fr.ea+60);
-      bHtml=esc(pre)+'<span class="chg-o">'+esc(fr.f1||'∅')+'</span>'+esc(post);
-      nHtml=esc(pre)+'<span class="chg-n">'+esc(fr.f2||'[מחיקה]')+'</span>'+esc(post)}
-    else{
-      const rs=lb.t===ln.t?lbRanges(lb.l,ln.l):[];
-      const mk=new Set();rs.forEach(r=>{for(let i=r.a;i<r.b;i++)mk.add(i)});
-      bHtml=lbHtml(lb.t,lb.l,mk,'chg-o');nHtml=lbHtml(ln.t,ln.l,mk,'chg-n')}
-    const para=paraCh?'<div class="dr">סגנון פסקה: <b>'+esc(psName(E.bp||''))+'</b> ← <b>'+esc(psName(effP))+'</b></div>':'';
-    return warn+'<div class="sqba"><div class="o"><small>לפני</small><p>'+bHtml+'</p></div><div class="n"><small>אחרי</small><p>'+nHtml+'</p></div></div>'+para}
+  /* מה בדיוק ייכנס לשורה אם ההצעה תאושר: {s, nowH, rebased} או null. גם התצוגה (suggest_queue.js) וגם ההחלה קוראות מכאן,
+     ולכן מה שהמנהל רואה ב"הנוסח המוצע" הוא מה שנכתב */
+  function sugResolve(g,S){
+    const E=g.edit,bt=E.bt!==undefined?E.bt:E.was;
+    const exact=S.find(x=>x.k===E.k&&nonik(x.t)===nonik(bt))||
+      (()=>{const k0=dafKey(g.daf||E.daf);const c=S.filter(x=>{const k=dafKey(x.daf);return (k0===null||k===null||Math.abs(k-k0)<=1)&&nonik(x.t)===nonik(bt)});return c.length===1?c[0]:null})();
+    if(exact){
+      if(E.bh===undefined||normH(exact.h)===normH(E.bh))return {s:exact,nowH:E.nowH!==undefined?E.nowH:esc(E.now),rebased:false};
+      const r=sugApplyTo(E,exact,bt,bt!==E.now);if(r!==null)return {s:exact,nowH:r,rebased:true}}
+    return sugRebase(E,S)}
 
   /* הכרעה בהצעה מן העורך. דחייה/התיישנות עוברות בנתיב הרגיל. */
   async function sqDecideEdit(id,st){
@@ -315,21 +297,10 @@
       edit=ne}
     else{
       const S=slotsFull();
-      let s=null,nowH=null,rebased=false;
-      const bt=E.bt!==undefined?E.bt:E.was;
-      const exact=S.find(x=>x.k===E.k&&nonik(x.t)===nonik(bt))||
-        (()=>{const k0=dafKey(g.daf||E.daf);const c=S.filter(x=>{const k=dafKey(x.daf);return (k0===null||k===null||Math.abs(k-k0)<=1)&&nonik(x.t)===nonik(bt)});return c.length===1?c[0]:null})();
-      if(exact){
-        s=exact;
-        const hExact=E.bh===undefined||normH(s.h)===normH(E.bh);
-        if(hExact)nowH=E.nowH!==undefined?E.nowH:esc(E.now);
-        else{const r=sugApplyTo(E,s,bt,bt!==E.now);if(r!==null){nowH=r;rebased=true}}}
-      if(nowH===null){
-        const r=sugRebase(E,S);
-        if(!r){sqAlert('הטקסט בשורה השתנה מאז ההצעה, ואי אפשר להחיל אותה עליו. סמן כהתיישנה, או דחה.');return true}
-        s=r.s;nowH=r.nowH;rebased=true}
+      const r=sugResolve(g,S);
+      if(!r){sqAlert('השורה השתנתה מאז ההצעה, ואי אפשר להכניס אותה מעצמה. אפשר לתקן ביד, או לדחות.');return true}
+      const s=r.s,nowH=r.nowH,rebased=r.rebased;
       const nowT=plain(nowH);
-      if(rebased&&!SQBULK&&!confirm('הטקסט בשורה השתנה מאז שההצעה נכתבה.\nלהחיל את ההצעה על הנוסח הנוכחי?\n\nהנוסח הנוכחי: '+sugShort(s.t,120)+'\nאחרי ההחלה: '+sugShort(nowT,120)))return true;
       if(rebased&&SQBULK){sqAlert('הצעה שהטקסט שלה השתנה דולגה: '+sugShort(s.t,40));return true}
       const old=ED.find(x=>x.k===s.k&&x.op!=='struct');
       const wasT=old?old.was:s.t, wasH=old?(old.wasH!==undefined?old.wasH:s.h):s.h;
@@ -341,15 +312,16 @@
       SQUNDO={id,g,prev:old||null,k:s.k,wasH:s.h};
       if(old)ED=ED.filter(x=>x!==old);
       ED.push(edit);saveED()}
-    try{await api('/decide',{method:'POST',body:JSON.stringify({id,st:(st==='edited'?'accepted':st),now:edit.now||'',reason:'',edit,sty:D.sty})})}
+    try{await api('/decide',{method:'POST',body:JSON.stringify({id,st:(st==='edited'&&!E.mod?'accepted':st),now:edit.now||'',reason:'',edit,sty:D.sty})})}
     catch(err){
       ED=ED.filter(x=>x!==edit);SQUNDO&&SQUNDO.prev&&ED.push(SQUNDO.prev);saveED();
       if(edit.op==='struct')location.reload();
       sqAlert('ההכרעה לא נרשמה: '+err.message);return true}
-    QQ=QQ.filter(x=>x.id!==id);QQTOT=Math.max(0,QQTOT-1);
+    sqGone(id);SQM='';SQDRAFT='';SQNOTE='';
+    if(SQIN&&SQIN.id===id){SQIN.done='אושר. התיקון כבר באתר.';sqInBar()}
     if(edit.op!=='struct'){applyTextNow(edit)}
     drawEd();pubSoon();syncSoon();sqBadge();sqMark();drawSq();
-    toast('ההצעה הוחלה מיד על הטקסט. Ctrl+ז בתור מבטל.');
+    toast('אושר. התיקון כבר באתר.');
     return true}
 
   /* אישור כל ההצעות מאותו סוג של אותו מציע, עם תצוגה מקדימה */

@@ -9,7 +9,7 @@ import os, io, re, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'lamed')
-PARTS = ['core', 'tracker', 'brand', 'ui', 'ui2', 'shiurim', 'shma', 'sync', 'quiz', 'boot']
+PARTS = ['core', 'tracker', 'brand', 'ui', 'ui2', 'shiurim', 'shma', 'sync', 'quiz', 'nihul', 'boot']
 MARK = '/* ---- בדף הלימוד'
 
 PAGES = [

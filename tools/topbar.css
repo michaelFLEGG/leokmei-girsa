@@ -107,6 +107,13 @@ html.tb-onefab #lk-fab button:hover{opacity:1}
   .bar .admz .admlbl{display:none}
   body.adm .bar #edbtn{gap:4px;padding-inline:3px}
 }
+/* למנהל בלבד, כשהסרגל גולש (fit ב-topbar.js): קיצור הדרגתי, כדי שכפתורי המנהל יישארו על המסך */
+html.tb-a1 .bar .tbpill{padding:0;width:32px;justify-content:center}html.tb-a1 .bar .tbpill .t{display:none!important}
+html.tb-a1 .bar .admz .admlbl{display:none}
+html.tb-a2 .bar .brand .nm{display:none}
+html.tb-a2 .bar .where #peresel{max-width:6.2em;min-width:3.5em}
+html.tb-a3 .bar #qrbtn,html.tb-a3 .bar #lkshbtn{display:none}
+html.tb-a4 .bar .tbpill,html.tb-a4 .bar #sikumtog,html.tb-a4 .bar .admz .ib .t{display:none!important}
 @media (min-width:701px) and (max-width:960px){
   .bar{gap:4px;padding:4px 8px}
   .bar .bg+.bg{padding-inline-start:5px}

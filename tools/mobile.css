@@ -63,7 +63,6 @@ html.dev-narrow .flow:not(.book){padding-left:52px}
 /* מחשב צר עם מגירה בצד (מקור / צורת הדף / הצעות): העמודה נשארת ברוחב שליד המגירה, כמו במחשב */
 html.dev-narrow body.splitsrc .flow:not(.book){width:calc(100vw - var(--srcw,50vw));margin-left:auto}
 html.dev-narrow body.tzsplit .flow:not(.book){width:calc(100vw - var(--tzw,46vw));margin-left:auto}
-html.dev-narrow body:has(#sgq.open) .flow:not(.book){width:calc(100vw - min(460px,100vw));margin-left:auto}
 
 /* ---- טאבלט: "טור אחד" רצוף (במקום טורים שגוללים הצידה), ו"ספר" כעמוד שלם ---- */
 html.dev-tab .flow:not(.book){column-width:auto;column-count:auto;column-rule:0;column-fill:balance;width:auto;padding-inline:.6em;overflow-x:hidden}

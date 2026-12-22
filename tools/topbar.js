@@ -75,8 +75,12 @@
   function fit() {
     if (!slot || !bar) return;
     if (H.classList.contains('dev-desk') === false && W.innerWidth <= 700) { if (tight) { tight = false; gather(); } return; }
+    H.classList.remove('tb-a1', 'tb-a2', 'tb-a3', 'tb-a4');
     tight = false; gather();
     if (adm() && over()) { tight = true; gather(); }
+    /* 22.12.2026: אצל המנהל הסרגל גלש גם אחרי זה, ותפריט "כלים" יצא מחוץ למסך (1366 ו-1600). עוד ארבע דרגות של כיווץ,
+       למנהל בלבד, עד שהכול בפנים (topbar.css) */
+    if (adm()) ['tb-a1', 'tb-a2', 'tb-a3', 'tb-a4'].forEach(function (c) { if (over()) H.classList.add(c); });
     if (gMo) gMo.takeRecords();
   }
   var gT = 0;

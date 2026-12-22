@@ -1,0 +1,58 @@
+{
+ "slug": "moed-katan",
+ "jobs": [
+  {
+   "jid": "moed-katan-s1-mxyxtkpx",
+   "before": 16,
+   "accept": 0,
+   "applied": 16,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "moed-katan-s512-mxyxtm20",
+   "before": 5,
+   "accept": 0,
+   "applied": 5,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "moed-katan-s715-mxyxtmzh",
+   "before": 23,
+   "accept": 0,
+   "applied": 23,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-22 18:10",
+ "all": [
+  "moed-katan-s1-mxyxtkpx:ready:0/16",
+  "moed-katan-s512-mxyxtm20:ready:0/5",
+  "moed-katan-s715-mxyxtmzh:ready:0/23"
+ ],
+ "after": [
+  "moed-katan-s1-mxyxtkpx:done:16/16",
+  "moed-katan-s512-mxyxtm20:done:5/5",
+  "moed-katan-s715-mxyxtmzh:done:23/23"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

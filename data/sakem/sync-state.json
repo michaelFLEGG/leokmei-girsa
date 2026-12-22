@@ -554,7 +554,10 @@
   "meilah-s363-mxysn4ld": "7d4d14c4263c5917",
   "chagigah-s1146-mxyxb5qo": "bd99972c4fcd066e",
   "chagigah-s2-mxyx4sz2": "f27e3657e8e8e976",
-  "chagigah-s502-mxyx4txm": "4525a9bec28caa9d"
+  "chagigah-s502-mxyx4txm": "4525a9bec28caa9d",
+  "moed-katan-s1-mxyxtkpx": "2e07443e51c461bc",
+  "moed-katan-s512-mxyxtm20": "55d03cbd219ef28c",
+  "moed-katan-s715-mxyxtmzh": "e67e846dd0bfc808"
  },
  "jobsPut": {
   "shabbat-p1-round2.json": "shabbat-s1-mwev8jkj",
@@ -976,7 +979,27 @@
   "shevuot-p4-bshas-202612221737.json": "shevuot-s1537-mxz066zd",
   "shevuot-p5-bshas-202612221737.json": "shevuot-s1983-mxz067oo",
   "shevuot-p6-bshas-202612221737.json": "shevuot-s2522-mxz068lp",
-  "shevuot-p7-bshas-202612221737.json": "shevuot-s2830-mxz069ay"
+  "shevuot-p7-bshas-202612221737.json": "shevuot-s2830-mxz069ay",
+  "bava-batra-p1-bshas-202612221801.json": "bava-batra-s2-mxz0mtqm",
+  "bava-batra-p10-bshas-202612221802.json": "bava-batra-s8893-mxz0muqy",
+  "bava-batra-p2-bshas-202612221801.json": "bava-batra-s1355-mxz0mvoi",
+  "bava-batra-p3-bshas-202612221801.json": "bava-batra-s2094-mxz0mwol",
+  "bava-batra-p4-bshas-202612221801.json": "bava-batra-s3723-mxz0mxkj",
+  "bava-batra-p5-bshas-202612221801.json": "bava-batra-s4268-mxz0myib",
+  "bava-batra-p6-bshas-202612221802.json": "bava-batra-s5307-mxz0mzkg",
+  "bava-batra-p7-bshas-202612221802.json": "bava-batra-s5895-mxz0n09s",
+  "bava-batra-p8-bshas-202612221802.json": "bava-batra-s6117-mxz0n15q",
+  "bava-batra-p9-bshas-202612221802.json": "bava-batra-s7664-mxz0n28j",
+  "bava-metzia-p1-bshas-202612221801.json": "bava-metzia-s2-mxz0n3b4",
+  "bava-metzia-p10-bshas-202612221801.json": "bava-metzia-s8801-mxz0n49t",
+  "bava-metzia-p2-bshas-202612221801.json": "bava-metzia-s1282-mxz0n53x",
+  "bava-metzia-p3-bshas-202612221801.json": "bava-metzia-s2307-mxz0n6bu",
+  "bava-metzia-p4-bshas-202612221801.json": "bava-metzia-s3123-mxz0n7aw",
+  "bava-metzia-p5-bshas-202612221801.json": "bava-metzia-s4474-mxz0n8iz",
+  "bava-metzia-p6-bshas-202612221801.json": "bava-metzia-s5434-mxz0n9jx",
+  "bava-metzia-p7-bshas-202612221801.json": "bava-metzia-s5996-mxz0nahd",
+  "bava-metzia-p8-bshas-202612221801.json": "bava-metzia-s7013-mxz0nbd0",
+  "bava-metzia-p9-bshas-202612221801.json": "bava-metzia-s7812-mxz0nc7j"
  },
  "replaces": {
   "arakhin-s545-mxyhld8o": "arakhin-s545-mxyiopn3",

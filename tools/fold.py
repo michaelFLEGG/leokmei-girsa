@@ -41,6 +41,9 @@ import styles_map as SM
 import difflib
 WA.SYNC_TYPE['חלון 3'] = 'S'; WA.SYNC_TYPE["משנה ד''ה"] = 'D'
 WA.SYNC_NEW_STYLE['S'] = 'חלון 3'
+# סגנון ההסבר נקרא בחלק מן הספרים "הסבר ורקע" (ברכות) ולא "רקע והסבר". בלי השם הזה נב. בברכות סורב בכל לילה (22.12.2026)
+if 'הסבר ורקע' not in WA.SYNC_PS:
+    WA.SYNC_PS = WA.SYNC_PS + ('הסבר ורקע',)
 if 'נקודה' not in WA.SYNC_PS:
     WA.SYNC_PS = WA.SYNC_PS + ('נקודה',)
 _CS_BASE = {'hs': 'הסבר', 'kt': 'כותרת 3 תו', 'ot': 'אות בודדת תו', 'tn': 'תנאי משנה תו'}
@@ -252,7 +255,7 @@ def norm(pages):
 
 
 def _wsn(t):
-    t = (t or '').replace('\xa0', ' ').replace('\u200f', '')
+    t = (t or '').replace('\xa0', ' ').replace('\u200f', '').replace('\u2060', '')
     for _ in range(3): t = re.sub(r'\{[^:{}]+:(\s*)\}', r'\1', t)            # קטע מעוצב ריק
     t = re.sub(r'\s+', ' ', t)
     # רווח בקצה הפנימי של קטע מעוצב שקול לרווח שמחוצה לו (אין לו ביטוי בדף)
@@ -262,6 +265,24 @@ def _wsn(t):
     t = re.sub(r' +', ' ', t).strip()
     for _ in range(6): t = re.sub(r'\{([^:{}]+):([^{}]*)\}( ?)\{\1:', r'{\1:\2\3', t)   # אותו עיצוב משני צדי רווח
     return t
+
+
+def sync_target(items, blocks):
+    """היעד כפי שהספר יכול לשאת אותו (22.12.2026).
+    א. כותרת צד שכולה כוכבית ("*", סימן לפריט ברשימה): בבנייה פסקה שכולה כוכביות היא חציצה, יהא סגנונה אשר יהא, ולכן
+    בספר היא נעשתה עיטור, והשער החזיר את העמוד בכל לילה (ברכות ו.-י.). תו מחבר בלתי נראה (U+2060) אחרי הכוכבית
+    משאיר אותה כותרת צד, וההשוואה (_wsn) מתעלמת ממנו.
+    ב. סגנון ההסבר בשם שיש לו בספר הזה."""
+    st = {b['style'] for b in blocks}
+    alt = 'הסבר ורקע' if 'הסבר ורקע' in st and 'רקע והסבר' not in st else None
+    out = []
+    for x in items:
+        if x.get('t') == 'S' and re.fullmatch(r'\s*\*+\s*', x.get('m') or ''):
+            x = dict(x, m=x['m'].strip() + '\u2060')
+        if alt and x.get('ps') == 'רקע והסבר':
+            x = dict(x, ps=alt)
+        out.append(x)
+    return out
 
 
 def page_sig(pg):
@@ -814,7 +835,7 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
         lo = dix[n] + 1
         hi = dix[n + 1] if n + 1 < len(dix) else len(b)
         try:
-            WA.sync_to_target(work, m, [(lo, hi, items_of_page(A[n]))], log=lambda *a: None)
+            WA.sync_to_target(work, m, [(lo, hi, sync_target(items_of_page(A[n]), b))], log=lambda *a: None)
         except WA.Refused as e:
             failed_sync.append((n, A[n]['daf'], str(e)[:160]))
     if failed_sync:

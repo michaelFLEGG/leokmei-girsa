@@ -2722,7 +2722,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
       return cnt.most_common(1)[0][0] if cnt else ''
   sty={'c':[[c,lab,top(cs_cnt[c])] for c,lab in CSLAB if cs_cnt[c]]+
            # 18.11.2026: "רקע והסבר" (Ctrl+4) מוצע תמיד, גם בקובץ שלא השתמש בו (ערכין). הקיפול מוסיף את הסגנון
-           # לספר כשהוא חסר (word_apply._copy_cstyle), בשמו הקנוני "הסבר"
+           # לספר כשהוא חסר (word_apply._copy_style), בשמו הקנוני "הסבר"
            ([] if cs_cnt['hs'] else [['hs','רקע והסבר','הסבר']])+
            [['mf','מפרשים',''],['b','מודגש','']],          # הדגשה ישירה, אינה סגנון בוורד
        'p':[[c,lab,top(ps_cnt[c])] for c,lab in PSLAB if ps_cnt[c]],

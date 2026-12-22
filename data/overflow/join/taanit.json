@@ -1,6 +1,6 @@
 {
  "slug": "taanit",
- "made": "2026-12-22 16:30",
+ "made": "2026-12-22 16:45",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -25,14 +25,14 @@
  "perek": {
   "פרק ראשון": {
    "lines": 590,
-   "half": 42,
-   "tail": 7,
-   "ptail": 4,
-   "paras": 509,
+   "half": 41,
+   "tail": 6,
+   "ptail": 3,
+   "paras": 510,
    "lines2": 590,
-   "half2": 42,
-   "tail2": 7,
-   "ptail2": 4,
+   "half2": 41,
+   "tail2": 6,
+   "ptail2": 3,
    "safe": 0,
    "sugg": 3
   },

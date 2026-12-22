@@ -1,6 +1,6 @@
 {
  "slug": "arakhin",
- "made": "2026-12-22 10:06",
+ "made": "2026-12-22 10:19",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -24,15 +24,15 @@
  },
  "perek": {
   "פרק ראשון": {
-   "lines": 357,
-   "half": 35,
-   "tail": 13,
-   "ptail": 10,
+   "lines": 356,
+   "half": 34,
+   "tail": 12,
+   "ptail": 9,
    "paras": 254,
-   "lines2": 357,
-   "half2": 35,
-   "tail2": 13,
-   "ptail2": 10,
+   "lines2": 356,
+   "half2": 34,
+   "tail2": 12,
+   "ptail2": 9,
    "safe": 0,
    "sugg": 4
   },
@@ -128,15 +128,15 @@
    "sugg": 2
   },
   "פרק תשיעי": {
-   "lines": 344,
-   "half": 37,
-   "tail": 12,
-   "ptail": 11,
+   "lines": 343,
+   "half": 36,
+   "tail": 11,
+   "ptail": 10,
    "paras": 204,
-   "lines2": 344,
-   "half2": 37,
-   "tail2": 12,
-   "ptail2": 11,
+   "lines2": 343,
+   "half2": 36,
+   "tail2": 11,
+   "ptail2": 10,
    "safe": 0,
    "sugg": 2
   }

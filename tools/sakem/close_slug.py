@@ -22,6 +22,7 @@ ap.add_argument('--slug', required=True)
 ap.add_argument('--dry', action='store_true', help='רק ספירה')
 ap.add_argument('--out', default='close-report.json')
 ap.add_argument('--reconcile', action='store_true', help='יישור בלבד: רק מה שכבר הגיע לנוסח יוצא מן התור, בלי להחיל הצעות')
+ap.add_argument('--marker', default='', help='רק עבודות שהמחרוזת הזאת בשמן; עם --slug all - רק מסכתות שיש בהן עבודה כזאת')
 a = ap.parse_args()
 KEY = os.environ.get('LEOKMEI_ADMIN_KEY', '')
 if not KEY:
@@ -31,9 +32,12 @@ if a.slug == 'all':
     import urllib.request
     rq = urllib.request.Request(API + '/sakem/jobs', headers={'x-admin-key': KEY, 'user-agent': 'leokmei-sakem'})
     J = json.load(urllib.request.urlopen(rq, timeout=60))
-    SLUGS = sorted({x['slug'] for x in J.get('items', []) if x.get('st') == 'ready'})
+    SLUGS = sorted({x['slug'] for x in J.get('items', []) if x.get('st') == 'ready' and a.marker in (x.get('title') or '')})
 else:
     SLUGS = [a.slug]
+if a.marker and not SLUGS:
+    print('אין עבודות מוכנות של', a.marker)
+    sys.exit(0)
 print('מסכתות:', SLUGS, '(יישור בלבד)' if a.reconcile else '')
 ALL = {'slugs': {}, 'started': time.strftime('%Y-%m-%d %H:%M'), 'reconcile': a.reconcile}
 for SLUG_ in SLUGS:
@@ -66,10 +70,12 @@ for SLUG_ in SLUGS:
     rep['all'] = [x['jid'] + ':' + x['st'] + ':' + str(x.get('dec', 0)) + '/' + str(x.get('shown', 0)) for x in jobs]
     print('עבודות:', rep['all'])
     # פרומפט 76 (22.11.2026): סבב כלל 30 (מילת המקף ו"והקשה") נועד לסקירה של מיכאל - אינו נסגר אוטומטית גם במסכת שב-auto-accept
+    if a.marker:
+        jobs = [x for x in jobs if a.marker in (x.get('title') or '')]
     if not a.reconcile:
         jobs = [x for x in jobs if 'פרומפט 76' not in (x.get('title') or '')]
         # סבב "בהירות הסוגיה" על ברכות (22.12.2026) עולה כהצעות לסקירה של מיכאל, ולכן גם הוא אינו נסגר אוטומטית
-        if a.slug == 'berakhot':
+        if a.slug == 'berakhot' and not a.marker:
             jobs = [x for x in jobs if 'בהירות הסוגיה' not in (x.get('title') or '')]
     todo = [x['jid'] for x in jobs if x['st'] != 'wait' and (x['st'] == 'ready' or (x.get('dec') or 0) < (x.get('shown') or 0))]
     for jid in todo:

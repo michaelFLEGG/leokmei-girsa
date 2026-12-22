@@ -15,6 +15,7 @@ _work/bek_docx/
 engine/laukmi-engine/citations.json
 engine/laukmi-engine/aramaic_todo.md
 _work/tzura/
+_work/bahirut/
 worker/*/.dev.vars
 
 # פרומפט 17: פירוש הגמרא למנהל בלבד. מטמון מקומי של המחסן הפרטי (ראה tools/perush_store.py)

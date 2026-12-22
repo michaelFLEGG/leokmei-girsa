@@ -73,5 +73,44 @@
   "backup": "taanit-202612221615",
   "word": "wait",
   "at": "2026-12-22 19:15"
+ },
+ {
+  "slug": "rosh-hashanah",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4"
+  ],
+  "left": [],
+  "changed": 176,
+  "olam": 0,
+  "open": [
+   "חשדות תוכן ב-bahirut-suspects.json"
+  ],
+  "backup": "rosh-hashanah-202612221725",
+  "word": "wait",
+  "at": "2026-12-22 19:32"
+ },
+ {
+  "slug": "beitzah",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "left": [],
+  "changed": 252,
+  "olam": 0,
+  "open": [
+   "חשדות תוכן ב-bahirut-suspects.json"
+  ],
+  "backup": "beitzah-202612221744",
+  "word": "wait",
+  "at": "2026-12-22 19:53"
  }
 ]

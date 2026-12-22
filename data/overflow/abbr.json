@@ -41,7 +41,7 @@
    "long": "אמר לו",
    "short": "א\"ל",
    "nLong": 468,
-   "nShort": 3725,
+   "nShort": 3722,
    "kind": "abbr"
   },
   {
@@ -160,7 +160,7 @@
    "long": "ראש השנה",
    "short": "ר\"ה",
    "nLong": 78,
-   "nShort": 490,
+   "nShort": 489,
    "kind": "abbr"
   },
   {
@@ -201,8 +201,8 @@
   {
    "long": "מכל מקום",
    "short": "מ\"מ",
-   "nLong": 74,
-   "nShort": 75,
+   "nLong": 73,
+   "nShort": 76,
    "kind": "abbr"
   },
   {
@@ -300,7 +300,7 @@
    "long": "דבר אחר",
    "short": "ד\"א",
    "nLong": 122,
-   "nShort": 124,
+   "nShort": 125,
    "kind": "abbr"
   },
   {
@@ -335,42 +335,42 @@
    "long": "שתי",
    "short": "ב'",
    "nLong": 1018,
-   "nShort": 698,
+   "nShort": 700,
    "kind": "num"
   },
   {
    "long": "שלש",
    "short": "ג'",
    "nLong": 584,
-   "nShort": 934,
+   "nShort": 932,
    "kind": "num"
   },
   {
    "long": "שלשה",
    "short": "ג'",
    "nLong": 726,
-   "nShort": 934,
+   "nShort": 932,
    "kind": "num"
   },
   {
    "long": "שלושה",
    "short": "ג'",
    "nLong": 113,
-   "nShort": 934,
+   "nShort": 932,
    "kind": "num"
   },
   {
    "long": "ארבע",
    "short": "ד'",
    "nLong": 433,
-   "nShort": 624,
+   "nShort": 625,
    "kind": "num"
   },
   {
    "long": "ארבעה",
    "short": "ד'",
    "nLong": 377,
-   "nShort": 624,
+   "nShort": 625,
    "kind": "num"
   },
   {
@@ -412,7 +412,7 @@
    "long": "תשעה",
    "short": "ט'",
    "nLong": 109,
-   "nShort": 161,
+   "nShort": 162,
    "kind": "num"
   },
   {

@@ -1,0 +1,46 @@
+{
+ "slugs": {
+  "taanit": {
+   "slug": "taanit",
+   "jobs": [
+    {
+     "jid": "taanit-s1708-mxyvtw4q",
+     "before": 7,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 7,
+     "after": 7,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-22 16:50",
+   "all": [
+    "taanit-s0-mxyvgc3m:done:24/24",
+    "taanit-s903-mxyvgd7g:done:6/6",
+    "taanit-s1129-mxyvgdyb:done:14/14",
+    "taanit-s1708-mxyvgev2:sent:0/0",
+    "taanit-s1708-mxyvnpti:sent:0/0",
+    "taanit-s1708-mxyvtw4q:ready:0/7"
+   ],
+   "after": [
+    "taanit-s0-mxyvgc3m:done:24/24",
+    "taanit-s903-mxyvgd7g:done:6/6",
+    "taanit-s1129-mxyvgdyb:done:14/14",
+    "taanit-s1708-mxyvgev2:sent:0/0",
+    "taanit-s1708-mxyvnpti:sent:0/0",
+    "taanit-s1708-mxyvtw4q:ready:0/7"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "taanit-s1708-mxyvtw4q"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-22 16:50",
+ "reconcile": true
+}

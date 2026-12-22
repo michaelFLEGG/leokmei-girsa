@@ -789,7 +789,13 @@
   "rosh-hashanah-p1-bshas-202612221627.json": "rosh-hashanah-s0-mxyxb6tz",
   "rosh-hashanah-p2-bshas-202612221627.json": "rosh-hashanah-s1257-mxyxb7qn",
   "rosh-hashanah-p3-bshas-202612221627.json": "rosh-hashanah-s1581-mxyxb8ir",
-  "rosh-hashanah-p4-bshas-202612221627.json": "rosh-hashanah-s1885-mxyxb9hs"
+  "rosh-hashanah-p4-bshas-202612221627.json": "rosh-hashanah-s1885-mxyxb9hs",
+  "moed-katan-p1-bshas-202612221633.json": "moed-katan-s1-mxyxtkpx",
+  "moed-katan-p2-bshas-202612221633.json": "moed-katan-s512-mxyxtm20",
+  "moed-katan-p3-bshas-202612221633.json": "moed-katan-s715-mxyxtmzh",
+  "shekalim-p1-bshas-202612221639.json": "shekalim-s3-mxyxto50",
+  "shekalim-p2-bshas-202612221639.json": "shekalim-s242-mxyxtp57",
+  "shekalim-p3-bshas-202612221639.json": "shekalim-s501-mxyxtpvy"
  },
  "replaces": {
   "arakhin-s545-mxyhld8o": "arakhin-s545-mxyiopn3",

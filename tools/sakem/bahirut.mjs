@@ -214,9 +214,11 @@ function verify(slug) {
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const have = new Set(live(slug).packets.flatMap(p => inter(p.packet.units).split('\n').map(norm)));
   let bad = 0, all = 0;
+  // עבודה שהוחזרה לאחור (restored ב-bahirut-shas.json) אינה אמורה להיות בנוסח: העבודה שהוזמנה אחריה היא הקובעת
+  const back = new Set((json(path.join(ROOT, 'data/sakem/bahirut-shas.json')).find(x => x.slug === slug) || {}).restored || []);
   for (const f of fs.readdirSync(path.join(ROOT, 'data/sakem/out')).filter(f => f.startsWith(slug + '-') && f.endsWith('.json'))) {
     const J = json(path.join(ROOT, 'data/sakem/out', f));
-    if (!(J.title || '').includes(MARK)) continue;
+    if (!(J.title || '').includes(MARK) || back.has(J.jid)) continue;
     for (const x of J.items) {
       if (x.nochange) continue;
       const old = new Set(x.orig.split('\n').map(norm));

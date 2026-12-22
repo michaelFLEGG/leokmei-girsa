@@ -178,6 +178,7 @@
       cont.innerHTML = '<div class="lm-small">' + snip + 'נלמדו ' + LG.nf(st.learned) + ' מתוך ' + LG.nf(st.total) + ' עמודים ב' + E(LG.nameOf(l.s)) + ' · ' + LG.relDay(LG.ymd(l.t), LG.ymd(now)) + '</div>' + UI.bar(st.done, st.ext, st.total);
       wrap.appendChild(cont);
     }
+    if (LG.nihul) LG.nihul.home(wrap);   /* למנהל בלבד: הדפסות והצעות ממתינות */
     wrap.appendChild(LG.brand.divider());
 
     /* ארבעה כרטיסי-שער: מפת הש"ס, הלימוד שלי, בחן את עצמך, שיעורים */

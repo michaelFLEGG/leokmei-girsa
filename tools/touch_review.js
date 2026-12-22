@@ -47,14 +47,14 @@
         target:t=>!!(t&&t.closest&&!t.closest('#bar,#mtop,#topbar,.panel,#msheet,.modal'))},
       {id:'sq',name:'הצעות תיקון',
         on:()=>{const p=q('#sgq');return !!(p&&p.classList.contains('open')&&typeof isAdmin==='function'&&isAdmin()&&q('#sgqb .sgrow[data-id]'))},
-        editing:()=>false,
-        btns:()=>({prev:'הקודם',ok:'קבל',no:'דחה',edit:'ערוך',next:'הבא בתור',more:''}),
-        act:a=>{const rows=[...document.querySelectorAll('#sgqb .sgrow[data-id]')];if(!rows.length)return;
-          SQCUR=Math.max(0,Math.min(rows.length-1,SQCUR));const id=rows[SQCUR].dataset.id;
-          if(a==='ok')sqDecide(id,'accepted');else if(a==='no')sqDecide(id,'rejected');else if(a==='edit')sqDecide(id,'edited');
-          else{SQCUR=Math.max(0,Math.min(rows.length-1,SQCUR+(a==='next'?1:-1)));sqCurPaint()}},
-        undo:()=>sqUndo(),
-        target:t=>!!(t&&t.closest&&t.closest('#sgqb'))},
+        editing:()=>SQM==='edit',
+        btns:()=>{if(SQM)return {};const g=QQ.find(x=>x.id===SQID),k=g?sqView(g).kind:'';
+          return {prev:'הקודמת',ok:k==='text'||k==='struct'?'אשר':'',no:'דחה',edit:k==='struct'||k==='lost'?'':'תקן',next:'הבאה'}},
+        act:a=>{if(a==='ok')sqDecide(SQID,'accepted');else if(a==='no')sqDecide(SQID,'rejected');else if(a==='edit')sqEditHere(SQID);
+          else if(!SQM)sqMove(a==='next'?1:-1)},
+        doneEdit:ok=>{if(ok)sqEditSave();else sqMode('')},
+        /* בלי "בטל" צף: "דחה" פותח קודם את שדה הסיבה, וכפתור הביטול יושב בכותרת המסך */
+        target:t=>!!(t&&t.closest&&t.closest('#sgqb .sgrow')&&!t.closest('.sqflow'))},
       {id:'pm',name:'מצב דפוס',
         on:()=>document.body.classList.contains('pmopen')&&!(typeof OVS!=='undefined'&&OVS.pop),
         editing:()=>false,
@@ -235,7 +235,6 @@
         'html.tch-ov .ovbtns button[data-a="prev"],html.tch-ov .ovbtns button[data-a="skip"],html.tch-ov .ovkeys{display:none}'+
       'html.tch-ov .ovbtns button{min-height:44px}'+
       /* תור ההצעות במגע: השורה הנבחרת מסומנת, וכפתורי השורה נשארים גדולים */
-      'html.tch-sq #sgqb .sgrow button{min-height:44px}'+
       /* מצב דפוס במגע: הסרגל העליון בשורה אחת שנגללת לצד, והמסגרת אינה מתחת לסרגל התחתון */
       'html.tch-pm #pmbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}html.tch-pm #pmbar .pmwide{display:none}'+
       'html.tch-pm #pmbar button,html.tch-pm #pmbar select{min-height:40px}html.tch-pm #pm-next,html.tch-pm #pm-ok,html.tch-pm #pm-done,html.tch-pm #pm-x{display:none}'+

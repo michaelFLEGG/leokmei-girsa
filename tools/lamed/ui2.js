@@ -649,7 +649,22 @@
     root.appendChild(wrap);
     var box = $('#pr-b', wrap), fbox = $('#pr-f', wrap);
     var key = ''; try { key = localStorage.getItem('lg-adm') || ''; } catch (e) { }
-    if (!key) { box.innerHTML = '<div class="lm-card"><p>דף זה למנהל בלבד. היכנס קודם ב<a href="admin-lamdim.html">דף המנהל</a> (מילת המנהל), וחזור לכאן.</p></div>'; return; }
+    /* 22.12.2026 (בקשת המנהל, שלא ראה את הנתונים): הכניסה כאן בדף עצמו, במילת המנהל, בלי לעבור לדף אחר */
+    function login(msg) {
+      fbox.innerHTML = '';
+      box.innerHTML = '<div class="lm-card"><p>הקלד את מילת המנהל (אותה מילה שמקלידים בעריכה באתר). המכשיר יזוהה, ולא תצטרך להקליד שוב:</p>' + (msg ? '<p style="color:#a83c2f">' + E(msg) + '</p>' : '') +
+        '<div class="lm-row"><input id="pr-ak" type="password" autocomplete="off" style="max-width:300px"><button class="lm-btn" id="pr-akb" type="button">כניסה</button></div></div>';
+      var go2 = async function () {
+        var w = $('#pr-ak', box).value.trim(); if (!w) return;
+        try {
+          var r = await LG.sync.api('/auth', { method: 'POST', body: JSON.stringify({ word: w, label: 'נתוני הדפסות · ' + HD.date(Date.now()) }) });
+          try { localStorage.setItem('lg-adm', r.token); localStorage.setItem('lg-admin', '1'); } catch (e) { }
+          key = r.token; go();
+        } catch (e) { login(e.message || 'המילה שגויה'); }
+      };
+      $('#pr-akb', box).onclick = go2; $('#pr-ak', box).onkeydown = function (e) { if (e.key === 'Enter') go2(); };
+      try { $('#pr-ak', box).focus(); } catch (e) { }
+    }
     var st = { days: 30 };
     try { var h = new URLSearchParams(location.hash.slice(1)); st.days = +h.get('d') || 30; } catch (e) { }
     var DEV = { m: 'טלפון', t: 'טאבלט', d: 'מחשב' }, STATE = { done: 'הושלמה', cancel: 'בוטלה', error: 'נכשלה', start: 'לא הסתיימה', blocked: 'נחסמה' };
@@ -681,7 +696,7 @@
       var j;
       try { j = await LG.sync.api('/prn/stats?days=' + st.days, { method: 'GET', headers: { 'x-admin-key': key } }); }
       catch (e) {
-        if (/הרשאה/.test(e.message || '')) { box.innerHTML = '<div class="lm-card"><p>המפתח השמור אינו תקף במכשיר הזה. היכנס מחדש ב<a href="admin-lamdim.html">דף המנהל</a>.</p></div>'; return; }
+        if (/הרשאה/.test(e.message || '')) { try { localStorage.removeItem('lg-adm'); } catch (x) { } login('המפתח השמור אינו תקף במכשיר הזה. הקלד שוב את מילת המנהל.'); return; }
         box.innerHTML = '<div class="lm-card"><p>לא ניתן לטעון כרגע (' + E(e.message || '') + ').</p></div>'; return;
       }
       last = j;
@@ -709,6 +724,6 @@
         '</tbody></table></div>' + ((j.recent || []).length ? '' : '<p class="lm-note">עוד לא נרשמה הדפסה בתקופה הזאת. הרישום התחיל בי"ג בכסלו תשפ"ז.</p>') + '</div>';
       box.innerHTML = html;
     }
-    go();
+    if (!key) login(''); else go();
   };
 })();

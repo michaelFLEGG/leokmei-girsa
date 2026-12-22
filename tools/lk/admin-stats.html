@@ -64,7 +64,6 @@ td.n { font-variant-numeric:tabular-nums; }
 <div class="wrap">
   <h1>📊 סטטיסטיקות מבקרים</h1>
   <div class="sub">נתונים אנונימיים בלבד - בלי כתובות, בלי זיהוי אישי. למנהל בלבד.</div>
-  <div class="sub" style="color:#a83c2f">שימו לב: עד י"א בטבת תשפ"ז (21.12.2026) נספרו כאן גם דפדפנים אוטומטיים - בעיקר שירות ההדפסה, שפותח את הדף בשרתים בארה"ב בכל הפקת PDF, וגם סורקי חיפוש. לכן המספרים עד אז מנופחים, ורוב "ארה"ב" אינו אנשים. מאותו יום הם אינם נספרים.</div>
 
   <div id="login" hidden>
     <p>הצגת הנתונים דורשת התחברות מנהל.</p>
@@ -79,51 +78,51 @@ td.n { font-variant-numeric:tabular-nums; }
       <div class="card"><b id="cVisToday">–</b><span>מבקרים היום</span></div>
       <div class="card"><b id="cNewToday">–</b><span>מבקרים חדשים היום</span></div>
       <div class="card"><b id="cWeek">–</b><span>צפיות בשבוע האחרון</span></div>
-      <div class="card"><b id="cMonth">–</b><span>צפיות בחודש האחרון</span></div>
-      <div class="card"><b id="cNewMonth">–</b><span>מבקרים חדשים (חודש)</span></div>
-      <div class="card"><b id="cAvg">–</b><span>דקות שהייה ממוצעות למבקר (חודש)</span></div>
+      <div class="card"><b id="cMonth">–</b><span>צפיות בתקופה המוצגת</span></div>
+      <div class="card"><b id="cNewMonth">–</b><span>מבקרים חדשים בתקופה</span></div>
+      <div class="card"><b id="cAvg">–</b><span>דקות שהייה ממוצעות למבקר</span></div>
     </div>
     <div class="chart">
-      <h3>צפיות ביום - 30 הימים האחרונים</h3>
+      <h3>צפיות ביום</h3>
       <div class="bars" id="bars"></div>
     </div>
     <div class="chart">
-      <h3>צפיות לפי איזור (30 יום)</h3>
+      <h3>צפיות לפי איזור (בתקופה המוצגת)</h3>
       <div id="geoBox"></div>
       <div class="note">בישראל - לפי עיר (דיוק מקורב: גולשים בסלולר מזוהים לעיתים לפי מרכזיית הספק); בחו"ל - לפי מדינה. בלי שמירת כתובות.</div>
     </div>
     <div class="grid2">
       <div class="chart">
-        <h3>צפיות לפי שעות היממה (30 יום, שעון ישראל)</h3>
+        <h3>צפיות לפי שעות היממה (בתקופה המוצגת, שעון ישראל)</h3>
         <div class="bars" id="hourBars"></div>
         <div class="xlab" id="hourLabs"></div>
       </div>
       <div class="chart">
-        <h3>צפיות לפי ימי השבוע (30 יום)</h3>
+        <h3>צפיות לפי ימי השבוע (בתקופה המוצגת)</h3>
         <div class="bars" id="wdBars" style="direction:rtl"></div>
         <div class="xlab" id="wdLabs" style="direction:rtl"></div>
       </div>
     </div>
     <div class="chart">
-      <h3>נייד או מחשב - כניסות (30 יום)</h3>
+      <h3>נייד או מחשב - כניסות (בתקופה המוצגת)</h3>
       <div id="devBox"></div>
     </div>
     <div class="grid2">
       <div class="chart">
-        <h3>מאיפה הגיעו (30 יום)</h3>
+        <h3>מאיפה הגיעו (בתקופה המוצגת)</h3>
         <table id="refTable"><thead><tr><th>מקור</th><th>כניסות</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="chart">
-        <h3>עמודי כניסה (30 יום)</h3>
+        <h3>עמודי כניסה (בתקופה המוצגת)</h3>
         <table id="enTable"><thead><tr><th>עמוד</th><th>כניסות</th></tr></thead><tbody></tbody></table>
       </div>
     </div>
     <div class="chart">
-      <h3>שיתופים והתקנות (30 יום): ערוץ | מה שותף</h3>
+      <h3>שיתופים והתקנות (בתקופה המוצגת): ערוץ | מה שותף</h3>
       <table id="shTable"><thead><tr><th>ערוץ ומה שותף</th><th>פעמים</th></tr></thead><tbody></tbody></table>
     </div>
     <div class="chart">
-      <h3>העמודים הנצפים ביותר (30 יום)</h3>
+      <h3>העמודים הנצפים ביותר (בתקופה המוצגת)</h3>
       <table id="pgTable"><thead><tr><th>עמוד</th><th>צפיות</th></tr></thead><tbody></tbody></table>
     </div>
     <div class="note" id="startNote">כל הפילוחים נאספים מאז ט' בתשרי תשפ"ז (9.10.2026); ימים שלפני כן יופיעו ריקים. מנהל מחובר אינו נספר.</div>
@@ -288,10 +287,29 @@ td.n { font-variant-numeric:tabular-nums; }
     } catch (e) { return day.slice(8) + '.' + day.slice(5, 7); }
   }
 
+  /* 22.12.2026 (בקשת המנהל): ברירת המחדל - רק הימים שמאז תיקון הספירה. עד אז נספרו גם דפדפנים אוטומטיים (שירות ההדפסה
+     בשרתים בארה"ב, סורקי חיפוש), והמספרים מנופחים. הכפתור מחליף בין "מאז התיקון" ל"כל 30 הימים (כולל רובוטים)" */
+  var CLEAN_FROM = '2026-12-22', LAST = null, ALLDAYS = false;
+  function cleanBar() {
+    var b = document.getElementById('cleanbar');
+    if (!b) {
+      b = document.createElement('div'); b.id = 'cleanbar'; b.className = 'sub';
+      b.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fdf3dc;border:1px solid #e3cf9b;border-radius:8px;padding:8px 12px';
+      var d = document.getElementById('dash'); d.insertBefore(b, d.firstChild);
+    }
+    b.innerHTML = (ALLDAYS ? '<span>מוצגים כל 30 הימים, <b>כולל הרובוטים</b> שנספרו עד י"א בטבת. המספרים האלה מנופחים.</span>'
+      : '<span>מוצגים רק נתונים אמיתיים, מאז תיקון הספירה (י"ב בטבת תשפ"ז, 22.12.2026, מהבוקר). היום הראשון עדיין מעורב מעט.</span>') +
+      '<button type="button" id="cleantog" style="font:inherit;padding:2px 12px;border-radius:999px;border:1px solid #b0863a;background:#fff;cursor:pointer">' +
+      (ALLDAYS ? 'הצג רק נתונים אמיתיים' : 'הצג גם את הימים הקודמים') + '</button>';
+    document.getElementById('cleantog').onclick = function () { ALLDAYS = !ALLDAYS; if (LAST) render(LAST); };
+  }
   function render(data) {
+    LAST = data;
     document.getElementById('login').hidden = true;
     document.getElementById('dash').hidden = false;
-    var days = data.days;                       // [0] = היום
+    cleanBar();
+    var days = ALLDAYS ? data.days : data.days.filter(function (d) { return d.day >= CLEAN_FROM; });   // [0] = היום
+    if (!days.length) days = data.days.slice(0, 1);
     var today = days[0];
     var week = days.slice(0, 7).reduce(function (s, d) { return s + d.views; }, 0);
     var month = days.reduce(function (s, d) { return s + d.views; }, 0);

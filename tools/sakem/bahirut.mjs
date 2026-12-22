@@ -162,17 +162,13 @@ function gateOne(jid) {
     if (words(a.mishna.join('\n')).join(' ') !== words(b.mishna.join('\n')).join(' ')) e('לשון המשנה השתנתה');
     const wa = words(a.body.join('\n')), wb = words(b.body.join('\n')), sa = words(a.side.join('\n')), sb = words(b.side.join('\n'));
     const lost = minus([...wa, ...sa], [...wb, ...sb]), added = minus([...wb, ...sb], [...wa, ...sa]);
-    const nameWords = new Set(words([...a.names, ...a.side].join(' ')));
-    const lostBody = lost.filter(w => !nameWords.has(w));
-    if (lostBody.length) e('מילים שנעלמו מן הגוף: ' + lostBody.join(' '));
-    const sideNew = bag(minus(sb, sa)), addedBody = added.filter(w => { const n = sideNew.get(w) || 0; if (n) sideNew.set(w, n - 1); return !n; });
-    if (addedBody.length) e('מילים חדשות בגוף: ' + addedBody.join(' '));
-    if (added.length && !lost.length) e('כותרת צד עם מילה שאינה בנוסח: ' + added.join(' '));
-    if (Math.max(lost.length, added.length) > 6) e('שמות שהשתנו יתר על המידה: ' + lost.join(' ') + ' > ' + added.join(' '));
+    // שום מילה אינה משתנה, גם לא שם: מילה רק עוברת בין הגוף לכותרת הצד
+    if (lost.length) e('מילים שנעלמו: ' + lost.join(' '));
+    if (added.length) e('מילים חדשות מחוץ לכותרת נושא ול"העולה": ' + added.join(' '));
     // הסדר: הגוף החדש, אחרי הוצאת המילים שעברו לכותרת הצד, הוא תת-סדרה של הנוסח המקורי
     const all = words([x.orig].join('').split('\n').filter(l => !/^(?:\[(?:כותרת-|מקור|דף|משנה|גמרא|קבוע)|\(נושא\))/.test(l)).map(l => l.replace(/^\[צד:(.*)\]\s*$/, '$1')).join('\n'));
     let k = 0;
-    for (const w of [...wb]) { const j = all.indexOf(w, k); if (j < 0) { if (!addedBody.length) e('סדר המילים בגוף השתנה, ליד: ' + w); break; } k = j + 1; }
+    for (const w of [...wb]) { const j = all.indexOf(w, k); if (j < 0) { if (!added.length) e('סדר המילים בגוף השתנה, ליד: ' + w); break; } k = j + 1; }
     for (const t of b.titles.filter(t => !a.titles.includes(t))) {
       const p = plain(t.replace(/^\(נושא\) |^\[כותרת-[^:]*:|\]$/g, '')).trim();
       if (p.length > 62) e(`כותרת ארוכה משורה (${p.length}): ${p}`);

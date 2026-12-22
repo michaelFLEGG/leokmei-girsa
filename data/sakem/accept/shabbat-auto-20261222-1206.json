@@ -1,0 +1,36 @@
+{
+ "slug": "shabbat",
+ "jobs": [],
+ "started": "2026-12-22 10:06",
+ "all": [
+  "shabbat-s6704-mworud3i:done:3/3",
+  "shabbat-s6748-mwphki6c:done:8/8",
+  "shabbat-s7269-mwpjm3hi:done:3/3",
+  "shabbat-s7519-mwpmxtlc:done:4/4",
+  "shabbat-s7719-mwpoiqvw:done:13/13",
+  "shabbat-s7719-mwprdoxd:done:2/2",
+  "shabbat-s7864-mwprdppg:done:4/4",
+  "shabbat-s8067-mwpuat0a:done:4/4",
+  "shabbat-s8157-mwpuzafe:done:3/3",
+  "shabbat-p5:done:19/19",
+  "shabbat-p3:done:34/34",
+  "shabbat-s4064-mwkr9isa:done:25/25"
+ ],
+ "after": [
+  "shabbat-s6704-mworud3i:done:3/3",
+  "shabbat-s6748-mwphki6c:done:8/8",
+  "shabbat-s7269-mwpjm3hi:done:3/3",
+  "shabbat-s7519-mwpmxtlc:done:4/4",
+  "shabbat-s7719-mwpoiqvw:done:13/13",
+  "shabbat-s7719-mwprdoxd:done:2/2",
+  "shabbat-s7864-mwprdppg:done:4/4",
+  "shabbat-s8067-mwpuat0a:done:4/4",
+  "shabbat-s8157-mwpuzafe:done:3/3",
+  "shabbat-p5:done:19/19",
+  "shabbat-p3:done:34/34",
+  "shabbat-s4064-mwkr9isa:done:25/25"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

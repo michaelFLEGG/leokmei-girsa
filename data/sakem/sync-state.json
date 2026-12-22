@@ -464,6 +464,8 @@
   "arakhin-s1359-mxyioq9b": "4714828009d0e030",
   "arakhin-s1598-mxyioqta": "1b97c90df0f56952",
   "arakhin-s545-mxyiopn3": "a9648c5710ed9ced",
+  "arakhin-s1873-mxyiordh": "b3599f9c60390e4d",
+  "arakhin-s2809-mxyiorw1": "1d2240b768528cb5",
   "berakhot-s1-mxyihr4e": "300aaabc1e044cca",
   "berakhot-s1328-mxyihsma": "ed12ce1a436c653b",
   "berakhot-s2137-mxyihtc8": "c3bd3e83451e32d6",
@@ -472,7 +474,9 @@
   "berakhot-s4028-mxyihvlx": "9f0f9f465b40629d",
   "berakhot-s4630-mxyihwaq": "7d2a02cc2fc74014",
   "berakhot-s4905-mxyihwvj": "3a81637a9277aa99",
-  "berakhot-s887-mxyihrvq": "460c35dd180d72c7"
+  "berakhot-s887-mxyihrvq": "460c35dd180d72c7",
+  "temurah-s2-mxyiosed": "60062ee58efd3aa1",
+  "temurah-s81-mxyioszx": "1f9b7239b93df907"
  },
  "jobsPut": {
   "shabbat-p1-round2.json": "shabbat-s1-mwev8jkj",

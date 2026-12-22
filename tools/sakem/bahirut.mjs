@@ -47,6 +47,10 @@ function order(slug, range) {
     if (p.perek < lo || p.perek > (hi || lo)) continue;
     const packet = { ...p.packet };
     delete packet.job;
+    // השרת דוחה עבודה שהיחידה הראשונה שלה נוספה בעורך (מזהה ארוך), והסנכרון כולו נופל: יחידה כזאת בראש הפרק נשארת מחוץ לסבב
+    const first = packet.units.findIndex(u => Number(u.id) < 1e9);
+    if (first > 0) console.log(`פרק ${p.perek}: ${first} יחידות בראש הפרק אינן בסבב (מזהה ארוך)`);
+    packet.units = packet.units.slice(first);
     const f = `data/sakem/jobs-put/${slug}-p${p.perek}-bshas-${day}.json`;
     fs.writeFileSync(path.join(ROOT, f), JSON.stringify({ slug, kind: 'seg', perek: p.perek, title: `${p.title.replace(/\.$/, '')} · ${MARK}`, packet }));
     console.log(f);

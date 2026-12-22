@@ -1,0 +1,159 @@
+{
+ "slugs": {
+  "berakhot": {
+   "slug": "berakhot",
+   "jobs": [
+    {
+     "jid": "berakhot-s887-mxyihrvq",
+     "before": 17,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 17,
+     "after": 17,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "berakhot-s1328-mxyihsma",
+     "before": 1,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 1,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "berakhot-s2137-mxyihtc8",
+     "before": 14,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 14,
+     "after": 14,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "berakhot-s2560-mxyihtyg",
+     "before": 21,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 21,
+     "after": 21,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "berakhot-s3199-mxyihums",
+     "before": 31,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 31,
+     "after": 31,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "berakhot-s4028-mxyihvlx",
+     "before": 23,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 23,
+     "after": 23,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "berakhot-s4630-mxyihwaq",
+     "before": 9,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 9,
+     "after": 9,
+     "st": "ready",
+     "pending_after": 0
+    },
+    {
+     "jid": "berakhot-s4905-mxyihwvj",
+     "before": 39,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 39,
+     "after": 39,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-22 10:13",
+   "all": [
+    "berakhot-s1-mwrq6uds:done:2/2",
+    "berakhot-s886-mwrq6v3d:done:11/11",
+    "berakhot-s886-mwrtpqmp:done:7/7",
+    "berakhot-s1-mwru7cyf:done:2/2",
+    "berakhot-s886-mwru7dp8:done:11/11",
+    "berakhot-s1-mxyihr4e:done:21/21",
+    "berakhot-s887-mxyihrvq:ready:0/17",
+    "berakhot-s1328-mxyihsma:ready:23/24",
+    "berakhot-s2137-mxyihtc8:ready:0/14",
+    "berakhot-s2560-mxyihtyg:ready:0/21",
+    "berakhot-s3199-mxyihums:ready:0/31",
+    "berakhot-s4028-mxyihvlx:ready:0/23",
+    "berakhot-s4630-mxyihwaq:ready:1/10",
+    "berakhot-s4905-mxyihwvj:ready:0/39"
+   ],
+   "after": [
+    "berakhot-s1-mwrq6uds:done:2/2",
+    "berakhot-s886-mwrq6v3d:done:11/11",
+    "berakhot-s886-mwrtpqmp:done:7/7",
+    "berakhot-s1-mwru7cyf:done:2/2",
+    "berakhot-s886-mwru7dp8:done:11/11",
+    "berakhot-s1-mxyihr4e:done:21/21",
+    "berakhot-s887-mxyihrvq:ready:0/17",
+    "berakhot-s1328-mxyihsma:done:24/24",
+    "berakhot-s2137-mxyihtc8:ready:0/14",
+    "berakhot-s2560-mxyihtyg:ready:0/21",
+    "berakhot-s3199-mxyihums:ready:0/31",
+    "berakhot-s4028-mxyihvlx:ready:0/23",
+    "berakhot-s4630-mxyihwaq:ready:1/10",
+    "berakhot-s4905-mxyihwvj:ready:0/39"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "berakhot-s887-mxyihrvq",
+    "berakhot-s2137-mxyihtc8",
+    "berakhot-s2560-mxyihtyg",
+    "berakhot-s3199-mxyihums",
+    "berakhot-s4028-mxyihvlx",
+    "berakhot-s4630-mxyihwaq",
+    "berakhot-s4905-mxyihwvj"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-22 10:13",
+ "reconcile": true
+}

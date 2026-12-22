@@ -1,0 +1,64 @@
+{
+ "slug": "taanit",
+ "jobs": [
+  {
+   "jid": "taanit-s0-mxyvgc3m",
+   "before": 24,
+   "accept": 0,
+   "applied": 24,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "taanit-s903-mxyvgd7g",
+   "before": 6,
+   "accept": 0,
+   "applied": 6,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "taanit-s1129-mxyvgdyb",
+   "before": 14,
+   "accept": 0,
+   "applied": 14,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-22 16:14",
+ "all": [
+  "taanit-s0-mxyvgc3m:ready:0/24",
+  "taanit-s903-mxyvgd7g:ready:0/6",
+  "taanit-s1129-mxyvgdyb:ready:0/14",
+  "taanit-s1708-mxyvgev2:sent:0/0",
+  "taanit-s1708-mxyvnpti:sent:0/0",
+  "taanit-s1708-mxyvtw4q:sent:0/0"
+ ],
+ "after": [
+  "taanit-s0-mxyvgc3m:done:24/24",
+  "taanit-s903-mxyvgd7g:done:6/6",
+  "taanit-s1129-mxyvgdyb:done:14/14",
+  "taanit-s1708-mxyvgev2:sent:0/0",
+  "taanit-s1708-mxyvnpti:sent:0/0",
+  "taanit-s1708-mxyvtw4q:sent:0/0"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

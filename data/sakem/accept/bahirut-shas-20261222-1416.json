@@ -1,0 +1,28 @@
+{
+ "slug": "horayot",
+ "jobs": [
+  {
+   "jid": "horayot-s252-mxynskgq",
+   "before": 4,
+   "accept": 0,
+   "applied": 4,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-22 12:16",
+ "all": [
+  "horayot-s252-mxynskgq:ready:0/4"
+ ],
+ "after": [
+  "horayot-s252-mxynskgq:done:4/4"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

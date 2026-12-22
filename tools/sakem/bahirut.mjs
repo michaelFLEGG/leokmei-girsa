@@ -221,6 +221,17 @@ function verify(slug) {
     }
   }
   console.log(`${slug}: ${all} שורות חדשות, ${bad} אינן בנוסח החי`);
+  // הפרק כולו, גם מחוץ לשורות שהשתנו: מילות הסיכום והמשנה שבאתר עכשיו מול הנוסח שממנו הוזמנה העבודה
+  const text = us => { const r = parts(inter(us)); return words([...r.mishna, ...r.body, ...r.side].join('\n')); };
+  const DONE = path.join(ROOT, 'data/sakem/jobs-put/done');
+  for (const p of live(slug).packets) {
+    const f = fs.readdirSync(DONE).filter(f => f.startsWith(`${slug}-p${p.perek}-bshas-`)).sort().pop();
+    if (!f) continue;
+    const was = text(json(path.join(DONE, f)).packet.units), now = text(p.packet.units), lost = minus(was, now), added = minus(now, was);
+    console.log(`פרק ${p.perek}: ${was.length} מילים לפני, ${now.length} אחרי` + (lost.length ? ' · נעלמו: ' + lost.join(' ') : '') + (added.length ? ' · נוספו: ' + added.join(' ') : ''));
+    if (lost.length || added.length) bad++;
+  }
+  if (bad) console.log('לא נקי. מילה שמיכאל ערך בעצמו מאז ההזמנה היא תקינה - לבדוק ב-data/sakem/bahirut-backup ובעריכות, וכל השאר הוא תנאי עצירה');
   process.exit(bad ? 1 : 0);
 }
 

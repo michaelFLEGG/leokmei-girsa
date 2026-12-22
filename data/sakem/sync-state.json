@@ -501,7 +501,18 @@
   "berakhot-s3297-mxyltn2m": "26329c8a07e8674a",
   "berakhot-s4178-mxyltnnq": "c68bc94d4d02b45b",
   "berakhot-s4678-mxyltoav": "8caafc1763e75752",
-  "berakhot-s5064-mxyltovl": "257fb61825a9642f"
+  "berakhot-s5064-mxyltovl": "257fb61825a9642f",
+  "berakhot-s1049-mxymuezh": "30813c473590a159",
+  "berakhot-s1164-mxymnw6t": "648a39e62e1dbec2",
+  "berakhot-s1928-mxymnwsu": "2ce7e19281d7c9e3",
+  "berakhot-s1946-mxymufp0": "ee7296410e561ea5",
+  "berakhot-s2253-mxymugbb": "069b0542e39f33d2",
+  "berakhot-s2298-mxymnxfm": "8245efbe054c6aa5",
+  "berakhot-s2563-mxymnxzy": "c3fa75eb8d647f64",
+  "berakhot-s3250-mxymnyov": "4096bc007c16a7ae",
+  "berakhot-s4100-mxymnzbj": "14942ecd59005989",
+  "berakhot-s5281-mxymnzz1": "b2c2da67aaac31ba",
+  "berakhot-s66-mxymnveo": "2eb632e98a698fd7"
  },
  "jobsPut": {
   "shabbat-p1-round2.json": "shabbat-s1-mwev8jkj",
@@ -714,8 +725,8 @@
   "berakhot-p2-shemot2.json": "berakhot-s1049-mxymuezh",
   "berakhot-p3-shemot2.json": "berakhot-s1946-mxymufp0",
   "berakhot-p4-shemot2.json": "berakhot-s2253-mxymugbb",
-  "berakhot-p6-shemot2.json": "berakhot-s3402-mxymyl26",
-  "berakhot-p9-shemot2.json": "berakhot-s5827-mxymym0g"
+  "berakhot-p6-shemot2.json": "berakhot-s3402-mxyn3wc5",
+  "berakhot-p9-shemot2.json": "berakhot-s5827-mxyn3x6g"
  },
  "replaces": {
   "arakhin-s545-mxyhld8o": "arakhin-s545-mxyiopn3",

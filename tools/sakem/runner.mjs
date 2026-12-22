@@ -425,6 +425,13 @@ if (cmd === 'status') {
   /* א. לשון הגמרא ופירוש הגמרא, לפי דפים */
   const filled = fillPages(pk);
   if (filled.length) console.log('דפים שלא היו בחבילה ונוספו מלשון הגמרא שבמאגר: ' + filled.join(' '));
+  /* 22.12.2026 (סבב בהירות הש"ס, הוריות פרק ג): החבילה כללה את דף יד. אף שאין בעבודה אף יחידה שלו (ההזמנה נחתכה ב---until=יד.).
+     עמוד שרחוק יותר מעמוד אחד אחרי היחידה האחרונה אינו חלק מן העבודה. כל עמוד שיש בו יחידה, והעמוד שאחריו, עדיין מחייבים פירוש וחברותא. */
+  if (/בהירות הש"ס/.test(String(pk.title || ''))) {
+    const mx = Math.max(...(pk.units || []).map((u) => dafKey(u.daf)).filter((n) => n !== null));
+    const off = (pk.pages || []).filter((pg) => dafKey(pg.daf) > mx + 1);
+    if (Number.isFinite(mx) && off.length) { pk.pages = pk.pages.filter((pg) => !off.includes(pg)); console.log('עמודים שאינם בעבודה והוסרו מן החומר: ' + off.map((x) => x.daf).join(' ')); }
+  }
   const prv = await privateCtx(pk);
   if (prv.warn) console.log('אזהרה: ' + prv.warn);
   /* פרומפט 71: פרק ארוך בחלקים - החומר של ההרצה הוא רק טווח החלק (ואם החלק מתחיל או נגמר באמצע סוגיה - כל הסוגיה),

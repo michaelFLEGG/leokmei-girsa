@@ -224,7 +224,9 @@
       const R={jid,job:j.job||{},out:j.out,items:(j.out.items||[]).filter(x=>!x.nochange),dec:j.dec||{},i:0,hist:[],cnt:{accept:0,reject:0,edit:0},bad:new Set(),stale:0};
       try{skpRelocate(R)}catch(e){}
       const page=skpPageLines();
-      const isIn=x=>skpInPage(x,page);
+      /* קטע שנוסחו בדף עדיין המקור, וההצעה שונה ממנו - ודאי לא הוחל, גם כשכל שורה שלו נמצאת בדף. כך נבלעה כל הצעה
+         שהעבירה "- אביי: ..." לכותרת הצד: חצאי השורה נמצאים בשורה המקורית, ו"[צד:- אביי:]" במקום אחר בדף */
+      const isIn=x=>skpInPage(x,page)&&!(x.kind==='seg'&&x.text!==x.orig&&skmSame(x.ids,x.orig));
       const pos=new Map(flatU().map((o,i)=>[o.u.id,i]));
       const res={jid,before:R.items.filter(x=>!R.dec[x.iid]).length,accept:0,applied:0,stale:0,keep:0,bad:[]};
       const prev=SKP.rev;SKP.rev=R;const apply=[];

@@ -1,0 +1,116 @@
+{
+ "v": 1,
+ "jid": "berakhot-s5827-mxymym0g",
+ "slug": "berakhot",
+ "title": "ברכות פרק תשיעי - הרואה מקום · בהירות הסוגיה, סימון שמות, השלמה (22.12.2026)",
+ "status": "ready",
+ "plan": [
+  {
+   "from": 5827,
+   "to": 5829,
+   "sugya": 1,
+   "title": "סימון שם: כרנב\"י"
+  }
+ ],
+ "total": 1,
+ "done": 1,
+ "items": [
+  {
+   "iid": "s1",
+   "kind": "seg",
+   "seg": 0,
+   "sugya": 1,
+   "ids": [
+    5827,
+    5829
+   ],
+   "orig": "[מקור:62a.5]\n[צד:ד. רנב\"י:]\nשמראה בה טעמי תורה.\n[צד:וכתנאי:]\n{אם:לר\"א:} שאוכל בה, {אם:לר' יהושע:} שכותב בה, {אם:ולר\"ע:} כרנב\"י.",
+   "text": "[מקור:62a.5]\n[צד:ד. רנב\"י:]\nשמראה בה טעמי תורה.\n[צד:וכתנאי:]\n{אם:לר\"א:} שאוכל בה, {אם:לר' יהושע:} שכותב בה, {אם:ולר\"ע:} {אם:כרנב\"י}.",
+   "point": "סימון שם: כרנב\"י",
+   "changes": [
+    "סימון שם: כרנב\"י"
+   ],
+   "layers": [
+    "ליטוש"
+   ],
+   "stat": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "hatz": 0,
+    "nose": 0,
+    "lenA": 74,
+    "lenB": 74
+   },
+   "skipped": "",
+   "adds": [],
+   "warn": [],
+   "read": [],
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 2,
+    "nose": 0,
+    "widow": 0
+   }
+  }
+ ],
+ "t": 1797940181063,
+ "summary": "בפרק: 0 הדגשות במשנה, 0 רווחים, 0 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 0,
+  "dash": 0,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 1,
+  "perSeg": {
+   "bold": 0,
+   "space": 0,
+   "dash": 0,
+   "side": 2,
+   "nose": 0,
+   "widow": 0
+  },
+  "bold": 0,
+  "space": 0,
+  "dash": 0,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 0
+  }
+ },
+ "counts": {
+  "shown": 1,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
+}

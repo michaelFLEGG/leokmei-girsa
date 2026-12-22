@@ -3,7 +3,7 @@
  "jid": "arakhin-s1359-mxyhle0k",
  "slug": "arakhin",
  "title": "ערכין פרק רביעי - השג יד · סבב על הנוסח החי (s2, s3)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 1359,
@@ -63,7 +63,15 @@
     "הסבר ארוך: [האומר דמי פלוני עלי, שנותן הכל]"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 8,
+    "space": 0,
+    "dash": 1,
+    "side": 2,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -119,8 +127,70 @@
     "ציות: מלל מיותר? צירוף שחוזר בקטע: \"קמל שמביא קרבן עשיר\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 4,
+    "side": 10,
+    "nose": 1,
+    "widow": 0
+   }
   }
  ],
- "t": 1797939219142
+ "t": 1797939221855,
+ "summary": "בפרק: 8 הדגשות במשנה, 1 רווחים, 5 מקפי תירוץ, 4 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 8,
+  "space": 1,
+  "dash": 5,
+  "side": 4,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 2,
+  "perSeg": {
+   "bold": 4,
+   "space": 0.5,
+   "dash": 2.5,
+   "side": 6,
+   "nose": 1,
+   "widow": 0
+  },
+  "bold": 8,
+  "space": 1,
+  "dash": 5,
+  "side": 4,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 7,
+  "block": 0,
+  "lenPct": 18.1,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 16
+  }
+ },
+ "counts": {
+  "shown": 2,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

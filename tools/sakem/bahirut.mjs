@@ -232,7 +232,10 @@ function verify(slug) {
     if (!f) continue;
     // כשרק חלק מן הפרק הוזמן, משווים את אותו טווח יחידות בלבד
     const J = json(path.join(DONE, f)).packet.units, P = p.packet.units, at = id => P.findIndex(u => String(u.id) === String(id));
-    const a = at(J[0].id), z = at(J[J.length - 1].id);
+    const a = at(J[0].id); let z = at(J[J.length - 1].id);
+    // יחידה אחרונה שנחלקה בקבלה: חלקיה (מזהה שהוא חותמת זמן, ולא היה בהזמנה) שייכים לטווח
+    const had = new Set(J.map(u => String(u.id)));
+    while (z >= 0 && P[z + 1] && +P[z + 1].id > 1e12 && !had.has(String(P[z + 1].id))) z++;
     if (a < 0 || z < 0) console.log(`פרק ${p.perek}: יחידת הקצה של ההזמנה אינה בנוסח החי - משווים את הפרק כולו`);
     const was = text(J), now = text(a < 0 || z < 0 ? P : P.slice(a, z + 1)), lost = minus(was, now), added = minus(now, was);
     console.log(`פרק ${p.perek}: ${was.length} מילים לפני, ${now.length} אחרי` + (lost.length ? ' · נעלמו: ' + lost.join(' ') : '') + (added.length ? ' · נוספו: ' + added.join(' ') : ''));

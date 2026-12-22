@@ -624,7 +624,11 @@
     const pre=pis.map(pi=>({pi,snap:JSON.stringify(D.pages[pi].units)})),befores=B?[]:pis.map(snapOf);
     if(B)pis.forEach((pi,ix)=>{if(!B.pre.has(pi)){B.pre.set(pi,pre[ix].snap);B.befores.set(pi,snapOf(pi))}});
     const RECS=[],OLDS=[];let T0=Date.now();
-    const nt=()=>(T0=Math.max(T0+1,Date.now()));
+    /* 22.12.2026 (הוריות ד., יב:): מספר העריכה (t) הוא גם המפתח שלה בשרת ('s'+t). כל קטע התחיל כאן את השעון מחדש, ובקבלה
+       מרוכזת קטע שני שהוחל באותה אלפית שנייה קיבל מספרים שכבר ניתנו לקטע שלפניו: השרת שמר רק אחת משתי העריכות, וכותרת צד
+       ("אמר רבא") ופיצול שורה נעלמו אחרי שהקבלה אושרה. מעתה המספר אינו חוזר: גדול מכל מספר שניתן בדף הזה, ואינו תפוס בעריכה קיימת */
+    const USED=new Set(ED.map(e=>e.t));
+    const nt=()=>{T0=Math.max(T0+1,Date.now(),(window.__SKMT||0)+1);while(USED.has(T0))T0++;window.__SKMT=T0;return T0};
     const add=e=>{e.t=nt();e.pub=0;e._ap=1;ED.push(e);RECS.push(e);if(SKM.seenS)SKM.seenS.add(e.t);return e};
     /* פרומפט 27: עיטור ליד כותרת שההצעה מוחקת ([מחק-עיטור:<מזהה>], ראה SKC.hatzDel). רק יחידת עיטור
        (k=hatz), ובאותה רשומה בדיוק שהעורך כותב ב"מחק עיטור" (hdel) - כך המחיקה עוברת לאתר ולוורד */

@@ -1,6 +1,6 @@
 {
  "slug": "temurah",
- "made": "2026-12-22 11:52",
+ "made": "2026-12-22 12:22",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -88,12 +88,12 @@
   },
   "פרק שישי": {
    "lines": 128,
-   "half": 23,
+   "half": 24,
    "tail": 10,
    "ptail": 9,
    "paras": 85,
    "lines2": 128,
-   "half2": 23,
+   "half2": 24,
    "tail2": 10,
    "ptail2": 9,
    "safe": 0,

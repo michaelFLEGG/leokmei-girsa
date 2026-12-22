@@ -5,17 +5,27 @@
 
 לכל פרק: החבילה שהכפתור "סכם פרק" בונה עכשיו מן הדף החי. לכל עבודה פתוחה של המסכת: ההכרעות שבשרת.
 --b64: הכול ביומן ההרצה, דחוס (שורות PKT), לשיחת ענן שאינה מגיעה לאתר."""
-import argparse, base64, gzip, json, os, sys
+import argparse, base64, gzip, json, os, sys, urllib.parse, urllib.request
 from playwright.sync_api import sync_playwright
 ap = argparse.ArgumentParser()
 ap.add_argument('--slug', required=True)
 ap.add_argument('--b64', action='store_true')
 ap.add_argument('--out', default='')
 a = ap.parse_args()
+API = 'https://leokmei-suggest.m7654301.workers.dev'
 KEY = os.environ.get('LEOKMEI_ADMIN_KEY', '')
 if not KEY:
     sys.exit('עצירה: אין מפתח מנהל')
 caps, blocked = [], []
+
+
+def get(u):
+    q = urllib.request.Request(API + u, headers={'x-admin-key': KEY, 'user-agent': 'leokmei-sakem'})
+    return json.load(urllib.request.urlopen(q, timeout=60))
+
+
+jobs = get('/sakem/jobs?slug=' + a.slug).get('items') or []
+dec = {j['jid']: get('/sakem/out?jid=' + urllib.parse.quote(j['jid'])).get('dec') or {} for j in jobs if j.get('st') == 'ready'}
 
 
 def route(r):
@@ -31,26 +41,28 @@ def route(r):
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('PRINT_CHROMIUM') or None)
-    c = b.new_context(viewport={'width': 1400, 'height': 900})
-    c.add_init_script("localStorage.setItem('lg-admin','1');localStorage.setItem('lg-adm'," + json.dumps(KEY) + ");")
-    pg = c.new_page()
+    # כמבקר, ולא כמנהל: הדף של המנהל מושך את העריכות בבקשת PUT /edits, וזו נחסמת כאן. המבקר מקבל אותן מ-/live
+    pg = b.new_context(viewport={'width': 1400, 'height': 900}).new_page()
     pg.route('**/*', route)
     pg.on('dialog', lambda d: d.accept())
     pg.goto('https://leokmei.com/' + a.slug + '.html', wait_until='networkidle', timeout=180000)
     pg.wait_for_function("()=>!!window.skpAuto&&!!skpAuto.enqueue", timeout=120000)
-    for k in range(30):
-        if pg.evaluate("()=>!!window.__LGSYNC"):
+
+    # שתי לכידות רצופות זהות = הדף סיים להחיל את העריכות
+    def grab():
+        caps.clear()
+        for x in pg.evaluate("()=>skpAuto.sections()"):
+            pg.evaluate("si=>skpAuto.enqueue(si,skpAuto.title(si),'seg')", x['si'])
+        return json.dumps([x['packet']['units'] for x in caps], ensure_ascii=False, sort_keys=True)
+    prev = None
+    for k in range(6):
+        pg.wait_for_timeout(8000)
+        cur = grab()
+        if cur == prev:
             break
-        pg.wait_for_timeout(2000)
-    pg.wait_for_timeout(4000)
-    H = "{headers:{'x-admin-key':localStorage.getItem('lg-adm')}}"
-    jobs = pg.evaluate("async()=>((await (await fetch(SUGGEST_API+'/sakem/jobs?slug='+SLUG," + H + ")).json()).items||[])")
-    dec = {}
-    for j in jobs:
-        if j.get('st') == 'ready':
-            dec[j['jid']] = pg.evaluate("async j=>((await (await fetch(SUGGEST_API+'/sakem/out?jid='+encodeURIComponent(j)," + H + ")).json()).dec||{})", j['jid'])
-    for s in pg.evaluate("()=>skpAuto.sections()"):
-        pg.evaluate("si=>skpAuto.enqueue(si,skpAuto.title(si),'seg')", s['si'])
+        prev = cur
+    else:
+        sys.exit('עצירה: הנוסח בדף לא התייצב')
     b.close()
 for x in caps:
     x['packet'].pop('hv', None)

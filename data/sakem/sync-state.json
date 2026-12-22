@@ -536,7 +536,10 @@
   "meilah-s835-mxysuurt": "e54da316eb8f2ddb",
   "meilah-s232-mxytp7uu": "85de9fce30fbef67",
   "meilah-s3-mxytp6u6": "9b226677b9dba72c",
-  "meilah-s746-mxytp8oc": "a275f7184119059f"
+  "meilah-s746-mxytp8oc": "a275f7184119059f",
+  "taanit-s0-mxyvgc3m": "2fe6dbee7c86bcf9",
+  "taanit-s1129-mxyvgdyb": "c649cc27d6f812eb",
+  "taanit-s903-mxyvgd7g": "7bc03a32bcbf226c"
  },
  "jobsPut": {
   "shabbat-p1-round2.json": "shabbat-s1-mwev8jkj",
@@ -772,7 +775,8 @@
   "taanit-p2-bshas-202612221540.json": "taanit-s903-mxyvgd7g",
   "taanit-p3-bshas-202612221540.json": "taanit-s1129-mxyvgdyb",
   "taanit-p4-bshas-202612221540.json": "taanit-s1708-mxyvgev2",
-  "taanit-p4-bshas-202612221546.json": "taanit-s1708-mxyvnpti"
+  "taanit-p4-bshas-202612221546.json": "taanit-s1708-mxyvnpti",
+  "taanit-p4-bshas-202612221551.json": "taanit-s1708-mxyvtw4q"
  },
  "replaces": {
   "arakhin-s545-mxyhld8o": "arakhin-s545-mxyiopn3",

@@ -1,0 +1,40 @@
+{
+ "slug": "berakhot",
+ "jobs": [],
+ "started": "2026-12-22 09:46",
+ "all": [
+  "berakhot-s1-mwrq6uds:done:2/2",
+  "berakhot-s886-mwrq6v3d:done:11/11",
+  "berakhot-s886-mwrtpqmp:done:7/7",
+  "berakhot-s1-mwru7cyf:done:2/2",
+  "berakhot-s886-mwru7dp8:done:11/11",
+  "berakhot-s1-mxyihr4e:sent:0/0",
+  "berakhot-s887-mxyihrvq:sent:0/0",
+  "berakhot-s1328-mxyihsma:sent:0/0",
+  "berakhot-s2137-mxyihtc8:sent:0/0",
+  "berakhot-s2560-mxyihtyg:sent:0/0",
+  "berakhot-s3199-mxyihums:sent:0/0",
+  "berakhot-s4028-mxyihvlx:wait:0/0",
+  "berakhot-s4630-mxyihwaq:wait:0/0",
+  "berakhot-s4905-mxyihwvj:wait:0/0"
+ ],
+ "after": [
+  "berakhot-s1-mwrq6uds:done:2/2",
+  "berakhot-s886-mwrq6v3d:done:11/11",
+  "berakhot-s886-mwrtpqmp:done:7/7",
+  "berakhot-s1-mwru7cyf:done:2/2",
+  "berakhot-s886-mwru7dp8:done:11/11",
+  "berakhot-s1-mxyihr4e:sent:0/0",
+  "berakhot-s887-mxyihrvq:sent:0/0",
+  "berakhot-s1328-mxyihsma:sent:0/0",
+  "berakhot-s2137-mxyihtc8:sent:0/0",
+  "berakhot-s2560-mxyihtyg:sent:0/0",
+  "berakhot-s3199-mxyihums:sent:0/0",
+  "berakhot-s4028-mxyihvlx:wait:0/0",
+  "berakhot-s4630-mxyihwaq:wait:0/0",
+  "berakhot-s4905-mxyihwvj:wait:0/0"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

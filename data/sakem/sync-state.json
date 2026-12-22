@@ -629,6 +629,22 @@
   "berakhot-p6-bahirut.json": "berakhot-s3199-mxyihums",
   "berakhot-p7-bahirut.json": "berakhot-s4028-mxyihvlx",
   "berakhot-p8-bahirut.json": "berakhot-s4630-mxyihwaq",
-  "berakhot-p9-bahirut.json": "berakhot-s4905-mxyihwvj"
+  "berakhot-p9-bahirut.json": "berakhot-s4905-mxyihwvj",
+  "arakhin-p2-live6.json": "arakhin-s545-mxyiopn3",
+  "arakhin-p4-live6.json": "arakhin-s1359-mxyioq9b",
+  "arakhin-p5-live6.json": "arakhin-s1598-mxyioqta",
+  "arakhin-p6-live6.json": "arakhin-s1873-mxyiordh",
+  "arakhin-p9-live6.json": "arakhin-s2809-mxyiorw1",
+  "temurah-p1-live6.json": "temurah-s2-mxyiosed",
+  "temurah-p1-live7.json": "temurah-s81-mxyioszx"
+ },
+ "replaces": {
+  "arakhin-s545-mxyhld8o": "arakhin-s545-mxyiopn3",
+  "arakhin-s1359-mxyhle0k": "arakhin-s1359-mxyioq9b",
+  "arakhin-s1598-mxyhleqd": "arakhin-s1598-mxyioqta",
+  "arakhin-s1873-mxyhlff8": "arakhin-s1873-mxyiordh",
+  "arakhin-s2809-mxyhlg4z": "arakhin-s2809-mxyiorw1",
+  "temurah-s2-mxyhlgtr": "temurah-s2-mxyiosed",
+  "temurah-s81-mxyhxr0s": "temurah-s81-mxyioszx"
  }
 }

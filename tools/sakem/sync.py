@@ -124,6 +124,27 @@ def main():
     if done and not DRY:
         call('/sakem/exported', {'jids': done})
 
+    # 22.12.2026: שמונה הזמנות נרשמו בשרת ולא ירדו לתור בשלושה סנכרונים, כי הרישום ברשימה נדרס בינתיים. החבילה נמצאת ממילא
+    # בריפו (jobs-put/done), ולכן היא נכתבת לתור מכאן. השרת משחזר את העבודה ברשימה כשההצעות עולות (import).
+    now36 = time.time() * 1000
+    for fn, jid in sorted(jput.items()):
+        src = os.path.join(jp, 'done', fn)
+        qf = os.path.join(D, 'queue', (jid or '') + '.json')
+        if DRY or not jid or os.path.exists(qf) or not os.path.exists(src):
+            continue
+        if now36 - int(jid.rsplit('-', 1)[-1], 36) > 5400000:   # שעה וחצי: הזמנה ישנה יותר כבר הוחלפה באחרת
+            continue
+        req = json.load(io.open(src, encoding='utf-8'))
+        pk = dict(req['packet'], perek=req.get('perek') or 0, title=req.get('title') or '', jid=jid)
+        pk['job'] = {'jid': jid, 'slug': req['slug'], 'kind': req.get('kind') or 'perek', 'perek': pk['perek'],
+                     'title': pk['title'], 't': int(now36), 'st': 'wait', 'n': 0, 'total': 0, 'shown': 0, 'dec': 0}
+        pk.pop('hv', None)
+        for pg in pk.get('pages', []):
+            pg.pop('p', None)
+        wjson(qf, pk)
+        print('תור (מן הריפו):', jid, pk['title'])
+        changed += 1
+
     # ב. הצעות מן הריפו לשרת (רק מה שהשתנה מאז הפעם הקודמת)
     # 29.10: רשימת העבודות בשרת היא רשומה אחת, ו"סכם" שנלחץ באותה שנייה דרס עדכון "מוכן לסקירה".
     # לכן בכל סבב משווים: עבודה שבריפו מתקדמת יותר מבשרת - מועלית שוב, גם כשהקובץ לא השתנה.

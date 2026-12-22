@@ -1,0 +1,14 @@
+{
+ "slug": "taanit",
+ "jobs": [],
+ "started": "2026-12-22 16:30",
+ "all": [
+  "taanit-s0-mxyvgc3m:done:24/24",
+  "taanit-s903-mxyvgd7g:done:6/6",
+  "taanit-s1129-mxyvgdyb:done:14/14",
+  "taanit-s1708-mxyvgev2:sent:0/0",
+  "taanit-s1708-mxyvnpti:sent:0/0",
+  "taanit-s1708-mxyvtw4q:ready:0/7"
+ ],
+ "skipped": "recent-edit"
+}

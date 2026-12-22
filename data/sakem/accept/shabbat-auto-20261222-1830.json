@@ -1,0 +1,16 @@
+{
+ "slug": "shabbat",
+ "jobs": [],
+ "started": "2026-12-22 16:30",
+ "all": [
+  "shabbat-p3:done:34/34",
+  "shabbat-s4064-mwkr9isa:done:25/25"
+ ],
+ "after": [
+  "shabbat-p3:done:34/34",
+  "shabbat-s4064-mwkr9isa:done:25/25"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

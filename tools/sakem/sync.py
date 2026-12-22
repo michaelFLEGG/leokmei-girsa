@@ -72,10 +72,15 @@ def main():
             print('עבודה מן הריפו:', fn, req.get('title', ''), len(pk['units']), 'יחידות')
             if DRY:
                 continue
+            # עבודה שנשמטת מן הרשימה בשרת משוחזרת מן החבילה בלבד - בלי הפרק והשם היא נרשמת "פרק 0"
+            pk['perek'] = pk.get('perek') or req.get('perek') or 0
+            pk['title'] = pk.get('title') or req.get('title') or ''
             r = call('/sakem/job', {'slug': req['slug'], 'kind': req.get('kind') or 'perek',
                                     'perek': req.get('perek') or 0, 'title': req.get('title') or '', 'packet': pk})
             jput[fn] = r.get('jid')
             fresh = True
+            for o in req.get('replaces') or []:
+                st.setdefault('replaces', {})[o] = r.get('jid')
             print('  נכנס לתור:', r.get('jid'), '(כבר היה בתור)' if r.get('again') else '')
             wjson(STATE, st)
         if not DRY:
@@ -148,6 +153,13 @@ def main():
                 print('  (אין עבודה כזאת בשרת)')
         imported[jid] = hsh
         changed += 1
+
+    # ב2. הזמנה שמחליפה עבודה קודמת ("replaces": [מזהים]): הישנה יוצאת מן הרשימה רק כשהחדשה כבר מוכנה לסקירה
+    for old, new in sorted(st.get('replaces', {}).items()):
+        if (srv.get(old) or {}).get('st', 'done') != 'done' and (srv.get(new) or {}).get('st') in ('ready', 'done'):
+            print('עבודה שהוחלפה יוצאת מן הרשימה:', old, '->', new)
+            if not DRY:
+                call('/sakem/cancel', {'jid': old})
 
     # ג. הכרעות של פרקים שנסקרו
     dec = call('/sakem/decisions')['items']

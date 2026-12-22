@@ -1,6 +1,6 @@
 {
  "slug": "meilah",
- "made": "2026-12-22 14:53",
+ "made": "2026-12-22 15:28",
  "profile": "a4-large",
  "pages": {
   "a4": 17,
@@ -27,24 +27,24 @@
  "stale": [],
  "unplaced": [],
  "heads": {
-  "count": 20,
-  "withSug": 0,
-  "rejected": 5,
+  "count": 22,
+  "withSug": 1,
+  "rejected": 6,
   "ctlMismatch": [],
   "stale": [],
   "unplaced": [],
   "engine": {
    "a4": {
-    "before": 8,
-    "after": 5,
+    "before": 10,
+    "after": 7,
     "squeezed": 3,
-    "broken": 4
+    "broken": 6
    },
    "a4-large": {
-    "before": 5,
-    "after": 5,
-    "squeezed": 0,
-    "broken": 4
+    "before": 7,
+    "after": 6,
+    "squeezed": 1,
+    "broken": 5
    }
   }
  },
@@ -1600,6 +1600,64 @@
    "nLarge": 2,
    "missPx": 33.2,
    "miss": 8,
+   "long": false,
+   "sug": [],
+   "tool6": true
+  },
+  {
+   "key": "h197",
+   "id": "b5bb6d63243734b7",
+   "u": 197,
+   "li": 0,
+   "head": "nose",
+   "daf": "ז.",
+   "cls": "",
+   "mc": "main nose b1 a0 prop",
+   "html": "מעשה <i class=\"am\">ר\"ש</i> בזקן - זריקה מועלת ליוצא <i class=\"hs\">- היאך מרצה על הפסול</i>",
+   "ph": "מעשה <i class=\"am\">ר\"ש</i> בזקן - זריקה מועלת ליוצא <i class=\"hs\">- היאך מרצה על הפסול</i>",
+   "text": "מעשה ר\"ש בזקן - זריקה מועלת ליוצא - היאך מרצה על הפסול",
+   "over": "",
+   "nA4": 2,
+   "nLarge": 1,
+   "missPx": 8.2,
+   "miss": 2,
+   "long": false,
+   "sug": [
+    {
+     "tool": 2,
+     "kind": "replace",
+     "html": "מעשה <i class=\"am\">ר\"ש</i> בזקן זריקה מועלת ליוצא <i class=\"hs\">- היאך מרצה על הפסול</i>",
+     "why": "מקף שיצא לאיחוי השורה",
+     "type": "dash",
+     "ok": {
+      "large": [
+       1
+      ],
+      "a4": [
+       1
+      ]
+     }
+    }
+   ],
+   "tool6": false
+  },
+  {
+   "key": "h208",
+   "id": "b429c278aae91386",
+   "u": 208,
+   "li": 0,
+   "head": "nose",
+   "daf": "ז:",
+   "cls": "",
+   "mc": "main nose b1 a0 prop",
+   "html": "אשמות לאחריות - אימורים שעלו לפני זריקה <i class=\"hs\">- אם גוף אחד הן</i>",
+   "ph": "אשמות לאחריות - אימורים שעלו לפני זריקה <i class=\"hs\">- אם גוף אחד הן</i>",
+   "text": "אשמות לאחריות - אימורים שעלו לפני זריקה - אם גוף אחד הן",
+   "over": "",
+   "nA4": 2,
+   "nLarge": 2,
+   "missPx": 14.6,
+   "miss": 3,
    "long": false,
    "sug": [],
    "tool6": true

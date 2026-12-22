@@ -1,6 +1,6 @@
 {
  "slug": "meilah",
- "made": "2026-12-22 14:53",
+ "made": "2026-12-22 15:28",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -73,12 +73,12 @@
    "sugg": 6
   },
   "פרק חמישי": {
-   "lines": 78,
+   "lines": 79,
    "half": 10,
    "tail": 5,
    "ptail": 4,
-   "paras": 56,
-   "lines2": 78,
+   "paras": 57,
+   "lines2": 79,
    "half2": 10,
    "tail2": 5,
    "ptail2": 4,

@@ -113,10 +113,17 @@ def main():
         fp = os.path.join(D, 'queue', jid + '.json')
         print('תור:', jid, it['job'].get('title', ''), len(pk.get('units', [])), 'יחידות')
         if not DRY:
+            # 22.12.2026: אותה הזמנה שירדה פעם שנייה (תענית פרק ד) הניחה בצד הצעות מוכנות. יחידות זהות - ההצעות תקפות
+            same = False
+            if os.path.exists(fp):
+                try:
+                    same = json.load(io.open(fp, encoding='utf-8')).get('units') == pk.get('units')
+                except ValueError:
+                    pass
             wjson(fp, pk)
             # עבודה שנכנסה מחדש (אותו פרק): ההצעות הישנות אינן תקפות
             old = os.path.join(D, 'out', jid + '.json')
-            if os.path.exists(old):
+            if os.path.exists(old) and not same:
                 os.replace(old, os.path.join(D, 'out', jid + '.old.json'))
             imported.pop(jid, None)
         done.append(jid)

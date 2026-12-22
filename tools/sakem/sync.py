@@ -128,6 +128,7 @@ def main():
     # 29.10: רשימת העבודות בשרת היא רשומה אחת, ו"סכם" שנלחץ באותה שנייה דרס עדכון "מוכן לסקירה".
     # לכן בכל סבב משווים: עבודה שבריפו מתקדמת יותר מבשרת - מועלית שוב, גם כשהקובץ לא השתנה.
     srv = {x['jid']: x for x in call('/sakem/jobs').get('items', [])}
+    up = {}
     od = os.path.join(D, 'out')
     for fn in sorted(os.listdir(od)) if os.path.isdir(od) else []:
         if not fn.endswith('.json') or fn.endswith('.old.json'):
@@ -151,8 +152,22 @@ def main():
             r = call('/sakem/import', {'jid': jid, 'out': out})
             if r.get('skipped'):
                 print('  (אין עבודה כזאת בשרת)')
+        if out.get('status') == 'ready':
+            up[jid] = out
         imported[jid] = hsh
         changed += 1
+
+    # 22.12.2026: העלאות רצופות דורסות זו את זו ברשימת העבודות (אותה קריאה ישנה של עד דקה), ופרקים מוכנים לא הופיעו
+    # ב"מוכן לסקירה". לכן אחרי כמה העלאות ממתינים, בודקים, ומעלים את החסר אחד-אחד בהמתנה. מה שנשאר - בסבב הבא.
+    if len(up) > 1 and not DRY:
+        for _ in range(10):
+            time.sleep(65)
+            now = {x['jid']: x.get('st') for x in call('/sakem/jobs').get('items', [])}
+            miss = [j for j in up if now.get(j) not in ('ready', 'done')]
+            if not miss:
+                break
+            print('  חסר ברשימה - מעלה שוב:', miss[0], '(נשארו %d)' % len(miss))
+            call('/sakem/import', {'jid': miss[0], 'out': up[miss[0]]})
 
     # ב2. הזמנה שמחליפה עבודה קודמת ("replaces": [מזהים]): הישנה יוצאת מן הרשימה רק כשהחדשה כבר מוכנה לסקירה
     for old, new in sorted(st.get('replaces', {}).items()):

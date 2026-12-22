@@ -1,6 +1,6 @@
 {
  "slug": "taanit",
- "made": "2026-12-22 16:45",
+ "made": "2026-12-22 17:14",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -9,7 +9,7 @@
   "label_only": true
  },
  "safe_ok": true,
- "n_pairs": 451,
+ "n_pairs": 449,
  "n_measured": 32,
  "n_safe": 0,
  "n_sugg": 16,
@@ -63,15 +63,15 @@
    "sugg": 9
   },
   "פרק רביעי": {
-   "lines": 222,
-   "half": 21,
-   "tail": 4,
-   "ptail": 2,
-   "paras": 185,
-   "lines2": 222,
-   "half2": 21,
-   "tail2": 4,
-   "ptail2": 2,
+   "lines": 221,
+   "half": 20,
+   "tail": 3,
+   "ptail": 1,
+   "paras": 191,
+   "lines2": 221,
+   "half2": 20,
+   "tail2": 3,
+   "ptail2": 1,
    "safe": 0,
    "sugg": 4
   }

@@ -464,6 +464,56 @@ def main():
             hits.append({'rule': 'R34-lock-undated', 'page': 'locks', 'text': 'קובץ נעילה בלי תאריך', 'n': len(_badlock), 'sample': ', '.join(_badlock[:6])})
     except Exception as _e5:
         print('R30-34 skipped:', _e5)
+    # R35-R39 (המוח 22.12.2026): שכבת העריכות והנעילות
+    try:
+        import datetime as _dt6, collections as _c6
+        _ed6 = os.path.join(ROOT, 'data', 'edits')
+        _dup, _noop, _dash = [], [], []
+        for _f in sorted(os.listdir(_ed6)):
+            if not _f.endswith('.json'):
+                continue
+            try:
+                _es = json.load(io.open(os.path.join(_ed6, _f), encoding='utf-8')).get('edits') or []
+            except Exception:
+                continue
+            _ks = _c6.Counter(e.get('k') for e in _es if e.get('k'))
+            _d = [k for k, n in _ks.items() if n > 1]
+            if _d:
+                _dup.append('%s(%d)' % (_f[:-5], len(_d)))
+            for e in _es:
+                w, n_ = e.get('was'), e.get('now')
+                if isinstance(w, str) and isinstance(n_, str):
+                    if w == n_ and e.get('wasH') == e.get('nowH') and not e.get('op') and (e.get('ps') or '') == (e.get('wasP') or ''):
+                        _noop.append(_f[:-5])
+                    if re.search('[\u2013\u2014]', n_) and not re.search('[\u2013\u2014]', w):
+                        _dash.append(_f[:-5])
+        # R35: אותו מפתח עריכה פעמיים באותו קובץ (העריכה האחרונה דורסת בשקט)
+        if _dup:
+            hits.append({'rule': 'R35-edit-key-dup', 'page': 'edits', 'text': 'מפתח עריכה כפול באותו קובץ', 'n': len(_dup), 'sample': ', '.join(_dup[:6])})
+        # R36: עריכת אין-שינוי (was שווה ל-now)
+        if _noop:
+            hits.append({'rule': 'R36-edit-noop', 'page': 'edits', 'text': 'עריכה שאינה משנה דבר', 'n': len(_noop), 'sample': ', '.join(sorted(set(_noop))[:6])})
+        # R37: עריכה שמכניסה מקף ארוך או בינוני לטקסט
+        if _dash:
+            hits.append({'rule': 'R37-edit-adds-dash', 'page': 'edits', 'text': 'עריכה שמכניסה מקף ארוך/בינוני', 'n': len(_dash), 'sample': ', '.join(sorted(set(_dash))[:6])})
+        # R38: נעילה חיה בת יותר מ-3 שעות (מתה, יש להסיר)
+        _ld6 = os.path.join(ROOT, '.locks')
+        _stale = []
+        if os.path.isdir(_ld6):
+            for _f in os.listdir(_ld6):
+                _tx = io.open(os.path.join(_ld6, _f), encoding='utf-8', errors='replace').read()
+                _m = re.search(r'(20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d)', _tx)
+                if _m and (_dt6.datetime.now(_dt6.timezone.utc).replace(tzinfo=None) - _dt6.datetime.fromisoformat(_m.group(1))).total_seconds() > 3 * 3600:
+                    _stale.append(_f)
+        if _stale:
+            hits.append({'rule': 'R38-lock-stale', 'page': 'locks', 'text': 'נעילה בת יותר מ-3 שעות', 'n': len(_stale), 'sample': ', '.join(_stale[:6])})
+        # R39: תיקיית ריצה בלי stats.json (הליכה שנקטעה)
+        _rd = os.path.join(ROOT, 'data', 'chokker', 'runs')
+        _nost = [d for d in sorted(os.listdir(_rd))[-4:] if re.fullmatch(r'20\d\d-\d\d-\d\d', d) and not os.path.exists(os.path.join(_rd, d, 'stats.json'))]
+        if _nost:
+            hits.append({'rule': 'R39-run-no-stats', 'page': 'runs', 'text': 'תיקיית ריצה בלי stats.json', 'n': len(_nost), 'sample': ', '.join(_nost)})
+    except Exception as _e6:
+        print('R35-39 skipped:', _e6)
     io.open(os.path.join(run, 'reportscan.json'), 'w', encoding='utf-8').write(json.dumps({'files': sorted(files), 'hits': hits}, ensure_ascii=False, indent=1))
     print('reportscan:', len(hits))
 

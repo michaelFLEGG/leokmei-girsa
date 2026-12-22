@@ -1980,6 +1980,56 @@
    "src": "המוח 21.12.2026",
    "check": "reportscan.py",
    "fix": "בדיקה"
+  },
+  {
+   "id": "R35-edit-key-dup",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "מפתח עריכה אחד בקובץ עריכות אחד",
+   "src": "המוח 22.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R36-edit-noop",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "אין עריכת אין-שינוי",
+   "src": "המוח 22.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R37-edit-adds-dash",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "high",
+   "text": "עריכה אינה מכניסה מקף ארוך או בינוני",
+   "src": "המוח 22.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R38-lock-stale",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "אין נעילה בת יותר מ-3 שעות",
+   "src": "המוח 22.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R39-run-no-stats",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "כל תיקיית ריצה נושאת stats.json",
+   "src": "המוח 22.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
   }
  ]
 }

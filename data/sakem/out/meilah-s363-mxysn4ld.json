@@ -3,7 +3,7 @@
  "jid": "meilah-s363-mxysn4ld",
  "slug": "meilah",
  "title": "מעילה פרק שלישי - ולד חטאת · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 363,
@@ -75,6 +75,14 @@
     "nose": 0,
     "lenA": 872,
     "lenB": 872
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 3,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -109,6 +117,14 @@
     "nose": 0,
     "lenA": 1153,
     "lenB": 1153
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 8,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -144,6 +160,14 @@
     "nose": 0,
     "lenA": 905,
     "lenB": 905
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 6,
+    "nose": 4,
+    "widow": 1
    }
   },
   {
@@ -176,6 +200,14 @@
     "nose": 0,
     "lenA": 1181,
     "lenB": 1181
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 5,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -220,6 +252,14 @@
     "nose": 0,
     "lenA": 1319,
     "lenB": 1319
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 12,
+    "nose": 3,
+    "widow": 2
    }
   },
   {
@@ -259,8 +299,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 7,
+    "nose": 0,
+    "widow": 1
+   }
   }
  ],
- "t": 1797960907400
+ "t": 1797960910290,
+ "summary": "בפרק: 0 הדגשות במשנה, 0 רווחים, 3 מקפי תירוץ, 1 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 0,
+  "dash": 3,
+  "side": 1,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 6,
+  "perSeg": {
+   "bold": 0,
+   "space": 0,
+   "dash": 0.5,
+   "side": 6.83,
+   "nose": 2,
+   "widow": 0.67
+  },
+  "bold": 0,
+  "space": 0,
+  "dash": 3,
+  "side": 1,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 1.1,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 5
+  }
+ },
+ "counts": {
+  "shown": 1,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

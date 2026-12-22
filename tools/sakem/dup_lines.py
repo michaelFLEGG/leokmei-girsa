@@ -15,6 +15,7 @@ bad = 0
 for f in glob.glob(f'{R}/data/sakem/out/{slug}-s*.json'):
     if len(sys.argv) > 3 and os.path.basename(f)[:-5] not in sys.argv[3:]: continue
     for it in json.load(open(f)).get('items', []):
+        if 'text' not in it: continue  # קטע שלא השתנה
         L = it['text'].split('\n'); O = set(it['orig'].split('\n'))
         for i, t in enumerate(L[:-2]):
             if t.startswith('(נושא)') and t not in O and L[i + 1].startswith('[צד:'):

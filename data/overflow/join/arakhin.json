@@ -1,6 +1,6 @@
 {
  "slug": "arakhin",
- "made": "2026-12-22 10:19",
+ "made": "2026-12-22 10:43",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -10,7 +10,7 @@
  },
  "safe_ok": true,
  "n_pairs": 458,
- "n_measured": 36,
+ "n_measured": 37,
  "n_safe": 0,
  "n_sugg": 16,
  "skipped": {
@@ -102,15 +102,15 @@
    "sugg": 0
   },
   "פרק שביעי": {
-   "lines": 202,
-   "half": 26,
-   "tail": 5,
-   "ptail": 5,
-   "paras": 122,
-   "lines2": 202,
-   "half2": 26,
-   "tail2": 5,
-   "ptail2": 5,
+   "lines": 212,
+   "half": 25,
+   "tail": 12,
+   "ptail": 12,
+   "paras": 133,
+   "lines2": 212,
+   "half2": 25,
+   "tail2": 12,
+   "ptail2": 12,
    "safe": 0,
    "sugg": 0
   },

@@ -66,6 +66,9 @@ for SLUG_ in SLUGS:
     # פרומפט 76 (22.11.2026): סבב כלל 30 (מילת המקף ו"והקשה") נועד לסקירה של מיכאל - אינו נסגר אוטומטית גם במסכת שב-auto-accept
     if not a.reconcile:
         jobs = [x for x in jobs if 'פרומפט 76' not in (x.get('title') or '')]
+        # סבב "בהירות הסוגיה" על ברכות (22.12.2026) עולה כהצעות לסקירה של מיכאל, ולכן גם הוא אינו נסגר אוטומטית
+        if a.slug == 'berakhot':
+            jobs = [x for x in jobs if 'בהירות הסוגיה' not in (x.get('title') or '')]
     todo = [x['jid'] for x in jobs if x['st'] != 'wait' and (x['st'] == 'ready' or (x.get('dec') or 0) < (x.get('shown') or 0))]
     for jid in todo:
         r = {'jid': jid}

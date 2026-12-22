@@ -3,7 +3,7 @@
  "jid": "horayot-s422-mxypz7n8",
  "slug": "horayot",
  "title": "הוריות פרק שלישי - כהן משיח · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 422,
@@ -72,6 +72,14 @@
     "nose": 0,
     "lenA": 7407,
     "lenB": 7407
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 0,
+    "widow": 6
    }
   },
   {
@@ -105,6 +113,14 @@
     "nose": 0,
     "lenA": 6282,
     "lenB": 6282
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 0,
+    "widow": 8
    }
   },
   {
@@ -137,6 +153,14 @@
     "nose": 0,
     "lenA": 2627,
     "lenB": 2627
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 0,
+    "widow": 2
    }
   },
   {
@@ -167,6 +191,14 @@
     "nose": 0,
     "lenA": 3366,
     "lenB": 3366
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 1,
+    "widow": 4
    }
   },
   {
@@ -201,8 +233,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 0,
+    "nose": 1,
+    "widow": 0
+   }
   }
  ],
- "t": 1797958728492
+ "t": 1797958734778,
+ "summary": "בפרק: 0 הדגשות במשנה, 0 רווחים, 0 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 0,
+  "dash": 0,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 5,
+  "perSeg": {
+   "bold": 0,
+   "space": 0,
+   "dash": 0,
+   "side": 0,
+   "nose": 0.4,
+   "widow": 4
+  },
+  "bold": 0,
+  "space": 0,
+  "dash": 0,
+  "side": 0,
+  "nose": 1,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0.2,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 1,
+   "coins": 0,
+   "overLeft": 11
+  }
+ },
+ "counts": {
+  "shown": 1,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

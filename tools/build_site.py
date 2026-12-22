@@ -7055,7 +7055,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
     if(!loud&&sig===PUBLAST){PUBNEXT=0;PUBDIRTY=false;pdSave();pubDraw();return}
     /* מה שנשלח עכשיו הוא מה שנרשם כמפורסם: תיקון שנעשה בזמן השליחה נשאר בתור */
     const sent=ED.map(e=>[e,e.t]);
-    const markPub=()=>{for(const [e,t] of sent)if(e.t===t)e.pub=1;saveED()};
+    const markPub=()=>{for(const [e,t] of sent)if(e.t===t)e.pub=Date.now();saveED()};
     PUBDIRTY=false;PUBNEXT=0;pdSave();
     const failed=()=>{PUBDIRTY=true;pdSave();PUBFAIL++;
       if(!PUBNEXT||PUBNEXT>Date.now()+45000)PUBNEXT=Date.now()+45000;
@@ -7572,7 +7572,10 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   function edKeys(){ED.forEach(e=>{if(e.op==='struct'&&!e.k)e.k='s'+e.t})}
   /* 18.11.2026 (מהירות): pend - רק מה שטרם פורסם (והמצבות). השרת מאחד לפי מפתח וזמן, ולכן אין צורך לשלוח
      בכל פרסום את כל עריכות המסכת: בשבת זה היה כ-2.7MB בכל טעינה ובכל פרסום, דרך קו ההעלאה החלש. */
-  function edOut(pend){edKeys();return ED.filter(e=>!e.lost&&!(pend&&e.pub)).map(e=>e.op==='struct'
+  /* 22.12.2026 (ערכין, תמורה, ברכות: אישורים שנרשמו "התקבל" ונעלמו מן הנוסח): השרת קורא את רשומת המסכת, ממזג וכותב
+     אותה כולה, והקריאה יכולה להיות ישנה בדקה ויותר. פרסום שבא מיד אחרי קודמו דרס אותו, והריפוי (pubHeal) נדחה כל עוד
+     ממשיכים לאשר. לכן כל פרסום נושא גם את מה שפורסם מן המכשיר הזה בעשרים הדקות האחרונות (pub הוא זמן הפרסום) */
+  function edOut(pend){edKeys();const rc=Date.now()-20*60000;return ED.filter(e=>!e.lost&&!(pend&&e.pub&&!(e.pub>rc))).map(e=>e.op==='struct'
       ? {k:e.k,op:'struct',kind:e.kind,texts:e.texts,res:e.res,resT:e.resT,psw:e.psw,cl:e.cl,daf:e.daf,t:e.t,by:e.by,ins:e.ins,where:e.where}
       : {k:e.k,was:e.was,now:e.now,wasH:e.wasH,nowH:e.nowH,
          ps:e.ps,psw:e.psw,wasP:e.wasP,daf:e.daf,ctx:e.ctx,t:e.t,by:e.by,sg:e.sg}).concat(TOMB)}

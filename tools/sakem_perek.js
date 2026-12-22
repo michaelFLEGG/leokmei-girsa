@@ -317,7 +317,8 @@
     if(!skpOK())return;
     let j;try{j=await api('/sakem/out?jid='+encodeURIComponent(jid))}catch(e){flash(e.message);return}
     const job=j.job||SKP.jobs.find(x=>x.jid===jid)||{};
-    if(job.kind==='perek'&&job.perek&&cur!==job.perek-1)render(job.perek-1);
+    /* 22.12.2026: גם עבודת קטע ("סבב", 'seg') שרשום לה פרק. קודם עברו לפרק רק בעבודת 'perek', והסקירה נפתחה מול פרק אחר */
+    if(job.perek&&SEC[job.perek-1]&&cur!==job.perek-1)render(job.perek-1);
     if(!EDIT)setEdit(true);
     const items=(j.out.items||[]).filter(x=>!x.nochange);
     const R=SKP.rev={jid,job,out:j.out,items,dec:j.dec||{},i:0,hist:[],cnt:{accept:0,reject:0,edit:0},bad:new Set(),stale:0};
@@ -492,6 +493,12 @@
   function skpClose(){skmClose(true);document.querySelectorAll('.skpold').forEach(r=>r.classList.remove('skpold','skpshow'));
     const b=$('#skpbar');if(b)b.remove();SKP.rev=null;document.body.classList.remove('skprev');document.documentElement.classList.remove('skprev');setTimeout(skpLoad,1500)}
   function skpRows(ids){return ids.map(id=>document.getElementById('u'+id)).filter(Boolean)}
+  /* 22.12.2026 (ערכין ותמורה): על המסך מצויר פרק אחד. קטע שיושב בפרק אחר לא נמצא על המסך, ונרשם "התיישן" בלי שהוצג,
+     אף שהנוסח שלו לא השתנה. כאן עוברים לפרק של הקטע ומחפשים שוב. מחזיר: השורות שעל המסך */
+  function skpEnsure(ids){
+    let rows=skpRows(ids);if(rows.length)return rows;
+    const S=new Set(ids),o=flatU().find(x=>S.has(x.u.id));if(!o)return rows;
+    render(secOf(o.pi));return skpRows(ids)}
 
   /* השוואת מילים: מה נוסף ומה נמחק, על הטקסט שבתצוגה עצמה (כדי שהמילים יתאימו לצמתים) */
   function skpWords(root){const out=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.skmlock,.skmsrc,.skpdel,.tzc')?2:1});
@@ -549,14 +556,18 @@
     let p,conflict=false;
     if(it.kind==='missing'){
       const at=skpAnchor(it);if(!at){flash('מקום החסר לא נמצא בדף - דילוג');return skpMove(1)}
+      if(!skpEnsure([at.u.id]).length){R.bad.add(it.iid);flash('מקום החסר לא הוצג בדף - דילוג');return skpMove(1)}
       p={id:R.jid+':'+it.iid,ids:[at.u.id],orig:skmInter([at]),text:'',point:'',changes:[],warn:[],notes:[],round:1};
       const g=document.createElement('div');g.className='skmghost skpmiss';g.dir='rtl';
       g.innerHTML='<div class="skpchips"><span class="skpchip gem" title="'+skpA(it.gem||'')+'">חסר מהגמרא</span>'+(it.why?'<span class="skpwhy">'+esc(it.why)+'</span>':'')+'</div>'+
         (it.gem?'<div class="skpgemq">'+esc(it.gem)+'</div>':'')+'<div class="skmbody">'+skmGhostBody(it.text,'')+'</div>';
       (document.getElementById('u'+at.u.id)).after(g);SKM.ghost=g;SKM.cur=p}
     else{
-      const rows=skpRows(it.ids);
-      if(!rows.length){skpDec(it,'stale');return skpMove(1)}
+      const rows=skpEnsure(it.ids);
+      /* קטע שקיים בנתונים ולא צויר אינו "התיישן": הוא נדלג בפתיחה הזו בלבד, בלי הכרעה */
+      if(!rows.length){
+        if(skmUnits(it.ids).length){R.bad.add(it.iid);flash('קטע '+it.iid+' לא הוצג בדף - דילוג');return skpMove(1)}
+        skpDec(it,'stale');return skpMove(1)}
       /* פרומפט 44: הצעה שכל תוכנה מחיקת שורה כפולה - הכפולות מטופלות בוורד בלי סקירה (הכרעת בעל הפרויקט 16.11.2026) */
       if(skpDupOnly(it)){skpDec(it,'stale',{reason:'כפולה בלבד: נוקתה בוורד'});return skpMove(1)}
       conflict=!skmSame(it.ids,it.orig);

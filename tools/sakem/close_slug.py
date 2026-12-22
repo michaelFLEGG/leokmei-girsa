@@ -76,6 +76,12 @@ for SLUG_ in SLUGS:
         rep['skipped'] = 'no-reconcile-in-page'
         b.close()
         continue
+    # 22.12.2026: סבב בהירות הש"ס מתקבל רק בדף שמספר העריכה בו אינו חוזר (tools/sakem_ui.js, __SKMT). בדף ישן נעלמו מילים
+    if a.marker and not pg.evaluate("async()=>{for(const s of document.scripts){if(/mas\\.js/.test(s.src)&&(await (await fetch(s.src)).text()).includes('__SKMT'))return true}return false}"):
+        print('דילוג: הדף החי עדיין בלי תיקון מספר העריכה (יגיע בבנייה הבאה)')
+        rep['skipped'] = 'no-unique-t-in-page'
+        b.close()
+        continue
     jobs = pg.evaluate("""async()=>{const r=await fetch(SUGGEST_API+'/sakem/jobs?slug='+SLUG,{headers:{'x-admin-key':localStorage.getItem('lg-adm')}});
       const j=await r.json();return (j.items||[])}""")
     rep['all'] = [x['jid'] + ':' + x['st'] + ':' + str(x.get('dec', 0)) + '/' + str(x.get('shown', 0)) for x in jobs]

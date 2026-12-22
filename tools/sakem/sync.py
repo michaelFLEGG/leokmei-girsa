@@ -10,7 +10,7 @@
 שימוש:  python tools/sakem/sync.py           (המפתח במשתנה LEOKMEI_ADMIN_KEY)
         python tools/sakem/sync.py --dry     (מדפיס בלבד)
 """
-import hashlib, io, json, os, sys, urllib.request
+import hashlib, io, json, os, sys, time, urllib.request
 
 API = os.environ.get('SAKEM_API') or 'https://leokmei-suggest.m7654301.workers.dev'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -57,6 +57,7 @@ def main():
     #    הקובץ עובר ל-done/, והמזהה נרשם ב-sync-state כדי שהרצה חוזרת לא תזמין פעמיים.
     jp = os.path.join(D, 'jobs-put')
     jput = st.setdefault('jobsPut', {})
+    fresh = False
     for fn in sorted(os.listdir(jp)) if os.path.isdir(jp) else []:
         if not fn.endswith('.json'):
             continue
@@ -74,12 +75,18 @@ def main():
             r = call('/sakem/job', {'slug': req['slug'], 'kind': req.get('kind') or 'perek',
                                     'perek': req.get('perek') or 0, 'title': req.get('title') or '', 'packet': pk})
             jput[fn] = r.get('jid')
+            fresh = True
             print('  נכנס לתור:', r.get('jid'), '(כבר היה בתור)' if r.get('again') else '')
             wjson(STATE, st)
         if not DRY:
             os.makedirs(os.path.join(jp, 'done'), exist_ok=True)
             os.replace(fp, os.path.join(jp, 'done', fn))
         changed += 1
+
+    # 22.12.2026: רשימת העבודות בשרת היא רשומת KV אחת, וקריאה מיד אחרי כתיבה מחזירה עד דקה את הגרסה הישנה.
+    # "נשלח" שנכתב על גרסה כזו מחק מן הרשימה 6 מתוך 12 הזמנות. לכן אחרי הזמנות חדשות ממתינים שהרשימה תתעדכן.
+    if fresh:
+        time.sleep(65)
 
     # א. חבילות חדשות (וגם "נשלח" שאינו בריפו: סבב קודם סימן אותו ונכשל בדחיפה)
     srv0 = call('/sakem/jobs').get('items', [])

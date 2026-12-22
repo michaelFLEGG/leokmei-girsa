@@ -112,5 +112,42 @@
   "backup": "beitzah-202612221744",
   "word": "wait",
   "at": "2026-12-22 19:53"
+ },
+ {
+  "slug": "chagigah",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3"
+  ],
+  "left": [],
+  "changed": 79,
+  "olam": 0,
+  "open": [
+   "חשדות תוכן ב-bahirut-suspects.json",
+   "בדף ה: עומדת שורה יתומה והך: בלי המשך, כך היה גם לפני הסבב"
+  ],
+  "backup": "chagigah-202612221800",
+  "word": "wait",
+  "at": "2026-12-22 20:08"
+ },
+ {
+  "slug": "moed-katan",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3"
+  ],
+  "left": [],
+  "changed": 142,
+  "olam": 0,
+  "open": [
+   "שתי כותרות (567, 1796583236268) הופיעו בלי הקטן"
+  ],
+  "backup": "moed-katan-202612221810",
+  "word": "wait",
+  "at": "2026-12-22T18:18Z"
  }
 ]

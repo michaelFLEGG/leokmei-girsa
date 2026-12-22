@@ -210,8 +210,8 @@ function gate(what) {
 }
 
 function verify(slug) {
-  // הסימון נבדק יחד עם המילים: סימון שם הוא חלק מן הסבב
-  const norm = s => s.replace(/\s+/g, ' ').trim();
+  // הסימון נבדק יחד עם המילים: סימון שם הוא חלק מן הסבב. סימן התוס' מחושב מן הנוסח ואינו שמור בו - tools/sakem/tos_shift.py בודק אותו
+  const norm = s => s.replace(/\[תוס':\d+\]/g, '').replace(/\s+/g, ' ').trim();
   const have = new Set(live(slug).packets.flatMap(p => inter(p.packet.units).split('\n').map(norm)));
   let bad = 0, all = 0;
   // עבודה שהוחזרה לאחור (restored ב-bahirut-shas.json) אינה אמורה להיות בנוסח: העבודה שהוזמנה אחריה היא הקובעת

@@ -1,0 +1,58 @@
+{
+ "slug": "chagigah",
+ "jobs": [
+  {
+   "jid": "chagigah-s1146-mxyxb5qo",
+   "before": 7,
+   "accept": 0,
+   "applied": 7,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "chagigah-s2-mxyx4sz2",
+   "before": 12,
+   "accept": 0,
+   "applied": 12,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "chagigah-s502-mxyx4txm",
+   "before": 15,
+   "accept": 0,
+   "applied": 15,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-22 18:00",
+ "all": [
+  "chagigah-s1146-mxyxb5qo:ready:0/7",
+  "chagigah-s2-mxyx4sz2:ready:0/12",
+  "chagigah-s502-mxyx4txm:ready:0/15"
+ ],
+ "after": [
+  "chagigah-s1146-mxyxb5qo:done:7/7",
+  "chagigah-s2-mxyx4sz2:done:12/12",
+  "chagigah-s502-mxyx4txm:done:15/15"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

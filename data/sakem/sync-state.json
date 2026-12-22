@@ -454,7 +454,13 @@
   "arakhin-s2809-mxyhlg4z": "b79dce7093b6b981",
   "arakhin-s545-mxyhld8o": "4e275adc4c3a7ba3",
   "temurah-s2-mxyhlgtr": "cf0703a136403805",
-  "temurah-s81-mxyhxr0s": "9e9504e06828fe8f"
+  "temurah-s81-mxyhxr0s": "9e9504e06828fe8f",
+  "temurah-s1021-mxyi88eg": "5596e9c6f55bc91a",
+  "temurah-s1234-mxyi8946": "8e0e7be7187bdbc1",
+  "temurah-s1550-mxyi89ss": "9629a90dc9a9d07c",
+  "temurah-s1969-mxyi8acx": "224a5ccaf6f7f2d0",
+  "temurah-s2124-mxyi8azi": "cb26cced60fd5239",
+  "temurah-s2282-mxyi8bnz": "98670eb4d52918e9"
  },
  "jobsPut": {
   "shabbat-p1-round2.json": "shabbat-s1-mwev8jkj",
@@ -609,11 +615,20 @@
   "temurah-p6-live2.json": "temurah-s2124-mxyhlkhp",
   "temurah-p7-live2.json": "temurah-s2282-mxyhll3q",
   "temurah-p1-live4.json": "temurah-s81-mxyhxr0s",
-  "temurah-p2-live5.json": "temurah-s1021-mxyid039",
-  "temurah-p3-live5.json": "temurah-s1234-mxyid0xo",
-  "temurah-p4-live5.json": "temurah-s1550-mxyid1nu",
-  "temurah-p5-live5.json": "temurah-s1969-mxyid2d6",
-  "temurah-p6-live5.json": "temurah-s2124-mxyid31z",
-  "temurah-p7-live5.json": "temurah-s2282-mxyid3rq"
+  "temurah-p2-live5.json": "temurah-s1021-mxyi88eg",
+  "temurah-p3-live5.json": "temurah-s1234-mxyi8946",
+  "temurah-p4-live5.json": "temurah-s1550-mxyi89ss",
+  "temurah-p5-live5.json": "temurah-s1969-mxyi8acx",
+  "temurah-p6-live5.json": "temurah-s2124-mxyi8azi",
+  "temurah-p7-live5.json": "temurah-s2282-mxyi8bnz",
+  "berakhot-p1-bahirut.json": "berakhot-s1-mxyihr4e",
+  "berakhot-p2-bahirut.json": "berakhot-s887-mxyihrvq",
+  "berakhot-p3-bahirut.json": "berakhot-s1328-mxyihsma",
+  "berakhot-p4-bahirut.json": "berakhot-s2137-mxyihtc8",
+  "berakhot-p5-bahirut.json": "berakhot-s2560-mxyihtyg",
+  "berakhot-p6-bahirut.json": "berakhot-s3199-mxyihums",
+  "berakhot-p7-bahirut.json": "berakhot-s4028-mxyihvlx",
+  "berakhot-p8-bahirut.json": "berakhot-s4630-mxyihwaq",
+  "berakhot-p9-bahirut.json": "berakhot-s4905-mxyihwvj"
  }
 }

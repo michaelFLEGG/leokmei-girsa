@@ -49,6 +49,7 @@ if 'נקודה' not in WA.SYNC_PS:
 _CS_BASE = {'hs': 'הסבר', 'kt': 'כותרת 3 תו', 'ot': 'אות בודדת תו', 'tn': 'תנאי משנה תו'}
 _DM0 = WA._SYNC_CS.get('dm')
 _CS_BY_SLUG = {'berakhot': {'dm': "משנה ד''ה תו"}}
+WA.SYNC_KEEP_NIKUD = True
 ARROW = '→'
 
 
@@ -88,6 +89,9 @@ def _bsig(b):
 def sync_plan(blocks, lo, hi, target):
     have = [(b['i'], WA._sync_block_type(b)) for b in blocks[lo:hi]]
     have = [(i, t) for i, t in have if t]
+    # 22.12.2026: שתי פסקאות חציצה צמודות מוצגות בדף כעיטור אחד. השנייה אינה פריט להשוואה ואינה נמחקת: כשנמחקה, נשארה
+    # חציצה אחת לפני משנה, והבנייה מסתירה חציצה כזאת - העיטור נעלם, והשער החזיר את העמוד (יומא כה:, ועוד 14 בב"מ)
+    have = [x for k, x in enumerate(have) if not (k and x[1] == 'X:חציצה' and have[k - 1] == (x[0] - 1, 'X:חציצה'))]
     hk = ['X:חציצה' if t == 'X:חציצה' else WA.sync_key(t, WA._sync_block_text(blocks[i]), blocks[i]['style']) + '\x00' + _bsig(blocks[i]) for i, t in have]
     tk = ['X:חציצה' if x['t'] == 'X:חציצה' else WA.sync_key(WA.sync_type(x), ''.join(s for s, _ in WA.sync_runs(x['m'])), x.get('ps')) + '\x00' + _sig(WA.sync_runs(x['m'])) for x in target]
     sm = difflib.SequenceMatcher(None, hk, tk, autojunk=False)
@@ -285,6 +289,28 @@ def sync_target(items, blocks):
     return out
 
 
+def first_page_ranges(pgA, pg0, first, hi):
+    """העמוד הראשון (22.12.2026): מה שלפני ציון הדף הראשון (first), פתיחת הפרק ולעתים המשנה, מוצג בו, אבל הסנכרון כתב הכול
+    אחרי הציון, ופתיחת הפרק נכתבה פעמיים (יומא ב.). היעד נחלק לשניים: היחידות שמקורן לפני הציון נכתבות במקומן, והשאר
+    אחריו. יחידה חדשה (מפתחה זמן ולא מספר פסקה) שבגבול הולכת אחרי הציון, אלא אם מה שלפניו השתנה."""
+    old = [u for u in pg0['units'] if isinstance(u.get('id'), int) and u['id'] < first]
+    if not old:
+        return [(first + 1, hi, items_of_page(pgA))]
+    sig = page_sig({'units': old})
+    ids = {u.get('id') for u in pg0['units']}
+    us = pgA['units']
+    known = [k for k, u in enumerate(us) if u.get('id') in ids]
+    cut = max([k + 1 for k in known if us[k]['id'] < first] or [0])
+    if page_sig({'units': us[:cut]}) != sig:
+        cut = next((k for k in known if us[k]['id'] > first), len(us))
+    lo = min(min(u['id'], u.get('mbi', u['id'])) for u in old)
+    pre, post = ({'units': pgA['units'][:cut]}, {'units': pgA['units'][cut:]})
+    out = [(first + 1, hi, items_of_page(post))]
+    if page_sig(pre) != sig:
+        out.append((lo, first, items_of_page(pre)))
+    return out
+
+
 def page_sig(pg):
     """מה שהוורד נושא מן העמוד: כל שורה, לפי הסדר, עם סוגה, נוסחה, סגנונות התו וסגנון הפסקה.
     החלוקה ליחידות (בלי כותרת צד) נגזרת בבנייה מן הוורד עצמו, ולכן אינה חלק מן ההשוואה."""
@@ -293,6 +319,30 @@ def page_sig(pg):
 
 def same_page(a, b):
     return page_sig(a) == page_sig(b)
+
+
+def same_shown(a, b):
+    """a - מה שהמנהל רואה, b - מה שהספר החדש נותן. זהים, חוץ מעיטור (***) הצמוד לכותרת או למשנה (22.12.2026).
+    הבנייה אינה מציגה עיטור כזה, כי הכותרת היא ההפרדה. כשהכותרת באה מן השכבה, הכלל עוד לא חל בדף, והעמוד הוחזר בכל לילה
+    (ב"מ, ב"ב, סנהדרין). העיטור עצמו כתוב בספר (השער של sync_to_target), ורק הצגתו לפי הכלל."""
+    if same_page(a, b):
+        return True
+    x, y = json.loads(page_sig(a)), json.loads(page_sig(b))
+    body = [i for i, z in enumerate(x) if z[0] not in ('S', 'X:משנה בצד')]
+    head = lambda z: z[0] in ('H', 'D') or z[0].startswith('X:') or z[2] == 'משניות'
+    i = j = 0
+    while i < len(x):
+        if j < len(y) and x[i] == y[j]:
+            i += 1; j += 1
+            continue
+        if x[i][0] != 'X:חציצה':
+            return False
+        k = body.index(i)
+        near = [x[body[q]] if 0 <= q < len(body) else None for q in (k - 1, k + 1)]
+        if not any(z is None or head(z) for z in near):     # None: קצה העמוד, והכותרת בעמוד הסמוך
+            return False
+        i += 1
+    return j == len(y)
 
 
 def _page_plain(pg):
@@ -427,8 +477,19 @@ def log_rec(rec):
 # ---------------------------------------------------------------- קיפול מסכת אחת
 
 
-def dup_pages_new(before, after):
-    """מספרי העמודים (לפי ציוני הדף) שבהם יש ב-after זוג פסקאות צמודות כפולות שאינו ב-before."""
+def _dup_key(t):
+    return re.sub(r'[^א-ת0-9]+', '', re.sub(r'\{[^:{}]+:', '', t or ''))
+
+
+def page_dups(pg):
+    """זוגות השורות הצמודות בעמוד כפי שהמנהל רואה אותו, לפי אותיותיהן."""
+    ks = [_dup_key(x['m']) for x in items_of_page(pg)]
+    return set(zip(ks, ks[1:]))
+
+
+def dup_pages_new(before, after, A=None):
+    """מספרי העמודים (לפי ציוני הדף) שבהם יש ב-after זוג פסקאות צמודות כפולות שאינו ב-before.
+    A (22.12.2026): זוג כפול שהמנהל רואה בעצמו באותו עמוד באתר אינו תקלה של הקיפול. הספר נושא את מה שבאתר."""
     import bisect, collections
     import ingest_repo as IR
     def pairs(path):
@@ -450,6 +511,8 @@ def dup_pages_new(before, after):
         if have[sig] > 0:
             have[sig] -= 1
         elif n >= 0:
+            if A is not None and n < len(A) and tuple(_dup_key(x) for x in sig.split('|', 1)) in page_dups(A[n]):
+                continue
             pages.add(n)
     return sorted(pages)
 
@@ -513,16 +576,49 @@ def _read_doc(path):
     return d
 
 
-def _write_doc(src, dst, d):
+def _write_doc(src, dst, d, styles=None):
     tmp = dst + '.tmp'
     zin = zipfile.ZipFile(src); zout = zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED)
     for it in zin.infolist():
         data = zin.read(it.filename)
         if it.filename == 'word/document.xml':
             data = etree.tostring(d, xml_declaration=True, encoding='UTF-8', standalone=True)
+        elif it.filename == 'word/styles.xml' and styles is not None:
+            data = styles
         zout.writestr(it, data)
     zin.close(); zout.close()
     os.replace(tmp, dst)
+
+
+def merge_styles(path, part_docx, paras):
+    """הקיפול מוסיף לקובץ החלק סגנונות שחסרו בו (word_apply), ובלעדיהם בקובץ השלם הפסקאות החדשות איבדו את סגנונן
+    (סנהדרין, 66 עמודים, 22.12.2026). מזהה שכבר תפוס בקובץ השלם בסגנון אחר מוחלף, גם בפסקאות. מחזיר styles.xml או None."""
+    def read(f):
+        with zipfile.ZipFile(f) as z:
+            return etree.fromstring(z.read('word/styles.xml'))
+    name = lambda st: st.find(W + 'name').get(W + 'val') if st.find(W + 'name') is not None else None
+    root = read(path)
+    here = {st.get(W + 'styleId'): name(st) for st in root.findall(W + 'style')}
+    by_name = {(st.get(W + 'type'), name(st)): st.get(W + 'styleId') for st in root.findall(W + 'style')}
+    ren, added = {}, 0
+    for st in read(part_docx).findall(W + 'style'):
+        sid = st.get(W + 'styleId')
+        if here.get(sid, 0) == name(st):
+            continue
+        same = by_name.get((st.get(W + 'type'), name(st)))
+        new = same or sid
+        while not same and new in here:
+            new += '1'
+        if new != sid:
+            ren[sid] = new
+        if not same:
+            st = copy.deepcopy(st); st.set(W + 'styleId', new)
+            root.append(st); here[new] = name(st); added += 1
+    if ren:
+        for p in paras:
+            for el in p.iter(W + 'pStyle', W + 'rStyle'):
+                el.set(W + 'val', ren.get(el.get(W + 'val'), el.get(W + 'val')))
+    return etree.tostring(root, xml_declaration=True, encoding='UTF-8', standalone=True) if added else None
 
 
 def part_ranges(path, spec):
@@ -583,6 +679,7 @@ def splice_part(path, plo, phi, part_docx, out):
     body = d.find(W + 'body')
     ps = _body_paras(d)
     new = _body_paras(_read_doc(part_docx))
+    styles = merge_styles(path, part_docx, new)
     anchor = ps[plo - 1] if plo > 0 else None
     for p in ps[plo:phi]:
         body.remove(p)
@@ -590,7 +687,7 @@ def splice_part(path, plo, phi, part_docx, out):
         for p in reversed(new): body.insert(0, copy.deepcopy(p))
     else:
         for p in reversed(new): anchor.addnext(copy.deepcopy(p))
-    _write_doc(path, out, d)
+    _write_doc(path, out, d, styles)
 
 
 def edit_in(e, spec, m):
@@ -829,15 +926,26 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
         shutil.copyfile(DEBUG['work_in'], work); changed_sync = []
     else:
         changed_sync = changed
-    for n in changed_sync:
+
+    def sync_group(ns):
+        """מסנכרן קבוצת עמודים בכתיבה אחת. סורבה - נחלקת לשניים, עד העמוד הבודד שסורב."""
         b = convert(work)
         dix = markers(b)
-        lo = dix[n] + 1
-        hi = dix[n + 1] if n + 1 < len(dix) else len(b)
+        ranges = []
+        for n in ns:
+            hi = dix[n + 1] if n + 1 < len(dix) else len(b)
+            rs = first_page_ranges(A[n], W0[n], dix[n], hi) if n == 0 else [(dix[n] + 1, hi, items_of_page(A[n]))]
+            ranges += [(lo, hi_, sync_target(t, b)) for lo, hi_, t in rs]
         try:
-            WA.sync_to_target(work, m, [(lo, hi, sync_target(items_of_page(A[n]), b))], log=lambda *a: None)
+            WA.sync_to_target(work, m, ranges, log=lambda *a: None)
         except WA.Refused as e:
-            failed_sync.append((n, A[n]['daf'], str(e)[:160]))
+            if len(ns) == 1:
+                failed_sync.append((ns[0], A[ns[0]]['daf'], str(e)[:160]))
+                return
+            h = len(ns) // 2
+            sync_group(ns[:h]); sync_group(ns[h:])
+    for k in range(0, len(changed_sync), 12):
+        sync_group(changed_sync[k:k + 12])
     if failed_sync:
         log('%s: %d עמודים לא סונכרנו: %s' % (m, len(failed_sync), ', '.join(d for _, d, _ in failed_sync[:20])))
     if DEBUG.get('work_out'):
@@ -849,7 +957,7 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
             rec.update(result='נכשל', why='אחרי הסנכרון מספר העמודים השתנה (%d מול %d)' % (len(N), len(A)))
             log('%s: %s' % (m, rec['why']))
             return rec
-        bad = [n for n in range(len(A)) if n not in reverted and not same_page(N[n], A[n])]
+        bad = [n for n in range(len(A)) if n not in reverted and not same_shown(A[n], N[n])]
         DEBUG.setdefault('N', N)
         if DEBUG.get('stop_after_sync'):
             import pickle; shutil.copyfile(work, DEBUG['stop_after_sync'] + '.docx')
@@ -900,17 +1008,19 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
                     remain.append(ne); rekeyed.append((e, ne))
                 else:
                     remain.append(e)
-            V, _ = view(work, slug, m, dict(raw, edits=remain))
+            # 22.12.2026: גם התלושות נשארות בשכבה, והאתר ייבנה מן הספר החדש יחד איתן. בנוסח החדש תלושה עלולה למצוא
+            # פתאום את מקומה ולשנות את מה שהמנהל רואה (מגילה כח.). לכן הן בשער, ועמוד שהשתנה בגללן חוזר לנוסחו.
+            V, _ = view(work, slug, m, dict(raw, edits=remain + lost))
             if len(V) != len(A):
                 diff = ['מספר העמודים']; break
-            badn = [n for n in range(len(A)) if not same_page(V[n], A[n])]
+            badn = [n for n in range(len(A)) if not same_shown(A[n], V[n])]
             diff = [A[n]['daf'] for n in badn]
             if not badn:
                 break
             newb = []
             # 18.11.2026: אם השכנים הקרובים כבר חזרו והעמוד עדיין שונה, מרחיבים לשכנים רחוקים יותר (עריכת מבנה
             # שנרשמה על עמוד סמוך). עד כאן נעצר כאן כל הקיפול בגלל עמוד אחד (ברכות ז:, 18.11)
-            for rad in (1, 2, 3):
+            for rad in (0, 1, 2, 3):
                 newb = sorted({j for n in badn for j in range(n - rad, n + rad + 1) if 0 <= j < len(A)} - reverted)
                 if newb:
                     break
@@ -922,7 +1032,7 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
         rdaf = {A[n]['daf'] for n in reverted}
         gdiff = []
         if diff and len(V) == len(A):
-            for n in [n for n in range(len(A)) if not same_page(V[n], A[n])][:6]:
+            for n in [n for n in range(len(A)) if not same_shown(A[n], V[n])][:6]:
                 a_, b_ = json.loads(page_sig(A[n])), json.loads(page_sig(V[n]))
                 for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [json.dumps(x, ensure_ascii=False) for x in a_], [json.dumps(x, ensure_ascii=False) for x in b_], autojunk=False).get_opcodes():
                     if op != 'equal':
@@ -932,7 +1042,7 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
         # הכרעת מיכאל 18.11.2026: עמוד שנשאר שונה אחרי שהוא ושכניו חזרו לנוסחם (הספר שם כמו אתמול, וההבדל בא
         # מהחלה חוזרת של השכבה) אינו עוצר את כל המסכת. עד 3 עמודים כאלה - מקפלים, והם נרשמים לעיונו
         # ב-data/fold/gate-diff/<מסכת>.json. מספר עמודים שונה, או עמוד שלא חזר - נכשל כמו קודם.
-        badn_all = [n for n in range(len(A)) if len(V) == len(A) and not same_page(V[n], A[n])]
+        badn_all = [n for n in range(len(A)) if len(V) == len(A) and not same_shown(A[n], V[n])]
         if diff and len(V) == len(A) and len(badn_all) <= 3 and all(n in reverted for n in badn_all):
             rec['gate_diff'] = diff[:]
             if not dry:
@@ -949,10 +1059,11 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
             log('%s: %s' % (m, rec['why']))
             return rec
         d0, d1 = C.adjacent_dups(docx), C.adjacent_dups(work)
-        if d1 > d0:
+        dnew = dup_pages_new(docx, work, A) if d1 > d0 else []
+        if dnew:
             # 18.11.2026: העמודים שבהם נוספו כפולות חוזרים לנוסחם (עם שכניהם), והעריכות שבהם נשארות בשכבה.
             # עד כאן נכשל כל הקיפול של המסכת (שבת: 2 לפני, 5 אחרי), ואלפי עריכות נשארו בשכבה ונטענו בכל כניסה.
-            newd = sorted({j for n in dup_pages_new(docx, work) for j in (n - 1, n, n + 1) if 0 <= j < len(A)} - reverted)
+            newd = sorted({j for n in dnew for j in (n - 1, n, n + 1) if 0 <= j < len(A)} - reverted)
             if newd and _outer < 3:
                 log('%s: פסקאות צמודות כפולות %d לפני, %d אחרי - חוזרים: %s' % (m, d0, d1, ', '.join(A[n]['daf'] for n in newd[:20])))
                 revert_pages(docx, work, newd)
@@ -1259,7 +1370,7 @@ def fold_parts(slugs, parts, dry=False, log=print):
         A, _ = view(None, s, m, dict(a0['raw'], edits=sorted(x['allx'], key=lambda e: e.get('t') or 0)), blocks=whole_blocks(s, m, parts[s], {}))
         V, _ = view(None, s, m, dict(a0['raw'], edits=sorted(rem, key=lambda e: e.get('t') or 0)),
                     blocks=whole_blocks(s, m, parts[s], x['ovr']))
-        diff = ['מספר העמודים'] if len(A) != len(V) else [A[n]['daf'] for n in range(len(A)) if not same_page(A[n], V[n])]
+        diff = ['מספר העמודים'] if len(A) != len(V) else [A[n]['daf'] for n in range(len(A)) if not same_shown(A[n], V[n])]
         log('%s: בדיקת המסכת השלמה: %s' % (m, ('%d עמודים שונים (%s)' % (len(diff), ', '.join(diff[:12]))) if diff else 'זהה בכל %d העמודים' % len(A)))
         DEBUG.setdefault('whole', {})[s] = {'A': A, 'V': V, 'x': x}
         # פרומפט 112 (6.12.2026): הכרעת מיכאל מ-18.11 (CLAUDE.md סעיף ג) גם בבדיקת המסכת השלמה של מסכת מפוצלת.

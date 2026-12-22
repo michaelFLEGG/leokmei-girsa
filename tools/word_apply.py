@@ -2400,13 +2400,27 @@ def sync_type(x):
     return x['t']
 
 
+_SYNC_PS_ROLE = {'body-hr': 'רקע והסבר', 'body-in': 'פיסקת תשובה', 'body-sp': 'רווח לפני', 'body-nk': 'נקודה'}
+
+
+def _sync_ps(style):
+    """סגנון הפסקה לפי מה שהדף מציג (22.12.2026): כמה שמות בוורד הם אותה מחלקה בדף ("הסבר" ו"רקע והסבר", "רגיל ורווח"
+    ו"רווח לפני", List Paragraph ו"פיסקת תשובה"). עד כאן הושוו שמות, פסקה כזאת נראתה גוף רגיל, וסגנונה לא התחלף."""
+    import styles_map
+    return _SYNC_PS_ROLE.get(styles_map.ROLE.get(style or '')) or (style if style in SYNC_PS else None)
+
+
+# הקיפול מדליק (fold.py): ניקוד שהמנהל רואה במשנה נכתב לספר גם כשהשורה הישנה לא נוקדה
+SYNC_KEEP_NIKUD = False
+
+
 def sync_key(t, text, ps=None):
     p = _sync_nw(re.sub('[\u0591-\u05c7]', '', text or ''))
     if t == 'M':
         p = re.sub(r'^[א-ת]{1,2}\. ', '', p)
         return t + ' ' + re.sub(r'[\s,.;:!?\'"\-\u2013\u2014()\[\]]+', '', p)
-    if t == 'L' and ps in SYNC_PS:
-        t = 'L/' + ps
+    if t == 'L' and _sync_ps(ps):
+        t = 'L/' + _sync_ps(ps)
     if t in ('D', 'H'):
         p = re.sub(r'^[א-ת]{1,2}\. ', '', p)
     return t + ' ' + p
@@ -2437,34 +2451,76 @@ from copy import deepcopy as deepcopy_
 _CS_REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'input', 'docx', 'ברכות בר מצוה יהודה.docx')
 
 
-def _copy_cstyle(styles_xml, name):
-    """מעתיק את הגדרת סגנון התו name מקובץ ברכות אל styles_xml. מחזיר xml חדש, או None אם לא נמצא."""
-    try:
-        zr = zipfile.ZipFile(_CS_REF)
-        ref = etree.fromstring(zr.read('word/styles.xml'))
-        zr.close()
-    except Exception:
-        return None
+# ספרים שמהם מושאל סגנון שחסר בספר, לפי הסדר: הראשון שבו הוא מוגדר
+_STYLE_REFS = ('ברכות בר מצוה יהודה.docx', 'שיננא פסחים ניסן פו.docx', 'שיננא קידושין.docx', 'נדרים שיננא לאוקמי גירסא ערה פו.docx')
+
+
+def _copy_style(styles_xml, name, typ='character'):
+    """מעתיק את הגדרת הסגנון name (typ: character או paragraph) מספר אחר אל styles_xml. מחזיר xml חדש, או None
+    אם לא נמצא. מזהי הסגנונות שונים מקובץ לקובץ (אותו מזהה הוא סגנון אחר), ולכן basedOn מתורגם לפי השם."""
+    name_of = lambda st: (st.find('w:name', ns).get(W + 'val') if st.find('w:name', ns) is not None else None)
+    d = os.path.dirname(_CS_REF)
     src = None
-    for st in ref.findall('w:style', ns):
-        nm = st.find('w:name', ns)
-        if st.get(W + 'type') == 'character' and nm is not None and nm.get(W + 'val') == name:
-            src = deepcopy_(st)
+    for f in _STYLE_REFS:
+        try:
+            with zipfile.ZipFile(os.path.join(d, f)) as zr:
+                ref = etree.fromstring(zr.read('word/styles.xml'))
+        except Exception:
+            continue
+        refs = ref.findall('w:style', ns)
+        src = next((deepcopy_(st) for st in refs if st.get(W + 'type') == typ and name_of(st) == name), None)
+        if src is not None:
+            ref_name = {st.get(W + 'styleId'): name_of(st) for st in refs}
             break
+    if src is None and (typ, name) == ('character', 'מפרשים'):
+        # אינו מוגדר באף ספר: נוצר כמו שהאתר מציג אותו
+        src, ref_name = etree.fromstring(
+            '<w:style xmlns:w="%s" w:type="character" w:customStyle="1" w:styleId="MefarshimCS"><w:name w:val="מפרשים"/>'
+            '<w:qFormat/><w:rPr><w:color w:val="6A4A1F"/></w:rPr></w:style>' % W[1:-1]), {}
     if src is None:
         return None
     root = etree.fromstring(styles_xml)
-    ids = {st.get(W + 'styleId') for st in root.findall('w:style', ns)}
+    here = root.findall('w:style', ns)
+    ids = {st.get(W + 'styleId') for st in here}
+    by_name = {(st.get(W + 'type'), name_of(st)): st.get(W + 'styleId') for st in here}
     sid = src.get(W + 'styleId') or 'HesberCS'
     while sid in ids:
         sid += '1'
     src.set(W + 'styleId', sid)
-    for tag in ('basedOn', 'link', 'next'):
+    for tag in ('link', 'next'):
         for el in src.findall('w:' + tag, ns):
-            if el.get(W + 'val') not in ids:
-                src.remove(el)
+            src.remove(el)
+    for el in src.findall('w:basedOn', ns):
+        base = by_name.get((typ, ref_name.get(el.get(W + 'val')))) or by_name.get((typ, 'Normal'))
+        if base:
+            el.set(W + 'val', base)
+        else:
+            src.remove(el)
     root.append(src)
     return etree.tostring(root, xml_declaration=True, encoding='UTF-8', standalone=True)
+
+
+def _fit_frame(styles_xml, name, doc):
+    """סגנון חלון (מסגרת) שהועתק מספר ברוחב אחר: מקומו נקבע מיד אחרי טור הטקסט של הספר הזה (58 יחידות, כמו בברכות)."""
+    w = [(sz, mg) for sz, mg in ((s.find('w:pgSz', ns), s.find('w:pgMar', ns)) for s in doc.iter(W + 'sectPr'))
+         if sz is not None and mg is not None]
+    root = etree.fromstring(styles_xml)
+    fr = next((st.find('w:pPr/w:framePr', ns) for st in root.findall('w:style', ns)
+               if st.find('w:name', ns) is not None and st.find('w:name', ns).get(W + 'val') == name), None)
+    if fr is None or not w or fr.get(W + 'hAnchor') != 'text':
+        return styles_xml
+    sz, mg = w[-1]
+    fr.set(W + 'x', str(int(sz.get(W + 'w')) - int(mg.get(W + 'left')) - int(mg.get(W + 'right')) + 58))
+    return etree.tostring(root, xml_declaration=True, encoding='UTF-8', standalone=True)
+
+
+def _new_style_name(item, side):
+    """סגנון הפסקה של פריט יעד שנכתב כפסקה חדשה."""
+    if item['t'] == 'D':
+        return 'משניות כותרת' if item.get('mk') else "ד''ה משנה"
+    if item['t'] == 'S':
+        return side
+    return SYNC_NEW_STYLE.get(item['t']) or item.get('ps') or 'Normal'
 
 
 def sync_to_target(path, masechet, ranges, log=print, dry=False):
@@ -2480,16 +2536,51 @@ def sync_to_target(path, masechet, ranges, log=print, dry=False):
     styles_xml = z.read('word/styles.xml')
     z.close()
     sids = _style_ids(styles_xml)
-    # 18.11.2026: סגנון התו "רקע והסבר" (Ctrl+4) חסר בחלק מקובצי המסכתות (ערכין: לא שימש מעולם; תענית, יומא ועוד: אינו
-    # מוגדר כלל). בלעדיו כתיבת הסגנון לספר נפלה בשקט. הוא מועתק כמות שהוא מקובץ ברכות, שבו הוא מוגדר ושגור.
+    # כותרת צד חדשה: בסגנון הרגיל, ואם אינו מוגדר בספר הזה - בסגנון כותרת הצד השגור בו (כתובות: "דף בצד תוכן")
+    side = SYNC_NEW_STYLE['S']
+    if side not in sids:
+        own = [b['style'] for b in blocks if SYNC_TYPE.get(b['style']) == 'S']
+        if own:
+            side = max(set(own), key=own.count)
+    # סגנון שהיעד צריך ואינו מוגדר בספר (18.11.2026 סגנון תו ההסבר; 22.12.2026 כל הסגנונות: ביומא אין "חלון 3", ובאחת
+    # עשרה מסכתות אין "רווח לפני") מועתק מספר אחר. בלעדיו הפסקה נכתבה Normal, והשער החזיר את העמוד בכל לילה.
     styles_new = None
-    hsn = _SYNC_CS.get('hs')
-    if hsn and hsn not in sids:
-        styles_new = _copy_cstyle(styles_xml, hsn)
-        if styles_new is not None:
-            styles_xml = styles_new
-            sids = _style_ids(styles_xml)
-            log('נוסף לקובץ סגנון התו "%s"' % hsn)
+    need = []
+    for _lo, _hi, target in ranges:
+        for x in target:
+            need.append(('paragraph', _new_style_name(x, side)))
+            mish = x.get('ps') == 'משניות' or bool(x.get('mk'))
+            for _t, c in sync_runs(x['m']):
+                if c and c != 'b':
+                    need.append(('character', c, mish))
+    import styles_map
+
+    def cs_names(c, mish):
+        """שמות סגנון התו של המחלקה c, המועדף ראשון. במגילה, בשקלים ובסוכה "הסבר" הוא סגנון פסקה, ולכן נבחר שם אחר."""
+        first = [(_SYNC_CS_MISHNA.get(c) if mish else None), _SYNC_CS.get(c)]
+        return list(dict.fromkeys([n for n in first if n] + [n for n, k in styles_map.CS.items() if k == c]))
+
+    def cs_id(c, mish):
+        return next((sids[n][0] for n in cs_names(c, mish) if n in sids and sids[n][1] == 'character'), None)
+
+    for typ, key, *mish in dict.fromkeys(need):
+        if typ == 'character':
+            if cs_id(key, mish[0]):
+                continue
+            names = cs_names(key, mish[0])
+        else:
+            names = [key]
+        for nm in names:
+            if nm == 'Normal' or nm in sids:
+                continue
+            got = _copy_style(styles_xml, nm, typ)
+            if got is not None:
+                if typ == 'paragraph':
+                    got = _fit_frame(got, nm, doc)
+                styles_new = styles_xml = got
+                sids = _style_ids(styles_xml)
+                log('נוסף לקובץ הסגנון "%s"' % nm)
+                break
     ps_all = doc.find('w:body', ns).findall('w:p', ns)
     pof = lambda i: ps_all[pmapd[i]]
 
@@ -2524,20 +2615,22 @@ def sync_to_target(path, masechet, ranges, log=print, dry=False):
                 continue
             rp = base_rpr(rpr0)
             if cls and cls != 'b':
-                nm = (_SYNC_CS_MISHNA.get(cls) if mishna else None) or _SYNC_CS.get(cls)
-                if nm and nm in sids:
-                    st = etree.Element(W + 'rStyle'); st.set(W + 'val', sids[nm][0])
+                sid = cs_id(cls, mishna)
+                if sid:
+                    st = etree.Element(W + 'rStyle'); st.set(W + 'val', sid)
                     rp.insert(0, st)
             if cls == 'b':
                 rp.append(etree.Element(W + 'b')); rp.append(etree.Element(W + 'bCs'))
             out.append(_mkrun(text, rp if len(rp) else None))
         return out
 
-    id2name = {}
+    id2name, framed = {}, set()
     for st_ in etree.fromstring(styles_xml).findall('w:style', ns):
         nm_ = st_.find('w:name', ns)
         if nm_ is not None:
             id2name[st_.get(W + 'styleId')] = nm_.get(W + 'val')
+            if st_.find('w:pPr/w:framePr', ns) is not None:
+                framed.add(nm_.get(W + 'val'))
 
     def rewrite(p, item, mishna):
         """מחליף את תוכן הפסקה (שומר pPr, סימניות, ומספר קטע שבראשה)"""
@@ -2553,7 +2646,7 @@ def sync_to_target(path, masechet, ranges, log=print, dry=False):
                 rpr0 = rp
         rpr0 = deepcopy(rpr0) if rpr0 is not None else None
         old_txt = ''.join(_run_text(r) for r in p.iter(W + 'r'))
-        if sync_type(item) == 'M' and not re.search('[\u05b0-\u05bc\u05c1\u05c2]', old_txt):
+        if sync_type(item) == 'M' and not SYNC_KEEP_NIKUD and not re.search('[\u05b0-\u05bc\u05c1\u05c2]', old_txt):
             item = dict(item, m=re.sub('[\u0591-\u05c7]', '', item['m']))
         for ch in list(p):
             if ch.tag in (W + 'pPr', W + 'bookmarkStart', W + 'bookmarkEnd'):
@@ -2564,32 +2657,49 @@ def sync_to_target(path, masechet, ranges, log=print, dry=False):
         for r in make_runs(item['m'], rpr0, mishna):
             p.append(r)
         if item['t'] == 'L':
-            want = item.get('ps') if item.get('ps') in SYNC_PS else None
+            want = item.get('ps') if _sync_ps(item.get('ps')) else None
             ppr = p.find('w:pPr', ns)
             cur = ppr.find('w:pStyle', ns) if ppr is not None else None
             curname = id2name.get(cur.get(W + 'val')) if cur is not None else 'Normal'
-            if want and curname != want and want in sids:
+            if want and _sync_ps(curname) != _sync_ps(want) and want in sids:
                 if ppr is None:
                     ppr = etree.Element(W + 'pPr'); p.insert(0, ppr)
                 if cur is None:
                     cur = etree.Element(W + 'pStyle'); ppr.insert(0, cur)
                 cur.set(W + 'val', sids[want][0])
-            elif not want and curname in SYNC_PS and cur is not None:
+            elif not want and _sync_ps(curname) and cur is not None:
                 cur.set(W + 'val', sids['Normal'][0] if 'Normal' in sids else 'Normal')
 
     def new_para(item):
-        st = SYNC_NEW_STYLE.get(item['t']) or item.get('ps') or 'Normal'
-        if item['t'] == 'D':
-            st = 'משניות כותרת' if item.get('mk') else "ד''ה משנה"
-        if st not in tmpl:
+        st = _new_style_name(item, side)
+        if st in tmpl:
+            ppr, rpr = tmpl[st]
+        elif st in sids and sids[st][1] == 'paragraph':
+            # הסגנון מוגדר בספר, ועדיין אין בו פסקה שתשמש תבנית
+            ppr, rpr = etree.Element(W + 'pPr'), etree.Element(W + 'rPr')
+            etree.SubElement(ppr, W + 'pStyle').set(W + 'val', sids[st][0])
+            if st in framed:
+                # כמו בכל פסקת חלון שבספרים: המסגרת נרשמת גם בפסקה, ומקומה בא מן הסגנון
+                etree.SubElement(ppr, W + 'framePr').set(W + 'wrap', 'notBeside')
+            etree.SubElement(etree.SubElement(ppr, W + 'rPr'), W + 'rtl')
+            etree.SubElement(rpr, W + 'rtl')
+        else:
             st = 'Normal'
-        ppr, rpr = tmpl[st]
+            ppr, rpr = tmpl[st]
         p = etree.Element(W + 'p')
         if ppr is not None:
             p.append(deepcopy(ppr))
         for r in make_runs(item['m'], rpr, st.startswith('משני')):
             p.append(r)
         return p
+
+    def joined_before(p):
+        """הפסקאות שלפני p שסימן הפסקה שלהן נמחק במעקב: ההמרה מאחדת אותן עם p לפסקה אחת (docx2json). מי שמשכתב או
+        מוחק את p מוחק גם אותן, אחרת נוסחן הישן נדבק לחדש (סוכה ב: ו-ט., 22.12.2026)."""
+        out, q = [], p.getprevious()
+        while q is not None and q.tag == W + 'p' and q.find('w:pPr/w:rPr/w:del', ns) is not None:
+            out.append(q); q = q.getprevious()
+        return out
 
     rep = {'replaced': 0, 'deleted': 0, 'inserted': 0, 'ranges': []}
     expect_keys = []
@@ -2600,18 +2710,31 @@ def sync_to_target(path, masechet, ranges, log=print, dry=False):
             if op == 'equal':
                 continue
             olds = [pof(have[k][0]) for k in range(a1, a2)]
+            # חציצה שנמחקת, ואחריה חציצה צמודה שאינה פריט להשוואה (fold.sync_plan): שתיהן אותו עיטור, ונמחקות יחד
+            seen = {i for i, _t in have}
+            twins = []
+            for k in range(a1, a2):
+                j = have[k][0] + 1
+                while have[k][1] == 'X:חציצה' and j < hi and j not in seen and _sync_block_type(blocks[j]) == 'X:חציצה':
+                    twins.append(pof(j)); j += 1
             news = target[b1:b2]
             same_types = op == 'replace' and [have[k][1] for k in range(a1, a2)] == [sync_type(x) for x in news]
             if same_types:
                 for k, item in zip(range(a1, a2), news):
+                    for q in joined_before(pof(have[k][0])):
+                        q.getparent().remove(q)
                     rewrite(pof(have[k][0]), item, blocks[have[k][0]]['style'].startswith('משני'))
                     rep['replaced'] += 1
                 continue
             # מקום ההוספה: לפני הפסקה הראשונה שנמחקת, או אחרי הפסקה האחרונה התואמת שלפני
+            for p in olds + twins:
+                for q in joined_before(p):
+                    q.getparent().remove(q)
             if olds:
                 anchor, before = olds[0], True
             elif a1 < len(have):
                 anchor, before = pof(have[a1][0]), True
+                anchor = (joined_before(anchor) or [anchor])[-1]
             else:
                 anchor, before = pof(have[a1 - 1][0]), False
             newps = [new_para(x) for x in news]
@@ -2621,7 +2744,7 @@ def sync_to_target(path, masechet, ranges, log=print, dry=False):
             else:
                 for np_ in reversed(newps):
                     anchor.addnext(np_)
-            for p in olds:
+            for p in olds + twins:
                 p.getparent().remove(p)
             rep['deleted'] += len(olds); rep['inserted'] += len(newps)
         rep['ranges'].append((lo, hi, len(target)))
@@ -2638,11 +2761,21 @@ def sync_to_target(path, masechet, ranges, log=print, dry=False):
     after = convert(tmp)
     bk_ = [(x['style'], x['text']) for x in blocks]
     ak_ = [(x['style'], x['text']) for x in after]
-    sm = difflib.SequenceMatcher(None, bk_, ak_, autojunk=False)
     mp = {}
     bad = []
+    if len(ranges) == 1:
+        # טווח אחד: מה שלפניו ומה שאחריו נבדקים במקומם. ההשוואה הכללית טועה כשבגבול הטווח חוזר אותו נוסח
+        # ("***", "א."), והעמוד סורב לשווא (סנהדרין פד., 22.12.2026)
+        lo, hi, _t = ranges[0]
+        tail = len(bk_) - hi
+        if len(ak_) >= lo + tail and bk_[:lo] == ak_[:lo] and bk_[hi:] == ak_[len(ak_) - tail:]:
+            ops_ = [('equal', 0, lo, 0, lo), ('replace', lo, hi, lo, len(ak_) - tail), ('equal', hi, len(bk_), len(ak_) - tail, len(ak_))]
+        else:
+            ops_ = difflib.SequenceMatcher(None, bk_, ak_, autojunk=False).get_opcodes()
+    else:
+        ops_ = difflib.SequenceMatcher(None, bk_, ak_, autojunk=False).get_opcodes()
     inr = lambda i: any(lo <= i < hi for lo, hi, _ in ranges)
-    for op, a1, a2, b1, b2 in sm.get_opcodes():
+    for op, a1, a2, b1, b2 in ops_:
         if op == 'equal':
             for k in range(a2 - a1):
                 mp[a1 + k] = b1 + k

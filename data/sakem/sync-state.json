@@ -476,7 +476,13 @@
   "berakhot-s4905-mxyihwvj": "3a81637a9277aa99",
   "berakhot-s887-mxyihrvq": "460c35dd180d72c7",
   "temurah-s2-mxyiosed": "60062ee58efd3aa1",
-  "temurah-s81-mxyioszx": "1f9b7239b93df907"
+  "temurah-s81-mxyioszx": "1f9b7239b93df907",
+  "arakhin-s1507-mxykr27v": "a0409b754fa507c1",
+  "arakhin-s1739-mxykr33d": "01be119561f33ec4",
+  "arakhin-s2205-mxykr3uj": "e9edd48add074281",
+  "arakhin-s520-mxykr0kg": "971a35767f225e7d",
+  "arakhin-s59-mxykqzjv": "fbbe95d32e31df2b",
+  "arakhin-s923-mxykr1fp": "0850ddc90f954a13"
  },
  "jobsPut": {
   "shabbat-p1-round2.json": "shabbat-s1-mwev8jkj",
@@ -658,7 +664,13 @@
   "arakhin-p3-hozer.json": "arakhin-s923-mxykr1fp",
   "arakhin-p5-hozer.json": "arakhin-s1507-mxykr27v",
   "arakhin-p6-hozer.json": "arakhin-s1739-mxykr33d",
-  "arakhin-p8-hozer.json": "arakhin-s2205-mxykr3uj"
+  "arakhin-p8-hozer.json": "arakhin-s2205-mxykr3uj",
+  "arakhin-p4-hozer.json": "arakhin-s1359-mxykxq9w",
+  "arakhin-p9-hozer.json": "arakhin-s2767-mxykxqtt",
+  "temurah-p1-hozer.json": "temurah-s426-mxykxrmb",
+  "temurah-p2-hozer.json": "temurah-s1111-mxykxs7g",
+  "temurah-p3-hozer.json": "temurah-s1234-mxykxsnc",
+  "temurah-p4-hozer.json": "temurah-s1550-mxykxt6a"
  },
  "replaces": {
   "arakhin-s545-mxyhld8o": "arakhin-s545-mxyiopn3",

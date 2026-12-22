@@ -540,7 +540,8 @@
   "taanit-s0-mxyvgc3m": "e7e41a6ecab4a543",
   "taanit-s1129-mxyvgdyb": "96a7a7e5682e6d6e",
   "taanit-s903-mxyvgd7g": "3a77187b3fe76c8a",
-  "taanit-s1708-mxyvtw4q": "5286432421e971ec"
+  "taanit-s1708-mxyvtw4q": "5286432421e971ec",
+  "horayot-s422-mxypz7n8": "de055d8e9951cc5c"
  },
  "jobsPut": {
   "shabbat-p1-round2.json": "shabbat-s1-mwev8jkj",
@@ -796,12 +797,12 @@
   "shekalim-p1-bshas-202612221639.json": "shekalim-s3-mxyxto50",
   "shekalim-p2-bshas-202612221639.json": "shekalim-s242-mxyxtp57",
   "shekalim-p3-bshas-202612221639.json": "shekalim-s501-mxyxtpvy",
-  "megillah-p1-bshas-202612221642.json": "megillah-s3-mxyy0rjb",
-  "shekalim-p4-bshas-202612221639.json": "shekalim-s714-mxyy0sfr",
-  "shekalim-p5-bshas-202612221639.json": "shekalim-s1030-mxyy0t35",
-  "shekalim-p6-bshas-202612221639.json": "shekalim-s1303-mxyy0to9",
-  "shekalim-p7-bshas-202612221639.json": "shekalim-s1632-mxyy0uem",
-  "shekalim-p8-bshas-202612221639.json": "shekalim-s1832-mxyy0uy0"
+  "megillah-p1-bshas-202612221642.json": "megillah-s3-mxyy9teq",
+  "shekalim-p4-bshas-202612221639.json": "shekalim-s714-mxyy9u74",
+  "shekalim-p5-bshas-202612221639.json": "shekalim-s1030-mxyy9urw",
+  "shekalim-p6-bshas-202612221639.json": "shekalim-s1303-mxyy9vei",
+  "shekalim-p7-bshas-202612221639.json": "shekalim-s1632-mxyy9w2n",
+  "shekalim-p8-bshas-202612221639.json": "shekalim-s1832-mxyy9wqa"
  },
  "replaces": {
   "arakhin-s545-mxyhld8o": "arakhin-s545-mxyiopn3",

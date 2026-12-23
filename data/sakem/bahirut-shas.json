@@ -221,5 +221,28 @@
   "backup": "",
   "word": "",
   "at": "2026-12-23T08:27Z"
+ },
+ {
+  "slug": "pesachim",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10"
+  ],
+  "left": [],
+  "changed": 726,
+  "olam": 0,
+  "open": [],
+  "backup": "pesachim-202612230831",
+  "word": "wait",
+  "at": "2026-12-23T08:40Z"
  }
 ]

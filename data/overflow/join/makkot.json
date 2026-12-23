@@ -1,6 +1,6 @@
 {
  "slug": "makkot",
- "made": "2026-12-23 10:32",
+ "made": "2026-12-23 11:21",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -9,8 +9,8 @@
   "label_only": true
  },
  "safe_ok": true,
- "n_pairs": 376,
- "n_measured": 40,
+ "n_pairs": 374,
+ "n_measured": 41,
  "n_safe": 0,
  "n_sugg": 28,
  "skipped": {
@@ -22,12 +22,12 @@
  },
  "perek": {
   "פרק ראשון": {
-   "lines": 297,
+   "lines": 299,
    "half": 31,
    "tail": 12,
    "ptail": 10,
-   "paras": 203,
-   "lines2": 297,
+   "paras": 205,
+   "lines2": 299,
    "half2": 31,
    "tail2": 12,
    "ptail2": 10,
@@ -35,25 +35,25 @@
    "sugg": 4
   },
   "פרק שני": {
-   "lines": 446,
-   "half": 49,
+   "lines": 457,
+   "half": 51,
    "tail": 15,
    "ptail": 11,
-   "paras": 340,
-   "lines2": 446,
-   "half2": 49,
+   "paras": 351,
+   "lines2": 457,
+   "half2": 51,
    "tail2": 15,
    "ptail2": 11,
    "safe": 0,
    "sugg": 9
   },
   "פרק שלישי": {
-   "lines": 712,
+   "lines": 713,
    "half": 70,
    "tail": 20,
    "ptail": 14,
-   "paras": 580,
-   "lines2": 712,
+   "paras": 583,
+   "lines2": 713,
    "half2": 70,
    "tail2": 20,
    "ptail2": 14,

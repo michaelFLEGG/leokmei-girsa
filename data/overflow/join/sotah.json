@@ -1,6 +1,6 @@
 {
  "slug": "sotah",
- "made": "2026-12-21 17:30",
+ "made": "2026-12-23 11:09",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -9,65 +9,65 @@
   "label_only": true
  },
  "safe_ok": true,
- "n_pairs": 1017,
- "n_measured": 75,
+ "n_pairs": 990,
+ "n_measured": 72,
  "n_safe": 0,
- "n_sugg": 42,
+ "n_sugg": 41,
  "skipped": {
   "יחידה שאינה רגילה (m)": 237,
   "פסוק לבדו": 28,
-  "דובר חדש": 148,
-  "דעה/חלופה/קושיה חדשה": 30,
+  "דובר חדש": 140,
+  "דעה/חלופה/קושיה חדשה": 29,
   "פריט ממוספר (דעה אחרת)": 16,
   "דיבור מודגש לבדו (כעין כותרת)": 2
  },
  "perek": {
   "פרק ראשון": {
-   "lines": 910,
-   "half": 80,
+   "lines": 944,
+   "half": 79,
    "tail": 11,
    "ptail": 7,
-   "paras": 699,
-   "lines2": 910,
-   "half2": 80,
+   "paras": 735,
+   "lines2": 944,
+   "half2": 79,
    "tail2": 11,
    "ptail2": 7,
    "safe": 0,
-   "sugg": 18
+   "sugg": 17
   },
   "פרק שני": {
-   "lines": 272,
-   "half": 23,
+   "lines": 271,
+   "half": 22,
    "tail": 6,
    "ptail": 5,
-   "paras": 194,
-   "lines2": 272,
-   "half2": 23,
+   "paras": 195,
+   "lines2": 271,
+   "half2": 22,
    "tail2": 6,
    "ptail2": 5,
    "safe": 0,
    "sugg": 2
   },
   "פרק שלישי": {
-   "lines": 235,
+   "lines": 233,
    "half": 25,
-   "tail": 6,
-   "ptail": 6,
+   "tail": 5,
+   "ptail": 5,
    "paras": 180,
-   "lines2": 235,
+   "lines2": 233,
    "half2": 25,
-   "tail2": 6,
-   "ptail2": 6,
+   "tail2": 5,
+   "ptail2": 5,
    "safe": 0,
    "sugg": 2
   },
   "פרק רביעי": {
-   "lines": 167,
+   "lines": 169,
    "half": 18,
    "tail": 5,
    "ptail": 5,
-   "paras": 136,
-   "lines2": 167,
+   "paras": 138,
+   "lines2": 169,
    "half2": 18,
    "tail2": 5,
    "ptail2": 5,
@@ -75,12 +75,12 @@
    "sugg": 3
   },
   "פרק חמישי": {
-   "lines": 134,
+   "lines": 138,
    "half": 15,
    "tail": 7,
    "ptail": 6,
-   "paras": 102,
-   "lines2": 134,
+   "paras": 106,
+   "lines2": 138,
    "half2": 15,
    "tail2": 7,
    "ptail2": 6,
@@ -88,12 +88,12 @@
    "sugg": 2
   },
   "פרק שישי": {
-   "lines": 48,
+   "lines": 51,
    "half": 2,
    "tail": 0,
    "ptail": 0,
-   "paras": 42,
-   "lines2": 48,
+   "paras": 45,
+   "lines2": 51,
    "half2": 2,
    "tail2": 0,
    "ptail2": 0,
@@ -101,38 +101,38 @@
    "sugg": 1
   },
   "פרק שביעי": {
-   "lines": 590,
-   "half": 41,
+   "lines": 595,
+   "half": 42,
    "tail": 15,
    "ptail": 12,
-   "paras": 399,
-   "lines2": 590,
-   "half2": 41,
+   "paras": 409,
+   "lines2": 595,
+   "half2": 42,
    "tail2": 15,
    "ptail2": 12,
    "safe": 0,
    "sugg": 3
   },
   "פרק שמיני": {
-   "lines": 201,
-   "half": 14,
-   "tail": 4,
+   "lines": 203,
+   "half": 13,
+   "tail": 3,
    "ptail": 3,
-   "paras": 156,
-   "lines2": 201,
-   "half2": 14,
-   "tail2": 4,
+   "paras": 158,
+   "lines2": 203,
+   "half2": 13,
+   "tail2": 3,
    "ptail2": 3,
    "safe": 0,
    "sugg": 6
   },
   "פרק תשיעי": {
-   "lines": 575,
+   "lines": 588,
    "half": 47,
    "tail": 15,
    "ptail": 14,
-   "paras": 416,
-   "lines2": 575,
+   "paras": 430,
+   "lines2": 588,
    "half2": 47,
    "tail2": 15,
    "ptail2": 14,
@@ -1139,70 +1139,6 @@
      1.0,
      1.0,
      0.213
-    ]
-   }
-  },
-  {
-   "key": "u1087.1",
-   "u": 1087,
-   "li": 1,
-   "daf": "יג.",
-   "perek": "פרק ראשון",
-   "level": "sugg",
-   "save": 1,
-   "save_a4": 1,
-   "ft": {
-    "a4-large": {
-     "na": 1,
-     "nb": 2,
-     "nab": 2,
-     "save": 1,
-     "la": 0.702,
-     "lb": 0.39,
-     "lab": 0.932,
-     "room": 0.29800000000000004,
-     "islab": false
-    },
-    "a4ref": {
-     "na": 1,
-     "nb": 2,
-     "nab": 2,
-     "save": 1,
-     "la": 0.646,
-     "lb": 0.274,
-     "lab": 0.9,
-     "room": 0.354,
-     "islab": false
-    }
-   },
-   "a": "אפי' סוסים ואפילו חמורים (מאילו מאילו).",
-   "b": "כיון שהגיעו למערת המכפלה, בא עשו מעכב, א''ל: ממרא קרית הארבע היא חברון",
-   "fa": {
-    "a4-large": [
-     0.702
-    ],
-    "a4ref": [
-     0.646
-    ]
-   },
-   "fb": {
-    "a4-large": [
-     1.0,
-     0.39
-    ],
-    "a4ref": [
-     1.0,
-     0.274
-    ]
-   },
-   "fab": {
-    "a4-large": [
-     1.0,
-     0.932
-    ],
-    "a4ref": [
-     1.0,
-     0.9
     ]
    }
   },

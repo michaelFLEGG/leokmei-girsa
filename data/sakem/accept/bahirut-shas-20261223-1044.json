@@ -1,0 +1,133 @@
+{
+ "slug": "yoma",
+ "jobs": [
+  {
+   "jid": "yoma-s0-mxztlqdz",
+   "before": 18,
+   "accept": 0,
+   "applied": 17,
+   "stale": 0,
+   "keep": 1,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "yoma-s663-mxztlra4",
+   "before": 7,
+   "accept": 0,
+   "applied": 7,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "yoma-s904-mxztlrz3",
+   "before": 15,
+   "accept": 0,
+   "applied": 15,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "yoma-s1463-mxztlspb",
+   "before": 10,
+   "accept": 0,
+   "applied": 10,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "yoma-s1907-mxztltek",
+   "before": 20,
+   "accept": 0,
+   "applied": 20,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "yoma-s2653-mxztlu4n",
+   "before": 8,
+   "accept": 0,
+   "applied": 8,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "yoma-s3013-mxztluqy",
+   "before": 11,
+   "accept": 0,
+   "applied": 11,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "yoma-s3420-mxztlver",
+   "before": 23,
+   "accept": 0,
+   "applied": 20,
+   "stale": 0,
+   "keep": 3,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-23 08:44",
+ "all": [
+  "yoma-s0-mxztlqdz:ready:0/18",
+  "yoma-s663-mxztlra4:ready:0/7",
+  "yoma-s904-mxztlrz3:ready:0/15",
+  "yoma-s1463-mxztlspb:ready:0/10",
+  "yoma-s1907-mxztltek:ready:0/20",
+  "yoma-s2653-mxztlu4n:ready:0/8",
+  "yoma-s3013-mxztluqy:ready:0/11",
+  "yoma-s3420-mxztlver:ready:0/23"
+ ],
+ "after": [
+  "yoma-s0-mxztlqdz:done:18/18",
+  "yoma-s663-mxztlra4:done:7/7",
+  "yoma-s904-mxztlrz3:done:15/15",
+  "yoma-s1463-mxztlspb:done:10/10",
+  "yoma-s1907-mxztltek:done:20/20",
+  "yoma-s2653-mxztlu4n:done:8/8",
+  "yoma-s3013-mxztluqy:done:11/11",
+  "yoma-s3420-mxztlver:done:23/23"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

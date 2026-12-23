@@ -7567,7 +7567,9 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
   /* ---- סנכרון עריכות המנהל בין מכשירים ---- */
   let TOMB=[]; try{TOMB=JSON.parse(localStorage.getItem(TKEY2)||'[]')}catch(e){TOMB=[]}
   let SYNCT=null,SYNCBUSY=false,EDRO=false;
-  function tomb(k){TOMB.push({k,del:1,t:Date.now()});TOMB=TOMB.slice(-300);if(PRNRO)return;try{localStorage.setItem(TKEY2,JSON.stringify(TOMB))}catch(e){}}
+  /* 23.12.2026 (שקלים כב.): ביטול ועריכה חדשה באותו מקום ובאותה אלפית שנייה - השרת בחר בביטול, והכותרת נעלמה. זמן הביטול
+     נלקח מאותו מונה של הקבלה (__SKMT, tools/sakem_ui.js), ולכן הוא אחרי העריכה שהוא מבטל ולפני זו שבאה במקומה */
+  function tomb(k){const t=Math.max(Date.now(),(window.__SKMT||0)+1);window.__SKMT=t;window.__SKMTOMB=1;TOMB.push({k,del:1,t});TOMB=TOMB.slice(-300);if(PRNRO)return;try{localStorage.setItem(TKEY2,JSON.stringify(TOMB))}catch(e){}}
   /* שינוי מבנה (פיצול/איחוי) אין לו מפתח מקום, ומפתחו לסנכרון נגזר מזמנו */
   function edKeys(){ED.forEach(e=>{if(e.op==='struct'&&!e.k)e.k='s'+e.t})}
   /* 18.11.2026 (מהירות): pend - רק מה שטרם פורסם (והמצבות). השרת מאחד לפי מפתח וזמן, ולכן אין צורך לשלוח

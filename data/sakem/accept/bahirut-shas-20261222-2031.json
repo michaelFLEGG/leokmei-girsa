@@ -1,0 +1,133 @@
+{
+ "slug": "shekalim",
+ "jobs": [
+  {
+   "jid": "shekalim-s714-mxyy0sfr",
+   "before": 10,
+   "accept": 0,
+   "applied": 10,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "shekalim-s1030-mxyy0t35",
+   "before": 9,
+   "accept": 0,
+   "applied": 9,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "shekalim-s1303-mxyy0to9",
+   "before": 12,
+   "accept": 0,
+   "applied": 12,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "shekalim-s1632-mxyy0uem",
+   "before": 5,
+   "accept": 0,
+   "applied": 5,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "shekalim-s1832-mxyy0uy0",
+   "before": 6,
+   "accept": 0,
+   "applied": 6,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "shekalim-s242-mxyxtp57",
+   "before": 9,
+   "accept": 0,
+   "applied": 9,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "shekalim-s3-mxyxto50",
+   "before": 7,
+   "accept": 0,
+   "applied": 7,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "shekalim-s501-mxyxtpvy",
+   "before": 7,
+   "accept": 0,
+   "applied": 7,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-22 18:31",
+ "all": [
+  "shekalim-s714-mxyy0sfr:ready:0/10",
+  "shekalim-s1030-mxyy0t35:ready:0/9",
+  "shekalim-s1303-mxyy0to9:ready:0/12",
+  "shekalim-s1632-mxyy0uem:ready:0/5",
+  "shekalim-s1832-mxyy0uy0:ready:0/6",
+  "shekalim-s242-mxyxtp57:ready:0/9",
+  "shekalim-s3-mxyxto50:ready:0/7",
+  "shekalim-s501-mxyxtpvy:ready:0/7"
+ ],
+ "after": [
+  "shekalim-s714-mxyy0sfr:done:10/10",
+  "shekalim-s1030-mxyy0t35:done:9/9",
+  "shekalim-s1303-mxyy0to9:done:12/12",
+  "shekalim-s1632-mxyy0uem:done:5/5",
+  "shekalim-s1832-mxyy0uy0:done:6/6",
+  "shekalim-s242-mxyxtp57:done:9/9",
+  "shekalim-s3-mxyxto50:done:7/7",
+  "shekalim-s501-mxyxtpvy:done:7/7"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

@@ -77,7 +77,7 @@ for SLUG_ in SLUGS:
         b.close()
         continue
     # 22.12.2026: סבב בהירות הש"ס מתקבל רק בדף שמספר העריכה בו אינו חוזר (tools/sakem_ui.js, __SKMT). בדף ישן נעלמו מילים
-    if a.marker and not pg.evaluate("async()=>{for(const s of document.scripts){if(/mas\\.js/.test(s.src)&&(await (await fetch(s.src)).text()).includes('__SKMT'))return true}return false}"):
+    if a.marker and not pg.evaluate("async()=>{for(const s of document.scripts){if(/mas\\.js/.test(s.src)&&(await (await fetch(s.src)).text()).includes('__SKMTOMB'))return true}return false}"):
         print('דילוג: הדף החי עדיין בלי תיקון מספר העריכה (יגיע בבנייה הבאה)')
         rep['skipped'] = 'no-unique-t-in-page'
         b.close()

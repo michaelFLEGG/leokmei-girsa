@@ -1,6 +1,6 @@
 {
  "slug": "bekhorot",
- "made": "2026-12-23 08:05",
+ "made": "2026-12-23 08:31",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -10,7 +10,7 @@
  },
  "safe_ok": true,
  "n_pairs": 1182,
- "n_measured": 210,
+ "n_measured": 211,
  "n_safe": 0,
  "n_sugg": 130,
  "skipped": {
@@ -52,13 +52,13 @@
   },
   "פרק שלישי": {
    "lines": 362,
-   "half": 58,
-   "tail": 15,
+   "half": 59,
+   "tail": 16,
    "ptail": 10,
    "paras": 275,
    "lines2": 362,
-   "half2": 58,
-   "tail2": 15,
+   "half2": 59,
+   "tail2": 16,
    "ptail2": 10,
    "safe": 0,
    "sugg": 10
@@ -90,13 +90,13 @@
    "sugg": 19
   },
   "פרק שישי": {
-   "lines": 433,
-   "half": 53,
+   "lines": 432,
+   "half": 52,
    "tail": 10,
    "ptail": 8,
    "paras": 321,
-   "lines2": 433,
-   "half2": 53,
+   "lines2": 432,
+   "half2": 52,
    "tail2": 10,
    "ptail2": 8,
    "safe": 0,

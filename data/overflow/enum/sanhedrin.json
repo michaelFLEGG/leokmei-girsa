@@ -1,15 +1,5 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-23 08:02",
- "found": 1,
- "applied": 1,
- "liveSkipped": 0,
- "examples": [
-  {
-   "daf": "יח:",
-   "key": "u1313.1",
-   "before": "א. שאלו את ר&#x27; יוסי מיכל אחר מיתת מירב נשאה.",
-   "after": "<i class=\"am\">א.</i> שאלו את ר' יוסי מיכל אחר מיתת מירב נשאה."
-  }
- ]
+ "made": "2026-12-23 08:29",
+ "skipped": "נעולה: sakem-sanhedrin-s1680-mxztknqo.lock"
 }

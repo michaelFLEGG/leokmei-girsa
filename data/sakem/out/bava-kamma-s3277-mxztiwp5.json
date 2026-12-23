@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "jid": "bava-kamma-s3277-mxztiwp5",
+ "slug": "bava-kamma",
+ "title": "בבא קמא פרק חמישי · בהירות הש\"ס (קבלה אוטומטית)",
+ "status": "work",
+ "plan": [
+  {
+   "from": 3277,
+   "to": 4065,
+   "sugya": 1,
+   "title": "כפילות של bava-kamma-s3277-mxzziwk9 (אותו פרק, אותן יחידות) - ללא שינוי"
+  }
+ ],
+ "total": 1,
+ "done": 0,
+ "items": [],
+ "t": 1798064268867
+}

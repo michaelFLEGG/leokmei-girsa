@@ -349,49 +349,6 @@
   "at": "2026-12-23T09:30Z"
  },
  {
-  "slug": "ketubot",
-  "state": "restored",
-  "done": [],
-  "left": [
-   "1",
-   "2",
-   "3",
-   "4",
-   "5",
-   "6",
-   "7",
-   "8",
-   "9",
-   "10",
-   "11",
-   "12",
-   "13"
-  ],
-  "changed": 0,
-  "olam": 0,
-  "open": [
-   "מילים_השתנו_באימות_החי_והוחזרה"
-  ],
-  "backup": "ketubot-202612230933",
-  "word": "",
-  "at": "2026-12-23T09:48Z",
-  "restored": [
-   "ketubot-s1-mxztjnos",
-   "ketubot-s815-mxztjr73",
-   "ketubot-s1369-mxztjrwk",
-   "ketubot-s2061-mxztjsjx",
-   "ketubot-s2703-mxztjta4",
-   "ketubot-s3283-mxztjtzx",
-   "ketubot-s3544-mxztjunz",
-   "ketubot-s3952-mxztjv9r",
-   "ketubot-s4184-mxztjw3g",
-   "ketubot-s4567-mxztjohs",
-   "ketubot-s4766-mxztjp4e",
-   "ketubot-s4987-mxztjpto",
-   "ketubot-s5189-mxztjqit"
-  ]
- },
- {
   "slug": "nedarim",
   "state": "done",
   "done": [
@@ -507,5 +464,85 @@
   "backup": "nazir-202612231017",
   "word": "wait",
   "at": "2026-12-23T11:03Z"
+ },
+ {
+  "slug": "ketubot",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13"
+  ],
+  "left": [],
+  "changed": 585,
+  "olam": 0,
+  "open": [],
+  "backup": "ketubot-202612231107",
+  "word": "wait",
+  "at": "2026-12-23T11:23Z",
+  "restored": [
+   "ketubot-s1-mxztjnos",
+   "ketubot-s815-mxztjr73",
+   "ketubot-s1369-mxztjrwk",
+   "ketubot-s2061-mxztjsjx",
+   "ketubot-s2703-mxztjta4",
+   "ketubot-s3283-mxztjtzx",
+   "ketubot-s3544-mxztjunz",
+   "ketubot-s3952-mxztjv9r",
+   "ketubot-s4184-mxztjw3g",
+   "ketubot-s4567-mxztjohs",
+   "ketubot-s4766-mxztjp4e",
+   "ketubot-s4987-mxztjpto",
+   "ketubot-s5189-mxztjqit"
+  ]
+ },
+ {
+  "slug": "shevuot",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7"
+  ],
+  "left": [],
+  "changed": 332,
+  "olam": 0,
+  "open": [],
+  "backup": "shevuot-202612231115",
+  "word": "wait",
+  "at": "2026-12-23T11:23Z"
+ },
+ {
+  "slug": "makkot",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3"
+  ],
+  "left": [],
+  "changed": 136,
+  "olam": 0,
+  "open": [
+   "פרק 1 קטע 6: 2 שורות לא נכנסו לאתר",
+   "פרק 1 קטע 8: 1 שורות לא נכנסו לאתר"
+  ],
+  "backup": "makkot-202612231113",
+  "word": "wait",
+  "at": "2026-12-23T11:23Z"
  }
 ]

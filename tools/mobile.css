@@ -34,6 +34,9 @@ body.ed #mtop,body.ed #mbot,body.ed #mprog{display:none!important}
   -webkit-tap-highlight-color:transparent;position:relative;overflow:hidden}
 #mbot button .ic{width:24px;height:24px;stroke-width:1.8}
 #mbot button.on{color:#f9e08a}
+/* 23.12.2026: "להורדה" בולט בזהב. שבעה כפתורים בשורה - רווח קטן יותר בטלפון */
+#mbot button[data-a="dl"]{background:linear-gradient(180deg,#f0cf74,#d1a23a);color:#1d1a16;font-weight:700}
+html.dev-phone #mbot{gap:4px;padding-inline:5px}html.dev-phone #mbot button{font-size:12.5px;padding-inline:0}
 #mbot button:disabled{opacity:.4}
 #mbot button::after,#mtop button::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(249,224,138,.55),transparent 70%);opacity:0;pointer-events:none}
 #mbot button.flash::after,#mtop button.flash::after{animation:mflash .35s ease-out}

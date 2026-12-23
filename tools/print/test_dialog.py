@@ -37,10 +37,8 @@ def main():
         pg.goto('http://%s/%s.html' % (HOST, a.slug), wait_until='domcontentloaded', timeout=120000)
         pg.wait_for_selector('#prbtn', state='attached', timeout=60000)
         pg.wait_for_timeout(2500)
-        # פרומפט 28: "הדפסה" עבר לתפריט "עוד" בסרגל
-        if pg.locator('#morebtn').count():
-            pg.click('#morebtn')
-        pg.click('#prbtn')
+        # 23.12.2026: כפתור "הדפסה" נראה למנהל בלבד (לגולש - "להורדה"), ולכן החלון נפתח ישירות
+        pg.evaluate('prnOpen()')
         pg.wait_for_selector('#prnd.open', timeout=10000)
         out = {}
         out['title'] = pg.inner_text('#prnd h2')

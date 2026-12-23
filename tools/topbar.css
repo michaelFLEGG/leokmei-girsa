@@ -39,6 +39,18 @@ body.ed .bar .where .wsep{display:none}
 .bar .ib.stk .ic{width:19px;height:19px}
 .bar .ib.stk .t{display:block!important;font:600 12.5px/1.05 var(--ui);letter-spacing:0;white-space:nowrap}
 .bar .tools>.dd{position:relative;display:inline-flex}
+/* 23.12.2026: "להורדה" - הכפתור הבולט היחיד בסרגל: זהב מלא, והכיתוב נראה תמיד (למנהל ובמסך צר - קטן יותר) */
+.bar #dlbtn{display:inline-flex;align-items:center;gap:6px;flex:none;height:36px;padding:0 13px;margin-inline:5px;border-radius:999px;border:1px solid var(--gold-100,#f9e08a);
+  background:linear-gradient(180deg,#f0cf74,#d1a23a);color:#1d1a16;font:700 16px/1 var(--ui);white-space:nowrap}
+.bar #dlbtn:hover{background:linear-gradient(180deg,#f9e08a,#e0b550);color:#1d1a16}
+.bar #dlbtn .ic{width:18px;height:18px;stroke-width:2.2}
+body.ed .bar #dlbtn{display:none}
+html.dev-phone .bar #dlbtn,html.dev-tab .bar #dlbtn{display:none}
+@media (max-width:960px){.bar #dlbtn{height:32px;padding:0 9px;margin-inline:2px;font-size:14.5px;gap:4px}}
+@media (min-width:701px) and (max-width:960px){.bar .brand,.bar #lkshbtn{display:none}}
+@media (max-width:880px){.bar #dlbtn .ic{display:none}}
+@media (min-width:701px) and (max-width:755px){.bar .tbpill{display:none}}
+html.tb-a2 .bar #dlbtn{padding:0 9px;margin-inline:2px}html.tb-a2 .bar #dlbtn .ic{display:none}
 /* תוס': החץ של תפריט האופנים - קטן, בפינה, ואינו מוסיף רוחב */
 .bar #tosbtn.stk .tsdd{position:absolute;top:1px;inset-inline-end:1px;font-size:10px;line-height:1;opacity:.75}
 .bar #tosbtn.stk .tsmi{position:absolute;top:3px;inset-inline-start:4px}

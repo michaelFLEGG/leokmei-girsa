@@ -24,7 +24,7 @@
       '<button type="button" class="msr" id="msr" aria-label="חיפוש">' + ic('search') + '</button>';
     var p0 = document.createElement('div'); p0.id = 'mprog'; p0.innerHTML = '<i></i>';
     var b0 = document.createElement('nav'); b0.id = 'mbot'; b0.setAttribute('aria-label', 'ניווט');
-    var BTN0 = [['shas', 'home', 'בית'], ['prev', 'right', 'דף קודם'], ['next', 'left', 'דף הבא'], ['src', 'book', 'גמרא'], ['tos', 'list', 'תוס&#39;'], ['more', 'dots', 'עוד']];
+    var BTN0 = [['shas', 'home', 'בית'], ['prev', 'right', 'דף קודם'], ['next', 'left', 'דף הבא'], ['src', 'book', 'גמרא'], ['tos', 'list', 'תוס&#39;'], ['dl', 'download', 'להורדה'], ['more', 'dots', 'עוד']];
     b0.innerHTML = BTN0.map(function (b) { return '<button type="button" data-a="' + b[0] + '">' + ic(b[1]) + '<span>' + b[2] + '</span></button>'; }).join('');
     var s0 = document.createElement('div'); s0.id = 'mscrim';
     var h0 = document.createElement('div'); h0.id = 'msheet'; h0.setAttribute('role', 'dialog'); h0.setAttribute('aria-modal', 'true');
@@ -174,7 +174,7 @@
     items.push(['search', 'search', 'חיפוש']);
     items.push(['my', 'clock', 'המקום שלי וההספק']);
     items.push(['share', 'share', 'שיתוף הדף']);
-    if ($('#prbtn')) items.push(['prn', 'print', 'הדפסה ל-PDF']);
+    try { if ($('#prbtn') && typeof isAdmin === 'function' && isAdmin()) items.push(['prn', 'print', 'הדפסה ל-PDF']); } catch (e) { }
     try { if ($('#prbtn') && typeof isAdmin === 'function' && isAdmin()) items.push(['book', 'print', 'הדפס לחוברת']); } catch (e) { }
     items.push(['toc', 'list', 'תוכן עניינים']);
     /* פרומפט 81: חזרה מהירה (tools/review_ui.js) */
@@ -269,6 +269,7 @@
       if (typeof tosBtn === 'function') { tosBtn(); }
       else { try { toast('עדיין אין תוס\' במסכת זו', 3500); } catch (x) { } }
     }
+    else if (a === 'dl') { if (window.dlOpen) dlOpen(); }
     else if (a === 'more') moreSheet();
   });
   top.addEventListener('click', function (e) {

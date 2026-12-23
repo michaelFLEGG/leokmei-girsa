@@ -3015,6 +3015,104 @@
       var r=PRD.querySelector('input[name=prt][value=amud]');if(r)r.checked=true;
       PRD.classList.add('open');
       prnSync()};
+    /* ---- "להורדה" (23.12.2026, מיכאל: "שלא יהיה מצב של הדפסה, אלא כפתור בולט שכתוב עליו להורדה, מורידים את הקובץ ובזה תם הטקס") ----
+       פרק שלם בלבד, A4 בשני טורים, עם תוספות או בלי. מוריד את הקובץ שכבר מוכן באתר (פרומפט 115, print/<מסכת>/...), בלי חלון
+       הדפסה ובלי עימוד בדפדפן. אין כאן השוואת חתימה: אחרי עריכה יורד הנוסח המוכן האחרון, עד שהתור בענן מחליף אותו.
+       הגבלת המבקר (פרק אחד ביום) והרישום בנתוני ההדפסות - כמו בהדפסה. */
+    var DLD=null,DLM=null,DLP=null,DLBUSY=0;
+    var DL_MSG='אפשר להוריד פרק אחד ביום. מחר אפשר להוריד פרק נוסף.';
+    function dlCss(){
+      prnCss();if(document.getElementById('dl-css'))return;
+      var c=document.createElement('style');c.id='dl-css';
+      var X='html body #dlnd';
+      c.textContent=
+        X+'{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(10,20,40,.55);direction:rtl}'+
+        X+'.open{display:flex}'+
+        X+' .dbox{background:var(--paper,#fbf8f1);color:var(--ink,#1d1a16);width:min(25em,92vw);max-height:92vh;overflow:auto;border-radius:12px;border:1px solid #c9bfa6;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:1.1em 1.3em 1.2em;font-size:17px;line-height:1.5;text-align:center}'+
+        X+' h2{margin:0 0 .6em;font-size:1.3em;color:#7a5a14}'+
+        X+' label{display:block;margin-bottom:.9em}'+
+        X+' select{font:inherit;width:100%;padding:.35em .5em;border:1px solid #c9bfa6;border-radius:7px;background:#fff;color:#1d1a16;min-height:44px}'+
+        X+' .dgo{display:flex;gap:.7em}'+
+        X+' button{font:inherit;cursor:pointer;border-radius:9px}'+
+        X+' .dgo button{flex:1 1 0;min-height:62px;font-weight:700;font-size:1.08em;border:1px solid #a98a36;background:#e2bb55;color:#1d1a16}'+
+        X+' .dgo button:hover:not(:disabled){background:#efcf77}'+
+        X+' .dgo button:disabled{opacity:.45;cursor:default}'+
+        X+' .dst{min-height:1.5em;margin:.8em 0 .3em}'+
+        X+' .dst.bad{color:#a83c2f}'+
+        X+' .dst a{color:#1f4f7a;text-decoration:underline}'+
+        X+' .dx{border:0;background:transparent;color:#6b6250;padding:.4em 1.2em;min-height:40px}';
+      document.head.appendChild(c)}
+    function dlSt(t,bad){var s=document.getElementById('dl-st');if(!s)return;s.textContent=t||'';s.className='dst'+(bad?' bad':'')}
+    /* fresh - עוקף את המטמון: אחרי שקובץ הוחלף, הרשימה הישנה מפנה לקובץ שכבר אינו */
+    function dlMan(fresh){
+      return prnFetchT('print/'+SLUG+'.json'+(fresh?'?t='+Date.now():''),15000,{cache:'no-cache'})
+        .then(function(r){if(!r.ok)throw new Error('רשימת הקבצים: '+r.status);return r.json()}).then(function(m){DLM=m;return m})}
+    function dlEnt(n,tos){var c=DLM&&DLM.ch&&DLM.ch[n];return (c&&c[tos?'a4t1':'a4t0'])||null}
+    function dlSync(){
+      var n=perekNum(document.getElementById('dl-p').value),y=document.getElementById('dl-y'),x=document.getElementById('dl-n');
+      y.disabled=DLBUSY||(!!DLM&&!dlEnt(n,1));x.disabled=DLBUSY||(!!DLM&&!dlEnt(n,0));
+      if(DLBUSY||!DLM)return;
+      if(!dlEnt(n,1)&&!dlEnt(n,0))dlSt('הקובץ של הפרק הזה עדיין בהכנה. נסו שוב בעוד כמה דקות.',1);
+      else dlSt(dlEnt(n,1)?'':'לפרק הזה אין עדיין קובץ עם תוספות.')}
+    function dlClose(){if(DLD)DLD.classList.remove('open')}
+    window.dlOpen=function(){
+      var ps=[],seen={};
+      textPages().forEach(function(i){var p=D.pages[i],k=perekKey(p);if((p.perek||p.perekName)&&!seen[k]){seen[k]=1;ps.push([k,(p.perek||'')+(p.perekName?' - '+p.perekName:'')])}});
+      if(!ps.length)return;
+      dlCss();
+      if(!DLD){
+        DLD=document.createElement('div');DLD.id='dlnd';
+        DLD.innerHTML='<div class="dbox" role="dialog" aria-modal="true" aria-label="להורדה">'+
+          '<h2>להורדה</h2><label>מסכת '+ge(D.masechet||'')+'<select id="dl-p" aria-label="פרק"></select></label>'+
+          '<div class="dgo"><button id="dl-y" type="button">עם תוספות</button><button id="dl-n" type="button">בלי תוספות</button></div>'+
+          '<div class="dst" id="dl-st" role="status"></div><button class="dx" id="dl-x" type="button">סגור</button></div>';
+        document.body.appendChild(DLD);
+        document.getElementById('dl-p').innerHTML=ps.map(function(x){return '<option value="'+ge(x[0])+'">'+ge(x[1])+'</option>'}).join('');
+        document.getElementById('dl-p').onchange=function(){dlSt('');dlSync()};
+        document.getElementById('dl-y').onclick=function(){dlGet(1)};
+        document.getElementById('dl-n').onclick=function(){dlGet(0)};
+        document.getElementById('dl-x').onclick=dlClose;
+        DLD.addEventListener('click',function(e){if(e.target===DLD)dlClose()});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape')dlClose()})}
+      var cur=0;try{cur=+document.getElementById('dafsel').value||0}catch(e){}
+      var ck=D.pages[cur]?perekKey(D.pages[cur]):'';
+      if(seen[ck])document.getElementById('dl-p').value=ck;
+      DLD.classList.add('open');dlSt('');dlSync();
+      try{document.getElementById('dl-p').focus({preventScroll:true})}catch(e){}
+      DLP=dlMan().then(dlSync,function(){})};
+    async function dlGet(tos){
+      if(DLBUSY)return;
+      var pk=document.getElementById('dl-p').value,n=perekNum(pk),t0=performance.now(),LG=null;
+      DLBUSY=1;dlSync();dlSt('מוריד...');
+      var bad='';
+      try{
+        await DLP;if(!DLM)await dlMan(1);
+        if(!dlEnt(n,tos)){bad='הקובץ הזה עדיין בהכנה. נסו שוב בעוד כמה דקות.';throw new Error('אין קובץ מוכן')}
+        if(!isAdm()){var al=await prnAllow(n);if(!al.allowed){bad=DL_MSG;return}}
+        var a=-1,b=-1;textPages().forEach(function(i){if(perekKey(D.pages[i])===pk){if(a<0)a=i;b=i}});
+        LG={id:'b'+prnRnd(13),slug:SLUG,from:D.pages[a].daf,to:D.pages[b].daf,all:0,pk:String(n),tos:tos?1:0,paper:'a4',kind:'ready',dev:prnDev(),did:prnDid(),state:'start'};
+        var e=dlEnt(n,tos),buf=null;
+        for(var k=0;k<2&&!buf;k++){
+          var r=await prnFetchT('print/'+SLUG+'/'+e.f,60000);
+          if(r.ok){buf=await r.arrayBuffer();
+            if(buf.byteLength<2000||String.fromCharCode.apply(null,new Uint8Array(buf.slice(0,5)))!=='%PDF-')throw new Error('הקובץ פגום')}
+          else if(k===0){await dlMan(1);e=dlEnt(n,tos);if(!e)throw new Error('הקובץ הוחלף')}
+          else throw new Error('קוד '+r.status)}
+        var P=D.pages[a],full=((D.chap&&D.chap[P.perek])||{}).full||P.perekName||'';
+        var fn=('לאוקמי גירסא - מסכת '+(D.masechet||SLUG)+' - '+(P.perek||'')+(full?' '+full:'')+(tos?' - עם תוספות':' - בלי תוספות')+'.pdf').replace(/:/g,'\uA789').replace(/[\\\/*?"<>|]/g,'');
+        var u=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));
+        var l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();
+        setTimeout(function(){URL.revokeObjectURL(u)},120000);
+        LG.state='done';LG.secs=Math.round((performance.now()-t0)/100)/10;
+        /* דפדפן שבתוך יישום אחר (ווטסאפ וכדומה) מתעלם לפעמים מהורדה: קישור ישיר לאותו קובץ */
+        dlSt('הקובץ ירד. ');
+        var d=document.createElement('a');d.href='print/'+SLUG+'/'+e.f;d.download=fn;d.target='_blank';d.rel='noopener';d.textContent='לא ירד? לחצו כאן';
+        document.getElementById('dl-st').appendChild(d)}
+      catch(x){if(!bad)bad='ההורדה לא הצליחה. בדקו את החיבור ונסו שוב.';if(LG){LG.state='error';LG.err=String(x&&x.message||x).slice(0,150)}}
+      finally{
+        DLBUSY=0;var st=document.getElementById('dl-st'),keep=[].slice.call(st.childNodes);dlSync();
+        if(bad)dlSt(bad,1);else{st.className='dst';st.replaceChildren.apply(st,keep)}
+        if(LG)prnPost('/prn/log',LG,6000)}}
     /* 6.11.2026: כפתור נפרד "הדפס לחוברת" (מנהל) בתפריט כלים ובתפריט הנייד: פותח את חלון ההדפסה
        כשהפריסה לחוברת כבר מסומנת והפרק הנוכחי נבחר */
     window.prnOpenBook=function(){

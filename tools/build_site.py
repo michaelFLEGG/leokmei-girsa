@@ -1850,6 +1850,8 @@ def bar_html(masechet, tzbtn='', tosbtn='', altbtn='', bkbtn='', hgbtn=''):
   '<div class="bg tools" data-pri="1">'
   '<button id="gmbtn" class="ib stk" onclick="gemaraBtn()" title="הגמרא בצד הדף (מ)">' + ic('book') + '<span class="t">מקור</span></button>'
   + tosbtn +
+  # 23.12.2026 (מיכאל): "להורדה" - כפתור בולט לכל לומד; "הדפסה" (טווחים, B5, חוברת כיס) נשארה למנהל בלבד
+  '<button id="dlbtn" type="button" onclick="if(window.dlOpen)dlOpen()" title="הורדת פרק לקובץ, עם תוספות או בלי">' + ic('download') + '<span>להורדה</span></button>'
   '<span class="dd" data-label="תצוגה"><button id="vwbtn" class="ddb ib stk" onclick="ddToggle(this)" aria-haspopup="menu" title="תצוגה">' + ic('view') + '<span class="t">תצוגה</span></button>'
   '<div class="ddp vwp">'
   '<div class="sml">אופן התצוגה</div>'
@@ -1869,7 +1871,7 @@ def bar_html(masechet, tzbtn='', tosbtn='', altbtn='', bkbtn='', hgbtn=''):
   '<button onclick="panel(\'toc\')" title="נושאי הסוגיות">' + ic('list') + 'תוכן העניינים</button>'
   '<button onclick="panel(\'am\')" title="אמוראים ותנאים">' + ic('users') + 'אמוראים</button>'
   '<button id="rsmenu" style="display:none" onclick="rashiOpen()" title="רש״י שזור בגמרא המנוקדת, כל דיבור מתחת לשורה שהוא מפרש">' + ic('book') + 'רש״י על הגמרא</button>'
-  '<button id="prbtn" onclick="prnOpen()" title="הדפסה לקובץ PDF">' + ic('print') + 'הדפסה</button>'
+  '<style>#prbtn{display:none}body.adm #prbtn{display:flex}</style><button id="prbtn" onclick="prnOpen()" title="הדפסה לקובץ PDF (מנהל)">' + ic('print') + 'הדפסה</button>'
   '<style>#prallbtn{display:none}body.adm #prallbtn{display:flex}</style><button id="prallbtn" onclick="if(window.prnWholeQuick)prnWholeQuick()" title="כל המסכת בקובץ אחד: A4, עם תוס\', השיננא בסוף. אם יש קובץ מוכן מן הנוסח הנוכחי - הוא יורד מיד (מנהל)">' + ic('print') + 'הפק מסכת שלמה</button>'
   + altbtn +
   '<button id="quizbtn" onclick="quizDaf()" title="שאלות על הדף">' + ic('quiz') + 'שאלות על הדף</button>'
@@ -8816,7 +8818,7 @@ def build(json_path, out_path, masechet, hagaha=False, sources=None, spacing=Non
             '<button type="button" class="mttl" id="mttl" aria-label="בחירת מסכת או דף"><span class="mmn">'+masechet+'</span><span class="mdf" id="mdf"></span>'+_ic('down')+'</button>'
             '<button type="button" class="msr" id="msr" aria-label="חיפוש">'+_ic('search')+'</button></div><div id="mprog"><i></i></div>'
             '<nav id="mbot" aria-label="ניווט">'+''.join('<button type="button" data-a="%s">%s<span>%s</span></button>'%(a,_ic(i),t) for a,i,t in
-            [('shas','home','בית'),('prev','right','דף קודם'),('next','left','דף הבא'),('src','book','גמרא'),('tos','list','תוס&#39;'),('more','dots','עוד')])+'</nav>'
+            [('shas','home','בית'),('prev','right','דף קודם'),('next','left','דף הבא'),('src','book','גמרא'),('tos','list','תוס&#39;'),('dl','download','להורדה'),('more','dots','עוד')])+'</nav>'
             '<div id="mscrim"></div><div id="msheet" role="dialog" aria-modal="true"></div>')
   LJV=build_lamed.js_hash()
   # קוד ונתונים מחוץ לדף (11.10.2026): הדף היה 1.1MB מוטבעים ולא נשמרו במטמון.

@@ -650,51 +650,6 @@
   "at": "2026-12-23T12:19Z"
  },
  {
-  "slug": "zevachim",
-  "state": "restored",
-  "done": [],
-  "left": [
-   "1",
-   "2",
-   "3",
-   "4",
-   "5",
-   "6",
-   "7",
-   "8",
-   "9",
-   "10",
-   "11",
-   "12",
-   "13",
-   "14"
-  ],
-  "changed": 0,
-  "olam": 0,
-  "open": [
-   "מילה השתנתה באימות החי בפרק ט (פח., אבא שאול אומר), והמסכת הוחזרה. תוזמן מחדש"
-  ],
-  "backup": "zevachim-202612231209",
-  "word": "",
-  "at": "2026-12-23T12:27Z",
-  "restored": [
-   "zevachim-s1-mxz14ayn",
-   "zevachim-s868-mxztlzk4",
-   "zevachim-s1788-mxz14h33",
-   "zevachim-s2072-mxztm09a",
-   "zevachim-s2649-mxztm0y8",
-   "zevachim-s3212-mxztm1ng",
-   "zevachim-s3653-mxztm2bm",
-   "zevachim-s3864-mxztm3by",
-   "zevachim-s4446-mxztm41f",
-   "zevachim-s4802-mxztlw3z",
-   "zevachim-s5073-mxztlwt1",
-   "zevachim-s5462-mxztlxjh",
-   "zevachim-s6040-mxztly96",
-   "zevachim-s6470-mxztlyvw"
-  ]
- },
- {
   "slug": "menachot",
   "state": "restored",
   "done": [],
@@ -874,6 +829,51 @@
    "kiddushin-s2908-mxyyou1o",
    "kiddushin-s4217-mxyyov8w",
    "kiddushin-s5071-mxyyow6i"
+  ]
+ },
+ {
+  "slug": "zevachim",
+  "state": "aside",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "תקלה טכנית בפרסום או באימות"
+  ],
+  "backup": "",
+  "word": "",
+  "at": "2026-12-23T13:41Z",
+  "restored": [
+   "zevachim-s1-mxz14ayn",
+   "zevachim-s868-mxztlzk4",
+   "zevachim-s1788-mxz14h33",
+   "zevachim-s2072-mxztm09a",
+   "zevachim-s2649-mxztm0y8",
+   "zevachim-s3212-mxztm1ng",
+   "zevachim-s3653-mxztm2bm",
+   "zevachim-s3864-mxztm3by",
+   "zevachim-s4446-mxztm41f",
+   "zevachim-s4802-mxztlw3z",
+   "zevachim-s5073-mxztlwt1",
+   "zevachim-s5462-mxztlxjh",
+   "zevachim-s6040-mxztly96",
+   "zevachim-s6470-mxztlyvw"
   ]
  }
 ]

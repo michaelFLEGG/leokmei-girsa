@@ -1,6 +1,6 @@
 {
  "slug": "bava-kamma",
- "made": "2026-12-23 11:54",
+ "made": "2026-12-23 12:10",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -39,15 +39,15 @@
    "sugg": 15
   },
   "פרק שני": {
-   "lines": 520,
-   "half": 54,
-   "tail": 17,
-   "ptail": 7,
+   "lines": 519,
+   "half": 53,
+   "tail": 16,
+   "ptail": 6,
    "paras": 451,
-   "lines2": 519,
-   "half2": 53,
-   "tail2": 16,
-   "ptail2": 7,
+   "lines2": 518,
+   "half2": 52,
+   "tail2": 15,
+   "ptail2": 6,
    "safe": 1,
    "sugg": 7
   },

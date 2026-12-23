@@ -694,41 +694,6 @@
   "at": "2026-12-23T13:24Z"
  },
  {
-  "slug": "bekhorot",
-  "state": "restored",
-  "done": [],
-  "left": [
-   "1",
-   "2",
-   "3",
-   "4",
-   "5",
-   "6",
-   "7",
-   "8",
-   "9"
-  ],
-  "changed": 0,
-  "olam": 0,
-  "open": [
-   "מילים או סימנים השתנו באימות החי, והוחזרה"
-  ],
-  "backup": "bekhorot-202612231310",
-  "word": "",
-  "at": "2026-12-23T13:30Z",
-  "restored": [
-   "bekhorot-s2-mxztj7ty",
-   "bekhorot-s805-mxztj8jl",
-   "bekhorot-s1280-mxztj98d",
-   "bekhorot-s1754-mxztj9wx",
-   "bekhorot-s2116-mxztjak3",
-   "bekhorot-s2608-mxztjbbe",
-   "bekhorot-s3145-mxztjc2j",
-   "bekhorot-s3485-mxztjcua",
-   "bekhorot-s3888-mxztjdhe"
-  ]
- },
- {
   "slug": "kiddushin",
   "state": "done",
   "done": [
@@ -868,6 +833,45 @@
    "zevachim-s5462-mxztlxjh",
    "zevachim-s6040-mxztly96",
    "zevachim-s6470-mxztlyvw"
+  ]
+ },
+ {
+  "slug": "bekhorot",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9"
+  ],
+  "left": [],
+  "changed": 364,
+  "olam": 0,
+  "open": [
+   "פרק 3 קטע 1: 4 שורות לא נכנסו לאתר",
+   "פרק 4 קטע 1: 2 שורות לא נכנסו לאתר",
+   "פרק 6 קטע 11: 2 שורות לא נכנסו לאתר",
+   "פרק 9 קטע 6: 1 שורות לא נכנסו לאתר",
+   "פרק 9 קטע 10: 1 שורות לא נכנסו לאתר"
+  ],
+  "backup": "bekhorot-202612231417",
+  "word": "wait",
+  "at": "2026-12-23T14:25Z",
+  "restored": [
+   "bekhorot-s2-mxztj7ty",
+   "bekhorot-s805-mxztj8jl",
+   "bekhorot-s1280-mxztj98d",
+   "bekhorot-s1754-mxztj9wx",
+   "bekhorot-s2116-mxztjak3",
+   "bekhorot-s2608-mxztjbbe",
+   "bekhorot-s3145-mxztjc2j",
+   "bekhorot-s3485-mxztjcua",
+   "bekhorot-s3888-mxztjdhe"
   ]
  }
 ]

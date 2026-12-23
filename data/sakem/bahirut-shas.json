@@ -650,49 +650,6 @@
   "at": "2026-12-23T12:19Z"
  },
  {
-  "slug": "menachot",
-  "state": "restored",
-  "done": [],
-  "left": [
-   "1",
-   "2",
-   "3",
-   "4",
-   "5",
-   "6",
-   "7",
-   "8",
-   "9",
-   "10",
-   "11",
-   "12",
-   "13"
-  ],
-  "changed": 0,
-  "olam": 0,
-  "open": [
-   "מילים או סימנים השתנו באימות החי, והוחזרה"
-  ],
-  "backup": "menachot-202612231239",
-  "word": "",
-  "at": "2026-12-23T12:59Z",
-  "restored": [
-   "menachot-s1-mxz13p4g",
-   "menachot-s705-mxz13tle",
-   "menachot-s1040-mxz13uif",
-   "menachot-s2481-mxz13vfv",
-   "menachot-s3423-mxz13x0l",
-   "menachot-s4066-mxz13xvz",
-   "menachot-s4681-mxz13yz5",
-   "menachot-s4984-mxz13zrk",
-   "menachot-s5466-mxz140rv",
-   "menachot-s5781-mxz13q1t",
-   "menachot-s6276-mxz13qus",
-   "menachot-s6749-mxz13rpc",
-   "menachot-s7014-mxz13sn9"
-  ]
- },
- {
   "slug": "chullin",
   "state": "done",
   "done": [
@@ -716,43 +673,6 @@
   "at": "2026-12-23T12:59Z"
  },
  {
-  "slug": "niddah",
-  "state": "restored",
-  "done": [],
-  "left": [
-   "1",
-   "2",
-   "3",
-   "4",
-   "5",
-   "6",
-   "7",
-   "8",
-   "9",
-   "10"
-  ],
-  "changed": 0,
-  "olam": 0,
-  "open": [
-   "מילים או סימנים השתנו באימות החי, והוחזרה"
-  ],
-  "backup": "niddah-202612231245",
-  "word": "",
-  "at": "2026-12-23T13:05Z",
-  "restored": [
-   "niddah-s1-mxztk8g4",
-   "niddah-s751-mxztk9vh",
-   "niddah-s1468-mxztkalo",
-   "niddah-s2395-mxztkba9",
-   "niddah-s3021-mxztkbx6",
-   "niddah-s3609-mxztkcmt",
-   "niddah-s4075-mxztkdcc",
-   "niddah-s4348-mxztkdzk",
-   "niddah-s4555-mxztkel1",
-   "niddah-s4972-mxztk97u"
-  ]
- },
- {
   "slug": "keritot",
   "state": "done",
   "done": [
@@ -772,41 +692,6 @@
   "backup": "keritot-202612231314",
   "word": "wait",
   "at": "2026-12-23T13:24Z"
- },
- {
-  "slug": "bekhorot",
-  "state": "restored",
-  "done": [],
-  "left": [
-   "1",
-   "2",
-   "3",
-   "4",
-   "5",
-   "6",
-   "7",
-   "8",
-   "9"
-  ],
-  "changed": 0,
-  "olam": 0,
-  "open": [
-   "מילים או סימנים השתנו באימות החי, והוחזרה"
-  ],
-  "backup": "bekhorot-202612231310",
-  "word": "",
-  "at": "2026-12-23T13:30Z",
-  "restored": [
-   "bekhorot-s2-mxztj7ty",
-   "bekhorot-s805-mxztj8jl",
-   "bekhorot-s1280-mxztj98d",
-   "bekhorot-s1754-mxztj9wx",
-   "bekhorot-s2116-mxztjak3",
-   "bekhorot-s2608-mxztjbbe",
-   "bekhorot-s3145-mxztjc2j",
-   "bekhorot-s3485-mxztjcua",
-   "bekhorot-s3888-mxztjdhe"
-  ]
  },
  {
   "slug": "kiddushin",
@@ -832,33 +717,107 @@
   ]
  },
  {
-  "slug": "zevachim",
-  "state": "aside",
-  "done": [],
-  "left": [
-   "1",
-   "2",
-   "3",
-   "4",
-   "5",
-   "6",
-   "7",
-   "8",
-   "9",
-   "10",
-   "11",
-   "12",
-   "13",
-   "14"
+  "slug": "menachot",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13"
   ],
-  "changed": 0,
+  "left": [],
+  "changed": 829,
   "olam": 0,
-  "open": [
-   "תקלה טכנית בפרסום או באימות"
+  "open": [],
+  "backup": "menachot-202612231351",
+  "word": "wait",
+  "at": "2026-12-23T14:12Z",
+  "restored": [
+   "menachot-s1-mxz13p4g",
+   "menachot-s705-mxz13tle",
+   "menachot-s1040-mxz13uif",
+   "menachot-s2481-mxz13vfv",
+   "menachot-s3423-mxz13x0l",
+   "menachot-s4066-mxz13xvz",
+   "menachot-s4681-mxz13yz5",
+   "menachot-s4984-mxz13zrk",
+   "menachot-s5466-mxz140rv",
+   "menachot-s5781-mxz13q1t",
+   "menachot-s6276-mxz13qus",
+   "menachot-s6749-mxz13rpc",
+   "menachot-s7014-mxz13sn9"
+  ]
+ },
+ {
+  "slug": "niddah",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10"
   ],
-  "backup": "",
-  "word": "",
-  "at": "2026-12-23T13:41Z",
+  "left": [],
+  "changed": 825,
+  "olam": 0,
+  "open": [],
+  "backup": "niddah-202612231357",
+  "word": "wait",
+  "at": "2026-12-23T14:12Z",
+  "restored": [
+   "niddah-s1-mxztk8g4",
+   "niddah-s751-mxztk9vh",
+   "niddah-s1468-mxztkalo",
+   "niddah-s2395-mxztkba9",
+   "niddah-s3021-mxztkbx6",
+   "niddah-s3609-mxztkcmt",
+   "niddah-s4075-mxztkdcc",
+   "niddah-s4348-mxztkdzk",
+   "niddah-s4555-mxztkel1",
+   "niddah-s4972-mxztk97u"
+  ]
+ },
+ {
+  "slug": "zevachim",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14"
+  ],
+  "left": [],
+  "changed": 705,
+  "olam": 0,
+  "open": [],
+  "backup": "zevachim-202612231402",
+  "word": "wait",
+  "at": "2026-12-23T14:14Z",
   "restored": [
    "zevachim-s1-mxz14ayn",
    "zevachim-s868-mxztlzk4",
@@ -874,6 +833,45 @@
    "zevachim-s5462-mxztlxjh",
    "zevachim-s6040-mxztly96",
    "zevachim-s6470-mxztlyvw"
+  ]
+ },
+ {
+  "slug": "bekhorot",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9"
+  ],
+  "left": [],
+  "changed": 364,
+  "olam": 0,
+  "open": [
+   "פרק 3 קטע 1: 4 שורות לא נכנסו לאתר",
+   "פרק 4 קטע 1: 2 שורות לא נכנסו לאתר",
+   "פרק 6 קטע 11: 2 שורות לא נכנסו לאתר",
+   "פרק 9 קטע 6: 1 שורות לא נכנסו לאתר",
+   "פרק 9 קטע 10: 1 שורות לא נכנסו לאתר"
+  ],
+  "backup": "bekhorot-202612231417",
+  "word": "wait",
+  "at": "2026-12-23T14:25Z",
+  "restored": [
+   "bekhorot-s2-mxztj7ty",
+   "bekhorot-s805-mxztj8jl",
+   "bekhorot-s1280-mxztj98d",
+   "bekhorot-s1754-mxztj9wx",
+   "bekhorot-s2116-mxztjak3",
+   "bekhorot-s2608-mxztjbbe",
+   "bekhorot-s3145-mxztjc2j",
+   "bekhorot-s3485-mxztjcua",
+   "bekhorot-s3888-mxztjdhe"
   ]
  }
 ]

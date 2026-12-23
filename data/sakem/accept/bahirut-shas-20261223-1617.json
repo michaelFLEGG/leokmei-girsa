@@ -1,0 +1,174 @@
+{
+ "slug": "bekhorot",
+ "jobs": [
+  {
+   "jid": "bekhorot-s2-my06e09a",
+   "before": 20,
+   "accept": 0,
+   "applied": 20,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "bekhorot-s805-my06e1a5",
+   "before": 13,
+   "accept": 0,
+   "applied": 13,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "bekhorot-s1280-my06e25z",
+   "before": 7,
+   "accept": 0,
+   "applied": 6,
+   "stale": 0,
+   "keep": 1,
+   "bad": [
+    "s1: ההחלה לא תאמה להצעה ובוטלה כולה (שורה כפולה בדף: \"הלוקח בהמה מן הגוי\"). שום דבר לא השתנה"
+   ],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "bekhorot-s1754-my06e31w",
+   "before": 8,
+   "accept": 0,
+   "applied": 7,
+   "stale": 0,
+   "keep": 1,
+   "bad": [
+    "s1: ההחלה לא תאמה להצעה ובוטלה כולה (שורה כפולה בדף: \"בדקה שלשים יום, ובגסה חמשים יום,[מנין]\"). שום דבר לא השתנה"
+   ],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "bekhorot-s2116-my06e3yy",
+   "before": 11,
+   "accept": 0,
+   "applied": 11,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "bekhorot-s2608-my06e4t3",
+   "before": 11,
+   "accept": 0,
+   "applied": 10,
+   "stale": 0,
+   "keep": 1,
+   "bad": [
+    "s11: ההחלה לא תאמה להצעה ובוטלה כולה (שורה כפולה בדף: \"ובעל גרב ובעל יבלת ובעל חזזית,\"). שום דבר לא השתנה"
+   ],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "bekhorot-s3145-my06e5ly",
+   "before": 9,
+   "accept": 0,
+   "applied": 9,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "bekhorot-s3485-my06e6gz",
+   "before": 8,
+   "accept": 0,
+   "applied": 8,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "bekhorot-s3888-my06e7bp",
+   "before": 11,
+   "accept": 0,
+   "applied": 10,
+   "stale": 0,
+   "keep": 1,
+   "bad": [
+    "s10: ההחלה לא תאמה להצעה ובוטלה כולה (שורה כפולה בדף: \"[כותרת-נושא:שיעור פרס]\"). שום דבר לא השתנה"
+   ],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-23 14:17",
+ "all": [
+  "bekhorot-s1280-mxztj98d:done:7/7",
+  "bekhorot-s1754-mxztj9wx:done:8/8",
+  "bekhorot-s2-mxztj7ty:done:20/20",
+  "bekhorot-s2116-mxztjak3:done:11/11",
+  "bekhorot-s2608-mxztjbbe:done:11/11",
+  "bekhorot-s3145-mxztjc2j:done:9/9",
+  "bekhorot-s3485-mxztjcua:done:8/8",
+  "bekhorot-s3888-mxztjdhe:done:11/11",
+  "bekhorot-s805-mxztj8jl:done:13/13",
+  "bekhorot-s2-my06e09a:ready:0/20",
+  "bekhorot-s805-my06e1a5:ready:0/13",
+  "bekhorot-s1280-my06e25z:ready:0/7",
+  "bekhorot-s1754-my06e31w:ready:0/8",
+  "bekhorot-s2116-my06e3yy:ready:0/11",
+  "bekhorot-s2608-my06e4t3:ready:0/11",
+  "bekhorot-s3145-my06e5ly:ready:0/9",
+  "bekhorot-s3485-my06e6gz:ready:0/8",
+  "bekhorot-s3888-my06e7bp:ready:0/11"
+ ],
+ "after": [
+  "bekhorot-s1280-mxztj98d:done:7/7",
+  "bekhorot-s1754-mxztj9wx:done:8/8",
+  "bekhorot-s2-mxztj7ty:done:20/20",
+  "bekhorot-s2116-mxztjak3:done:11/11",
+  "bekhorot-s2608-mxztjbbe:done:11/11",
+  "bekhorot-s3145-mxztjc2j:done:9/9",
+  "bekhorot-s3485-mxztjcua:done:8/8",
+  "bekhorot-s3888-mxztjdhe:done:11/11",
+  "bekhorot-s805-mxztj8jl:done:13/13",
+  "bekhorot-s2-my06e09a:done:20/20",
+  "bekhorot-s805-my06e1a5:done:13/13",
+  "bekhorot-s1280-my06e25z:done:7/7",
+  "bekhorot-s1754-my06e31w:done:8/8",
+  "bekhorot-s2116-my06e3yy:done:11/11",
+  "bekhorot-s2608-my06e4t3:done:11/11",
+  "bekhorot-s3145-my06e5ly:done:9/9",
+  "bekhorot-s3485-my06e6gz:done:8/8",
+  "bekhorot-s3888-my06e7bp:done:11/11"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

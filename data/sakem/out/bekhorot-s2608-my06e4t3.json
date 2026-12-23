@@ -3,7 +3,7 @@
  "jid": "bekhorot-s2608-my06e4t3",
  "slug": "bekhorot",
  "title": "בכורות פרק שישי - על אלו מומין · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 2608,
@@ -139,7 +139,15 @@
     "הסבר ארוך: כלל ופרט וכלל, או ריבוי"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 14,
+    "nose": 2,
+    "widow": 1
+   }
   },
   {
    "iid": "s2",
@@ -190,7 +198,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 15,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -239,7 +255,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 10,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -291,7 +315,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 16,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -326,6 +358,14 @@
     "nose": 0,
     "lenA": 786,
     "lenB": 786
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 9,
+    "nose": 1,
+    "widow": 1
    }
   },
   {
@@ -372,7 +412,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 2,
+    "dash": 2,
+    "side": 12,
+    "nose": 1,
+    "widow": 1
+   }
   },
   {
    "iid": "s7",
@@ -405,6 +453,14 @@
     "nose": 0,
     "lenA": 720,
     "lenB": 720
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 9,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -450,7 +506,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 9,
+    "nose": 1,
+    "widow": 1
+   }
   },
   {
    "iid": "s9",
@@ -498,7 +562,15 @@
     "הסבר ארוך: איזו מהן, ואם יש בה עצם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 2,
+    "dash": 0,
+    "side": 8,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -542,7 +614,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 9,
+    "nose": 1,
+    "widow": 1
+   }
   },
   {
    "iid": "s11",
@@ -592,7 +672,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s12",
@@ -639,7 +727,15 @@
     "הסבר ארוך: וחריץ הנקבות אם הוא מום"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 8,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -705,8 +801,70 @@
     "הסבר ארוך: אם נשתנה, או חשש סריס"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 28,
+    "nose": 3,
+    "widow": 4
+   }
   }
  ],
- "t": 1798033262107
+ "t": 1798033288794,
+ "summary": "בפרק: 0 הדגשות במשנה, 8 רווחים, 7 מקפי תירוץ, 1 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 8,
+  "dash": 7,
+  "side": 1,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 13,
+  "perSeg": {
+   "bold": 0,
+   "space": 0.62,
+   "dash": 0.54,
+   "side": 12,
+   "nose": 1.62,
+   "widow": 0.69
+  },
+  "bold": 0,
+  "space": 8,
+  "dash": 7,
+  "side": 1,
+  "nose": 12,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 4,
+  "block": 0,
+  "lenPct": 2.8,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 12,
+   "coins": 0,
+   "overLeft": 129
+  }
+ },
+ "counts": {
+  "shown": 11,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

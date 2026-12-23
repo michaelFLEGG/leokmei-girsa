@@ -414,5 +414,98 @@
   "backup": "nedarim-202612231009",
   "word": "wait",
   "at": "2026-12-23T10:16Z"
+ },
+ {
+  "slug": "sotah",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9"
+  ],
+  "left": [],
+  "changed": 242,
+  "olam": 0,
+  "open": [],
+  "backup": "sotah-202612231049",
+  "word": "wait",
+  "at": "2026-12-23T10:56Z"
+ },
+ {
+  "slug": "gittin",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9"
+  ],
+  "left": [],
+  "changed": 588,
+  "olam": 0,
+  "open": [],
+  "backup": "gittin-202612231041",
+  "word": "wait",
+  "at": "2026-12-23T10:56Z"
+ },
+ {
+  "slug": "kiddushin",
+  "state": "restored",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "מילים או סימנים השתנו באימות החי, והוחזרה"
+  ],
+  "backup": "kiddushin-202612231045",
+  "word": "",
+  "at": "2026-12-23T11:01Z",
+  "restored": [
+   "kiddushin-s2-mxztjwst",
+   "kiddushin-s2908-mxyyou1o",
+   "kiddushin-s4217-mxyyov8w",
+   "kiddushin-s5071-mxyyow6i"
+  ]
+ },
+ {
+  "slug": "nazir",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9"
+  ],
+  "left": [],
+  "changed": 263,
+  "olam": 0,
+  "open": [
+   "פרק 3 קטע 3: 1 שורות לא נכנסו לאתר"
+  ],
+  "backup": "nazir-202612231017",
+  "word": "wait",
+  "at": "2026-12-23T11:03Z"
  }
 ]

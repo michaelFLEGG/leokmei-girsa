@@ -1,6 +1,6 @@
 {
  "slug": "shekalim",
- "made": "2026-12-23 09:09",
+ "made": "2026-12-23 09:21",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -87,15 +87,15 @@
    "sugg": 1
   },
   "פרק שישי": {
-   "lines": 270,
-   "half": 38,
-   "tail": 12,
-   "ptail": 12,
+   "lines": 269,
+   "half": 37,
+   "tail": 11,
+   "ptail": 11,
    "paras": 173,
-   "lines2": 270,
-   "half2": 38,
-   "tail2": 12,
-   "ptail2": 12,
+   "lines2": 269,
+   "half2": 37,
+   "tail2": 11,
+   "ptail2": 11,
    "safe": 0,
    "sugg": 3
   },

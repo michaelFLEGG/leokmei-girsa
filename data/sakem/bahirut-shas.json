@@ -347,5 +347,48 @@
   "backup": "yevamot-202612230923",
   "word": "wait",
   "at": "2026-12-23T09:30Z"
+ },
+ {
+  "slug": "ketubot",
+  "state": "restored",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "מילים_השתנו_באימות_החי_והוחזרה"
+  ],
+  "backup": "ketubot-202612230933",
+  "word": "",
+  "at": "2026-12-23T09:48Z",
+  "restored": [
+   "ketubot-s1-mxztjnos",
+   "ketubot-s815-mxztjr73",
+   "ketubot-s1369-mxztjrwk",
+   "ketubot-s2061-mxztjsjx",
+   "ketubot-s2703-mxztjta4",
+   "ketubot-s3283-mxztjtzx",
+   "ketubot-s3544-mxztjunz",
+   "ketubot-s3952-mxztjv9r",
+   "ketubot-s4184-mxztjw3g",
+   "ketubot-s4567-mxztjohs",
+   "ketubot-s4766-mxztjp4e",
+   "ketubot-s4987-mxztjpto",
+   "ketubot-s5189-mxztjqit"
+  ]
  }
 ]

@@ -404,6 +404,19 @@ def marker_label(blocks, k):
     return lab
 
 
+def marker_end(blocks, k):
+    """האינדקס של הציון האחרון בשרשרת הציונים שנפתחת ב-k. תוכן העמוד מתחיל אחריו.
+    23.12.2026: הסנכרון התחיל מיד אחרי הציון הראשון, ולכן מחק את השני כאילו היה תוכן ישן (סנהדרין פו. וצט., מגילה יג:)."""
+    last = k
+    for j in range(k + 1, len(blocks)):
+        r = SM.role_of(blocks[j])
+        if r == 'daf':
+            last = j
+        elif blocks[j]['text'].strip() and r not in ('skip', 'anchor'):
+            break
+    return last
+
+
 def build_daf_fix():
     """תיקוני התווית שהבנייה עושה בתצוגה בלבד (DAF_FIX שבתוך build_site.build), כדי שהשער לא יראה בהם אי-התאמה."""
     import ast
@@ -935,6 +948,8 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
         for n in ns:
             hi = dix[n + 1] if n + 1 < len(dix) else len(b)
             rs = first_page_ranges(A[n], W0[n], dix[n], hi) if n == 0 else [(dix[n] + 1, hi, items_of_page(A[n]))]
+            end = marker_end(b, dix[n]) + 1
+            rs = [(end if lo == dix[n] + 1 else lo, hi_, t) for lo, hi_, t in rs]
             ranges += [(lo, hi_, sync_target(t, b)) for lo, hi_, t in rs]
         try:
             WA.sync_to_target(work, m, ranges, log=lambda *a: None)
@@ -957,7 +972,9 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
             rec.update(result='נכשל', why='אחרי הסנכרון מספר העמודים השתנה (%d מול %d)' % (len(N), len(A)))
             log('%s: %s' % (m, rec['why']))
             return rec
-        bad = [n for n in range(len(A)) if n not in reverted and not same_shown(A[n], N[n])]
+        # גם תווית העמוד נשמרת: ציון דף שנמחק אינו ניכר בהשוואת התוכן
+        bad = [n for n in range(len(A)) if n not in reverted
+               and (not same_shown(A[n], N[n]) or (N[n].get('daf') or '') != (W0[n].get('daf') or ''))]
         DEBUG.setdefault('N', N)
         if DEBUG.get('stop_after_sync'):
             import pickle; shutil.copyfile(work, DEBUG['stop_after_sync'] + '.docx')
@@ -1082,6 +1099,14 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
         work, remain, rk_ = apply_daffix(slug, m, work, dict(raw, edits=remain), rec, log)
         nxt_ = {id(a_): b_ for a_, b_ in rk_}
         rekeyed = [(a_, nxt_.pop(id(b_), b_)) for a_, b_ in rekeyed] + [(a_, b_) for a_, b_ in rk_ if id(b_) in {id(x) for x in nxt_.values()}]
+    else:
+        # חלק של מסכת מכמה קבצים: רק מילוי ציון ריק, שאינו מזיז פסקאות ולכן אינו משנה שום מפתח
+        import daf_fix as DFX
+        fx = os.path.join(C.WORK, 'daffill-%s-%s.docx' % (slug, os.path.basename(work)[:40]))
+        nf, _sk = DFX.apply(slug, work, fx, log=log, only=('fill',))
+        if nf:
+            work = fx
+            rec['daf_fix'] = {'applied': nf, 'skipped': 0}
     lost_keep = []
     for e in lost:
         lost_keep.append(dict(e, tlusha=e.get('tlusha') or now_iso()))

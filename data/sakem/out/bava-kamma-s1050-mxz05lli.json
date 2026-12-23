@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "jid": "bava-kamma-s1050-mxz05lli",
+ "slug": "bava-kamma",
+ "title": "בבא קמא פרק שני - כיצד+ הרגל+ · בהירות הש\"ס (קבלה אוטומטית)",
+ "status": "work",
+ "plan": [
+  {
+   "from": 1050,
+   "to": 1862,
+   "sugya": 1,
+   "title": "כפילות של bava-kamma-s1039-mxzziuz9 (אותו פרק, נוסח קודם) - ללא שינוי"
+  }
+ ],
+ "total": 1,
+ "done": 0,
+ "items": [],
+ "t": 1798055943923
+}

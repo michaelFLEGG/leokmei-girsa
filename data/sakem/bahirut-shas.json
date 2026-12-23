@@ -718,5 +718,108 @@
    "zevachim-s6040-mxztly96",
    "zevachim-s6470-mxztlyvw"
   ]
+ },
+ {
+  "slug": "menachot",
+  "state": "restored",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "מילים או סימנים השתנו באימות החי, והוחזרה"
+  ],
+  "backup": "menachot-202612231239",
+  "word": "",
+  "at": "2026-12-23T12:59Z",
+  "restored": [
+   "menachot-s1-mxz13p4g",
+   "menachot-s705-mxz13tle",
+   "menachot-s1040-mxz13uif",
+   "menachot-s2481-mxz13vfv",
+   "menachot-s3423-mxz13x0l",
+   "menachot-s4066-mxz13xvz",
+   "menachot-s4681-mxz13yz5",
+   "menachot-s4984-mxz13zrk",
+   "menachot-s5466-mxz140rv",
+   "menachot-s5781-mxz13q1t",
+   "menachot-s6276-mxz13qus",
+   "menachot-s6749-mxz13rpc",
+   "menachot-s7014-mxz13sn9"
+  ]
+ },
+ {
+  "slug": "chullin",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10"
+  ],
+  "left": [],
+  "changed": 1684,
+  "olam": 0,
+  "open": [],
+  "backup": "chullin-202612231231",
+  "word": "wait",
+  "at": "2026-12-23T12:59Z"
+ },
+ {
+  "slug": "niddah",
+  "state": "restored",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "מילים או סימנים השתנו באימות החי, והוחזרה"
+  ],
+  "backup": "niddah-202612231245",
+  "word": "",
+  "at": "2026-12-23T13:05Z",
+  "restored": [
+   "niddah-s1-mxztk8g4",
+   "niddah-s751-mxztk9vh",
+   "niddah-s1468-mxztkalo",
+   "niddah-s2395-mxztkba9",
+   "niddah-s3021-mxztkbx6",
+   "niddah-s3609-mxztkcmt",
+   "niddah-s4075-mxztkdcc",
+   "niddah-s4348-mxztkdzk",
+   "niddah-s4555-mxztkel1",
+   "niddah-s4972-mxztk97u"
+  ]
  }
 ]

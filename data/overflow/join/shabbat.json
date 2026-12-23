@@ -1,6 +1,6 @@
 {
  "slug": "shabbat",
- "made": "2026-12-23 09:24",
+ "made": "2026-12-23 09:39",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -10,7 +10,7 @@
  },
  "safe_ok": true,
  "n_pairs": 2484,
- "n_measured": 445,
+ "n_measured": 444,
  "n_safe": 3,
  "n_sugg": 298,
  "skipped": {
@@ -118,14 +118,14 @@
   },
   "פרק שמיני": {
    "lines": 461,
-   "half": 60,
-   "tail": 19,
-   "ptail": 4,
-   "paras": 383,
+   "half": 59,
+   "tail": 18,
+   "ptail": 3,
+   "paras": 384,
    "lines2": 461,
-   "half2": 60,
-   "tail2": 19,
-   "ptail2": 4,
+   "half2": 59,
+   "tail2": 18,
+   "ptail2": 3,
    "safe": 0,
    "sugg": 17
   },

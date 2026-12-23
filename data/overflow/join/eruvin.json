@@ -1,6 +1,6 @@
 {
  "slug": "eruvin",
- "made": "2026-12-23 08:29",
+ "made": "2026-12-23 08:48",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -66,15 +66,15 @@
    "sugg": 17
   },
   "פרק רביעי": {
-   "lines": 607,
-   "half": 72,
-   "tail": 10,
-   "ptail": 10,
+   "lines": 606,
+   "half": 71,
+   "tail": 9,
+   "ptail": 9,
    "paras": 364,
-   "lines2": 607,
-   "half2": 72,
-   "tail2": 10,
-   "ptail2": 10,
+   "lines2": 606,
+   "half2": 71,
+   "tail2": 9,
+   "ptail2": 9,
    "safe": 0,
    "sugg": 7
   },

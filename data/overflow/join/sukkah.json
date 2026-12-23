@@ -1,6 +1,6 @@
 {
  "slug": "sukkah",
- "made": "2026-12-23 07:44",
+ "made": "2026-12-23 08:26",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -53,12 +53,12 @@
   },
   "פרק שלישי": {
    "lines": 384,
-   "half": 42,
+   "half": 41,
    "tail": 9,
    "ptail": 4,
-   "paras": 328,
+   "paras": 329,
    "lines2": 384,
-   "half2": 42,
+   "half2": 41,
    "tail2": 9,
    "ptail2": 4,
    "safe": 0,

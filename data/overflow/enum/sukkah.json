@@ -1,21 +1,8 @@
 {
  "slug": "sukkah",
- "made": "2026-12-23 07:44",
+ "made": "2026-12-23 08:26",
  "found": 2,
- "applied": 2,
- "liveSkipped": 0,
- "examples": [
-  {
-   "daf": "ז.",
-   "key": "u169.1",
-   "before": "א. רב:",
-   "after": "<i class=\"am\">א.</i> רב:"
-  },
-  {
-   "daf": "כו.",
-   "key": "u867.5",
-   "before": "א. לריה&quot;ג:",
-   "after": "<i class=\"am\">א.</i> לריה\"ג:"
-  }
- ]
+ "applied": 0,
+ "liveSkipped": 2,
+ "examples": []
 }

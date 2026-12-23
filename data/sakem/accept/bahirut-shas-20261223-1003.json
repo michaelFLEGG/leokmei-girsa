@@ -1,0 +1,73 @@
+{
+ "slug": "megillah",
+ "jobs": [
+  {
+   "jid": "megillah-s3-mxztjzq1",
+   "before": 19,
+   "accept": 0,
+   "applied": 19,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "megillah-s1134-mxztk0jp",
+   "before": 6,
+   "accept": 0,
+   "applied": 6,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "megillah-s1376-mxztk173",
+   "before": 9,
+   "accept": 0,
+   "applied": 9,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "megillah-s1734-mxztk1vr",
+   "before": 14,
+   "accept": 0,
+   "applied": 14,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-23 08:03",
+ "all": [
+  "megillah-s3-mxztjzq1:ready:0/19",
+  "megillah-s1134-mxztk0jp:ready:0/6",
+  "megillah-s1376-mxztk173:ready:0/9",
+  "megillah-s1734-mxztk1vr:ready:0/14"
+ ],
+ "after": [
+  "megillah-s3-mxztjzq1:done:19/19",
+  "megillah-s1134-mxztk0jp:done:6/6",
+  "megillah-s1376-mxztk173:done:9/9",
+  "megillah-s1734-mxztk1vr:done:14/14"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

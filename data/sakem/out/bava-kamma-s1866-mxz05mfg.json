@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "jid": "bava-kamma-s1866-mxz05mfg",
+ "slug": "bava-kamma",
+ "title": "בבא קמא פרק שלישי - המניח · בהירות הש\"ס (קבלה אוטומטית)",
+ "status": "work",
+ "plan": [
+  {
+   "from": 1866,
+   "to": 2584,
+   "sugya": 1,
+   "title": "כפילות של bava-kamma-s1848-mxztiv3d (אותו פרק, נוסח קודם) - ללא שינוי"
+  }
+ ],
+ "total": 1,
+ "done": 0,
+ "items": [],
+ "t": 1798058133248
+}

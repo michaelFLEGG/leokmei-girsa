@@ -1056,6 +1056,8 @@
       var from=QS.get('from'),to=QS.get('to')||from;
       if(from){fi=pageIdxOf(from);if(fi<0)throw new Error('דף לא נמצא: '+from)}
       if(to){ti=pageIdxOf(to);if(ti<0)throw new Error('דף לא נמצא: '+to)}
+      /* 23.12.2026 ("להורדה", דף אחד): fd=1 - הדף כולו, גם כשמתחלף בו פרק. עמוד שמשותף לשני פרקים מופיע פעמיים, והסוף הוא המופע האחרון */
+      if(QS.get('fd')==='1'&&to)D.pages.forEach(function(p,i){if(p.daf===to&&i>ti)ti=i});
       /* 5.11.2026: הדפסת פרק - רק עמודי הפרק עצמו. דף שבו מתחלף הפרק מופיע פעמיים, ו-pageIdxOf מחזיר את הראשון
          (שאריות הפרק הקודם). כך הפרק נפתח בראש העמוד בטור הימני */
       var PK=QS.get('pk'),PKI=false;
@@ -3016,11 +3018,12 @@
       PRD.classList.add('open');
       prnSync()};
     /* ---- "להורדה" (23.12.2026, מיכאל: "שלא יהיה מצב של הדפסה, אלא כפתור בולט שכתוב עליו להורדה, מורידים את הקובץ ובזה תם הטקס") ----
-       פרק שלם בלבד, A4 בשני טורים, עם תוספות או בלי. מוריד את הקובץ שכבר מוכן באתר (פרומפט 115, print/<מסכת>/...), בלי חלון
-       הדפסה ובלי עימוד בדפדפן. אין כאן השוואת חתימה: אחרי עריכה יורד הנוסח המוכן האחרון, עד שהתור בענן מחליף אותו.
+       פרק או דף ("תעשה אפשרות להוריד דף או להוריד פרק"), A4 בשני טורים, עם תוספות או בלי, בלי חלון הדפסה.
+       דף - שירות ההפקה (leokmei-print, fd=1) מכין אותו בכעשר שניות, ובפעם הבאה הוא יורד מן המטמון שלו.
+       פרק - הקובץ שכבר מוכן באתר (פרומפט 115, print/<מסכת>/...), בלי עימוד בדפדפן. אין כאן השוואת חתימה: אחרי עריכה יורד הנוסח המוכן האחרון, עד שהתור בענן מחליף אותו.
        הגבלת המבקר (פרק אחד ביום) והרישום בנתוני ההדפסות - כמו בהדפסה. */
-    var DLD=null,DLM=null,DLP=null,DLBUSY=0;
-    var DL_MSG='אפשר להוריד פרק אחד ביום. מחר אפשר להוריד פרק נוסף.';
+    var DLD=null,DLM=null,DLP=null,DLBUSY=0,DLT=0;
+    var DL_MSG='אפשר להוריד ביום פרק אחד, או דפים מתוך אותו פרק. מחר אפשר להוריד מפרק נוסף.';
     function dlCss(){
       prnCss();if(document.getElementById('dl-css'))return;
       var c=document.createElement('style');c.id='dl-css';
@@ -3032,6 +3035,10 @@
         X+' h2{margin:0 0 .6em;font-size:1.3em;color:#7a5a14}'+
         X+' label{display:block;margin-bottom:.9em}'+
         X+' select{font:inherit;width:100%;padding:.35em .5em;border:1px solid #c9bfa6;border-radius:7px;background:#fff;color:#1d1a16;min-height:44px}'+
+        X+' .dty{display:flex;gap:0;margin:0 0 .9em;border:1px solid #a98a36;border-radius:9px;overflow:hidden}'+
+        X+' .dty button{flex:1 1 0;min-height:44px;border:0;border-radius:0;background:#fff;color:#4a4335;font-weight:600}'+
+        X+' .dty button[aria-pressed=true]{background:#173a58;color:#f9e08a;font-weight:700}'+
+        X+' [hidden]{display:none!important}'+
         X+' .dgo{display:flex;gap:.7em}'+
         X+' button{font:inherit;cursor:pointer;border-radius:9px}'+
         X+' .dgo button{flex:1 1 0;min-height:62px;font-weight:700;font-size:1.08em;border:1px solid #a98a36;background:#e2bb55;color:#1d1a16}'+
@@ -3048,7 +3055,22 @@
       return prnFetchT('print/'+SLUG+'.json'+(fresh?'?t='+Date.now():''),15000,{cache:'no-cache'})
         .then(function(r){if(!r.ok)throw new Error('רשימת הקבצים: '+r.status);return r.json()}).then(function(m){DLM=m;return m})}
     function dlEnt(n,tos){var c=DLM&&DLM.ch&&DLM.ch[n];return (c&&c[tos?'a4t1':'a4t0'])||null}
+    /* הדפים: לכל דף העמוד הראשון והאחרון שיש בהם טקסט, והפרק של ראש הדף */
+    function dlDafs(){var o=[],by={};
+      textPages().forEach(function(i){var q=dafParts(D.pages[i].daf);if(!q||!/^[א-ת]{1,3}$/.test(q.base))return;
+        var e=by[q.base];if(!e){e=by[q.base]={d:q.base,from:D.pages[i].daf,pk:perekKey(D.pages[i])};o.push(e)}
+        e.to=D.pages[i].daf});
+      return o}
+    function dlDaf(){var v=document.getElementById('dl-d').value;return dlDafs().filter(function(e){return e.d===v})[0]}
+    function dlType(d){DLT=d?1:0;
+      document.getElementById('dl-tp').setAttribute('aria-pressed',d?'false':'true');document.getElementById('dl-td').setAttribute('aria-pressed',d?'true':'false');
+      document.getElementById('dl-p').hidden=!!d;document.getElementById('dl-d').hidden=!d;dlSt('');dlSync()}
     function dlSync(){
+      ['dl-tp','dl-td','dl-p','dl-d'].forEach(function(id){document.getElementById(id).disabled=!!DLBUSY});
+      if(DLT){var e=dlDaf(),ht=!!e&&tosItems().some(function(it){return it.daf===e.from||it.daf===e.to});
+        document.getElementById('dl-y').disabled=DLBUSY||!ht;document.getElementById('dl-n').disabled=DLBUSY||!e;
+        if(!DLBUSY)dlSt(ht?'':'בדף הזה אין תוספות.');
+        return}
       var n=perekNum(document.getElementById('dl-p').value),y=document.getElementById('dl-y'),x=document.getElementById('dl-n');
       y.disabled=DLBUSY||(!!DLM&&!dlEnt(n,1));x.disabled=DLBUSY||(!!DLM&&!dlEnt(n,0));
       if(DLBUSY||!DLM)return;
@@ -3063,12 +3085,17 @@
       if(!DLD){
         DLD=document.createElement('div');DLD.id='dlnd';
         DLD.innerHTML='<div class="dbox" role="dialog" aria-modal="true" aria-label="להורדה">'+
-          '<h2>להורדה</h2><label>מסכת '+ge(D.masechet||'')+'<select id="dl-p" aria-label="פרק"></select></label>'+
+          '<h2>להורדה - מסכת '+ge(D.masechet||'')+'</h2>'+
+          '<div class="dty" role="group" aria-label="מה להוריד"><button id="dl-tp" type="button" aria-pressed="true">פרק</button><button id="dl-td" type="button" aria-pressed="false">דף</button></div>'+
+          '<label><select id="dl-p" aria-label="פרק"></select><select id="dl-d" aria-label="דף" hidden></select></label>'+
           '<div class="dgo"><button id="dl-y" type="button">עם תוספות</button><button id="dl-n" type="button">בלי תוספות</button></div>'+
           '<div class="dst" id="dl-st" role="status"></div><button class="dx" id="dl-x" type="button">סגור</button></div>';
         document.body.appendChild(DLD);
         document.getElementById('dl-p').innerHTML=ps.map(function(x){return '<option value="'+ge(x[0])+'">'+ge(x[1])+'</option>'}).join('');
-        document.getElementById('dl-p').onchange=function(){dlSt('');dlSync()};
+        document.getElementById('dl-d').innerHTML=dlDafs().map(function(e){return '<option value="'+ge(e.d)+'">דף '+ge(e.d)+'</option>'}).join('');
+        document.getElementById('dl-p').onchange=document.getElementById('dl-d').onchange=function(){dlSt('');dlSync()};
+        document.getElementById('dl-tp').onclick=function(){dlType(0)};
+        document.getElementById('dl-td').onclick=function(){dlType(1)};
         document.getElementById('dl-y').onclick=function(){dlGet(1)};
         document.getElementById('dl-n').onclick=function(){dlGet(0)};
         document.getElementById('dl-x').onclick=dlClose;
@@ -3077,21 +3104,29 @@
       var cur=0;try{cur=+document.getElementById('dafsel').value||0}catch(e){}
       var ck=D.pages[cur]?perekKey(D.pages[cur]):'';
       if(seen[ck])document.getElementById('dl-p').value=ck;
+      var cq=D.pages[cur]&&dafParts(D.pages[cur].daf);
+      if(cq&&dlDafs().some(function(e){return e.d===cq.base}))document.getElementById('dl-d').value=cq.base;
       DLD.classList.add('open');dlSt('');dlSync();
-      try{document.getElementById('dl-p').focus({preventScroll:true})}catch(e){}
+      try{document.getElementById(DLT?'dl-td':'dl-tp').focus({preventScroll:true})}catch(e){}
       DLP=dlMan().then(dlSync,function(){})};
     async function dlGet(tos){
       if(DLBUSY)return;
-      var pk=document.getElementById('dl-p').value,n=perekNum(pk),t0=performance.now(),LG=null;
-      DLBUSY=1;dlSync();dlSt('מוריד...');
+      var F=DLT?dlDaf():null,pk=F?F.pk:document.getElementById('dl-p').value,n=perekNum(pk),t0=performance.now(),LG=null,IV=0;
+      DLBUSY=1;dlSync();dlSt(F?'מכין את הדף...':'מוריד...');
       var bad='';
       try{
-        await DLP;if(!DLM)await dlMan(1);
-        if(!dlEnt(n,tos)){bad='הקובץ הזה עדיין בהכנה. נסו שוב בעוד כמה דקות.';throw new Error('אין קובץ מוכן')}
+        if(!F){await DLP;if(!DLM)await dlMan(1)}
+        if(!F&&!dlEnt(n,tos)){bad='הקובץ הזה עדיין בהכנה. נסו שוב בעוד כמה דקות.';throw new Error('אין קובץ מוכן')}
         if(!isAdm()){var al=await prnAllow(n);if(!al.allowed){bad=DL_MSG;return}}
         var a=-1,b=-1;textPages().forEach(function(i){if(perekKey(D.pages[i])===pk){if(a<0)a=i;b=i}});
-        LG={id:'b'+prnRnd(13),slug:SLUG,from:D.pages[a].daf,to:D.pages[b].daf,all:0,pk:String(n),tos:tos?1:0,paper:'a4',kind:'ready',dev:prnDev(),did:prnDid(),state:'start'};
-        var e=dlEnt(n,tos),buf=null;
+        LG={id:'b'+prnRnd(13),slug:SLUG,from:F?F.from:D.pages[a].daf,to:F?F.to:D.pages[b].daf,all:0,pk:String(n),tos:tos?1:0,paper:'a4',kind:F?'server':'ready',dev:prnDev(),did:prnDid(),state:'start'};
+        var e=F?null:dlEnt(n,tos),buf=null,src='';
+        if(F){
+          IV=setInterval(function(){dlSt('מכין את הדף... '+Math.round((performance.now()-t0)/1000)+' שניות')},1000);
+          src=PRINT_API+'/pdf?'+new URLSearchParams({m:SLUG,from:F.from,to:F.to,fd:'1',tos:tos?'1':'0',profile:'a4lg'});
+          var rs=await prnFetchT(src,120000,{cache:'no-store'});
+          if(!rs.ok){if(rs.status===429)bad='יש עומס כרגע. נסו שוב בעוד דקה.';throw new Error('שירות ההפקה: '+rs.status)}
+          buf=await rs.arrayBuffer();if(String.fromCharCode.apply(null,new Uint8Array(buf.slice(0,5)))!=='%PDF-')throw new Error('הקובץ פגום')}
         for(var k=0;k<2&&!buf;k++){
           var r=await prnFetchT('print/'+SLUG+'/'+e.f,60000);
           if(r.ok){buf=await r.arrayBuffer();
@@ -3099,18 +3134,18 @@
           else if(k===0){await dlMan(1);e=dlEnt(n,tos);if(!e)throw new Error('הקובץ הוחלף')}
           else throw new Error('קוד '+r.status)}
         var P=D.pages[a],full=((D.chap&&D.chap[P.perek])||{}).full||P.perekName||'';
-        var fn=('לאוקמי גירסא - מסכת '+(D.masechet||SLUG)+' - '+(P.perek||'')+(full?' '+full:'')+(tos?' - עם תוספות':' - בלי תוספות')+'.pdf').replace(/:/g,'\uA789').replace(/[\\\/*?"<>|]/g,'');
+        var fn=('לאוקמי גירסא - מסכת '+(D.masechet||SLUG)+' - '+(F?'דף '+F.d:(P.perek||'')+(full?' '+full:''))+(tos?' - עם תוספות':' - בלי תוספות')+'.pdf').replace(/:/g,'\uA789').replace(/[\\\/*?"<>|]/g,'');
         var u=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));
         var l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();
         setTimeout(function(){URL.revokeObjectURL(u)},120000);
         LG.state='done';LG.secs=Math.round((performance.now()-t0)/100)/10;
         /* דפדפן שבתוך יישום אחר (ווטסאפ וכדומה) מתעלם לפעמים מהורדה: קישור ישיר לאותו קובץ */
         dlSt('הקובץ ירד. ');
-        var d=document.createElement('a');d.href='print/'+SLUG+'/'+e.f;d.download=fn;d.target='_blank';d.rel='noopener';d.textContent='לא ירד? לחצו כאן';
+        var d=document.createElement('a');d.href=F?src:'print/'+SLUG+'/'+e.f;d.download=fn;d.target='_blank';d.rel='noopener';d.textContent='לא ירד? לחצו כאן';
         document.getElementById('dl-st').appendChild(d)}
       catch(x){if(!bad)bad='ההורדה לא הצליחה. בדקו את החיבור ונסו שוב.';if(LG){LG.state='error';LG.err=String(x&&x.message||x).slice(0,150)}}
       finally{
-        DLBUSY=0;var st=document.getElementById('dl-st'),keep=[].slice.call(st.childNodes);dlSync();
+        clearInterval(IV);DLBUSY=0;var st=document.getElementById('dl-st'),keep=[].slice.call(st.childNodes);dlSync();
         if(bad)dlSt(bad,1);else{st.className='dst';st.replaceChildren.apply(st,keep)}
         if(LG)prnPost('/prn/log',LG,6000)}}
     /* 6.11.2026: כפתור נפרד "הדפס לחוברת" (מנהל) בתפריט כלים ובתפריט הנייד: פותח את חלון ההדפסה

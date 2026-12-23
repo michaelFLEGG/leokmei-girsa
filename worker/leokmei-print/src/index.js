@@ -89,13 +89,15 @@ async function pdf(req, env, ctx, url) {
   /* פרומפט 31 (11.11.2026): מפתח הפרק מחלון ההדפסה ("פרק שלישי|כירה"). בלעדיו הדף גזר את הפרק בעקיפין מטווח הדפים,
      ובדף שמתחלף בו פרק נכנסו תוס' של הפרק הקודם. מועבר לדף כמות שהוא (מחרוזת קצרה) */
   const pk = (q.get('pk') || '').slice(0, 120);
+  /* 23.12.2026: הורדת דף אחד מכפתור "להורדה" (fd=1): שני עמודי אותו דף מותרים למבקר גם כשמתחלף בהם פרק, והדף מודפס כולו */
+  const fd = q.get('fd') === '1' && !all && !pk && from.slice(0, -1) === to.slice(0, -1);
 
   /* הגבלת ההדפסה (13.10.2026): מבקר רגיל - פרק אחד לכל היותר בכל הפקה. מנהל (x-admin-key תקף) - בלי הגבלה.
      האכיפה כאן, ולא בממשק בלבד: בקשה ישירה לכתובת נבדקת כמו כל בקשה. הבדיקה קודמת למטמון, כדי ש-PDF
      רחב שהפיק מנהל לא יוגש למבקר. אם גבולות הפרקים אינם זמינים - נכשלים סגור. */
   if (!(await isAdmin(req, env))) {
     if (all) return json({ error: ONE_MSG }, 403);
-    const one = await oneChapter(m, from, to, pk);
+    const one = fd || await oneChapter(m, from, to, pk);
     if (one === null) return json({ error: 'ההדפסה אינה זמינה כרגע, נסה שוב בעוד רגע' }, 503);
     if (!one) return json({ error: ONE_MSG }, 403);
   }
@@ -120,7 +122,7 @@ async function pdf(req, env, ctx, url) {
     live = lj && lj.ok ? String(lj.t || 0) : 'nolive-' + Date.now();
   } catch (e) { live = 'nolive-' + Date.now(); }
   /* v4-p31: קבצים שהופקו לפני תיקון שיוך התוס' לפרק אינם מוגשים עוד מן המטמון */
-  const key = 'print:v4-p31:' + await sha(JSON.stringify([m, all, from, to, tos, duplex, profile, ver, pick, live, et, pk]));
+  const key = 'print:v4-p31:' + await sha(JSON.stringify([m, all, from, to, tos, duplex, profile, ver, pick, live, et, pk].concat(fd ? ['fd'] : [])));
   const hn = { kiddushin: 'קידושין' }[m] || m;
   const dfile = (all ? `${hn}.pdf` : `${hn} ${from}${to !== from ? ' - ' + to : ''}.pdf`).replace(/:/g, '꞉');
   const inline = q.get('inline') === '1';
@@ -140,6 +142,7 @@ async function pdf(req, env, ctx, url) {
   if (et) target.set('et', et);
   if (all) target.set('all', '1'); else { target.set('from', from); target.set('to', to); }
   if (pk && !all) target.set('pk', pk);
+  if (fd) target.set('fd', '1');
   let browser;
   try {
     browser = await puppeteer.launch(env.BROWSER);

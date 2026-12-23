@@ -417,31 +417,6 @@
   "at": "2026-12-23T10:56Z"
  },
  {
-  "slug": "kiddushin",
-  "state": "restored",
-  "done": [],
-  "left": [
-   "1",
-   "2",
-   "3",
-   "4"
-  ],
-  "changed": 0,
-  "olam": 0,
-  "open": [
-   "מילים או סימנים השתנו באימות החי, והוחזרה"
-  ],
-  "backup": "kiddushin-202612231045",
-  "word": "",
-  "at": "2026-12-23T11:01Z",
-  "restored": [
-   "kiddushin-s2-mxztjwst",
-   "kiddushin-s2908-mxyyou1o",
-   "kiddushin-s4217-mxyyov8w",
-   "kiddushin-s5071-mxyyow6i"
-  ]
- },
- {
   "slug": "nazir",
   "state": "done",
   "done": [
@@ -544,5 +519,361 @@
   "backup": "makkot-202612231113",
   "word": "wait",
   "at": "2026-12-23T11:23Z"
+ },
+ {
+  "slug": "avodah-zarah",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "left": [],
+  "changed": 562,
+  "olam": 0,
+  "open": [],
+  "backup": "avodah-zarah-202612231126",
+  "word": "wait",
+  "at": "2026-12-23T11:50Z"
+ },
+ {
+  "slug": "sanhedrin",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11"
+  ],
+  "left": [],
+  "changed": 1117,
+  "olam": 0,
+  "open": [],
+  "backup": "sanhedrin-202612231138",
+  "word": "wait",
+  "at": "2026-12-23T11:50Z"
+ },
+ {
+  "slug": "bava-kamma",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10"
+  ],
+  "left": [],
+  "changed": 798,
+  "olam": 0,
+  "open": [
+   "פרק 2 קטע 10: 1 שורות לא נכנסו לאתר",
+   "פרק 4 קטע 17: 1 שורות לא נכנסו לאתר",
+   "פרק 7 קטע 17: 8 שורות לא נכנסו לאתר",
+   "פרק 8 קטע 7: 1 שורות לא נכנסו לאתר",
+   "פרק 9 קטע 8: 1 שורות לא נכנסו לאתר",
+   "פרק ט: שורה ריקה אחת התמלאה בכותרת חדשה; אף מילה לא השתנתה"
+  ],
+  "backup": "bava-kamma-202612231131",
+  "word": "wait",
+  "at": "2026-12-23T11:51Z"
+ },
+ {
+  "slug": "bava-batra",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10"
+  ],
+  "left": [],
+  "changed": 989,
+  "olam": 0,
+  "open": [
+   "פרק 2 קטע 11: 1 שורות לא נכנסו לאתר",
+   "פרק 5 קטע 4: 1 שורות לא נכנסו לאתר",
+   "פרק 8 קטע 14: 8 שורות לא נכנסו לאתר",
+   "פרק 8 קטע 18: 3 שורות לא נכנסו לאתר",
+   "פרק 8 קטע 19: 5 שורות לא נכנסו לאתר",
+   "פרק 9 קטע 20: 1 שורות לא נכנסו לאתר",
+   "פרק 10 קטע 9: 1 שורות לא נכנסו לאתר",
+   "פרק 10 קטע 11: 1 שורות לא נכנסו לאתר"
+  ],
+  "backup": "bava-batra-202612231155",
+  "word": "wait",
+  "at": "2026-12-23T12:19Z"
+ },
+ {
+  "slug": "bava-metzia",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10"
+  ],
+  "left": [],
+  "changed": 920,
+  "olam": 0,
+  "open": [
+   "פרק 5 קטע 20: 10 שורות לא נכנסו לאתר"
+  ],
+  "backup": "bava-metzia-202612231202",
+  "word": "wait",
+  "at": "2026-12-23T12:19Z"
+ },
+ {
+  "slug": "zevachim",
+  "state": "restored",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "מילה השתנתה באימות החי בפרק ט (פח., אבא שאול אומר), והמסכת הוחזרה. תוזמן מחדש"
+  ],
+  "backup": "zevachim-202612231209",
+  "word": "",
+  "at": "2026-12-23T12:27Z",
+  "restored": [
+   "zevachim-s1-mxz14ayn",
+   "zevachim-s868-mxztlzk4",
+   "zevachim-s1788-mxz14h33",
+   "zevachim-s2072-mxztm09a",
+   "zevachim-s2649-mxztm0y8",
+   "zevachim-s3212-mxztm1ng",
+   "zevachim-s3653-mxztm2bm",
+   "zevachim-s3864-mxztm3by",
+   "zevachim-s4446-mxztm41f",
+   "zevachim-s4802-mxztlw3z",
+   "zevachim-s5073-mxztlwt1",
+   "zevachim-s5462-mxztlxjh",
+   "zevachim-s6040-mxztly96",
+   "zevachim-s6470-mxztlyvw"
+  ]
+ },
+ {
+  "slug": "menachot",
+  "state": "restored",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "מילים או סימנים השתנו באימות החי, והוחזרה"
+  ],
+  "backup": "menachot-202612231239",
+  "word": "",
+  "at": "2026-12-23T12:59Z",
+  "restored": [
+   "menachot-s1-mxz13p4g",
+   "menachot-s705-mxz13tle",
+   "menachot-s1040-mxz13uif",
+   "menachot-s2481-mxz13vfv",
+   "menachot-s3423-mxz13x0l",
+   "menachot-s4066-mxz13xvz",
+   "menachot-s4681-mxz13yz5",
+   "menachot-s4984-mxz13zrk",
+   "menachot-s5466-mxz140rv",
+   "menachot-s5781-mxz13q1t",
+   "menachot-s6276-mxz13qus",
+   "menachot-s6749-mxz13rpc",
+   "menachot-s7014-mxz13sn9"
+  ]
+ },
+ {
+  "slug": "chullin",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10"
+  ],
+  "left": [],
+  "changed": 1684,
+  "olam": 0,
+  "open": [],
+  "backup": "chullin-202612231231",
+  "word": "wait",
+  "at": "2026-12-23T12:59Z"
+ },
+ {
+  "slug": "niddah",
+  "state": "restored",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "מילים או סימנים השתנו באימות החי, והוחזרה"
+  ],
+  "backup": "niddah-202612231245",
+  "word": "",
+  "at": "2026-12-23T13:05Z",
+  "restored": [
+   "niddah-s1-mxztk8g4",
+   "niddah-s751-mxztk9vh",
+   "niddah-s1468-mxztkalo",
+   "niddah-s2395-mxztkba9",
+   "niddah-s3021-mxztkbx6",
+   "niddah-s3609-mxztkcmt",
+   "niddah-s4075-mxztkdcc",
+   "niddah-s4348-mxztkdzk",
+   "niddah-s4555-mxztkel1",
+   "niddah-s4972-mxztk97u"
+  ]
+ },
+ {
+  "slug": "keritot",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6"
+  ],
+  "left": [],
+  "changed": 189,
+  "olam": 0,
+  "open": [
+   "פרק 1 קטע 4: 4 שורות לא נכנסו לאתר"
+  ],
+  "backup": "keritot-202612231314",
+  "word": "wait",
+  "at": "2026-12-23T13:24Z"
+ },
+ {
+  "slug": "bekhorot",
+  "state": "restored",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "מילים או סימנים השתנו באימות החי, והוחזרה"
+  ],
+  "backup": "bekhorot-202612231310",
+  "word": "",
+  "at": "2026-12-23T13:30Z",
+  "restored": [
+   "bekhorot-s2-mxztj7ty",
+   "bekhorot-s805-mxztj8jl",
+   "bekhorot-s1280-mxztj98d",
+   "bekhorot-s1754-mxztj9wx",
+   "bekhorot-s2116-mxztjak3",
+   "bekhorot-s2608-mxztjbbe",
+   "bekhorot-s3145-mxztjc2j",
+   "bekhorot-s3485-mxztjcua",
+   "bekhorot-s3888-mxztjdhe"
+  ]
+ },
+ {
+  "slug": "kiddushin",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4"
+  ],
+  "left": [],
+  "changed": 645,
+  "olam": 0,
+  "open": [],
+  "backup": "kiddushin-202612231316",
+  "word": "wait",
+  "at": "2026-12-23T13:30Z",
+  "restored": [
+   "kiddushin-s2-mxztjwst",
+   "kiddushin-s2908-mxyyou1o",
+   "kiddushin-s4217-mxyyov8w",
+   "kiddushin-s5071-mxyyow6i"
+  ]
  }
 ]

@@ -1,6 +1,6 @@
 {
  "slug": "nazir",
- "made": "2026-12-23 10:39",
+ "made": "2026-12-23 11:15",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -10,7 +10,7 @@
  },
  "safe_ok": true,
  "n_pairs": 882,
- "n_measured": 65,
+ "n_measured": 67,
  "n_safe": 0,
  "n_sugg": 39,
  "skipped": {
@@ -50,13 +50,13 @@
   "פרק שלישי": {
    "lines": 178,
    "half": 22,
-   "tail": 3,
-   "ptail": 2,
-   "paras": 141,
+   "tail": 2,
+   "ptail": 1,
+   "paras": 142,
    "lines2": 178,
    "half2": 22,
-   "tail2": 3,
-   "ptail2": 2,
+   "tail2": 2,
+   "ptail2": 1,
    "safe": 0,
    "sugg": 3
   },

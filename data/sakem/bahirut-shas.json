@@ -616,5 +616,107 @@
   "backup": "bava-kamma-202612231131",
   "word": "wait",
   "at": "2026-12-23T11:51Z"
+ },
+ {
+  "slug": "bava-batra",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10"
+  ],
+  "left": [],
+  "changed": 989,
+  "olam": 0,
+  "open": [
+   "פרק 2 קטע 11: 1 שורות לא נכנסו לאתר",
+   "פרק 5 קטע 4: 1 שורות לא נכנסו לאתר",
+   "פרק 8 קטע 14: 8 שורות לא נכנסו לאתר",
+   "פרק 8 קטע 18: 3 שורות לא נכנסו לאתר",
+   "פרק 8 קטע 19: 5 שורות לא נכנסו לאתר",
+   "פרק 9 קטע 20: 1 שורות לא נכנסו לאתר",
+   "פרק 10 קטע 9: 1 שורות לא נכנסו לאתר",
+   "פרק 10 קטע 11: 1 שורות לא נכנסו לאתר"
+  ],
+  "backup": "bava-batra-202612231155",
+  "word": "wait",
+  "at": "2026-12-23T12:19Z"
+ },
+ {
+  "slug": "bava-metzia",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10"
+  ],
+  "left": [],
+  "changed": 920,
+  "olam": 0,
+  "open": [
+   "פרק 5 קטע 20: 10 שורות לא נכנסו לאתר"
+  ],
+  "backup": "bava-metzia-202612231202",
+  "word": "wait",
+  "at": "2026-12-23T12:19Z"
+ },
+ {
+  "slug": "zevachim",
+  "state": "restored",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "מילה השתנתה באימות החי בפרק ט (פח., אבא שאול אומר), והמסכת הוחזרה. תוזמן מחדש"
+  ],
+  "backup": "zevachim-202612231209",
+  "word": "",
+  "at": "2026-12-23T12:27Z",
+  "restored": [
+   "zevachim-s1-mxz14ayn",
+   "zevachim-s868-mxztlzk4",
+   "zevachim-s1788-mxz14h33",
+   "zevachim-s2072-mxztm09a",
+   "zevachim-s2649-mxztm0y8",
+   "zevachim-s3212-mxztm1ng",
+   "zevachim-s3653-mxztm2bm",
+   "zevachim-s3864-mxztm3by",
+   "zevachim-s4446-mxztm41f",
+   "zevachim-s4802-mxztlw3z",
+   "zevachim-s5073-mxztlwt1",
+   "zevachim-s5462-mxztlxjh",
+   "zevachim-s6040-mxztly96",
+   "zevachim-s6470-mxztlyvw"
+  ]
  }
 ]

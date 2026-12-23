@@ -417,31 +417,6 @@
   "at": "2026-12-23T10:56Z"
  },
  {
-  "slug": "kiddushin",
-  "state": "restored",
-  "done": [],
-  "left": [
-   "1",
-   "2",
-   "3",
-   "4"
-  ],
-  "changed": 0,
-  "olam": 0,
-  "open": [
-   "מילים או סימנים השתנו באימות החי, והוחזרה"
-  ],
-  "backup": "kiddushin-202612231045",
-  "word": "",
-  "at": "2026-12-23T11:01Z",
-  "restored": [
-   "kiddushin-s2-mxztjwst",
-   "kiddushin-s2908-mxyyou1o",
-   "kiddushin-s4217-mxyyov8w",
-   "kiddushin-s5071-mxyyow6i"
-  ]
- },
- {
   "slug": "nazir",
   "state": "done",
   "done": [
@@ -820,6 +795,85 @@
    "niddah-s4348-mxztkdzk",
    "niddah-s4555-mxztkel1",
    "niddah-s4972-mxztk97u"
+  ]
+ },
+ {
+  "slug": "keritot",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6"
+  ],
+  "left": [],
+  "changed": 189,
+  "olam": 0,
+  "open": [
+   "פרק 1 קטע 4: 4 שורות לא נכנסו לאתר"
+  ],
+  "backup": "keritot-202612231314",
+  "word": "wait",
+  "at": "2026-12-23T13:24Z"
+ },
+ {
+  "slug": "bekhorot",
+  "state": "restored",
+  "done": [],
+  "left": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "changed": 0,
+  "olam": 0,
+  "open": [
+   "מילים או סימנים השתנו באימות החי, והוחזרה"
+  ],
+  "backup": "bekhorot-202612231310",
+  "word": "",
+  "at": "2026-12-23T13:30Z",
+  "restored": [
+   "bekhorot-s2-mxztj7ty",
+   "bekhorot-s805-mxztj8jl",
+   "bekhorot-s1280-mxztj98d",
+   "bekhorot-s1754-mxztj9wx",
+   "bekhorot-s2116-mxztjak3",
+   "bekhorot-s2608-mxztjbbe",
+   "bekhorot-s3145-mxztjc2j",
+   "bekhorot-s3485-mxztjcua",
+   "bekhorot-s3888-mxztjdhe"
+  ]
+ },
+ {
+  "slug": "kiddushin",
+  "state": "done",
+  "done": [
+   "p1",
+   "p2",
+   "p3",
+   "p4"
+  ],
+  "left": [],
+  "changed": 645,
+  "olam": 0,
+  "open": [],
+  "backup": "kiddushin-202612231316",
+  "word": "wait",
+  "at": "2026-12-23T13:30Z",
+  "restored": [
+   "kiddushin-s2-mxztjwst",
+   "kiddushin-s2908-mxyyou1o",
+   "kiddushin-s4217-mxyyov8w",
+   "kiddushin-s5071-mxyyow6i"
   ]
  }
 ]

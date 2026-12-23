@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-23",
+ "raw": 2491,
+ "unique_tonight": 347,
+ "new": 18,
+ "regressed": 0,
+ "gone": 2,
+ "open_by_sev": {
+  "high": 5,
+  "med": 12,
+  "medium": 3,
+  "low": 6
+ },
+ "screens": 930,
+ "prints": 640,
+ "buttons": 1488
+}

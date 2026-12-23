@@ -1,0 +1,288 @@
+{
+ "files": [
+  "arakhin",
+  "avodah-zarah",
+  "bava-batra",
+  "bava-kamma",
+  "bava-metzia",
+  "beitzah",
+  "bekhorot",
+  "berakhot",
+  "chagigah",
+  "chullin",
+  "eruvin",
+  "gittin",
+  "horayot",
+  "keritot",
+  "ketubot",
+  "kiddushin",
+  "makkot",
+  "megillah",
+  "meilah",
+  "menachot",
+  "moed-katan",
+  "nazir",
+  "nedarim",
+  "niddah",
+  "pesachim",
+  "rosh-hashanah",
+  "sanhedrin",
+  "shabbat",
+  "shekalim",
+  "shevuot",
+  "sotah",
+  "sukkah",
+  "taanit",
+  "temurah",
+  "yevamot",
+  "yoma",
+  "zevachim"
+ ],
+ "hits": [
+  {
+   "rule": "R01-report-certain",
+   "page": "berakhot",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 4,
+   "sample": "מי שמתו מוטל לפניו"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "shabbat",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 1,
+   "sample": "אין נותנין"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "eruvin",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 3,
+   "sample": "מתענה ומשלים"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "pesachim",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 2,
+   "sample": "אם אינו"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "yoma",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 1,
+   "sample": "ומשום גזירה"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "beitzah",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 2,
+   "sample": "ביצה שנולדה"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "rosh-hashanah",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 2,
+   "sample": "תבא השמש"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "moed-katan",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 2,
+   "sample": "יש אבילות בשבת"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "chagigah",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 2,
+   "sample": "ישנה לפני"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "gittin",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 2,
+   "sample": "מביא ואינו קורא"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "bava-metzia",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 4,
+   "sample": "ולא לוה עד תשרי"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "makkot",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 1,
+   "sample": "איסטטית היא"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "menachot",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 5,
+   "sample": "שלא לשמן"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "chullin",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 1,
+   "sample": "איסור כולל"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "arakhin",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 2,
+   "sample": "בעלי חוברין"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "meilah",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 1,
+   "sample": "ששחטן בדרום"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "niddah",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 3,
+   "sample": "מעת לעת"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "bava-batra",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 5,
+   "sample": "בונין את"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "ketubot",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 3,
+   "sample": "בששמעו בו"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "sanhedrin",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 4,
+   "sample": "לרבה בר חנה"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "avodah-zarah",
+   "text": "בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות",
+   "n": 1,
+   "sample": "המטהר יינו"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "shabbat",
+   "text": "בדוח המשניות (data/fold/mishna-check.json): משנה חסרה או שגויה בוודאות",
+   "n": 1,
+   "sample": "{'daf': 'ק.', 'k': 'u7176.1', 'cov': 0.07, 'text': 'מבוי ששוה לתוכו ונעשה מדרון "
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "sanhedrin",
+   "text": "בדוח המשניות (data/fold/mishna-check.json): משנה כפולה",
+   "n": 1,
+   "sample": "{'daf': 'פד.', 'k': 'u7201', 'same_as': ['פד.', 'u7164'], 'text': 'אלו הן הנחנקי"
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "kiddushin",
+   "text": "בדוח הדוברים (data/fold/p97-speaker.json): כותרת דובר שגויה בוודאות",
+   "n": 2,
+   "sample": ""
+  },
+  {
+   "rule": "R01-report-certain",
+   "page": "bava-kamma",
+   "text": "בדוח הדוברים (data/fold/p97-speaker.json): כותרת דובר שגויה בוודאות",
+   "n": 33,
+   "sample": ""
+  },
+  {
+   "rule": "E06-stale-open",
+   "page": "*",
+   "text": "ממצאים שנשארו פתוחים 10 לילות ומעלה בלי תיקון או הכרעה: לתקן, לסמן כוזב או לשאול",
+   "n": 2,
+   "sample": "P04-white-gap:8f50a8(28), P07-engine-warn:97f877(24)"
+  },
+  {
+   "rule": "R03-tlushot-unhandled",
+   "page": "*",
+   "text": "עריכה תלושה שאינה בשכבה ואינה בארכיון: עריכת מנהל שאבדה",
+   "n": 3,
+   "sample": "sukkah 2, arakhin 1"
+  },
+  {
+   "rule": "R12-daf-over-base",
+   "page": "daf-check",
+   "text": "ספירת ציוני הדף עלתה על הבסיס (שער הקיפול ייכשל)",
+   "n": 1,
+   "sample": "sanhedrin missing 50>48"
+  },
+  {
+   "rule": "R18-fixed-unverified",
+   "page": "findings",
+   "text": "ממצאים במצב תוקן מעל שלושה ימים בלי אימות",
+   "n": 1,
+   "sample": "40cceb920671"
+  },
+  {
+   "rule": "R23-edits-shrank",
+   "page": "edits",
+   "text": "מספר העריכות בשכבה ירד מאז הריצה הקודמת (ייתכן קיפול תקין; לוודא)",
+   "n": 24,
+   "sample": "arakhin.json 137>110, bava-batra.json 1049>15, bava-kamma.json 1623>492, bava-metzia.json 3052>6, beitzah.json 45>2, bekhorot.json 1114>90"
+  },
+  {
+   "rule": "R24-human-tlusha-recent",
+   "page": "tlushot",
+   "text": "עריכות אדם שנרשמו תלושות בימים האחרונים (לאמת מול הדף שהן אינן אבודות)",
+   "n": 4,
+   "sample": "sukkah ל:, sukkah לג., sukkah לד:, sukkah לז:"
+  },
+  {
+   "rule": "R29-high-aged",
+   "page": "findings",
+   "text": "ממצאי high פתוחים חמישה לילות ומעלה",
+   "n": 2,
+   "sample": "8f50a875ef21, 402ef6b38434"
+  },
+  {
+   "rule": "R36-edit-noop",
+   "page": "edits",
+   "text": "עריכה שאינה משנה דבר",
+   "n": 1,
+   "sample": "bekhorot"
+  },
+  {
+   "rule": "R38-lock-stale",
+   "page": "locks",
+   "text": "נעילה בת יותר מ-3 שעות",
+   "n": 187,
+   "sample": "sakem-shabbat-s7593-mxyypako.lock, sakem-yevamot-s1173-mxyzilg1.lock, sakem-moed-katan-s512-mxyxtm20.lock, sakem-yevamot-s812-mxyzikh9.lock, sakem-shabbat-s3722-mxyypokb.lock, p69-beitzah.lock"
+  },
+  {
+   "rule": "R39-run-no-stats",
+   "page": "runs",
+   "text": "תיקיית ריצה בלי stats.json",
+   "n": 1,
+   "sample": "2026-12-23"
+  }
+ ]
+}

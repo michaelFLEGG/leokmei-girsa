@@ -2030,6 +2030,66 @@
    "src": "המוח 22.12.2026",
    "check": "reportscan.py",
    "fix": "בדיקה"
+  },
+  {
+   "id": "R40-round-lock-old",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "נעילת סבב (p69-*) אינה בת יותר מ-36 שעות (סבב שנעצר)",
+   "src": "המוח 23.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R41-rotation-inconsistent",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "סבב העיניים עקבי: next אינו ב-done ואין כפילות",
+   "src": "המוח 23.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R42-finding-rule-unknown",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "כל ממצא נושא כלל שקיים בקטלוג",
+   "src": "המוח 23.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R43-rule-no-teeth",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "לכל כלל בקטלוג יש בדיקה בקוד (מזהה הכלל מופיע בקובץ הבדיקה)",
+   "src": "המוח 23.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R44-edit-adds-latin",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "עריכה אינה מכניסה אותיות לטיניות או תו בקרה",
+   "src": "המוח 23.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R45-workflow-missing-script",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "זרימת עבודה אינה מפעילה סקריפט שאינו קיים",
+   "src": "המוח 23.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
   }
  ]
 }

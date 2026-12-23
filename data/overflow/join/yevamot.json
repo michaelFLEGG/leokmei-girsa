@@ -1,6 +1,6 @@
 {
  "slug": "yevamot",
- "made": "2026-12-23 07:51",
+ "made": "2026-12-23 09:50",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -9,26 +9,26 @@
   "label_only": true
  },
  "safe_ok": true,
- "n_pairs": 3252,
- "n_measured": 37,
+ "n_pairs": 3071,
+ "n_measured": 38,
  "n_safe": 0,
- "n_sugg": 28,
+ "n_sugg": 26,
  "skipped": {
   "יחידה שאינה רגילה (m)": 406,
-  "דעה/חלופה/קושיה חדשה": 273,
-  "פריט ממוספר (דעה אחרת)": 390,
+  "דעה/חלופה/קושיה חדשה": 253,
+  "פריט ממוספר (דעה אחרת)": 348,
   "דיבור מודגש לבדו (כעין כותרת)": 10,
-  "דובר חדש": 914,
+  "דובר חדש": 861,
   "פסוק לבדו": 8
  },
  "perek": {
   "פרק ראשון": {
-   "lines": 423,
+   "lines": 421,
    "half": 19,
    "tail": 6,
    "ptail": 3,
-   "paras": 380,
-   "lines2": 423,
+   "paras": 378,
+   "lines2": 421,
    "half2": 19,
    "tail2": 6,
    "ptail2": 3,
@@ -36,25 +36,25 @@
    "sugg": 5
   },
   "פרק שני": {
-   "lines": 326,
-   "half": 13,
-   "tail": 4,
+   "lines": 320,
+   "half": 12,
+   "tail": 3,
    "ptail": 1,
-   "paras": 300,
-   "lines2": 326,
-   "half2": 13,
-   "tail2": 4,
+   "paras": 295,
+   "lines2": 320,
+   "half2": 12,
+   "tail2": 3,
    "ptail2": 1,
    "safe": 0,
    "sugg": 5
   },
   "פרק שלישי": {
-   "lines": 322,
+   "lines": 303,
    "half": 9,
    "tail": 2,
    "ptail": 2,
-   "paras": 294,
-   "lines2": 322,
+   "paras": 279,
+   "lines2": 303,
    "half2": 9,
    "tail2": 2,
    "ptail2": 2,
@@ -62,12 +62,12 @@
    "sugg": 0
   },
   "פרק רביעי": {
-   "lines": 530,
+   "lines": 503,
    "half": 14,
    "tail": 1,
    "ptail": 0,
-   "paras": 494,
-   "lines2": 530,
+   "paras": 469,
+   "lines2": 503,
    "half2": 14,
    "tail2": 1,
    "ptail2": 0,
@@ -88,25 +88,25 @@
    "sugg": 0
   },
   "פרק שישי": {
-   "lines": 442,
+   "lines": 435,
    "half": 7,
    "tail": 1,
    "ptail": 0,
-   "paras": 416,
-   "lines2": 442,
+   "paras": 411,
+   "lines2": 435,
    "half2": 7,
    "tail2": 1,
    "ptail2": 0,
    "safe": 0,
-   "sugg": 2
+   "sugg": 0
   },
   "פרק שביעי": {
-   "lines": 158,
+   "lines": 155,
    "half": 5,
    "tail": 0,
    "ptail": 0,
-   "paras": 149,
-   "lines2": 158,
+   "paras": 146,
+   "lines2": 155,
    "half2": 5,
    "tail2": 0,
    "ptail2": 0,
@@ -114,25 +114,25 @@
    "sugg": 1
   },
   "פרק שמיני": {
-   "lines": 461,
-   "half": 10,
+   "lines": 463,
+   "half": 9,
    "tail": 2,
    "ptail": 0,
-   "paras": 449,
-   "lines2": 461,
-   "half2": 10,
+   "paras": 451,
+   "lines2": 463,
+   "half2": 9,
    "tail2": 2,
    "ptail2": 0,
    "safe": 0,
    "sugg": 3
   },
   "פרק  תשיעי": {
-   "lines": 121,
+   "lines": 117,
    "half": 2,
    "tail": 0,
    "ptail": 0,
-   "paras": 115,
-   "lines2": 121,
+   "paras": 111,
+   "lines2": 117,
    "half2": 2,
    "tail2": 0,
    "ptail2": 0,
@@ -140,25 +140,25 @@
    "sugg": 1
   },
   "פרק עשירי": {
-   "lines": 307,
-   "half": 8,
+   "lines": 288,
+   "half": 7,
    "tail": 0,
    "ptail": 0,
-   "paras": 292,
-   "lines2": 307,
-   "half2": 8,
+   "paras": 273,
+   "lines2": 288,
+   "half2": 7,
    "tail2": 0,
    "ptail2": 0,
    "safe": 0,
    "sugg": 3
   },
   "פרק אחד עשר": {
-   "lines": 189,
+   "lines": 191,
    "half": 4,
    "tail": 1,
    "ptail": 0,
-   "paras": 183,
-   "lines2": 189,
+   "paras": 185,
+   "lines2": 191,
    "half2": 4,
    "tail2": 1,
    "ptail2": 0,
@@ -166,12 +166,12 @@
    "sugg": 0
   },
   "פרק שנים עשר": {
-   "lines": 220,
+   "lines": 211,
    "half": 3,
    "tail": 1,
    "ptail": 0,
-   "paras": 215,
-   "lines2": 220,
+   "paras": 206,
+   "lines2": 211,
    "half2": 3,
    "tail2": 1,
    "ptail2": 0,
@@ -179,12 +179,12 @@
    "sugg": 0
   },
   "פרק שלושה עשר": {
-   "lines": 215,
+   "lines": 191,
    "half": 7,
    "tail": 2,
    "ptail": 0,
-   "paras": 208,
-   "lines2": 215,
+   "paras": 186,
+   "lines2": 191,
    "half2": 7,
    "tail2": 2,
    "ptail2": 0,
@@ -192,12 +192,12 @@
    "sugg": 1
   },
   "פרק ארבעה עשר": {
-   "lines": 50,
+   "lines": 51,
    "half": 0,
    "tail": 0,
    "ptail": 0,
-   "paras": 49,
-   "lines2": 50,
+   "paras": 50,
+   "lines2": 51,
    "half2": 0,
    "tail2": 0,
    "ptail2": 0,
@@ -205,12 +205,12 @@
    "sugg": 0
   },
   "פרק חמשה עשר": {
-   "lines": 202,
+   "lines": 198,
    "half": 5,
    "tail": 1,
    "ptail": 0,
-   "paras": 194,
-   "lines2": 202,
+   "paras": 190,
+   "lines2": 198,
    "half2": 5,
    "tail2": 1,
    "ptail2": 0,
@@ -218,15 +218,15 @@
    "sugg": 1
   },
   "פרק ששה עשר": {
-   "lines": 177,
-   "half": 4,
-   "tail": 1,
-   "ptail": 1,
-   "paras": 162,
-   "lines2": 177,
-   "half2": 4,
-   "tail2": 1,
-   "ptail2": 1,
+   "lines": 168,
+   "half": 2,
+   "tail": 0,
+   "ptail": 0,
+   "paras": 154,
+   "lines2": 168,
+   "half2": 2,
+   "tail2": 0,
+   "ptail2": 0,
    "safe": 0,
    "sugg": 2
   }
@@ -1086,134 +1086,6 @@
     ],
     "a4ref": [
      0.972
-    ]
-   }
-  },
-  {
-   "key": "u2358.18",
-   "u": 2358,
-   "li": 18,
-   "daf": "סג.",
-   "perek": "פרק שישי",
-   "level": "sugg",
-   "save": 1,
-   "save_a4": 1,
-   "ft": {
-    "a4-large": {
-     "na": 3,
-     "nb": 1,
-     "nab": 3,
-     "save": 1,
-     "la": 0.487,
-     "lb": 0.562,
-     "lab": 0.896,
-     "room": 0.513,
-     "islab": false
-    },
-    "a4ref": {
-     "na": 3,
-     "nb": 1,
-     "nab": 3,
-     "save": 1,
-     "la": 0.166,
-     "lb": 0.517,
-     "lab": 0.693,
-     "room": 0.834,
-     "islab": false
-    }
-   },
-   "a": "העלם עיניך מאשת חן, פן תלכד במצודתה, אל תט אצל בעלה למסוך עמו יין ושכר, כי בתואר אשה יפה רבים הושחתו, ועצומים כל הרוגיה.",
-   "b": "רבים פצעי רוכל המרגילים לערוה,",
-   "fa": {
-    "a4-large": [
-     1.0,
-     1.0,
-     0.487
-    ],
-    "a4ref": [
-     1.0,
-     1.0,
-     0.166
-    ]
-   },
-   "fb": {
-    "a4-large": [
-     0.562
-    ],
-    "a4ref": [
-     0.517
-    ]
-   },
-   "fab": {
-    "a4-large": [
-     1.0,
-     1.0,
-     0.896
-    ],
-    "a4ref": [
-     1.0,
-     1.0,
-     0.693
-    ]
-   }
-  },
-  {
-   "key": "u2358.20",
-   "u": 2358,
-   "li": 20,
-   "daf": "סג.",
-   "perek": "פרק שישי",
-   "level": "sugg",
-   "save": 1,
-   "save_a4": 1,
-   "ft": {
-    "a4-large": {
-     "na": 1,
-     "nb": 1,
-     "nab": 1,
-     "save": 1,
-     "la": 0.631,
-     "lb": 0.31,
-     "lab": 0.952,
-     "room": 0.369,
-     "islab": false
-    },
-    "a4ref": {
-     "na": 1,
-     "nb": 1,
-     "nab": 1,
-     "save": 1,
-     "la": 0.58,
-     "lb": 0.286,
-     "lab": 0.876,
-     "room": 0.42000000000000004,
-     "islab": false
-    }
-   },
-   "a": "כניצוץ מבעיר גחלת, ככלוב מלא עוף..",
-   "b": "אל תצר צרת מחר..",
-   "fa": {
-    "a4-large": [
-     0.631
-    ],
-    "a4ref": [
-     0.58
-    ]
-   },
-   "fb": {
-    "a4-large": [
-     0.31
-    ],
-    "a4ref": [
-     0.286
-    ]
-   },
-   "fab": {
-    "a4-large": [
-     0.952
-    ],
-    "a4ref": [
-     0.876
     ]
    }
   },

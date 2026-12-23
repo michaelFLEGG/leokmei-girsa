@@ -501,15 +501,85 @@ def main():
         _stale = []
         if os.path.isdir(_ld6):
             for _f in os.listdir(_ld6):
+                if _f.startswith('p69-'):
+                    continue   # נעילות סבב (הגירה/בהירות) מוחזקות כל הסבב; נבדקות ב-R40 לפי 36 שעות
                 _tx = io.open(os.path.join(_ld6, _f), encoding='utf-8', errors='replace').read()
                 _m = re.search(r'(20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d)', _tx)
                 if _m and (_dt6.datetime.now(_dt6.timezone.utc).replace(tzinfo=None) - _dt6.datetime.fromisoformat(_m.group(1))).total_seconds() > 3 * 3600:
                     _stale.append(_f)
         if _stale:
             hits.append({'rule': 'R38-lock-stale', 'page': 'locks', 'text': 'נעילה בת יותר מ-3 שעות', 'n': len(_stale), 'sample': ', '.join(_stale[:6])})
+        # R40 (המוח 23.12.2026): נעילת סבב (p69-*) בת יותר מ-36 שעות = סבב שנעצר, יש להסיר
+        _old40 = []
+        if os.path.isdir(_ld6):
+            for _f in os.listdir(_ld6):
+                if not _f.startswith('p69-'):
+                    continue
+                _m = re.search(r'(20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d)', io.open(os.path.join(_ld6, _f), encoding='utf-8', errors='replace').read())
+                if _m and (_dt6.datetime.now(_dt6.timezone.utc).replace(tzinfo=None) - _dt6.datetime.fromisoformat(_m.group(1))).total_seconds() > 36 * 3600:
+                    _old40.append(_f)
+        if _old40:
+            hits.append({'rule': 'R40-round-lock-old', 'page': 'locks', 'text': 'נעילת סבב בת יותר מ-36 שעות', 'n': len(_old40), 'sample': ', '.join(_old40[:6])})
+        # R41-R45 (המוח 23.12.2026): בדיקות עצמיות של החוקר ושל שכבת העריכות
+        _cd = os.path.join(ROOT, 'data', 'chokker')
+        _inv = json.load(io.open(os.path.join(ROOT, 'tools', 'chokker', 'invariants.json'), encoding='utf-8')).get('rules') or []
+        _ids = {r.get('id') for r in _inv}
+        # R41: next בסבב העיניים כבר ברשימת done (הסבב תקוע על מסכת שנבדקה)
+        _rot = json.load(io.open(os.path.join(_cd, 'rotation.json'), encoding='utf-8'))
+        if _rot.get('next') in (_rot.get('done') or []) or len(set(_rot.get('done') or [])) != len(_rot.get('done') or []):
+            hits.append({'rule': 'R41-rotation-inconsistent', 'page': 'rotation', 'text': 'rotation.json: next כבר ב-done או done כפול', 'n': 1, 'sample': str(_rot.get('next'))})
+        # R42: ממצא שהכלל שלו אינו בקטלוג (נעלם משם או נכתב בשגיאה)
+        _fd = json.load(io.open(os.path.join(_cd, 'findings.json'), encoding='utf-8')).get('findings') or {}
+        _unk = sorted({v.get('rule') for v in _fd.values() if v.get('rule') not in _ids})
+        if _unk:
+            hits.append({'rule': 'R42-finding-rule-unknown', 'page': 'findings', 'text': 'ממצא בכלל שאינו בקטלוג', 'n': len(_unk), 'sample': ', '.join(map(str, _unk[:6]))})
+        # R43: כלל בקטלוג שהמזהה שלו (R39, L27 וכו') אינו מופיע בקובץ הבדיקה שלו = כלל בלי שיניים
+        _src = {}
+        for _fn in ('probe.js', 'ledger.py', 'reportscan.py', 'netcheck.py', 'walk.py', 'srcscan.py'):
+            try:
+                _src[_fn] = io.open(os.path.join(ROOT, 'tools', 'chokker', _fn), encoding='utf-8').read()
+            except Exception:
+                _src[_fn] = ''
+        _allsrc = '\n'.join(_src.values())
+        _toothless = []
+        for r in _inv:
+            _ck = (r.get('check') or '')
+            if _ck.split('.')[0] in ('probe', 'ledger', 'reportscan', 'netcheck', 'srcscan'):
+                _code = r['id'].split('-')[0]
+                if _code not in _allsrc:
+                    _toothless.append(r['id'])
+        if _toothless:
+            hits.append({'rule': 'R43-rule-no-teeth', 'page': 'invariants', 'text': 'כלל בקטלוג שאין לו בדיקה בקוד', 'n': len(_toothless), 'sample': ', '.join(_toothless[:6])})
+        # R44: עריכה שמכניסה אותיות לטיניות או תו בקרה לטקסט שלא היו בו (שאריות F/E של קישוט, הדבקה שבורה)
+        _lat = []
+        for _f in sorted(os.listdir(_ed6)):
+            if not _f.endswith('.json'):
+                continue
+            try:
+                _es = json.load(io.open(os.path.join(_ed6, _f), encoding='utf-8')).get('edits') or []
+            except Exception:
+                continue
+            for e in _es:
+                w, n_ = e.get('was'), e.get('now')
+                if isinstance(w, str) and isinstance(n_, str) and (re.search('[A-Za-z]', n_) and not re.search('[A-Za-z]', w) or re.search('[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]', n_)):
+                    _lat.append(_f[:-5])
+        if _lat:
+            hits.append({'rule': 'R44-edit-adds-latin', 'page': 'edits', 'text': 'עריכה שמכניסה אותיות לטיניות או תו בקרה', 'n': len(_lat), 'sample': ', '.join(sorted(set(_lat))[:6])})
+        # R45: זרימת עבודה שמפעילה סקריפט שאינו קיים במאגר (נכשלת בכל ריצה)
+        _wf = os.path.join(ROOT, '.github', 'workflows')
+        _gone = []
+        if os.path.isdir(_wf):
+            for _f in sorted(os.listdir(_wf)):
+                if _f.endswith(('.yml', '.yaml')):
+                    _t = io.open(os.path.join(_wf, _f), encoding='utf-8', errors='replace').read()
+                    for _p in set(re.findall(r'(?:python3?|node|bash|sh)\s+((?:tools|scripts)/[\w./-]+\.(?:py|js|mjs|sh))', _t)):
+                        if not os.path.exists(os.path.join(ROOT, _p)):
+                            _gone.append('%s:%s' % (_f, _p))
+        if _gone:
+            hits.append({'rule': 'R45-workflow-missing-script', 'page': 'workflows', 'text': 'זרימת עבודה מפעילה סקריפט שאינו קיים', 'n': len(_gone), 'sample': ', '.join(_gone[:5])})
         # R39: תיקיית ריצה בלי stats.json (הליכה שנקטעה)
         _rd = os.path.join(ROOT, 'data', 'chokker', 'runs')
-        _nost = [d for d in sorted(os.listdir(_rd))[-4:] if re.fullmatch(r'20\d\d-\d\d-\d\d', d) and not os.path.exists(os.path.join(_rd, d, 'stats.json'))]
+        _nost = [d for d in sorted(os.listdir(_rd))[-4:] if re.fullmatch(r'20\d\d-\d\d-\d\d', d) and d != os.path.basename(os.path.normpath(run)) and not os.path.exists(os.path.join(_rd, d, 'stats.json'))]
         if _nost:
             hits.append({'rule': 'R39-run-no-stats', 'page': 'runs', 'text': 'תיקיית ריצה בלי stats.json', 'n': len(_nost), 'sample': ', '.join(_nost)})
     except Exception as _e6:

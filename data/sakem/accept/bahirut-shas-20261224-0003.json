@@ -1,0 +1,48 @@
+{
+ "slug": "bava-kamma",
+ "jobs": [
+  {
+   "jid": "bava-kamma-s2558-mxztivvl",
+   "before": 0,
+   "accept": 0,
+   "applied": 0,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "ready",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-23 22:03",
+ "all": [
+  "bava-kamma-s3277-mxzziwk9:done:21/21",
+  "bava-kamma-s4067-mxzzix8h:done:13/13",
+  "bava-kamma-s1848-mxztiv3d:done:19/19",
+  "bava-kamma-s2-mxztisyy:done:21/21",
+  "bava-kamma-s4613-mxztiy6l:done:21/21",
+  "bava-kamma-s6064-mxztiyvu:done:21/21",
+  "bava-kamma-s7073-mxztiznc:done:23/23",
+  "bava-kamma-s8454-mxztito6:done:19/19",
+  "bava-kamma-s2558-mxztivvl:ready:0/0",
+  "bava-kamma-s2587-mxz05n9t:work:0/0"
+ ],
+ "after": [
+  "bava-kamma-s3277-mxzziwk9:done:21/21",
+  "bava-kamma-s4067-mxzzix8h:done:13/13",
+  "bava-kamma-s1848-mxztiv3d:done:19/19",
+  "bava-kamma-s2-mxztisyy:done:21/21",
+  "bava-kamma-s4613-mxztiy6l:done:21/21",
+  "bava-kamma-s6064-mxztiyvu:done:21/21",
+  "bava-kamma-s7073-mxztiznc:done:23/23",
+  "bava-kamma-s8454-mxztito6:done:19/19",
+  "bava-kamma-s2558-mxztivvl:ready:0/0",
+  "bava-kamma-s2587-mxz05n9t:work:0/0"
+ ],
+ "emptied": [
+  "bava-kamma-s2558-mxztivvl"
+ ],
+ "ready_after": [],
+ "errors": []
+}

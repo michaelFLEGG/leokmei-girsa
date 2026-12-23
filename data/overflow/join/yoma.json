@@ -1,6 +1,6 @@
 {
  "slug": "yoma",
- "made": "2026-12-23 09:00",
+ "made": "2026-12-23 09:11",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -24,14 +24,14 @@
  "perek": {
   "פרק ראשון:": {
    "lines": 553,
-   "half": 60,
-   "tail": 16,
-   "ptail": 11,
-   "paras": 376,
+   "half": 59,
+   "tail": 15,
+   "ptail": 10,
+   "paras": 377,
    "lines2": 553,
-   "half2": 60,
-   "tail2": 16,
-   "ptail2": 11,
+   "half2": 59,
+   "tail2": 15,
+   "ptail2": 10,
    "safe": 0,
    "sugg": 17
   },
@@ -76,14 +76,14 @@
   },
   "פרק חמישי": {
    "lines": 615,
-   "half": 56,
-   "tail": 5,
-   "ptail": 4,
-   "paras": 415,
+   "half": 55,
+   "tail": 4,
+   "ptail": 3,
+   "paras": 416,
    "lines2": 615,
-   "half2": 56,
-   "tail2": 5,
-   "ptail2": 4,
+   "half2": 55,
+   "tail2": 4,
+   "ptail2": 3,
    "safe": 0,
    "sugg": 10
   },

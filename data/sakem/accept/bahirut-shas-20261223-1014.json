@@ -1,0 +1,150 @@
+{
+ "slug": "eruvin",
+ "jobs": [
+  {
+   "jid": "eruvin-s1891-mxztje7c",
+   "before": 22,
+   "accept": 0,
+   "applied": 22,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "eruvin-s2830-mxztjezx",
+   "before": 20,
+   "accept": 0,
+   "applied": 20,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "eruvin-s3524-mxztjfmi",
+   "before": 18,
+   "accept": 0,
+   "applied": 18,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "eruvin-s4136-mxztjgcz",
+   "before": 26,
+   "accept": 0,
+   "applied": 26,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "eruvin-s5510-mxztjh2r",
+   "before": 14,
+   "accept": 0,
+   "applied": 13,
+   "stale": 0,
+   "keep": 1,
+   "bad": [
+    "s5: ההחלה לא תאמה להצעה ובוטלה כולה (שורה כפולה בדף: \"כל שגבוה י' טפחים - למרפסת, פחות מכאן - \"). שום דבר לא השתנה"
+   ],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "eruvin-s5940-mxztjhpg",
+   "before": 12,
+   "accept": 0,
+   "applied": 12,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "eruvin-s6310-mxztjif1",
+   "before": 17,
+   "accept": 0,
+   "applied": 17,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "eruvin-s1-mxyyoiwo",
+   "before": 24,
+   "accept": 0,
+   "applied": 24,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  },
+  {
+   "jid": "eruvin-s1191-mxyyokax",
+   "before": 22,
+   "accept": 0,
+   "applied": 22,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-23 08:14",
+ "all": [
+  "eruvin-s1891-mxztje7c:ready:0/22",
+  "eruvin-s2830-mxztjezx:ready:0/20",
+  "eruvin-s3524-mxztjfmi:ready:0/18",
+  "eruvin-s4136-mxztjgcz:ready:0/26",
+  "eruvin-s5510-mxztjh2r:ready:0/14",
+  "eruvin-s5940-mxztjhpg:ready:0/12",
+  "eruvin-s6310-mxztjif1:ready:0/17",
+  "eruvin-s1-mxyyoiwo:ready:0/24",
+  "eruvin-s1191-mxyyokax:ready:0/22"
+ ],
+ "after": [
+  "eruvin-s1891-mxztje7c:done:22/22",
+  "eruvin-s2830-mxztjezx:done:20/20",
+  "eruvin-s3524-mxztjfmi:done:18/18",
+  "eruvin-s4136-mxztjgcz:done:26/26",
+  "eruvin-s5510-mxztjh2r:done:14/14",
+  "eruvin-s5940-mxztjhpg:done:12/12",
+  "eruvin-s6310-mxztjif1:done:17/17",
+  "eruvin-s1-mxyyoiwo:done:24/24",
+  "eruvin-s1191-mxyyokax:done:22/22"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

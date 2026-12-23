@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "jid": "bava-kamma-s2558-mxztivvl",
+ "slug": "bava-kamma",
+ "title": "בבא קמא פרק רביעי - שור+ שנגח ד+ו'ה · בהירות הש\"ס (קבלה אוטומטית)",
+ "status": "work",
+ "plan": [
+  {
+   "from": 2558,
+   "to": 3273,
+   "sugya": 1,
+   "title": "כפילות של bava-kamma-s2558-mxzzivs3 (אותו פרק, אותן יחידות) - ללא שינוי"
+  }
+ ],
+ "total": 1,
+ "done": 0,
+ "items": [],
+ "t": 1798063159403
+}

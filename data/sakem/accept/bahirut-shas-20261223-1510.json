@@ -1,0 +1,344 @@
+{
+ "slugs": {
+  "bekhorot": {
+   "slug": "bekhorot",
+   "jobs": [
+    {
+     "jid": "bekhorot-s1280-mxztj98d",
+     "before": 7,
+     "accept": 0,
+     "applied": 5,
+     "stale": 0,
+     "keep": 2,
+     "bad": [
+      "s1: ההחלה לא תאמה להצעה ובוטלה כולה (שורה כפולה בדף: \"הלוקח בהמה מן הגוי\"). שום דבר לא השתנה"
+     ],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "bekhorot-s1754-mxztj9wx",
+     "before": 8,
+     "accept": 0,
+     "applied": 7,
+     "stale": 0,
+     "keep": 1,
+     "bad": [
+      "s1: ההחלה לא תאמה להצעה ובוטלה כולה (שורה כפולה בדף: \"בדקה שלשים יום, ובגסה חמשים יום,[מנין]\"). שום דבר לא השתנה"
+     ],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "bekhorot-s2-mxztj7ty",
+     "before": 20,
+     "accept": 0,
+     "applied": 20,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "bekhorot-s2116-mxztjak3",
+     "before": 11,
+     "accept": 0,
+     "applied": 11,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "bekhorot-s2608-mxztjbbe",
+     "before": 11,
+     "accept": 0,
+     "applied": 9,
+     "stale": 0,
+     "keep": 2,
+     "bad": [
+      "s11: ההחלה לא תאמה להצעה ובוטלה כולה (שורה כפולה בדף: \"ובעל גרב ובעל יבלת ובעל חזזית,\"). שום דבר לא השתנה"
+     ],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "bekhorot-s3145-mxztjc2j",
+     "before": 9,
+     "accept": 0,
+     "applied": 9,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "bekhorot-s3485-mxztjcua",
+     "before": 8,
+     "accept": 0,
+     "applied": 8,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "bekhorot-s3888-mxztjdhe",
+     "before": 11,
+     "accept": 0,
+     "applied": 9,
+     "stale": 0,
+     "keep": 2,
+     "bad": [
+      "s10: ההחלה לא תאמה להצעה ובוטלה כולה (שורה כפולה בדף: \"[כותרת-נושא:שיעור פרס]\"). שום דבר לא השתנה"
+     ],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "bekhorot-s805-mxztj8jl",
+     "before": 13,
+     "accept": 0,
+     "applied": 13,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-23 13:10",
+   "all": [
+    "bekhorot-s1280-mxztj98d:ready:0/7",
+    "bekhorot-s1754-mxztj9wx:ready:0/8",
+    "bekhorot-s2-mxztj7ty:ready:0/20",
+    "bekhorot-s2116-mxztjak3:ready:0/11",
+    "bekhorot-s2608-mxztjbbe:ready:0/11",
+    "bekhorot-s3145-mxztjc2j:ready:0/9",
+    "bekhorot-s3485-mxztjcua:ready:0/8",
+    "bekhorot-s3888-mxztjdhe:ready:0/11",
+    "bekhorot-s805-mxztj8jl:ready:0/13"
+   ],
+   "after": [
+    "bekhorot-s1280-mxztj98d:done:7/7",
+    "bekhorot-s1754-mxztj9wx:done:8/8",
+    "bekhorot-s2-mxztj7ty:done:20/20",
+    "bekhorot-s2116-mxztjak3:done:11/11",
+    "bekhorot-s2608-mxztjbbe:done:11/11",
+    "bekhorot-s3145-mxztjc2j:done:9/9",
+    "bekhorot-s3485-mxztjcua:done:8/8",
+    "bekhorot-s3888-mxztjdhe:done:11/11",
+    "bekhorot-s805-mxztj8jl:done:13/13"
+   ],
+   "emptied": [],
+   "ready_after": [],
+   "errors": []
+  },
+  "keritot": {
+   "slug": "keritot",
+   "jobs": [
+    {
+     "jid": "keritot-s1060-mxztjkil",
+     "before": 11,
+     "accept": 0,
+     "applied": 11,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "keritot-s1570-mxztjlgd",
+     "before": 7,
+     "accept": 0,
+     "applied": 7,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "keritot-s1877-mxztjmd8",
+     "before": 4,
+     "accept": 0,
+     "applied": 4,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "keritot-s2-mxztjj2s",
+     "before": 16,
+     "accept": 0,
+     "applied": 15,
+     "stale": 0,
+     "keep": 1,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "keritot-s2148-mxztjn0s",
+     "before": 14,
+     "accept": 0,
+     "applied": 14,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "keritot-s749-mxztjjtq",
+     "before": 10,
+     "accept": 0,
+     "applied": 10,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-23 13:14",
+   "all": [
+    "keritot-s1060-mxztjkil:ready:0/11",
+    "keritot-s1570-mxztjlgd:ready:0/7",
+    "keritot-s1877-mxztjmd8:ready:0/4",
+    "keritot-s2-mxztjj2s:ready:0/16",
+    "keritot-s2148-mxztjn0s:ready:0/14",
+    "keritot-s749-mxztjjtq:ready:0/10"
+   ],
+   "after": [
+    "keritot-s1060-mxztjkil:done:11/11",
+    "keritot-s1570-mxztjlgd:done:7/7",
+    "keritot-s1877-mxztjmd8:done:4/4",
+    "keritot-s2-mxztjj2s:done:16/16",
+    "keritot-s2148-mxztjn0s:done:14/14",
+    "keritot-s749-mxztjjtq:done:10/10"
+   ],
+   "emptied": [],
+   "ready_after": [],
+   "errors": []
+  },
+  "kiddushin": {
+   "slug": "kiddushin",
+   "jobs": [
+    {
+     "jid": "kiddushin-s2-my00zq8h",
+     "before": 28,
+     "accept": 0,
+     "applied": 28,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "kiddushin-s2908-my00zrcf",
+     "before": 22,
+     "accept": 0,
+     "applied": 22,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "kiddushin-s4217-my00zsd4",
+     "before": 21,
+     "accept": 0,
+     "applied": 21,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    },
+    {
+     "jid": "kiddushin-s5071-my00zt9l",
+     "before": 22,
+     "accept": 0,
+     "applied": 22,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-23 13:16",
+   "all": [
+    "kiddushin-s2908-mxyyou1o:done:22/22",
+    "kiddushin-s4217-mxyyov8w:done:21/21",
+    "kiddushin-s5071-mxyyow6i:done:22/22",
+    "kiddushin-s2-my00zq8h:ready:0/28",
+    "kiddushin-s2908-my00zrcf:ready:0/22",
+    "kiddushin-s4217-my00zsd4:ready:0/21",
+    "kiddushin-s5071-my00zt9l:ready:0/22"
+   ],
+   "after": [
+    "kiddushin-s2908-mxyyou1o:done:22/22",
+    "kiddushin-s4217-mxyyov8w:done:21/21",
+    "kiddushin-s5071-mxyyow6i:done:22/22",
+    "kiddushin-s2-my00zq8h:done:28/28",
+    "kiddushin-s2908-my00zrcf:done:22/22",
+    "kiddushin-s4217-my00zsd4:done:21/21",
+    "kiddushin-s5071-my00zt9l:done:22/22"
+   ],
+   "emptied": [],
+   "ready_after": [],
+   "errors": []
+  }
+ },
+ "started": "2026-12-23 13:10",
+ "reconcile": false
+}

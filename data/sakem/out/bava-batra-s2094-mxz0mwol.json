@@ -3,7 +3,7 @@
  "jid": "bava-batra-s2094-mxz0mwol",
  "slug": "bava-batra",
  "title": "בבא בתרא פרק שלישי - חזקת · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 2094,
@@ -791,8 +791,70 @@
     "nose": 0,
     "lenA": 39856,
     "lenB": 39856
+   },
+   "abs": {
+    "bold": 38,
+    "space": 13,
+    "dash": 75,
+    "side": 590,
+    "nose": 93,
+    "widow": 0
    }
   }
  ],
- "t": 1798088301051
+ "t": 1798088305180,
+ "summary": "בפרק: 38 הדגשות במשנה, 13 רווחים, 75 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 38,
+  "space": 13,
+  "dash": 75,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 1,
+  "perSeg": {
+   "bold": 38,
+   "space": 13,
+   "dash": 75,
+   "side": 590,
+   "nose": 93,
+   "widow": 0
+  },
+  "bold": 38,
+  "space": 13,
+  "dash": 75,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 0
+  }
+ },
+ "counts": {
+  "shown": 0,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

@@ -3,7 +3,7 @@
  "jid": "bava-metzia-s7013-mxz0nbd0",
  "slug": "bava-metzia",
  "title": "בבא מציעא פרק שמיני - השואל · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 7013,
@@ -173,6 +173,14 @@
     "nose": 0,
     "lenA": 1066,
     "lenB": 1066
+   },
+   "abs": {
+    "bold": 6,
+    "space": 0,
+    "dash": 3,
+    "side": 14,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -206,6 +214,14 @@
     "nose": 0,
     "lenA": 976,
     "lenB": 976
+   },
+   "abs": {
+    "bold": 6,
+    "space": 1,
+    "dash": 0,
+    "side": 9,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -241,6 +257,14 @@
     "nose": 0,
     "lenA": 712,
     "lenB": 712
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 11,
+    "nose": 2,
+    "widow": 1
    }
   },
   {
@@ -280,6 +304,14 @@
     "nose": 0,
     "lenA": 1050,
     "lenB": 1050
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 5,
+    "side": 17,
+    "nose": 2,
+    "widow": 1
    }
   },
   {
@@ -324,6 +356,14 @@
     "nose": 0,
     "lenA": 1423,
     "lenB": 1423
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 5,
+    "side": 22,
+    "nose": 2,
+    "widow": 2
    }
   },
   {
@@ -360,6 +400,14 @@
     "nose": 0,
     "lenA": 1048,
     "lenB": 1048
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 15,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -394,6 +442,14 @@
     "nose": 0,
     "lenA": 692,
     "lenB": 692
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 12,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -428,6 +484,14 @@
     "nose": 0,
     "lenA": 599,
     "lenB": 599
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 12,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -475,6 +539,14 @@
     "nose": 0,
     "lenA": 1781,
     "lenB": 1781
+   },
+   "abs": {
+    "bold": 7,
+    "space": 2,
+    "dash": 1,
+    "side": 23,
+    "nose": 3,
+    "widow": 0
    }
   },
   {
@@ -510,6 +582,14 @@
     "nose": 0,
     "lenA": 490,
     "lenB": 490
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 6,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -549,6 +629,14 @@
     "nose": 0,
     "lenA": 1072,
     "lenB": 1072
+   },
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 3,
+    "side": 15,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -586,6 +674,14 @@
     "nose": 0,
     "lenA": 1146,
     "lenB": 1146
+   },
+   "abs": {
+    "bold": 7,
+    "space": 1,
+    "dash": 4,
+    "side": 14,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -633,6 +729,14 @@
     "nose": 0,
     "lenA": 1830,
     "lenB": 1830
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 6,
+    "side": 24,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -670,6 +774,14 @@
     "nose": 0,
     "lenA": 857,
     "lenB": 857
+   },
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 5,
+    "side": 13,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -706,6 +818,14 @@
     "nose": 0,
     "lenA": 893,
     "lenB": 893
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 13,
+    "nose": 3,
+    "widow": 0
    }
   },
   {
@@ -745,6 +865,14 @@
     "nose": 0,
     "lenA": 1014,
     "lenB": 1014
+   },
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 4,
+    "side": 14,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -778,6 +906,14 @@
     "nose": 0,
     "lenA": 1116,
     "lenB": 1116
+   },
+   "abs": {
+    "bold": 3,
+    "space": 1,
+    "dash": 0,
+    "side": 11,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -822,6 +958,14 @@
     "nose": 0,
     "lenA": 1395,
     "lenB": 1395
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 8,
+    "side": 23,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -855,6 +999,14 @@
     "nose": 0,
     "lenA": 850,
     "lenB": 850
+   },
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 4,
+    "side": 11,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -888,6 +1040,14 @@
     "nose": 0,
     "lenA": 918,
     "lenB": 918
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 11,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -915,8 +1075,70 @@
     "nose": 0,
     "lenA": 380,
     "lenB": 380
+   },
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 2,
+    "side": 4,
+    "nose": 0,
+    "widow": 0
    }
   }
  ],
- "t": 1798135415345
+ "t": 1798135435696,
+ "summary": "בפרק: 49 הדגשות במשנה, 9 רווחים, 60 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 49,
+  "space": 9,
+  "dash": 60,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 21,
+  "perSeg": {
+   "bold": 2.33,
+   "space": 0.43,
+   "dash": 2.86,
+   "side": 14,
+   "nose": 1.43,
+   "widow": 0.19
+  },
+  "bold": 49,
+  "space": 9,
+  "dash": 60,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 0
+  }
+ },
+ "counts": {
+  "shown": 0,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

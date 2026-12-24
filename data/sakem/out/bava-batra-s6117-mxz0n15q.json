@@ -3,7 +3,7 @@
  "jid": "bava-batra-s6117-mxz0n15q",
  "slug": "bava-batra",
  "title": "בבא בתרא פרק שמיני - יש נוחלין · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 6117,
@@ -300,6 +300,14 @@
     "nose": 0,
     "lenA": 425,
     "lenB": 425
+   },
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 0,
+    "side": 2,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -336,6 +344,14 @@
     "nose": 0,
     "lenA": 845,
     "lenB": 845
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 14,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -378,7 +394,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 4,
+    "side": 10,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -428,7 +452,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 3,
+    "side": 13,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -475,7 +507,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 12,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -519,7 +559,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -576,7 +624,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 3,
+    "side": 21,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -607,6 +663,14 @@
     "nose": 0,
     "lenA": 614,
     "lenB": 614
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 10,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -655,7 +719,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 14,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -698,7 +770,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 8,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -741,7 +821,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s12",
@@ -789,7 +877,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 2,
+    "dash": 3,
+    "side": 11,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -843,7 +939,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 1,
+    "dash": 0,
+    "side": 16,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s14",
@@ -871,6 +975,14 @@
     "nose": 0,
     "lenA": 351,
     "lenB": 351
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 7,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -924,7 +1036,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 1,
+    "space": 0,
+    "dash": 4,
+    "side": 19,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s16",
@@ -976,7 +1096,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 4,
+    "side": 15,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s17",
@@ -1025,7 +1153,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 4,
+    "side": 13,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s18",
@@ -1082,7 +1218,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 2,
+    "dash": 1,
+    "side": 20,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s19",
@@ -1128,7 +1272,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 3,
+    "side": 11,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s20",
@@ -1174,7 +1326,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 11,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s21",
@@ -1225,7 +1385,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 14,
+    "nose": 2,
+    "widow": 1
+   }
   },
   {
    "iid": "s22",
@@ -1270,7 +1438,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 8,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s23",
@@ -1321,7 +1497,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 15,
+    "nose": 1,
+    "widow": 2
+   }
   },
   {
    "iid": "s24",
@@ -1379,7 +1563,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 5,
+    "side": 19,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s25",
@@ -1434,7 +1626,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 16,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s26",
@@ -1481,7 +1681,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 14,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s27",
@@ -1538,7 +1746,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 19,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s28",
@@ -1590,7 +1806,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 1,
+    "side": 13,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s29",
@@ -1644,7 +1868,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 9,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s30",
@@ -1696,7 +1928,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 12,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s31",
@@ -1751,7 +1991,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 17,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s32",
@@ -1799,7 +2047,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 3,
+    "space": 1,
+    "dash": 1,
+    "side": 12,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s33",
@@ -1855,7 +2111,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 2,
+    "dash": 3,
+    "side": 18,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s34",
@@ -1905,7 +2169,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 12,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s35",
@@ -1947,7 +2219,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s36",
@@ -2000,7 +2280,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 1,
+    "space": 0,
+    "dash": 1,
+    "side": 12,
+    "nose": 3,
+    "widow": 1
+   }
   },
   {
    "iid": "s37",
@@ -2053,7 +2341,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 2,
+    "side": 13,
+    "nose": 3,
+    "widow": 1
+   }
   },
   {
    "iid": "s38",
@@ -2099,7 +2395,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 8,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s39",
@@ -2152,7 +2456,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 6,
+    "space": 1,
+    "dash": 2,
+    "side": 12,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s40",
@@ -2205,7 +2517,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 15,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s41",
@@ -2258,7 +2578,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 9,
+    "nose": 6,
+    "widow": 0
+   }
   },
   {
    "iid": "s42",
@@ -2309,7 +2637,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 8,
+    "nose": 5,
+    "widow": 1
+   }
   },
   {
    "iid": "s43",
@@ -2358,7 +2694,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 3,
+    "side": 10,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s44",
@@ -2406,8 +2750,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 3,
+    "side": 11,
+    "nose": 1,
+    "widow": 0
+   }
   }
  ],
- "t": 1798110492122
+ "t": 1798110500048,
+ "summary": "בפרק: 33 הדגשות במשנה, 22 רווחים, 84 מקפי תירוץ, 2 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 33,
+  "space": 22,
+  "dash": 84,
+  "side": 2,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 44,
+  "perSeg": {
+   "bold": 0.75,
+   "space": 0.5,
+   "dash": 1.91,
+   "side": 12.5,
+   "nose": 2.11,
+   "widow": 0.14
+  },
+  "bold": 33,
+  "space": 22,
+  "dash": 84,
+  "side": 2,
+  "nose": 16,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 1,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 13,
+   "coins": 0,
+   "overLeft": 423
+  }
+ },
+ "counts": {
+  "shown": 40,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

@@ -15,6 +15,10 @@
         פרומפט 92: ציון כפול מיותר (אותה תווית פעמיים, והשני אינו תחילת עמוד) יוצא מן הספר. רק כשהתווית עדיין
         כפולה (ולכן בטוח לחזרה), ורק אם הפסקה שאחריו מתחילה ב-text (כשניתן). התוכן אינו משתנה.
 
+  {"op": "fill", "daf": "פו.", "after": "פה:", "before": "פו:"}
+        23.12.2026: פסקת "דף בצד" ריקה, היחידה שבין שני הציונים האלה, מקבלת את התוכן daf. מספר הפסקאות אינו משתנה,
+        ולכן זו הפעולה היחידה שמוחלת גם במסכת מכמה קבצים (סנהדרין).
+
 כל פעולה בודדת בטוחה לחזרה: ציון שכבר קיים (add) או שכבר תוקן (fix) - מדולג. פעולה שלא נמצא לה מקום יחיד -
 מדולגת ונרשמת (עצירה רועשת: מופיעה בדוח של הקיפול, לא נבלעת).
 השער: אחרי ההחלה, כל פסקה שאינה ציון דף זהה בטקסט ובסדר לספר שלפני, ומספר ציוני הדף גדל בדיוק במספר ההוספות.
@@ -87,10 +91,10 @@ def _add_cands(ps, page_ranges, kd, want):
     return cand
 
 
-def apply(slug, src, dst, log=print):
+def apply(slug, src, dst, log=print, only=None):
     """מחיל את התיקונים על src וכותב dst. מחזיר (מספר שהוחל, רשימת דילוגים). אין תיקון - (0, []) ו-dst אינו נכתב."""
     from lxml import etree
-    ops = ops_of(slug)
+    ops = [o for o in ops_of(slug) if only is None or o['op'] in only]
     if not ops:
         return 0, []
     z = zipfile.ZipFile(src)
@@ -115,9 +119,11 @@ def apply(slug, src, dst, log=print):
             out.append((_ptext(ps[i]).strip(), i, i + 1, mk[j + 1] if j + 1 < len(mk) else len(ps)))
         return out
 
-    before_texts = [(_ptext(p)) for p in paras() if not is_daf(p)]
+    def content(ps):
+        return [_ptext(p) for p in ps if not is_daf(p) and not (_pstyle(p, smap) in ALIAS)]
+    before_texts, n_par0 = content(paras()), len(paras())
     n_daf0 = sum(1 for p in paras() if is_daf(p))
-    done, skipped, adds, drops = 0, [], 0, 0
+    done, skipped, adds, drops, fills = 0, [], 0, 0, 0
     for o in ops:
         ps = paras()
         labels = [(_ptext(ps[i]).strip()) for i in range(len(ps)) if is_daf(ps[i])]
@@ -156,6 +162,27 @@ def apply(slug, src, dst, log=print):
             ps[i].addprevious(np_)
             done += 1; adds += 1
             log('  %s: נוסף ציון %s לפני "%s"' % (slug, o['daf'], _ptext(ps[i])[:40]))
+        elif o['op'] == 'fill':
+            if o['daf'] in labels:
+                continue                       # כבר קיים
+            cand = []
+            for lab, mi, a, b in page_ranges(ps):
+                if lab == o['after'] and b < len(ps) and _ptext(ps[b]).strip() == o['before']:
+                    cand += [i for i in range(a, b) if _pstyle(ps[i], smap) in ALIAS]
+            if len(cand) != 1:
+                skipped.append((o, 'נמצאו %d ציונים ריקים' % len(cand))); continue
+            p = ps[cand[0]]
+            tmpl = next((x for x in ps if is_daf(x)), None)
+            if tmpl is None:
+                skipped.append((o, 'אין בקובץ פסקת דף בצד לדוגמה')); continue
+            np_ = copy.deepcopy(tmpl)
+            ts = list(np_.iter(W + 't'))
+            ts[0].text = o['daf']
+            for t in ts[1:]:
+                t.text = ''
+            body.replace(p, np_)
+            done += 1; fills += 1
+            log('  %s: ציון ריק קיבל את התוכן %s' % (slug, o['daf']))
         elif o['op'] == 'drop':
             if labels.count(o['daf']) < 2:
                 continue                       # כבר אינו כפול
@@ -215,10 +242,10 @@ def apply(slug, src, dst, log=print):
     if not done:
         return 0, skipped
     # השער
-    after_texts = [(_ptext(p)) for p in paras() if not is_daf(p)]
+    after_texts = content(paras())
     n_daf1 = sum(1 for p in paras() if is_daf(p))
-    if after_texts != before_texts or n_daf1 != n_daf0 + adds - drops:
-        raise RuntimeError('daf_fix: השער נכשל (פסקאות התוכן השתנו, או מספר הציונים %d->%d ולא %+d)' % (n_daf0, n_daf1, adds - drops))
+    if after_texts != before_texts or n_daf1 != n_daf0 + adds + fills - drops or len(paras()) != n_par0 + adds - drops:
+        raise RuntimeError('daf_fix: השער נכשל (פסקאות התוכן השתנו, או מספר הציונים %d->%d ולא %+d)' % (n_daf0, n_daf1, adds + fills - drops))
     tmp = dst + '.tmp'
     zin = zipfile.ZipFile(src)
     zout = zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED)

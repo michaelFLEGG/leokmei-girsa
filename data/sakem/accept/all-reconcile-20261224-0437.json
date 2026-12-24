@@ -1,0 +1,82 @@
+{
+ "slugs": {
+  "bava-kamma": {
+   "slug": "bava-kamma",
+   "jobs": [
+    {
+     "jid": "bava-kamma-s6059-mxz05qmo",
+     "before": 0,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-24 02:37",
+   "all": [
+    "bava-kamma-s3277-mxzziwk9:done:21/21",
+    "bava-kamma-s4067-mxzzix8h:done:13/13",
+    "bava-kamma-s1848-mxztiv3d:done:19/19",
+    "bava-kamma-s2-mxztisyy:done:21/21",
+    "bava-kamma-s4613-mxztiy6l:done:21/21",
+    "bava-kamma-s6064-mxztiyvu:done:21/21",
+    "bava-kamma-s7073-mxztiznc:done:23/23",
+    "bava-kamma-s8454-mxztito6:done:19/19",
+    "bava-kamma-s6059-mxz05qmo:ready:0/0"
+   ],
+   "after": [
+    "bava-kamma-s3277-mxzziwk9:done:21/21",
+    "bava-kamma-s4067-mxzzix8h:done:13/13",
+    "bava-kamma-s1848-mxztiv3d:done:19/19",
+    "bava-kamma-s2-mxztisyy:done:21/21",
+    "bava-kamma-s4613-mxztiy6l:done:21/21",
+    "bava-kamma-s6064-mxztiyvu:done:21/21",
+    "bava-kamma-s7073-mxztiznc:done:23/23",
+    "bava-kamma-s8454-mxztito6:done:19/19",
+    "bava-kamma-s6059-mxz05qmo:ready:0/0"
+   ],
+   "emptied": [
+    "bava-kamma-s6059-mxz05qmo"
+   ],
+   "ready_after": [],
+   "errors": []
+  },
+  "temurah": {
+   "slug": "temurah",
+   "jobs": [
+    {
+     "jid": "temurah-s163-my0c2iwi",
+     "before": 1,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 1,
+     "after": 1,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-24 02:37",
+   "all": [
+    "temurah-s163-my0c2iwi:ready:0/1"
+   ],
+   "after": [
+    "temurah-s163-my0c2iwi:ready:0/1"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "temurah-s163-my0c2iwi"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-24 02:37",
+ "reconcile": true
+}

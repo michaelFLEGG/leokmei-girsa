@@ -1,6 +1,6 @@
 {
  "slug": "megillah",
- "made": "2026-12-24 07:17",
+ "made": "2026-12-24 07:48",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -62,13 +62,13 @@
    "sugg": 2
   },
   "פרק רביעי": {
-   "lines": 354,
-   "half": 33,
+   "lines": 353,
+   "half": 32,
    "tail": 5,
    "ptail": 2,
    "paras": 283,
-   "lines2": 354,
-   "half2": 33,
+   "lines2": 353,
+   "half2": 32,
    "tail2": 5,
    "ptail2": 2,
    "safe": 0,

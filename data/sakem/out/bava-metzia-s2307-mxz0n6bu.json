@@ -3,7 +3,7 @@
  "jid": "bava-metzia-s2307-mxz0n6bu",
  "slug": "bava-metzia",
  "title": "בבא מציעא פרק שלישי - המפקיד · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 2307,
@@ -183,7 +183,15 @@
     "ציות: מלל מיותר? צירוף שחוזר בקטע: \"דבר שלא בא לעולם\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 9,
+    "space": 0,
+    "dash": 2,
+    "side": 12,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -241,7 +249,15 @@
     "הסבר ארוך: כשיכול להיפטר, או עד שישלם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 21,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -290,7 +306,15 @@
     "הסבר ארוך: עדים, גזירה, או שתי שבועות"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 13,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -340,7 +364,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 16,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -397,7 +429,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 2,
+    "side": 11,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -443,7 +483,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 11,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -491,7 +539,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 13,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -559,7 +615,15 @@
     "ציות: דובר בפתח שורה בלי כותרת צד: \"ואין אומרים:\" - [צד:ואין אומרים:] והשורה מתחילה בתוכן (גם בלי נקודתיים; המנהל העביר ביד 7 פעמים בשבת ד). צלע במחלוקת בשורה אחת, או מימרא קצרה מאוד - נימוק ב-keep שפותח במילים \"ואין אומרים העמד\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 3,
+    "dash": 6,
+    "side": 24,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -622,7 +686,15 @@
     "הסבר ארוך: רוצה בשלו, או שמא עשאן תרומה"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 3,
+    "space": 1,
+    "dash": 3,
+    "side": 20,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -676,7 +748,15 @@
     "ציות: הדגשה מן המקור שנוסחה מחדש בלי הדגשה: הלכה כרשבג, הלכה כחכמים"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 15,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -725,7 +805,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 6,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s12",
@@ -774,7 +862,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 9,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -825,7 +921,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 15,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s14",
@@ -877,7 +981,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 11,
+    "space": 2,
+    "dash": 2,
+    "side": 13,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s15",
@@ -933,7 +1045,15 @@
     "הסבר ארוך: כמדת ניסן, או כמדת תשרי"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 18,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s16",
@@ -982,7 +1102,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 2,
+    "side": 13,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s17",
@@ -1030,7 +1158,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 15,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s18",
@@ -1085,7 +1221,15 @@
     "הסבר ארוך: מצוי בידו, וסמוי מן העין"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 1,
+    "dash": 5,
+    "side": 15,
+    "nose": 3,
+    "widow": 1
+   }
   },
   {
    "iid": "s19",
@@ -1138,7 +1282,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 20,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s20",
@@ -1184,7 +1336,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 4,
+    "side": 10,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s21",
@@ -1237,8 +1397,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 9,
+    "space": 0,
+    "dash": 2,
+    "side": 16,
+    "nose": 2,
+    "widow": 0
+   }
   }
  ],
- "t": 1798118882105
+ "t": 1798118905686,
+ "summary": "בפרק: 53 הדגשות במשנה, 7 רווחים, 54 מקפי תירוץ, 4 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 53,
+  "space": 7,
+  "dash": 54,
+  "side": 4,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 21,
+  "perSeg": {
+   "bold": 2.52,
+   "space": 0.33,
+   "dash": 2.57,
+   "side": 14.57,
+   "nose": 2.1,
+   "widow": 0.05
+  },
+  "bold": 53,
+  "space": 7,
+  "dash": 54,
+  "side": 4,
+  "nose": 18,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 9,
+  "block": 0,
+  "lenPct": 3,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 15,
+   "coins": 0,
+   "overLeft": 208
+  }
+ },
+ "counts": {
+  "shown": 21,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

@@ -198,6 +198,13 @@ function mishnaOf(pk) {
 }
 /* סבב בהירות הש"ס (docs/bahirut-shas.md): הסימון שבשם העבודה */
 const isShas = (pk) => /בהירות הש"ס/.test((pk && pk.title) || '');
+/* 25.12.2026: עבודת בהירות הש"ס שאחריה הוזמנה לאותו פרק עבודת בהירות חדשה, וזו כבר מוכנה - מיושנת. הפרק כבר נעשה על הנוסח החי,
+   ועבודה ישנה (מזהי יחידות ישנים, מן ההזמנה הראשונה) שמתקבלת אחריה מוסיפה כותרות כפולות (236 כאלה עמדו בתור ב-25.12.2026).
+   מחזיר את מזהה העבודה החדשה, או null. next <jid> אינו לוקח עבודה כזאת (אלא ב---force), ו-status מסמן אותה "מיושן" */
+const shasNewer = (jid) => { try { const k = rd(path.join(Q, jid + '.json')); if (!isShas(k)) return null;
+  const per = (x) => +((x.job && x.job.perek) || x.perek || 0), tm = (x) => +((x.job && x.job.t) || 0);
+  for (const f of ls(Q)) { const j = f.slice(0, -5); if (j === jid || !j.startsWith(k.slug + '-')) continue; const o = outOf(j); if (!o || o.status !== 'ready') continue;
+    const p = rd(path.join(Q, f)); if (isShas(p) && p.slug === k.slug && per(p) === per(k) && tm(p) > tm(k)) return j; } } catch (e) {} return null; };
 /* מן הליקויים של ההצעה - רק אלה שאינם בנוסח הקיים, לפי סוג הליקוי ומספר הפעמים */
 function onlyNew(errs, base) {
   const kind = (e) => String(e).split(':')[0].replace(/\d+/g, '#').split(' בשורה ')[0].trim(), m = {};
@@ -368,7 +375,8 @@ if (cmd === 'status') {
   if (heldSlugs.size) console.log('ממתינות לפי סדר (data/sakem/hold.json): ' + [...heldSlugs].join(' '));
   if (!js.length) die('התור ריק.', 0);
   js.forEach((f) => { const jid = f.slice(0, -5), pk = rd(path.join(Q, f)), o = outOf(jid);
-    console.log(jid, '·', pk.title || '', '·', o ? (o.status === 'ready' ? 'מוכן לסקירה' : 'בעבודה ' + o.done + '/' + o.total) : 'ממתין'); });
+    const nw = (!o || o.status !== 'ready') ? shasNewer(jid) : null;
+    console.log(jid, '·', pk.title || '', '·', nw ? 'מיושן - הפרק כבר נעשה ב-' + nw + ' (דלג, אין לכתוב בה)' : o ? (o.status === 'ready' ? 'מוכן לסקירה' : 'בעבודה ' + o.done + '/' + o.total) : 'ממתין'); });
 } else if (cmd === 'next') {
   /* next <jid>: עבודה מסוימת (כמה עובדים במקביל, כל אחד על פרק אחר; 6.11.2026) */
   /* פרומפט 51 (16.11.2026): מסכת בהגירה נעולה ב-.locks/p51-<slug>.lock - העובד מדלג עליה */
@@ -402,6 +410,7 @@ if (cmd === 'status') {
   /* פרומפט 71: עובד בלי הריפו הפרטי (ובלי מפתח) נעל עבודה, נעצר בבדיקת החומר והשאיר את הנעילה - חמש פעמים ב-19.11
      ("עובד סכם", 11:51-15:25, אף קטע). לכן בודקים זאת לפני הנעילה, ועצירה אחרי נעילה משחררת אותה */
   if (!CHAV && !adminKey() && !process.argv.includes('--allow-missing')) die('אין גישה לריפו הפרטי (leokmei-chavruta לא שוכפל ליד הריפו הזה) ואין מפתח מנהל - לא נלקחה שום עבודה ולא נעלתי דבר.\nשכפל: git clone --filter=blob:none --no-checkout <כתובת leokmei-chavruta> ../leokmei-chavruta (בלי --depth ובלי --single-branch), והרץ שוב.', 4);
+  if (A[0] && !process.argv.includes('--force')) { const nw = shasNewer(A[0]); if (nw) die('עבודה מיושנת: ' + A[0] + ' היא הזמנה ישנה של פרק שכבר נעשה בבהירות הש"ס בעבודה ' + nw + ' (מוכנה). כתיבה בה תוסיף לאתר כותרות כפולות. לא נלקחה ולא ננעלה - דלג לעבודה הבאה.', 3); }
   let jid = null, skipped = [];
   /* פרומפט 71: עמדה שנעילותיה על עבודה מתו פעמיים בלי שום דחיפה (שורות takeover ביומן, שש השעות האחרונות) - אינה לוקחת אותה שוב,
      כדי שלא תחסום אותה 40 דקות בכל שעה (19.11: "עובד סכם" נעל את קידושין פרק א שש פעמים ולא כתב אף קטע) */

@@ -1,0 +1,36 @@
+{
+ "slugs": {
+  "temurah": {
+   "slug": "temurah",
+   "jobs": [
+    {
+     "jid": "temurah-s163-my0c2iwi",
+     "before": 1,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 1,
+     "after": 1,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-24 17:43",
+   "all": [
+    "temurah-s163-my0c2iwi:ready:0/1"
+   ],
+   "after": [
+    "temurah-s163-my0c2iwi:ready:0/1"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "temurah-s163-my0c2iwi"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-24 17:43",
+ "reconcile": true
+}

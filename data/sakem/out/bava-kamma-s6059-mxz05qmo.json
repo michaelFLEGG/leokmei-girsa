@@ -3,7 +3,7 @@
  "jid": "bava-kamma-s6059-mxz05qmo",
  "slug": "bava-kamma",
  "title": "בבא קמא פרק שמיני - החובל+ · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 6059,
@@ -461,8 +461,70 @@
     "nose": 0,
     "lenA": 25186,
     "lenB": 25186
+   },
+   "abs": {
+    "bold": 29,
+    "space": 2,
+    "dash": 64,
+    "side": 356,
+    "nose": 37,
+    "widow": 5
    }
   }
  ],
- "t": 1798079627924
+ "t": 1798079631614,
+ "summary": "בפרק: 29 הדגשות במשנה, 2 רווחים, 64 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 29,
+  "space": 2,
+  "dash": 64,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 1,
+  "perSeg": {
+   "bold": 29,
+   "space": 2,
+   "dash": 64,
+   "side": 356,
+   "nose": 37,
+   "widow": 5
+  },
+  "bold": 29,
+  "space": 2,
+  "dash": 64,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 0
+  }
+ },
+ "counts": {
+  "shown": 0,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

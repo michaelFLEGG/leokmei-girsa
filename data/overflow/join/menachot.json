@@ -1,6 +1,6 @@
 {
  "slug": "menachot",
- "made": "2026-12-24 07:34",
+ "made": "2026-12-24 07:57",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -10,7 +10,7 @@
  },
  "safe_ok": true,
  "n_pairs": 2154,
- "n_measured": 523,
+ "n_measured": 522,
  "n_safe": 0,
  "n_sugg": 361,
  "skipped": {
@@ -145,13 +145,13 @@
   "פרק עשירי": {
    "lines": 475,
    "half": 92,
-   "tail": 31,
-   "ptail": 30,
-   "paras": 303,
+   "tail": 30,
+   "ptail": 29,
+   "paras": 304,
    "lines2": 475,
    "half2": 92,
-   "tail2": 31,
-   "ptail2": 30,
+   "tail2": 30,
+   "ptail2": 29,
    "safe": 0,
    "sugg": 28
   },

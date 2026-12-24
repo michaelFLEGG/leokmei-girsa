@@ -3,7 +3,7 @@
  "jid": "bava-metzia-s7812-mxz0nc7j",
  "slug": "bava-metzia",
  "title": "בבא מציעא פרק תשיעי - המקבל · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 7812,
@@ -224,6 +224,14 @@
     "nose": 0,
     "lenA": 1040,
     "lenB": 1040
+   },
+   "abs": {
+    "bold": 6,
+    "space": 0,
+    "dash": 2,
+    "side": 10,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -253,6 +261,14 @@
     "nose": 0,
     "lenA": 715,
     "lenB": 715
+   },
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 2,
+    "side": 7,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -320,7 +336,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 3,
+    "side": 27,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -372,7 +396,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 10,
+    "nose": 5,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -399,6 +431,14 @@
     "nose": 0,
     "lenA": 373,
     "lenB": 373
+   },
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 2,
+    "side": 5,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -460,7 +500,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 0,
+    "side": 14,
+    "nose": 5,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -500,7 +548,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 7,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -556,7 +612,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 5,
+    "side": 17,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -612,7 +676,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 17,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -639,6 +711,14 @@
     "nose": 0,
     "lenA": 513,
     "lenB": 513
+   },
+   "abs": {
+    "bold": 2,
+    "space": 1,
+    "dash": 2,
+    "side": 4,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -689,7 +769,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 2,
+    "side": 12,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s12",
@@ -726,7 +814,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 4,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -774,7 +870,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 10,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s14",
@@ -818,7 +922,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s15",
@@ -858,7 +970,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 4,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s16",
@@ -907,7 +1027,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 2,
+    "dash": 0,
+    "side": 10,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s17",
@@ -962,7 +1090,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 5,
+    "side": 17,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s18",
@@ -1023,7 +1159,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 20,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s19",
@@ -1076,7 +1220,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 13,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s20",
@@ -1126,7 +1278,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 14,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s21",
@@ -1173,7 +1333,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 1,
+    "dash": 1,
+    "side": 12,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s22",
@@ -1228,7 +1396,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 18,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s23",
@@ -1290,7 +1466,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 4,
+    "side": 27,
+    "nose": 2,
+    "widow": 3
+   }
   },
   {
    "iid": "s24",
@@ -1334,7 +1518,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 7,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s25",
@@ -1370,6 +1562,14 @@
     "nose": 0,
     "lenA": 798,
     "lenB": 798
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 11,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -1404,6 +1604,14 @@
     "nose": 0,
     "lenA": 1099,
     "lenB": 1099
+   },
+   "abs": {
+    "bold": 7,
+    "space": 0,
+    "dash": 3,
+    "side": 12,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -1467,7 +1675,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 5,
+    "side": 21,
+    "nose": 5,
+    "widow": 0
+   }
   },
   {
    "iid": "s28",
@@ -1514,7 +1730,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 11,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s29",
@@ -1543,6 +1767,14 @@
     "nose": 0,
     "lenA": 532,
     "lenB": 532
+   },
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 1,
+    "side": 7,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -1595,8 +1827,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 4,
+    "side": 15,
+    "nose": 3,
+    "widow": 0
+   }
   }
  ],
- "t": 1798143053459
+ "t": 1798143061318,
+ "summary": "בפרק: 43 הדגשות במשנה, 7 רווחים, 64 מקפי תירוץ, 5 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 43,
+  "space": 7,
+  "dash": 64,
+  "side": 5,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 30,
+  "perSeg": {
+   "bold": 1.43,
+   "space": 0.23,
+   "dash": 2.13,
+   "side": 12.4,
+   "nose": 2.2,
+   "widow": 0.1
+  },
+  "bold": 43,
+  "space": 7,
+  "dash": 64,
+  "side": 5,
+  "nose": 32,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 2.2,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 16,
+   "coins": 0,
+   "overLeft": 229
+  }
+ },
+ "counts": {
+  "shown": 23,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

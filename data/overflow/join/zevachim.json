@@ -1,6 +1,6 @@
 {
  "slug": "zevachim",
- "made": "2026-12-24 07:34",
+ "made": "2026-12-24 07:57",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -39,14 +39,14 @@
   },
   "פרק שני": {
    "lines": 872,
-   "half": 121,
-   "tail": 40,
-   "ptail": 36,
-   "paras": 554,
+   "half": 120,
+   "tail": 39,
+   "ptail": 35,
+   "paras": 555,
    "lines2": 872,
-   "half2": 121,
-   "tail2": 40,
-   "ptail2": 36,
+   "half2": 120,
+   "tail2": 39,
+   "ptail2": 35,
    "safe": 0,
    "sugg": 44
   },
@@ -133,7 +133,7 @@
    "half": 46,
    "tail": 10,
    "ptail": 6,
-   "paras": 222,
+   "paras": 223,
    "lines2": 327,
    "half2": 46,
    "tail2": 10,

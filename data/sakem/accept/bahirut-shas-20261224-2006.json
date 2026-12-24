@@ -1,0 +1,64 @@
+{
+ "slug": "bava-metzia",
+ "jobs": [
+  {
+   "jid": "bava-metzia-s7013-mxz0nbd0",
+   "before": 0,
+   "accept": 0,
+   "applied": 0,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "ready",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-24 18:06",
+ "all": [
+  "bava-metzia-s1287-mxztj1uu:done:21/21",
+  "bava-metzia-s2-mxztj0dw:done:24/24",
+  "bava-metzia-s2321-mxztj2li:done:21/21",
+  "bava-metzia-s3180-mxztj38y:done:23/23",
+  "bava-metzia-s4554-mxztj40u:done:23/23",
+  "bava-metzia-s5660-mxztj4re:done:14/14",
+  "bava-metzia-s6228-mxztj5kh:done:20/20",
+  "bava-metzia-s7254-mxztj6dy:done:20/20",
+  "bava-metzia-s8088-mxztj73v:done:24/24",
+  "bava-metzia-s9161-mxztj16r:done:7/7",
+  "bava-metzia-s1282-mxz0n53x:done:16/16",
+  "bava-metzia-s2-mxz0n3b4:done:22/22",
+  "bava-metzia-s2307-mxz0n6bu:done:21/21",
+  "bava-metzia-s3123-mxz0n7aw:done:32/32",
+  "bava-metzia-s4474-mxz0n8iz:done:21/21",
+  "bava-metzia-s5434-mxz0n9jx:done:14/14",
+  "bava-metzia-s5996-mxz0nahd:done:20/20",
+  "bava-metzia-s7013-mxz0nbd0:ready:0/0"
+ ],
+ "after": [
+  "bava-metzia-s1287-mxztj1uu:done:21/21",
+  "bava-metzia-s2-mxztj0dw:done:24/24",
+  "bava-metzia-s2321-mxztj2li:done:21/21",
+  "bava-metzia-s3180-mxztj38y:done:23/23",
+  "bava-metzia-s4554-mxztj40u:done:23/23",
+  "bava-metzia-s5660-mxztj4re:done:14/14",
+  "bava-metzia-s6228-mxztj5kh:done:20/20",
+  "bava-metzia-s7254-mxztj6dy:done:20/20",
+  "bava-metzia-s8088-mxztj73v:done:24/24",
+  "bava-metzia-s9161-mxztj16r:done:7/7",
+  "bava-metzia-s1282-mxz0n53x:done:16/16",
+  "bava-metzia-s2-mxz0n3b4:done:22/22",
+  "bava-metzia-s2307-mxz0n6bu:done:21/21",
+  "bava-metzia-s3123-mxz0n7aw:done:32/32",
+  "bava-metzia-s4474-mxz0n8iz:done:21/21",
+  "bava-metzia-s5434-mxz0n9jx:done:14/14",
+  "bava-metzia-s5996-mxz0nahd:done:20/20",
+  "bava-metzia-s7013-mxz0nbd0:ready:0/0"
+ ],
+ "emptied": [
+  "bava-metzia-s7013-mxz0nbd0"
+ ],
+ "ready_after": [],
+ "errors": []
+}

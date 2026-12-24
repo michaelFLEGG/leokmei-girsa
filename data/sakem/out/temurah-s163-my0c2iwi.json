@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "jid": "temurah-s163-my0c2iwi",
+ "slug": "temurah",
+ "title": "סיכום - תמורה דף ג:",
+ "status": "work",
+ "plan": [
+  {
+   "from": 163,
+   "to": 183,
+   "sugya": 1,
+   "title": "מקלל חבירו בשם"
+  }
+ ],
+ "total": 1,
+ "done": 0,
+ "items": [],
+ "t": 1798073829185
+}

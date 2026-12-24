@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "jid": "bava-batra-s5895-mxz0n09s",
+ "slug": "bava-batra",
+ "title": "בבא בתרא פרק שביעי - בית כור · בהירות הש\"ס (קבלה אוטומטית)",
+ "status": "work",
+ "plan": [
+  {
+   "from": 5895,
+   "to": 6114,
+   "sugya": 1,
+   "title": "כל הפרק - זהה לעבודה bava-batra-s5958-mxztiqu6 שכבר מוכנה"
+  }
+ ],
+ "total": 1,
+ "done": 0,
+ "items": [],
+ "t": 1798096692335
+}

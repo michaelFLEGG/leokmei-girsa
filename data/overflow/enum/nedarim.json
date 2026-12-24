@@ -1,8 +1,15 @@
 {
  "slug": "nedarim",
- "made": "2026-12-23 15:05",
+ "made": "2026-12-24 07:23",
  "found": 1,
- "applied": 0,
- "liveSkipped": 1,
- "examples": []
+ "applied": 1,
+ "liveSkipped": 0,
+ "examples": [
+  {
+   "daf": "מו:",
+   "key": "u1934.1",
+   "before": "ב. אלא רב יוסף מזעירי: <i class=\"b\">מחלוקת - שאין בה כדי חלוקה</i>, ",
+   "after": "<i class=\"am\">ב.</i> אלא רב יוסף מזעירי: <i class=\"b\">מחלוקת - שאין בה כדי חלוקה</i>, "
+  }
+ ]
 }

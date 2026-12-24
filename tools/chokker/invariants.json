@@ -2090,6 +2090,56 @@
    "src": "המוח 23.12.2026",
    "check": "reportscan.py",
    "fix": "בדיקה"
+  },
+  {
+   "id": "R46-edit-file-broken",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "קובץ עריכות ב-data/edits נקרא תקין (JSON)",
+   "src": "המוח 24.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R47-edit-adds-space",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "עריכה אינה מכניסה רווח כפול או רווח בקצה השורה",
+   "src": "המוח 24.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R48-workflow-push-no-rebase",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "זרימת עבודה שדוחפת למאגר עושה קודם pull --rebase",
+   "src": "המוח 24.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R49-lock-unknown-masechet",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "נעילה נושאת שם מסכת שקיים בספר",
+   "src": "המוח 24.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R50-edit-empties-line",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "high",
+   "text": "עריכה אינה מרוקנת שורה ארוכה לגמרי",
+   "src": "המוח 24.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
   }
  ]
 }

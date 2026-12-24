@@ -37,9 +37,7 @@
   "yevamot",
   "yoma",
   "zevachim",
-  "זרימה: הבודקים - משניות ועוגני תוס'",
-  "זרימה: הקיפול הלילי - העריכות נכנסות לספר",
-  "זרימה: שורה שהתארכה - מחולל הרשימה וההצעות"
+  "זרימה: הבודקים - משניות ועוגני תוס'"
  ],
  "hits": [
   {
@@ -194,14 +192,14 @@
    "page": "shabbat",
    "text": "בדוח המשניות (data/fold/mishna-check.json): משנה חסרה או שגויה בוודאות",
    "n": 1,
-   "sample": "{'daf': 'ק.', 'k': 'u7208.1', 'cov': 0.07, 'text': 'מבוי ששוה לתוכו ונעשה מדרון "
+   "sample": "{'daf': 'ק.', 'k': 'u7344.1', 'cov': 0.07, 'text': 'מבוי ששוה לתוכו ונעשה מדרון "
   },
   {
    "rule": "R01-report-certain",
    "page": "sanhedrin",
    "text": "בדוח המשניות (data/fold/mishna-check.json): משנה כפולה",
    "n": 1,
-   "sample": "{'daf': 'פד.', 'k': 'u7413', 'same_as': ['פד.', 'u7376'], 'text': 'אלו הן הנחנקי"
+   "sample": "{'daf': 'פד.', 'k': 'u7559', 'same_as': ['פד.', 'u7522'], 'text': 'אלו הן הנחנקי"
   },
   {
    "rule": "R01-report-certain",
@@ -222,7 +220,7 @@
    "page": "*",
    "text": "ממצאים שנשארו פתוחים 10 לילות ומעלה בלי תיקון או הכרעה: לתקן, לסמן כוזב או לשאול",
    "n": 2,
-   "sample": "P04-white-gap:8f50a8(29), P07-engine-warn:97f877(25)"
+   "sample": "P04-white-gap:8f50a8(30), P07-engine-warn:97f877(26)"
   },
   {
    "rule": "R03-tlushot-unhandled",
@@ -237,35 +235,11 @@
    "text": "הריצה האחרונה של זרימת העבודה \"הבודקים - משניות ועוגני תוס'\" נכשלה (2026-12-24T07:49) - הסיבה: בודק המשניות מצא 1 שורות גמרא בתוך תיבות משנה באתר. פרטים ב-data/fold/mishna-check.json (certain)"
   },
   {
-   "rule": "E05-workflow-failing",
-   "page": "זרימה: הקיפול הלילי - העריכות נכנסות לספר",
-   "text": "הריצה האחרונה של זרימת העבודה \"הקיפול הלילי - העריכות נכנסות לספר\" נכשלה (2026-12-24T06:12) - הסיבה: שער ציוני הדף נכשל: יותר עמודים חסרים, כפולים או חוזרים מן הבסיס. פרטים ב-data/daf-check/<מסכת>.json"
-  },
-  {
-   "rule": "E05-workflow-failing",
-   "page": "זרימה: שורה שהתארכה - מחולל הרשימה וההצעות",
-   "text": "הריצה האחרונה של זרימת העבודה \"שורה שהתארכה - מחולל הרשימה וההצעות\" נכשלה (2026-12-24T08:15) - לבדוק מדוע"
-  },
-  {
    "rule": "R12-daf-over-base",
    "page": "daf-check",
    "text": "ספירת ציוני הדף עלתה על הבסיס (שער הקיפול ייכשל)",
    "n": 1,
    "sample": "sanhedrin missing 50>48"
-  },
-  {
-   "rule": "R18-fixed-unverified",
-   "page": "findings",
-   "text": "ממצאים במצב תוקן מעל שלושה ימים בלי אימות",
-   "n": 1,
-   "sample": "40cceb920671"
-  },
-  {
-   "rule": "R23-edits-shrank",
-   "page": "edits",
-   "text": "מספר העריכות בשכבה ירד מאז הריצה הקודמת (ייתכן קיפול תקין; לוודא)",
-   "n": 5,
-   "sample": "arakhin.json 110>109, eruvin.json 114>112, ketubot.json 15>13, shabbat.json 257>241, yoma.json 10>6"
   },
   {
    "rule": "R24-human-tlusha-recent",
@@ -278,8 +252,8 @@
    "rule": "R29-high-aged",
    "page": "findings",
    "text": "ממצאי high פתוחים חמישה לילות ומעלה",
-   "n": 2,
-   "sample": "8f50a875ef21, 402ef6b38434"
+   "n": 3,
+   "sample": "8f50a875ef21, 3f391cc54a16, 402ef6b38434"
   },
   {
    "rule": "R36-edit-noop",
@@ -289,18 +263,18 @@
    "sample": "bekhorot"
   },
   {
-   "rule": "R38-lock-stale",
-   "page": "locks",
-   "text": "נעילה בת יותר מ-3 שעות",
-   "n": 274,
-   "sample": "sakem-yoma-s0-mxztlqdz.lock, sakem-bava-metzia-s5660-mxztj4re.lock, sakem-bekhorot-s2608-mxztjbbe.lock, sakem-yevamot-s1967-mxztlnfb.lock, sakem-yevamot-s831-mxztllhh.lock, sakem-zevachim-s868-my05d6yf.lock"
+   "rule": "R47-edit-adds-space",
+   "page": "edits",
+   "text": "עריכה שמכניסה רווח כפול או רווח בקצה",
+   "n": 2,
+   "sample": "sukkah"
   },
   {
-   "rule": "R40-round-lock-old",
-   "page": "locks",
-   "text": "נעילת סבב בת יותר מ-36 שעות",
-   "n": 32,
-   "sample": "p69-beitzah.lock, p69-ketubot.lock, p69-megillah.lock, p69-bekhorot.lock, p69-rosh-hashanah.lock, p69-sotah.lock"
+   "rule": "R50-edit-empties-line",
+   "page": "edits",
+   "text": "עריכה שמרוקנת שורה ארוכה",
+   "n": 3,
+   "sample": "bava-kamma, sanhedrin"
   }
  ]
 }

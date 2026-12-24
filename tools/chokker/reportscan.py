@@ -577,6 +577,48 @@ def main():
                             _gone.append('%s:%s' % (_f, _p))
         if _gone:
             hits.append({'rule': 'R45-workflow-missing-script', 'page': 'workflows', 'text': 'זרימת עבודה מפעילה סקריפט שאינו קיים', 'n': len(_gone), 'sample': ', '.join(_gone[:5])})
+        # R46-R50 (המוח 24.12.2026)
+        _slugs = set(json.load(io.open(os.path.join(ROOT, 'data', 'book.json'), encoding='utf-8')).get('slugs') or [])
+        _bad46, _sp47, _mass50 = [], [], []
+        for _f in sorted(os.listdir(_ed6)):
+            if not _f.endswith('.json'):
+                continue
+            try:
+                _es = json.load(io.open(os.path.join(_ed6, _f), encoding='utf-8')).get('edits') or []
+            except Exception:
+                _bad46.append(_f)   # R46: קובץ עריכות שאינו נקרא (הקיפול והשרת מדלגים עליו בשקט)
+                continue
+            for e in _es:
+                w, n_ = e.get('was'), e.get('now')
+                if isinstance(w, str) and isinstance(n_, str):
+                    if n_ != w and (re.search(r' {2,}', n_) and not re.search(r' {2,}', w)):
+                        _sp47.append(_f[:-5])   # R47: עריכה שמכניסה רווח כפול או רווח בקצה
+                    if len(w) > 60 and not n_.strip():
+                        _mass50.append(_f[:-5])   # R50: עריכה שמרוקנת שורה ארוכה לגמרי
+        if _bad46:
+            hits.append({'rule': 'R46-edit-file-broken', 'page': 'edits', 'text': 'קובץ עריכות שאינו נקרא', 'n': len(_bad46), 'sample': ', '.join(_bad46[:6])})
+        if _sp47:
+            hits.append({'rule': 'R47-edit-adds-space', 'page': 'edits', 'text': 'עריכה שמכניסה רווח כפול או רווח בקצה', 'n': len(_sp47), 'sample': ', '.join(sorted(set(_sp47))[:6])})
+        if _mass50:
+            hits.append({'rule': 'R50-edit-empties-line', 'page': 'edits', 'text': 'עריכה שמרוקנת שורה ארוכה', 'n': len(_mass50), 'sample': ', '.join(sorted(set(_mass50))[:6])})
+        # R48: זרימת עבודה שדוחפת למאגר בלי pull --rebase לפני (נכשלת כשמשימה אחרת דחפה ביניהם)
+        _nr = []
+        for _f in sorted(os.listdir(_wf)) if os.path.isdir(_wf) else []:
+            if _f.endswith(('.yml', '.yaml')):
+                _t = io.open(os.path.join(_wf, _f), encoding='utf-8', errors='replace').read()
+                if re.search(r'git push', _t) and not re.search(r'(pull\s+--rebase|pull\s+-r|rebase|reset\s+-q?\s*--hard\s+origin)', _t):
+                    _nr.append(_f)
+        if _nr:
+            hits.append({'rule': 'R48-workflow-push-no-rebase', 'page': 'workflows', 'text': 'זרימה דוחפת בלי pull --rebase', 'n': len(_nr), 'sample': ', '.join(_nr[:6])})
+        # R49: נעילה על מסכת שאינה בספר (שם שגוי: הנעילה לא תחסום איש)
+        _un49 = []
+        if os.path.isdir(_ld6):
+            for _f in sorted(os.listdir(_ld6)):
+                _m = re.match(r'(?:sakem-|p69-)(.+?)(?:-s\d+-\w+)?\.lock$', _f)
+                if _m and _slugs and _m.group(1) not in _slugs:
+                    _un49.append(_f)
+        if _un49:
+            hits.append({'rule': 'R49-lock-unknown-masechet', 'page': 'locks', 'text': 'נעילה על מסכת שאינה בספר', 'n': len(_un49), 'sample': ', '.join(_un49[:6])})
         # R39: תיקיית ריצה בלי stats.json (הליכה שנקטעה)
         _rd = os.path.join(ROOT, 'data', 'chokker', 'runs')
         _nost = [d for d in sorted(os.listdir(_rd))[-4:] if re.fullmatch(r'20\d\d-\d\d-\d\d', d) and d != os.path.basename(os.path.normpath(run)) and not os.path.exists(os.path.join(_rd, d, 'stats.json'))]

@@ -3,7 +3,7 @@
  "jid": "bava-metzia-s8801-mxz0n49t",
  "slug": "bava-metzia",
  "title": "בבא מציעא פרק עשירי - הבית והעלייה · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 8801,
@@ -87,6 +87,14 @@
     "nose": 0,
     "lenA": 487,
     "lenB": 487
+   },
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 2,
+    "side": 6,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -132,7 +140,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 2,
+    "side": 8,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -184,7 +200,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 13,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -231,7 +255,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 0,
+    "side": 10,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -280,7 +312,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 8,
+    "space": 0,
+    "dash": 2,
+    "side": 12,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -325,7 +365,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 12,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -358,6 +406,14 @@
     "nose": 0,
     "lenA": 668,
     "lenB": 668
+   },
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 0,
+    "side": 9,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -408,8 +464,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 1,
+    "dash": 0,
+    "side": 11,
+    "nose": 3,
+    "widow": 0
+   }
   }
  ],
- "t": 1798144751493
+ "t": 1798144761444,
+ "summary": "בפרק: 28 הדגשות במשנה, 1 רווחים, 7 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 28,
+  "space": 1,
+  "dash": 7,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 8,
+  "perSeg": {
+   "bold": 3.5,
+   "space": 0.13,
+   "dash": 0.88,
+   "side": 10.13,
+   "nose": 1.5,
+   "widow": 0
+  },
+  "bold": 28,
+  "space": 1,
+  "dash": 7,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 62
+  }
+ },
+ "counts": {
+  "shown": 6,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

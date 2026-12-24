@@ -1,6 +1,6 @@
 {
  "slug": "arakhin",
- "made": "2026-12-24 07:33",
+ "made": "2026-12-24 07:54",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -51,14 +51,14 @@
   },
   "פרק שלישי": {
    "lines": 354,
-   "half": 38,
-   "tail": 12,
-   "ptail": 12,
-   "paras": 265,
+   "half": 37,
+   "tail": 11,
+   "ptail": 11,
+   "paras": 266,
    "lines2": 354,
-   "half2": 38,
-   "tail2": 12,
-   "ptail2": 12,
+   "half2": 37,
+   "tail2": 11,
+   "ptail2": 11,
    "safe": 0,
    "sugg": 7
   },

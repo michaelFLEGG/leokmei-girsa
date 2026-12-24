@@ -1,6 +1,6 @@
 {
  "slug": "pesachim",
- "made": "2026-12-24 07:16",
+ "made": "2026-12-24 07:51",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -130,14 +130,14 @@
   },
   "פרק תשיעי": {
    "lines": 432,
-   "half": 60,
-   "tail": 17,
-   "ptail": 15,
-   "paras": 301,
+   "half": 59,
+   "tail": 16,
+   "ptail": 14,
+   "paras": 302,
    "lines2": 431,
-   "half2": 59,
-   "tail2": 17,
-   "ptail2": 15,
+   "half2": 58,
+   "tail2": 16,
+   "ptail2": 14,
    "safe": 1,
    "sugg": 27
   },

@@ -3,7 +3,7 @@
  "jid": "bava-kamma-s4643-mxz05psj",
  "slug": "bava-kamma",
  "title": "בבא קמא פרק שביעי - מרובה+ · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 4643,
@@ -646,8 +646,70 @@
     "nose": 0,
     "lenA": 37751,
     "lenB": 37751
+   },
+   "abs": {
+    "bold": 41,
+    "space": 8,
+    "dash": 103,
+    "side": 525,
+    "nose": 46,
+    "widow": 7
    }
   }
  ],
- "t": 1798075161856
+ "t": 1798075166480,
+ "summary": "בפרק: 41 הדגשות במשנה, 8 רווחים, 103 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 41,
+  "space": 8,
+  "dash": 103,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 1,
+  "perSeg": {
+   "bold": 41,
+   "space": 8,
+   "dash": 103,
+   "side": 525,
+   "nose": 46,
+   "widow": 7
+  },
+  "bold": 41,
+  "space": 8,
+  "dash": 103,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 0
+  }
+ },
+ "counts": {
+  "shown": 0,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

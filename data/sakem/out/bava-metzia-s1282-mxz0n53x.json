@@ -3,7 +3,7 @@
  "jid": "bava-metzia-s1282-mxz0n53x",
  "slug": "bava-metzia",
  "title": "בבא מציעא פרק שני - אלו מציאות · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 1282,
@@ -212,7 +212,15 @@
     "שורה אלמנה (הוא.) - להדק או לשבור מוקדם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 7,
+    "space": 0,
+    "dash": 13,
+    "side": 34,
+    "nose": 5,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -272,7 +280,15 @@
     "שורה אלמנה (לדעת.) - להדק או לשבור מוקדם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 6,
+    "side": 20,
+    "nose": 3,
+    "widow": 1
+   }
   },
   {
    "iid": "s3",
@@ -322,7 +338,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 11,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -374,7 +398,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 6,
+    "side": 14,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -429,6 +461,14 @@
     "nose": 0,
     "lenA": 2369,
     "lenB": 2369
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 7,
+    "side": 28,
+    "nose": 3,
+    "widow": 0
    }
   },
   {
@@ -484,7 +524,15 @@
     "הסבר ארוך: אילו ממנו נפלו, נשאר בו מעט"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 1,
+    "space": 0,
+    "dash": 1,
+    "side": 15,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -539,7 +587,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 3,
+    "side": 17,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -596,7 +652,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 2,
+    "side": 19,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -651,7 +715,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 7,
+    "space": 0,
+    "dash": 1,
+    "side": 11,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -712,7 +784,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 26,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -751,6 +831,14 @@
     "nose": 0,
     "lenA": 1190,
     "lenB": 1190
+   },
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 1,
+    "side": 16,
+    "nose": 1,
+    "widow": 1
    }
   },
   {
@@ -801,7 +889,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 1,
+    "side": 14,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -853,7 +949,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 2,
+    "side": 15,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s14",
@@ -909,7 +1013,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 1,
+    "dash": 5,
+    "side": 20,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s15",
@@ -962,7 +1074,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 5,
+    "side": 18,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s16",
@@ -1012,7 +1132,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 7,
+    "space": 0,
+    "dash": 1,
+    "side": 13,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s17",
@@ -1052,6 +1180,14 @@
     "nose": 0,
     "lenA": 1063,
     "lenB": 1063
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 14,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -1096,6 +1232,14 @@
     "nose": 0,
     "lenA": 936,
     "lenB": 936
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 5,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -1135,6 +1279,14 @@
     "nose": 0,
     "lenA": 1251,
     "lenB": 1251
+   },
+   "abs": {
+    "bold": 8,
+    "space": 0,
+    "dash": 2,
+    "side": 14,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -1199,7 +1351,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 8,
+    "side": 30,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s21",
@@ -1256,8 +1416,70 @@
     "הסבר ארוך: חכמה, רובה, או משנה אחת"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 6,
+    "space": 0,
+    "dash": 1,
+    "side": 18,
+    "nose": 3,
+    "widow": 0
+   }
   }
  ],
- "t": 1798114019905
+ "t": 1798114028891,
+ "summary": "בפרק: 59 הדגשות במשנה, 2 רווחים, 73 מקפי תירוץ, 7 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 59,
+  "space": 2,
+  "dash": 73,
+  "side": 7,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 21,
+  "perSeg": {
+   "bold": 2.81,
+   "space": 0.1,
+   "dash": 3.48,
+   "side": 17.71,
+   "nose": 2.29,
+   "widow": 0.1
+  },
+  "bold": 59,
+  "space": 2,
+  "dash": 73,
+  "side": 7,
+  "nose": 8,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 4,
+  "block": 0,
+  "lenPct": 0.9,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 8,
+   "coins": 0,
+   "overLeft": 217
+  }
+ },
+ "counts": {
+  "shown": 16,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

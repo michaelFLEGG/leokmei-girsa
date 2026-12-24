@@ -1,6 +1,6 @@
 {
  "slug": "horayot",
- "made": "2026-12-24 07:30",
+ "made": "2026-12-24 08:49",
  "profile": "a4-large",
  "pages": {
   "a4": 16,
@@ -10,13 +10,13 @@
   "a4": 25,
   "a4-large": 42
  },
- "count": 107,
+ "count": 106,
  "firstTool": {
-  "5": 86
+  "5": 85
  },
  "joinCands": 63,
  "halfJoin": {
-  "n": 54,
+  "n": 53,
   "stale": 6
  },
  "mechSplitCands": 0,
@@ -2355,50 +2355,6 @@
      "targetOrig": "• <i class=\"b\">איבעיא להו</i>: שבט אחד שעשה בהוראת בית דין הגדול, <i class=\"am\">לר&quot;ש</i> מביא או לא ",
      "targetLines": 2,
      "targetLarge": 2,
-     "level": "sugg",
-     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
-     "ok": {
-      "large": [
-       2
-      ],
-      "a4": [
-       2
-      ]
-     }
-    }
-   ],
-   "tool6": false
-  },
-  {
-   "key": "u259.4",
-   "id": "ac0dfcfaa2d4a029",
-   "u": 259,
-   "li": 4,
-   "daf": "ה:",
-   "cls": "b0 a0",
-   "mc": "main",
-   "html": "דאי חטאו שבעה בעי&#x27; שמונה פרים ואי חטא שבט אחד הא <i class=\"am\">לר&quot;ש</i> א&quot;א בהוראת בית דינו ",
-   "ph": "דאי חטאו שבעה בעי&#x27; שמונה פרים ואי חטא שבט אחד הא <i class=\"am\">לר&quot;ש</i> א&quot;א בהוראת בית דינו ",
-   "text": "דאי חטאו שבעה בעי' שמונה פרים ואי חטא שבט אחד הא לר\"ש א\"א בהוראת בית דינו",
-   "over": "לר\"ש א\"א בהוראת בית דינו",
-   "nA4": 2,
-   "nLarge": 2,
-   "missPx": 0,
-   "miss": 0,
-   "long": false,
-   "tail": false,
-   "half": true,
-   "level": "sugg",
-   "save": 1,
-   "sug": [
-    {
-     "tool": 5,
-     "kind": "join",
-     "target": "prev",
-     "html": "פר אחד, <i class=\"am\">רבי שמעון</i> אומר: שני פרים. דאי חטאו שבעה בעי&#x27; שמונה פרים ואי חטא שבט אחד הא <i class=\"am\">לר&quot;ש</i> א&quot;א בהוראת בית דינו",
-     "targetOrig": "פר אחד, <i class=\"am\">רבי שמעון</i> אומר: שני פרים.",
-     "targetLines": 1,
-     "targetLarge": 1,
      "level": "sugg",
      "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
      "ok": {

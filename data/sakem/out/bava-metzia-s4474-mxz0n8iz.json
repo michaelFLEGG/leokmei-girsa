@@ -3,7 +3,7 @@
  "jid": "bava-metzia-s4474-mxz0n8iz",
  "slug": "bava-metzia",
  "title": "בבא מציעא פרק חמישי - איזהו נשך · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 4474,
@@ -190,7 +190,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 11,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -251,7 +259,15 @@
     "שורה אלמנה (שהבחנתי) - להדק או לשבור מוקדם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 1,
+    "dash": 2,
+    "side": 20,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -311,7 +327,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 5,
+    "side": 22,
+    "nose": 5,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -373,7 +397,15 @@
     "הסבר ארוך: אינו כאיסרו, או הערמת רבית"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 4,
+    "side": 23,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -427,7 +459,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 13,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -478,7 +518,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 3,
+    "side": 13,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -533,7 +581,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 1,
+    "side": 19,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -591,7 +647,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 2,
+    "side": 18,
+    "nose": 3,
+    "widow": 1
+   }
   },
   {
    "iid": "s9",
@@ -644,7 +708,15 @@
     "הסבר ארוך: בשעת מתן מעות, או לאחר"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 15,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -718,7 +790,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 34,
+    "nose": 6,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -769,7 +849,15 @@
     "שורה שאוחדה ארוכה מן השורה בהדפסה המוגדלת (55 תווים, עד 52): 'אלך ואטרח ואביא' - לרבינא: אוכל, ולמ\"ז:"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 15,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s12",
@@ -852,7 +940,15 @@
     "הסבר ארוך: שני שלישים, או טובל עמו בציר"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 4,
+    "side": 35,
+    "nose": 11,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -906,7 +1002,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 16,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s14",
@@ -960,7 +1064,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 6,
+    "side": 16,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s15",
@@ -1014,7 +1126,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 2,
+    "dash": 3,
+    "side": 18,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s16",
@@ -1054,6 +1174,14 @@
     "nose": 0,
     "lenA": 1406,
     "lenB": 1406
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 13,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -1109,7 +1237,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 19,
+    "nose": 3,
+    "widow": 3
+   }
   },
   {
    "iid": "s18",
@@ -1162,7 +1298,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 1,
+    "side": 10,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s19",
@@ -1225,7 +1369,15 @@
     "שורה אלמנה (אסמכתא) - להדק או לשבור מוקדם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 2,
+    "dash": 1,
+    "side": 23,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s20",
@@ -1275,7 +1427,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 10,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s21",
@@ -1327,7 +1487,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 14,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s22",
@@ -1383,8 +1551,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 7,
+    "space": 1,
+    "dash": 3,
+    "side": 16,
+    "nose": 2,
+    "widow": 0
+   }
   }
  ],
- "t": 1798124797590
+ "t": 1798124813101,
+ "summary": "בפרק: 24 הדגשות במשנה, 8 רווחים, 54 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 24,
+  "space": 8,
+  "dash": 54,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 22,
+  "perSeg": {
+   "bold": 1.09,
+   "space": 0.36,
+   "dash": 2.45,
+   "side": 17.86,
+   "nose": 3.32,
+   "widow": 0.18
+  },
+  "bold": 24,
+  "space": 8,
+  "dash": 54,
+  "side": 0,
+  "nose": 35,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 6,
+  "block": 0,
+  "lenPct": 2.2,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 10,
+   "coins": 0,
+   "overLeft": 283
+  }
+ },
+ "counts": {
+  "shown": 21,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

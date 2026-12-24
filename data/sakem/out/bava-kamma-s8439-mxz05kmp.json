@@ -3,7 +3,7 @@
  "jid": "bava-kamma-s8439-mxz05kmp",
  "slug": "bava-kamma",
  "title": "בבא קמא פרק עשירי - הגוזל+ ומאכיל+ · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 8439,
@@ -167,6 +167,14 @@
     "nose": 0,
     "lenA": 1031,
     "lenB": 1031
+   },
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 3,
+    "side": 15,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -211,6 +219,14 @@
     "nose": 0,
     "lenA": 1272,
     "lenB": 1272
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 21,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -266,6 +282,14 @@
     "nose": 0,
     "lenA": 2224,
     "lenB": 2224
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 33,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -313,6 +337,14 @@
     "nose": 0,
     "lenA": 1269,
     "lenB": 1269
+   },
+   "abs": {
+    "bold": 3,
+    "space": 1,
+    "dash": 3,
+    "side": 20,
+    "nose": 2,
+    "widow": 1
    }
   },
   {
@@ -349,6 +381,14 @@
     "nose": 0,
     "lenA": 822,
     "lenB": 822
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 12,
+    "nose": 3,
+    "widow": 0
    }
   },
   {
@@ -386,6 +426,14 @@
     "nose": 0,
     "lenA": 1173,
     "lenB": 1173
+   },
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 0,
+    "side": 10,
+    "nose": 5,
+    "widow": 0
    }
   },
   {
@@ -425,6 +473,14 @@
     "nose": 0,
     "lenA": 805,
     "lenB": 805
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 15,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -466,6 +522,14 @@
     "nose": 0,
     "lenA": 999,
     "lenB": 999
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 5,
+    "side": 16,
+    "nose": 3,
+    "widow": 0
    }
   },
   {
@@ -515,6 +579,14 @@
     "nose": 0,
     "lenA": 1581,
     "lenB": 1581
+   },
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 6,
+    "side": 24,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -551,6 +623,14 @@
     "nose": 0,
     "lenA": 1335,
     "lenB": 1335
+   },
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 1,
+    "side": 12,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -592,6 +672,14 @@
     "nose": 0,
     "lenA": 1119,
     "lenB": 1119
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 7,
+    "side": 18,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -631,6 +719,14 @@
     "nose": 0,
     "lenA": 1063,
     "lenB": 1063
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 15,
+    "nose": 2,
+    "widow": 1
    }
   },
   {
@@ -671,6 +767,14 @@
     "nose": 0,
     "lenA": 940,
     "lenB": 940
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 17,
+    "nose": 3,
+    "widow": 0
    }
   },
   {
@@ -747,6 +851,14 @@
     "nose": 0,
     "lenA": 3853,
     "lenB": 3853
+   },
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 6,
+    "side": 52,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -783,6 +895,14 @@
     "nose": 0,
     "lenA": 1057,
     "lenB": 1057
+   },
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 3,
+    "side": 8,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -827,6 +947,14 @@
     "nose": 0,
     "lenA": 1117,
     "lenB": 1117
+   },
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 4,
+    "side": 21,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -865,6 +993,14 @@
     "nose": 0,
     "lenA": 1132,
     "lenB": 1132
+   },
+   "abs": {
+    "bold": 5,
+    "space": 1,
+    "dash": 2,
+    "side": 15,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -901,6 +1037,14 @@
     "nose": 0,
     "lenA": 1051,
     "lenB": 1051
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 14,
+    "nose": 3,
+    "widow": 1
    }
   },
   {
@@ -941,6 +1085,14 @@
     "nose": 0,
     "lenA": 1462,
     "lenB": 1462
+   },
+   "abs": {
+    "bold": 8,
+    "space": 5,
+    "dash": 1,
+    "side": 13,
+    "nose": 3,
+    "widow": 0
    }
   },
   {
@@ -977,8 +1129,70 @@
     "nose": 0,
     "lenA": 763,
     "lenB": 763
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 11,
+    "nose": 0,
+    "widow": 1
    }
   }
  ],
- "t": 1798084823851
+ "t": 1798084838651,
+ "summary": "בפרק: 37 הדגשות במשנה, 9 רווחים, 49 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 37,
+  "space": 9,
+  "dash": 49,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 20,
+  "perSeg": {
+   "bold": 1.85,
+   "space": 0.45,
+   "dash": 2.45,
+   "side": 18.1,
+   "nose": 1.85,
+   "widow": 0.2
+  },
+  "bold": 37,
+  "space": 9,
+  "dash": 49,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 0
+  }
+ },
+ "counts": {
+  "shown": 0,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

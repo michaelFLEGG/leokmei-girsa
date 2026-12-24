@@ -1,6 +1,6 @@
 {
  "slug": "bava-batra",
- "made": "2026-12-24 07:30",
+ "made": "2026-12-24 07:51",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -117,13 +117,13 @@
   "פרק שמיני": {
    "lines": 1158,
    "half": 145,
-   "tail": 43,
-   "ptail": 33,
-   "paras": 802,
+   "tail": 42,
+   "ptail": 32,
+   "paras": 803,
    "lines2": 1158,
    "half2": 145,
-   "tail2": 43,
-   "ptail2": 33,
+   "tail2": 42,
+   "ptail2": 32,
    "safe": 0,
    "sugg": 20
   },

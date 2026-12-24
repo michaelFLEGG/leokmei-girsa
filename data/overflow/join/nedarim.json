@@ -1,6 +1,6 @@
 {
  "slug": "nedarim",
- "made": "2026-12-24 07:23",
+ "made": "2026-12-24 07:50",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -117,14 +117,14 @@
   },
   "פרק שמיני": {
    "lines": 144,
-   "half": 17,
-   "tail": 6,
-   "ptail": 5,
-   "paras": 95,
+   "half": 16,
+   "tail": 5,
+   "ptail": 4,
+   "paras": 96,
    "lines2": 144,
-   "half2": 17,
-   "tail2": 6,
-   "ptail2": 5,
+   "half2": 16,
+   "tail2": 5,
+   "ptail2": 4,
    "safe": 0,
    "sugg": 3
   },

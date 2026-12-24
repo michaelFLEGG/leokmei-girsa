@@ -3,7 +3,7 @@
  "jid": "bava-batra-s8893-mxz0muqy",
  "slug": "bava-batra",
  "title": "בבא בתרא פרק עשירי - גט פשוט · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 8893,
@@ -226,7 +226,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 2,
+    "side": 8,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -275,7 +283,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 5,
+    "side": 16,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -324,7 +340,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 9,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -374,7 +398,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 4,
+    "side": 15,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -419,7 +451,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 6,
+    "side": 12,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -461,7 +501,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 8,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -501,7 +549,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 3,
+    "dash": 1,
+    "side": 8,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -538,7 +594,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 4,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -591,7 +655,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 19,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -647,7 +719,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 1,
+    "dash": 5,
+    "side": 20,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -689,7 +769,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s12",
@@ -738,7 +826,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 6,
+    "space": 1,
+    "dash": 2,
+    "side": 13,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -780,7 +876,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 5,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s14",
@@ -818,7 +922,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 3,
+    "space": 0,
+    "dash": 0,
+    "side": 4,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s15",
@@ -860,7 +972,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 1,
+    "space": 1,
+    "dash": 1,
+    "side": 8,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s16",
@@ -910,7 +1030,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 15,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s17",
@@ -953,7 +1081,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 1,
+    "side": 8,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s18",
@@ -1009,7 +1145,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 23,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s19",
@@ -1055,7 +1199,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 2,
+    "side": 10,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s20",
@@ -1103,7 +1255,15 @@
     "ציות: מלל מיותר? צירוף שחוזר בקטע: \"כותבין שובר על חצי\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 11,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s21",
@@ -1148,7 +1308,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 12,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s22",
@@ -1202,7 +1370,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 1,
+    "side": 17,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s23",
@@ -1246,7 +1422,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 2,
+    "side": 8,
+    "nose": 0,
+    "widow": 1
+   }
   },
   {
    "iid": "s24",
@@ -1310,7 +1494,15 @@
     "הסבר ארוך: כלל, או לא יתבע תחלה"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 0,
+    "side": 21,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s25",
@@ -1358,7 +1550,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 12,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s26",
@@ -1405,7 +1605,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 13,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s27",
@@ -1450,7 +1658,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 2,
+    "side": 9,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s28",
@@ -1496,7 +1712,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 6,
+    "space": 1,
+    "dash": 2,
+    "side": 11,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s29",
@@ -1553,8 +1777,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 17,
+    "nose": 1,
+    "widow": 0
+   }
   }
  ],
- "t": 1798112616453
+ "t": 1798112623278,
+ "summary": "בפרק: 38 הדגשות במשנה, 12 רווחים, 57 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 38,
+  "space": 12,
+  "dash": 57,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 29,
+  "perSeg": {
+   "bold": 1.31,
+   "space": 0.41,
+   "dash": 1.97,
+   "side": 11.9,
+   "nose": 1.28,
+   "widow": 0.03
+  },
+  "bold": 38,
+  "space": 12,
+  "dash": 57,
+  "side": 0,
+  "nose": 8,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 3,
+  "block": 0,
+  "lenPct": 0.8,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 6,
+   "coins": 0,
+   "overLeft": 227
+  }
+ },
+ "counts": {
+  "shown": 29,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

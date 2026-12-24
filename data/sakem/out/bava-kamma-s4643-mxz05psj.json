@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "jid": "bava-kamma-s4643-mxz05psj",
+ "slug": "bava-kamma",
+ "title": "בבא קמא פרק שביעי - מרובה+ · בהירות הש\"ס (קבלה אוטומטית)",
+ "status": "work",
+ "plan": [
+  {
+   "from": 4643,
+   "to": 6057,
+   "sugya": 1,
+   "title": "כפילות של bava-kamma-s4613-mxztiy6l (אותו פרק, נוסח קודם) - ללא שינוי"
+  }
+ ],
+ "total": 1,
+ "done": 0,
+ "items": [],
+ "t": 1798075124831
+}

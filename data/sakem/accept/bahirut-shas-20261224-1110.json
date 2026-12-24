@@ -1,0 +1,50 @@
+{
+ "slug": "bava-batra",
+ "jobs": [
+  {
+   "jid": "bava-batra-s7664-mxz0n28j",
+   "before": 20,
+   "accept": 0,
+   "applied": 0,
+   "stale": 0,
+   "keep": 20,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-24 09:10",
+ "all": [
+  "bava-batra-s1355-mxz0mvoi:done:19/19",
+  "bava-batra-s2-mxz0mtqm:done:21/21",
+  "bava-batra-s2094-mxztintg:done:26/26",
+  "bava-batra-s3737-mxztioom:done:15/15",
+  "bava-batra-s4317-mxztipdq:done:19/19",
+  "bava-batra-s5370-mxztiq2u:done:13/13",
+  "bava-batra-s5958-mxztiqu6:done:6/6",
+  "bava-batra-s6180-mxztirjv:done:26/26",
+  "bava-batra-s7733-mxztis8n:done:23/23",
+  "bava-batra-s8962-mxztin0k:done:22/22",
+  "bava-batra-s6117-mxz0n15q:work:0/11",
+  "bava-batra-s7664-mxz0n28j:ready:0/20"
+ ],
+ "after": [
+  "bava-batra-s1355-mxz0mvoi:done:19/19",
+  "bava-batra-s2-mxz0mtqm:done:21/21",
+  "bava-batra-s2094-mxztintg:done:26/26",
+  "bava-batra-s3737-mxztioom:done:15/15",
+  "bava-batra-s4317-mxztipdq:done:19/19",
+  "bava-batra-s5370-mxztiq2u:done:13/13",
+  "bava-batra-s5958-mxztiqu6:done:6/6",
+  "bava-batra-s6180-mxztirjv:done:26/26",
+  "bava-batra-s7733-mxztis8n:done:23/23",
+  "bava-batra-s8962-mxztin0k:done:22/22",
+  "bava-batra-s6117-mxz0n15q:work:0/11",
+  "bava-batra-s7664-mxz0n28j:done:20/20"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

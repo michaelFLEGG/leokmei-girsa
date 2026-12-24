@@ -1,6 +1,6 @@
 {
  "slug": "ketubot",
- "made": "2026-12-24 07:22",
+ "made": "2026-12-24 08:46",
  "profile": "a4-large",
  "pages": {
   "a4": 85,
@@ -10,14 +10,14 @@
   "a4": 74,
   "a4-large": 290
  },
- "count": 190,
+ "count": 189,
  "firstTool": {
-  "5": 155,
+  "5": 154,
   "2": 1
  },
  "joinCands": 112,
  "halfJoin": {
-  "n": 95,
+  "n": 94,
   "stale": 5
  },
  "mechSplitCands": 0,
@@ -6335,50 +6335,6 @@
       ],
       "a4": [
        1
-      ]
-     }
-    }
-   ],
-   "tool6": false
-  },
-  {
-   "key": "u5130.2",
-   "id": "334bb8217dc5d09a",
-   "u": 5130,
-   "li": 2,
-   "daf": "ק.",
-   "cls": "b0 a0",
-   "mc": "main",
-   "html": "<i class=\"am\">וקמ&quot;ל </i><i class=\"b\">ב&quot;ד </i>דלא לימא כל דזבין מב&quot;ד על דעת שיוצא הקול ומדלא מחו הוא שלו.",
-   "ph": "<i class=\"am\">וקמ&quot;ל </i><i class=\"b\">ב&quot;ד </i>דלא לימא כל דזבין מב&quot;ד על דעת שיוצא הקול ומדלא מחו הוא שלו.",
-   "text": "וקמ\"ל ב\"ד דלא לימא כל דזבין מב\"ד על דעת שיוצא הקול ומדלא מחו הוא שלו.",
-   "over": "ומדלא מחו הוא שלו.",
-   "nA4": 2,
-   "nLarge": 2,
-   "missPx": 0,
-   "miss": 0,
-   "long": false,
-   "tail": false,
-   "half": true,
-   "level": "sugg",
-   "save": 1,
-   "sug": [
-    {
-     "tool": 5,
-     "kind": "join",
-     "target": "prev",
-     "html": "<i class=\"am\">רב יוסף: </i>ארמלתא וכן ב&quot;ד שמכרו אחריות איתמי, <i class=\"am\">וקמ&quot;ל </i><i class=\"b\">ב&quot;ד </i>דלא לימא כל דזבין מב&quot;ד על דעת שיוצא הקול ומדלא מחו הוא שלו.",
-     "targetOrig": "<i class=\"am\">רב יוסף: </i>ארמלתא וכן ב&quot;ד שמכרו אחריות איתמי,",
-     "targetLines": 1,
-     "targetLarge": 1,
-     "level": "sugg",
-     "why": "איחוד חצי שורה לשורה שלפניה (חוסך 1)",
-     "ok": {
-      "large": [
-       2
-      ],
-      "a4": [
-       2
       ]
      }
     }

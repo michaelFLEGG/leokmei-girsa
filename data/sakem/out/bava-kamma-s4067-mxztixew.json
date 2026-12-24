@@ -3,7 +3,7 @@
  "jid": "bava-kamma-s4067-mxztixew",
  "slug": "bava-kamma",
  "title": "בבא קמא פרק שישי - ה+כונס · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 4067,
@@ -250,8 +250,70 @@
     "nose": 0,
     "lenA": 13530,
     "lenB": 13530
+   },
+   "abs": {
+    "bold": 29,
+    "space": 0,
+    "dash": 18,
+    "side": 166,
+    "nose": 17,
+    "widow": 4
    }
   }
  ],
- "t": 1798070634462
+ "t": 1798070638540,
+ "summary": "בפרק: 29 הדגשות במשנה, 0 רווחים, 18 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 29,
+  "space": 0,
+  "dash": 18,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 1,
+  "perSeg": {
+   "bold": 29,
+   "space": 0,
+   "dash": 18,
+   "side": 166,
+   "nose": 17,
+   "widow": 4
+  },
+  "bold": 29,
+  "space": 0,
+  "dash": 18,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 0
+  }
+ },
+ "counts": {
+  "shown": 0,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

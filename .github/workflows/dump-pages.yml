@@ -31,8 +31,25 @@ jobs:
           LEOKMEI_ADMIN_KEY: ${{ secrets.LEOKMEI_ADMIN_KEY }}
           ONLY: ${{ github.event.inputs.only }}
         run: python tools/sakem/live_packets.py --slug "$ONLY" --b64
+  live:
+    # rules=LIVE: צילום שכבת העריכות הציבורית (/live) של מסכתות, מופרדות ברווח (קריאה בלבד, חפץ של ההרצה)
+    if: github.event.inputs.rules == 'LIVE'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          mkdir -p live
+          for s in $ONLY; do
+            case "$s" in *[!a-z-]*) echo "שם לא תקין"; exit 1;; esac
+            curl -fsS --retry 3 "https://leokmei-suggest.m7654301.workers.dev/live?slug=$s" -o "live/$s.json"
+          done
+          ls -la live
+      - uses: actions/upload-artifact@v4
+        with: { name: live, path: live, retention-days: 3 }
   dump:
-    if: github.event.inputs.rules != 'PACKETS'
+    if: github.event.inputs.rules != 'PACKETS' && github.event.inputs.rules != 'LIVE'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

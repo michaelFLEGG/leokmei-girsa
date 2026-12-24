@@ -3,7 +3,7 @@
  "jid": "bava-metzia-s5434-mxz0n9jx",
  "slug": "bava-metzia",
  "title": "בבא מציעא פרק שישי - האומנין · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 5434,
@@ -140,7 +140,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 7,
+    "space": 1,
+    "dash": 1,
+    "side": 10,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -194,7 +202,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 6,
+    "space": 0,
+    "dash": 4,
+    "side": 18,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s3",
@@ -243,7 +259,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 13,
+    "nose": 2,
+    "widow": 1
+   }
   },
   {
    "iid": "s4",
@@ -300,7 +324,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 14,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -355,7 +387,15 @@
     "הסבר ארוך: זוזא כזוזי, ומוכר מפני רעתה"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 16,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -406,7 +446,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 4,
+    "side": 15,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -452,7 +500,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 12,
+    "nose": 0,
+    "widow": 0
+   }
   },
   {
    "iid": "s8",
@@ -498,7 +554,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 5,
+    "side": 14,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -549,7 +613,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 2,
+    "dash": 5,
+    "side": 16,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -613,7 +685,15 @@
     "הסבר ארוך: קב לכתף, בר דעת הוא"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 8,
+    "space": 1,
+    "dash": 5,
+    "side": 20,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -664,7 +744,15 @@
     "הסבר ארוך: פטור, ודיוק טול את שלך"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 6,
+    "space": 0,
+    "dash": 3,
+    "side": 12,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s12",
@@ -719,7 +807,15 @@
     "הסבר ארוך: מה לי לשקר במקום עדים"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 18,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -779,7 +875,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 23,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s14",
@@ -824,8 +928,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 1,
+    "space": 0,
+    "dash": 2,
+    "side": 9,
+    "nose": 1,
+    "widow": 0
+   }
   }
  ],
- "t": 1798129939688
+ "t": 1798129953799,
+ "summary": "בפרק: 33 הדגשות במשנה, 4 רווחים, 45 מקפי תירוץ, 4 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 33,
+  "space": 4,
+  "dash": 45,
+  "side": 4,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 14,
+  "perSeg": {
+   "bold": 2.36,
+   "space": 0.29,
+   "dash": 3.21,
+   "side": 15,
+   "nose": 2.07,
+   "widow": 0.07
+  },
+  "bold": 33,
+  "space": 4,
+  "dash": 45,
+  "side": 4,
+  "nose": 14,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 4,
+  "block": 0,
+  "lenPct": 2.7,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 13,
+   "coins": 0,
+   "overLeft": 166
+  }
+ },
+ "counts": {
+  "shown": 14,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

@@ -18,14 +18,14 @@
  "n_missing": 2,
  "n_dup": 1,
  "n_back": 0,
- "when": "2026-12-24T06:37:10Z",
+ "when": "2026-12-25T06:23:02Z",
  "mode": "book",
  "props": [
   {
    "op": "moved",
    "daf": "ז.",
-   "now_at": 330,
-   "pred_at": 331,
+   "now_at": 329,
+   "pred_at": 330,
    "shift_units": 1,
    "ok": 0,
    "why": "הציון קיים, והחזוי במרחק 1 יחידות"
@@ -33,7 +33,7 @@
   {
    "op": "add",
    "daf": "יג:",
-   "before_id": 883,
+   "before_id": 882,
    "page": "יג.",
    "text": "משכחים ומשיבים את הלימוד - חמשה וחמשה",
    "line": 0,

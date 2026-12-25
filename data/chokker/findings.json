@@ -184307,7 +184307,7 @@
    "text": "גמרא: console.error: Failed to load resource: the server responded with a status of 503 ()",
    "evidence": {},
    "first": "2026-12-25",
-   "status": "פתוח",
+   "status": "כוזב",
    "sev": "high",
    "title": "לחיצה על כפתור אינה זורקת שגיאה",
    "scopes": [
@@ -184317,6 +184317,10 @@
     [
      "2026-12-25",
      "נמצא"
+    ],
+    [
+     "2026-12-25",
+     "כוזב: 503 חולף של משאב (נבדק שוב בדפדפן: אפס שגיאות); B02 לא מדווח עוד על Failed to load resource, N02 מדווח עם כתובת"
     ]
    ],
    "last": "2026-12-25",

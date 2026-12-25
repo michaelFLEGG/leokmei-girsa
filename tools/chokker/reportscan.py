@@ -483,7 +483,7 @@ def main():
             for e in _es:
                 w, n_ = e.get('was'), e.get('now')
                 if isinstance(w, str) and isinstance(n_, str):
-                    if w == n_ and e.get('wasH') == e.get('nowH') and not e.get('op') and (e.get('ps') or '') == (e.get('wasP') or ''):
+                    if w == n_ and __import__('html').unescape(e.get('wasH') or '') == __import__('html').unescape(e.get('nowH') or '') and not e.get('op') and (e.get('ps') or '') == (e.get('wasP') or '') and not e.get('tlusha'):
                         _noop.append(_f[:-5])
                     if re.search('[\u2013\u2014]', n_) and not re.search('[\u2013\u2014]', w):
                         _dash.append(_f[:-5])
@@ -590,6 +590,8 @@ def main():
                 continue
             for e in _es:
                 w, n_ = e.get('was'), e.get('now')
+                if e.get('tlusha') or e.get('p87dup'):
+                    continue   # 25.12.2026: עריכה תלושה אינה מוחלת, ומחיקת כפילות מתועדת (p87dup) היא מכוונת - לא R47/R50
                 if isinstance(w, str) and isinstance(n_, str):
                     if n_ != w and (re.search(r' {2,}', n_) and not re.search(r' {2,}', w)):
                         _sp47.append(_f[:-5])   # R47: עריכה שמכניסה רווח כפול או רווח בקצה
@@ -601,6 +603,50 @@ def main():
             hits.append({'rule': 'R47-edit-adds-space', 'page': 'edits', 'text': 'עריכה שמכניסה רווח כפול או רווח בקצה', 'n': len(_sp47), 'sample': ', '.join(sorted(set(_sp47))[:6])})
         if _mass50:
             hits.append({'rule': 'R50-edit-empties-line', 'page': 'edits', 'text': 'עריכה שמרוקנת שורה ארוכה', 'n': len(_mass50), 'sample': ', '.join(sorted(set(_mass50))[:6])})
+        # R51-R55 (המוח 25.12.2026)
+        try:
+            import time as _tm
+            _rot = json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'rotation.json'), encoding='utf-8'))
+            _lg = (_rot.get('log') or [{}])[-1].get('date', '')
+            if _rot.get('next') not in _slugs:
+                hits.append({'rule': 'R51-rotation-bad', 'page': 'rotation', 'text': 'הבאה בתור בסבב המסכתות אינה מסכת בספר', 'n': 1, 'sample': str(_rot.get('next'))})
+            elif _lg and (_dt.datetime.utcnow() - _dt.datetime.strptime(_lg, '%Y-%m-%d')).days > 4:
+                hits.append({'rule': 'R51-rotation-bad', 'page': 'rotation', 'text': 'סבב המסכתות לא התקדם יותר מארבעה ימים', 'n': 1, 'sample': _lg})
+            # R52: ממצא "תוקן" שלא אומת (ולא חזר) תוך ארבעה לילות
+            _fd = json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'findings.json'), encoding='utf-8')).get('findings', {})
+            _unv = [k for k, v in _fd.items() if v.get('status') == 'תוקן' and (_dt.datetime.utcnow() - _dt.datetime.strptime(v.get('last') or '2026-01-01', '%Y-%m-%d')).days > 4]
+            if _unv:
+                hits.append({'rule': 'R52-fixed-unverified', 'page': 'findings', 'text': 'ממצא שסומן תוקן ולא אומת תוך ארבעה לילות', 'n': len(_unv), 'sample': ', '.join(_unv[:5])})
+            # R53: נעילות מתות בשאר המאגרים (R06 בודק רק את זה)
+            _dl = []
+            for _rp in ('zohar-nikud', 'nach-hameforash', 'shefa-yoel', 'leokmei-chavruta'):
+                _ld = os.path.join(os.path.dirname(ROOT), _rp, '.locks')
+                if os.path.isdir(_ld):
+                    for _lf in os.listdir(_ld):
+                        _fp = os.path.join(_ld, _lf)
+                        if os.path.isfile(_fp) and _tm.time() - os.path.getmtime(_fp) > 3 * 3600 + 86400 * 0:
+                            _dl.append('%s/%s' % (_rp, _lf))
+            if len(_dl) > 5:
+                hits.append({'rule': 'R53-foreign-dead-locks', 'page': 'locks', 'text': 'נעילות מתות במאגרים אחרים', 'n': len(_dl), 'sample': ', '.join(_dl[:4])})
+            # R54: עריכה בעלת חותמת זמן עתידית (שעון שבור שמסדר עריכות לא נכון)
+            _fut = []
+            _now_ms = _tm.time() * 1000 + 86400000
+            for _f in sorted(os.listdir(_ed6)):
+                if _f.endswith('.json'):
+                    try:
+                        for e in json.load(io.open(os.path.join(_ed6, _f), encoding='utf-8')).get('edits') or []:
+                            if float(e.get('t') or 0) > _now_ms:
+                                _fut.append(_f[:-5]); break
+                    except Exception:
+                        pass
+            if _fut:
+                hits.append({'rule': 'R54-edit-future-time', 'page': 'edits', 'text': 'עריכה עם חותמת זמן עתידית', 'n': len(_fut), 'sample': ', '.join(_fut[:6])})
+            # R55: קובץ עריכות שאינו מסכת בספר
+            _orph = [_f[:-5] for _f in os.listdir(_ed6) if _f.endswith('.json') and _f[:-5] not in _slugs]
+            if _orph:
+                hits.append({'rule': 'R55-edit-orphan-file', 'page': 'edits', 'text': 'קובץ עריכות של מסכת שאינה בספר', 'n': len(_orph), 'sample': ', '.join(_orph[:6])})
+        except Exception as _ex:
+            hits.append({'rule': 'R51-rotation-bad', 'page': 'rotation', 'text': 'בדיקות R51-R55 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
         # R48: זרימת עבודה שדוחפת למאגר בלי pull --rebase לפני (נכשלת כשמשימה אחרת דחפה ביניהם)
         _nr = []
         for _f in sorted(os.listdir(_wf)) if os.path.isdir(_wf) else []:

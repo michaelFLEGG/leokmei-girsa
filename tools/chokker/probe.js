@@ -241,7 +241,8 @@
       var inView = rows.filter(function (r) { var b = r.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight && txt(r).length > 3; });
       /* בתצוגת ספר פרק נפתח בעמוד חדש (תכנון): עמוד שלפני פתיחת פרק דליל בכוונה */
       var opener = rows.some(function (r) { return /perek-start/.test(r.className) && inView.indexOf(r) < 0 && r.getBoundingClientRect().left < 0 === false || /perek-start/.test(r.className) && inView.indexOf(r) < 0; });
-      if (inView.length < 3 && !(document.querySelector('#flow.book') && opener)) add('L27-first-screen-sparse', 'medium', null, 'במסך הראשון נראות רק ' + inView.length + ' שורות מתוך ' + rows.length + ' (' + innerWidth + 'x' + innerHeight + ')');
+      var visH = inView.reduce(function (a, r) { var b = r.getBoundingClientRect(); return a + Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 0)); }, 0); /* 25.12.2026: שורה היא פסקה - שתי פסקאות ארוכות ממלאות מסך (סנהדרין בטלפון: כוזב) */
+      if (inView.length < 3 && visH < innerHeight * 0.35 && !(document.querySelector('#flow.book') && opener)) add('L27-first-screen-sparse', 'medium', null, 'במסך הראשון נראות רק ' + inView.length + ' שורות מתוך ' + rows.length + ' (' + innerWidth + 'x' + innerHeight + ')');
     }
   }
   return { v: V, counts: cnt, rows: rows.length, fonts: fams, url: location.href, w: innerWidth, h: innerHeight };

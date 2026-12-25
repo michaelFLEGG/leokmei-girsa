@@ -87,6 +87,8 @@ def collect(w):
         if b.get('fail'):
             out.append(('B01-btn-fail', b['site'], b['page'], sc, '%s: %s' % (b['btn'], b['fail'][:100]), {}))
         for e in _analytics_noise(b.get('errors') or []):
+            if 'Failed to load resource' in e:
+                continue   # 25.12.2026: שגיאת משאב (503 חולף) בלי כתובת - N02 מדווח אותה עם הכתובת; לא B02
             out.append(('B02-btn-error', b['site'], b['page'], sc, '%s: %s' % (b['btn'], e), {}))
         for v in (b.get('probe') or {}).get('v') or []:
             if v['rule'].startswith('G'):

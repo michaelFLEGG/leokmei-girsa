@@ -219,9 +219,16 @@ def hatz_kind(text):
     return None
 
 
+def lone_bullet(block):
+    """נקודה יחידה (•) בסגנון גוף היא שורת גוף, כמו שהיא נראית באתר, ולא חציצה (25.12.2026: חולין קלז:, מנחות סו.).
+    בסגנון חציצה או בחלון הצד, ובשתי נקודות ומעלה - הכלל כמו שהיה."""
+    t = (block.get('text') or '').translate(_HATZ_STRIP)
+    return len(t) == 1 and t in BULLET_CHARS and ROLE.get(block.get('style'), 'body').startswith('body')
+
+
 def role_of(block):
     """תפקיד הפסקה: מפת הסגנונות, ומעליה כלל החציצה. שני המסכים קוראים
     מכאן בלבד, כדי שפסקה תיפול לאותה יחידה בשני הצדדים."""
-    if hatz_kind(block.get('text', '')):
+    if hatz_kind(block.get('text', '')) and not lone_bullet(block):
         return 'hatz'
     return ROLE.get(block.get('style'), 'body')

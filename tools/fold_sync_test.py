@@ -80,6 +80,10 @@ def main():
     b = [{'style': st, 'text': t, 'runs': []} for st, t in
          [('דף בצד', ''), ('דף בצד', 'פו.'), ('Normal', 'גוף'), ('דף בצד', 'פו:'), ('Normal', 'גוף')]]
     ok('ציון דף שני ברצף אינו תוכן', F.marker_end(b, 0) == 1 and F.marker_end(b, 1) == 1 and F.marker_end(b, 3) == 3)
+    # נקודה יחידה בגוף היא שורה, וסימני החציצה כמו שהיו
+    ro = lambda st, t: F.SM.role_of({'style': st, 'text': t})
+    ok('נקודה יחידה בגוף אינה חציצה', ro('Normal', '• ') == 'body' and ro('Normal', '•') == 'body')
+    ok('שאר החציצות כמו שהיו', all(ro(*x) == 'hatz' for x in (('Normal', '• • •'), ('חלון 3', '•'), ('חציצה', '•'), ('Normal', '***'))))
     return 1 if errs else 0
 
 

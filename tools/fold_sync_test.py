@@ -84,6 +84,13 @@ def main():
     ro = lambda st, t: F.SM.role_of({'style': st, 'text': t})
     ok('נקודה יחידה בגוף אינה חציצה', ro('Normal', '• ') == 'body' and ro('Normal', '•') == 'body')
     ok('שאר החציצות כמו שהיו', all(ro(*x) == 'hatz' for x in (('Normal', '• • •'), ('חלון 3', '•'), ('חציצה', '•'), ('Normal', '***'))))
+    # סימון שם בלבד, בעמודים שאושרו פעם אחת
+    ln = lambda h: pg({'k': 'u', 'a': '', 'l': [['b0 a0', h]]})
+    ok('סימון שם בלבד', F.names_only(ln('אמר רבא: כן'), ln('אמר <i class="am">רבא</i>: כן')))
+    ok('סימון אות מספור אינו שם', not F.names_only(ln('ד. לרבי'), ln('<i class="am">ד.</i> לרבי')))
+    ok('סימון אחר אינו מתקבל', not F.names_only(ln('אמר רבא: כן'), ln('אמר <i class="b">רבא</i>: כן')))
+    ok('שינוי אות אינו מתקבל', not F.names_only(ln('אמר רבא: כן'), ln('אמר <i class="am">רבה</i>: כן')))
+    ok('האישור פג במועדו', len(F.names_once('zevachim', '2026-12-26')) == 9 and not F.names_once('zevachim', '2026-12-29'))
     return 1 if errs else 0
 
 

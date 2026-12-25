@@ -311,6 +311,33 @@ def first_page_ranges(pgA, pg0, first, hi):
     return out
 
 
+def names_only(a, b):
+    """b שונה מ-a רק בסימון שמות ({אם:...}): אותן שורות, אותן אותיות, ואותם סימונים אחרים. סימון של אות מספור
+    ("ד.") אינו סימון שם, ואינו מתקבל."""
+    nm = re.compile(r'\{אם:([^{}]*)\}')
+    bare = lambda t: _wsn(nm.sub(r'\1', t))
+    x, y = json.loads(page_sig(a)), json.loads(page_sig(b))
+    if len(x) != len(y):
+        return False
+    for p, q in zip(x, y):
+        if p == q:
+            continue
+        if p[0] != q[0] or p[2] != q[2] or bare(p[1]) != bare(q[1]):
+            return False
+        old = nm.findall(p[1])
+        if any(re.match(r'^\s*[א-ת]{1,2}\.(\s|$)', t) for t in nm.findall(q[1]) if t not in old):
+            return False
+    return True
+
+
+def names_once(slug, day=None):
+    """העמודים שהמנהל אישר להכניס פעם אחת, אף שתלושה תסמן בהם שם (data/fold/names-once.json). אחרי המועד - אין."""
+    d = C.rjson(os.path.join(FOLD, 'names-once.json')) or {}
+    if (day or now_iso()[:10]) > (d.get('until') or ''):
+        return set()
+    return set((d.get('pages') or {}).get(slug) or [])
+
+
 def page_sig(pg):
     """מה שהוורד נושא מן העמוד: כל שורה, לפי הסדר, עם סוגה, נוסחה, סגנונות התו וסגנון הפסקה.
     החלוקה ליחידות (בלי כותרת צד) נגזרת בבנייה מן הוורד עצמו, ולכן אינה חלק מן ההשוואה."""
@@ -940,6 +967,8 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
     else:
         changed_sync = changed
 
+    once = names_once(slug)
+
     def sync_group(ns):
         """מסנכרן קבוצת עמודים בכתיבה אחת. סורבה - נחלקת לשניים, עד העמוד הבודד שסורב."""
         b = convert(work)
@@ -1028,9 +1057,11 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
             # 22.12.2026: גם התלושות נשארות בשכבה, והאתר ייבנה מן הספר החדש יחד איתן. בנוסח החדש תלושה עלולה למצוא
             # פתאום את מקומה ולשנות את מה שהמנהל רואה (מגילה כח.). לכן הן בשער, ועמוד שהשתנה בגללן חוזר לנוסחו.
             V, _ = view(work, slug, m, dict(raw, edits=remain + lost))
+            # חוץ מן העמודים שהמנהל אישר פעם אחת: שם מותר שתלושה תסמן שם, ושום דבר אחר
+            gate_same = lambda n: same_shown(A[n], V[n]) or (A[n]['daf'] in once and names_only(A[n], V[n]))
             if len(V) != len(A):
                 diff = ['מספר העמודים']; break
-            badn = [n for n in range(len(A)) if not same_shown(A[n], V[n])]
+            badn = [n for n in range(len(A)) if not gate_same(n)]
             diff = [A[n]['daf'] for n in badn]
             if not badn:
                 break
@@ -1049,7 +1080,7 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
         rdaf = {A[n]['daf'] for n in reverted}
         gdiff = []
         if diff and len(V) == len(A):
-            for n in [n for n in range(len(A)) if not same_shown(A[n], V[n])][:6]:
+            for n in [n for n in range(len(A)) if not gate_same(n)][:6]:
                 a_, b_ = json.loads(page_sig(A[n])), json.loads(page_sig(V[n]))
                 for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [json.dumps(x, ensure_ascii=False) for x in a_], [json.dumps(x, ensure_ascii=False) for x in b_], autojunk=False).get_opcodes():
                     if op != 'equal':
@@ -1059,7 +1090,7 @@ def fold_one(slug, dry=False, log=print, srv=None, docx=None, efilter=None, tag=
         # הכרעת מיכאל 18.11.2026: עמוד שנשאר שונה אחרי שהוא ושכניו חזרו לנוסחם (הספר שם כמו אתמול, וההבדל בא
         # מהחלה חוזרת של השכבה) אינו עוצר את כל המסכת. עד 3 עמודים כאלה - מקפלים, והם נרשמים לעיונו
         # ב-data/fold/gate-diff/<מסכת>.json. מספר עמודים שונה, או עמוד שלא חזר - נכשל כמו קודם.
-        badn_all = [n for n in range(len(A)) if len(V) == len(A) and not same_shown(A[n], V[n])]
+        badn_all = [n for n in range(len(A)) if len(V) == len(A) and not gate_same(n)]
         if diff and len(V) == len(A) and len(badn_all) <= 3 and all(n in reverted for n in badn_all):
             rec['gate_diff'] = diff[:]
             if not dry:

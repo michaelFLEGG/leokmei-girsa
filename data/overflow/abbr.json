@@ -110,8 +110,8 @@
   {
    "long": "כל שכן",
    "short": "כ\"ש",
-   "nLong": 15,
-   "nShort": 456,
+   "nLong": 14,
+   "nShort": 457,
    "kind": "abbr"
   },
   {
@@ -159,7 +159,7 @@
   {
    "long": "ראש השנה",
    "short": "ר\"ה",
-   "nLong": 84,
+   "nLong": 83,
    "nShort": 510,
    "kind": "abbr"
   },

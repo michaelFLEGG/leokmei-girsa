@@ -26,7 +26,7 @@
   {
    "long": "ואחר כך",
    "short": "ואח\"כ",
-   "nLong": 90,
+   "nLong": 91,
    "nShort": 760,
    "kind": "abbr"
   },
@@ -362,7 +362,7 @@
   {
    "long": "ארבע",
    "short": "ד'",
-   "nLong": 465,
+   "nLong": 466,
    "nShort": 634,
    "kind": "num"
   },
@@ -376,7 +376,7 @@
   {
    "long": "חמש",
    "short": "ה'",
-   "nLong": 315,
+   "nLong": 316,
    "nShort": 1583,
    "kind": "num"
   },
@@ -404,7 +404,7 @@
   {
    "long": "שמונה",
    "short": "ח'",
-   "nLong": 187,
+   "nLong": 188,
    "nShort": 89,
    "kind": "num"
   },

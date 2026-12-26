@@ -16,7 +16,6 @@ html.klaf{color-scheme:light;
   --c0:#f3e2ba;--c1:#e6c988;--c2:#d6a955;--c3:#9a651a;--c4:#5f380a;--c3t:#fff6df;--c4t:#fff6df;--ext:#7c7057;--prog:#dfc385}
 html.klaf:has(body.lm){background:#f4e5c5}
 html.klaf body.lm{background:#f4e5c5 var(--klaf);word-spacing:.06em;color-scheme:light;--shadow:0 2px 5px rgba(94,56,10,.14),0 10px 26px rgba(94,56,10,.22)}
-html.klaf body.lm :is(.lm-card,.lm-vol,.lm-pick,.lm-box,.lm-shiur-box,.menu,.lm-toast,.lm-hint,.qz-card){--shadow:0 2px 5px rgba(94,56,10,.14),0 10px 26px rgba(94,56,10,.22)}
 
 /* סרגל עליון */
 html.klaf .lm-top{background:linear-gradient(#fdf5e1,#f1dcae);border-bottom:2px solid #b98028;box-shadow:0 3px 12px rgba(94,56,10,.2)}
@@ -50,7 +49,6 @@ html.klaf body.lm .lm-wrap :is(input[type=text],input[type=number],input[type=da
   background:#fffbf0;color:#2a1708;border:1px solid #b98028;box-shadow:inset 0 2px 4px rgba(122,77,18,.14)}
 html.klaf body.lm .lm-wrap :is(input,select):focus,html.klaf body.lm .lm-box :is(input,select):focus{border-color:#7a4d12;box-shadow:0 0 0 3px rgba(185,128,40,.3)}
 html.klaf body.lm .lm-wrap input::placeholder{color:#7a5a30;opacity:1}
-html.klaf .lm-bar,html.klaf .lm-vol .lm-bar{background:#f6e7c4;border-color:rgba(150,102,28,.6)}
 html.klaf .lm-bar i{background:linear-gradient(90deg,#8a5a12,#cf9a3a)}
 html.klaf .lm-ring .bg{stroke:#ead3a0}html.klaf .lm-ring .fg{stroke:#a86f1f}
 html.klaf .lm-dist b,html.klaf .nv-day i{background:linear-gradient(180deg,#cf9a3a,#8a5a12)}
@@ -71,33 +69,6 @@ html.klaf .lm-wrap.qz.qz-avrech .qz-opt:not([disabled]):hover{background:linear-
 html.klaf .lm-wrap.qz .qz-seg button.on,html.klaf .lm-wrap.qz.qz-avrech .qz-seg button.on{background:#e6c172;border-color:#8a5a12;color:#2a1708}
 html.klaf .lm-wrap.qz.qz-avrech .qz-opt.qz-right{background:var(--gn-soft)}html.klaf .lm-wrap.qz.qz-avrech .qz-opt.qz-wrong{background:var(--rd-soft)}
 
-/* מפת הש"ס: לוחיות */
-html.klaf .lm-wrap.kf-map{max-width:1240px;padding-top:0}
-html.klaf .kf-map .seder-h{gap:18px;margin:0}
-html.klaf .kf-map .seder-h h2{order:2;font-size:clamp(1.6rem,3vw,2.1rem)}
-html.klaf .kf-map .seder-h .ct{display:none}
-html.klaf .kf-map .seder-h::before,html.klaf .kf-map .seder-h .ln{content:"";order:1;flex:1;height:13px;background:
-  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='46' height='13'><g fill='%23a06a1a'><path d='M0 6.500 Q14 3 27 6.500 Q14 10 0 6.500Z'/><path d='M33 2l4.500 4.500l-4.500 4.500l-4.500-4.500Z' transform='translate(1 0)'/><circle cx='43' cy='6.500' r='1.600'/></g></svg>") right center/46px 13px no-repeat,
-  linear-gradient(90deg,transparent,#a06a1a) right 44px center/calc(100% - 44px) 1.5px no-repeat}
-html.klaf .kf-map .seder-h::before{order:3;transform:none}
-html.klaf .kf-map .seder-h .ln{order:1;transform:scaleX(-1)}
-html.klaf .kf-map .lm-seder{margin:34px 0 0}
-html.klaf .kf-map .lm-vols{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 14px;margin-top:18px}
-html.klaf .lm-vol,html.klaf .lm-vol:hover{background:none;box-shadow:none;border:solid transparent;border-width:10px 8px;border-image:url(brand/klaf/plate.svg) 26 fill/20px stretch;border-radius:0;padding:4px;min-height:92px;align-items:center;justify-content:center;text-align:center;filter:drop-shadow(0 3px 4px rgba(94,56,10,.2))}
-html.klaf a.lm-vol:hover{filter:brightness(1.03) drop-shadow(0 6px 8px rgba(94,56,10,.3))}
-html.klaf .lm-vol b{background:none;filter:none;color:#2a1708;-webkit-text-fill-color:#2a1708;font-family:'LGVilna','Vilna',serif;font-weight:700;font-size:1.65rem}
-html.klaf .lm-vol small{font-size:17px;color:#6b4513}
-html.klaf .lm-vol .lm-bar{width:82%;margin-top:4px}
-html.klaf .lm-vol .rib{top:-22px;left:auto;color:#fff3d4;background:#6e430c;border-radius:3px;padding:3px 12px 5px;font-size:15px}
-html.klaf .lm-vol.off,html.klaf .lm-vol.off:hover{border:solid transparent;border-width:10px 8px;border-image:url(brand/klaf/plate.svg) 26 fill/20px stretch;opacity:.8;filter:none}
-html.klaf .lm-vol.off :is(b,small){color:#6b4513;-webkit-text-fill-color:#6b4513}
-html.klaf .lm-jumpbox{background:none;box-shadow:none;border:solid transparent;border-width:14px 34px;border-radius:0;border-image:url(brand/klaf/plate.svg) 26 fill/24px stretch;padding:4px 0;margin:0 auto;max-width:1040px;filter:drop-shadow(0 4px 7px rgba(94,56,10,.24))}
-html.klaf .kf-map .lm-jumpbox label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-html.klaf .kf-map .lm-jumpbox #lm-jump{max-width:none;border-radius:26px;padding:10px 22px;min-height:50px}
-html.klaf .kf-map .lm-jumpbox .lm-row{flex-wrap:nowrap;gap:16px}
-html.klaf .kf-map .lm-note:empty{display:none}
-html.klaf .kf-map>:is(h1.lm-t,.lm-sub){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0)}
-
 /* ראש הדף: כרכי הש"ס משמאל, השם במרכז, ושורה שנכתבת בעט דק */
 html.klaf .kf-hero{display:block;position:relative;text-align:center;padding:40px 0 30px;isolation:isolate}
 .kf-hero .kf-shas{position:absolute;left:0;bottom:0;height:300px;width:auto;z-index:-1;filter:drop-shadow(8px 10px 10px rgba(70,38,6,.28))}
@@ -106,7 +77,7 @@ html.klaf .kf-hero{display:block;position:relative;text-align:center;padding:40p
 .kf-hero .kf-sub{font:700 clamp(29px,4.1vw,56px)/1.2 'LGVilna','Vilna',serif;color:#3a1f08;letter-spacing:.012em}
 .kf-hero .kf-line{position:relative;display:inline-block;margin:26px 0 0;padding:0 8px 7px;font:400 clamp(17px,1.9vw,25px)/1.3 'LGVilna','Vilna',serif;color:#3a1f08;border-bottom:1px solid rgba(138,90,18,.6)}
 .kf-hero .kf-yad{position:absolute;right:-114px;bottom:-16.4px;width:116px;height:auto;pointer-events:none}
-@media (max-width:1180px){html.klaf .kf-map .lm-vols{grid-template-columns:repeat(4,minmax(0,1fr))}.kf-hero .kf-shas{height:250px}}
+@media (max-width:1180px){.kf-hero .kf-shas{height:250px}}
 @media (max-width:900px){.kf-hero .kf-shas{height:180px}.kf-hero .kf-yad{width:92px;right:-91px;bottom:-13px}}
 @media (max-width:700px){
   html.klaf .kf-hero{padding:18px 0 22px}
@@ -114,12 +85,6 @@ html.klaf .kf-hero{display:block;position:relative;text-align:center;padding:40p
   .kf-hero .kf-name{font-size:clamp(50px,17.2vw,76px)}.kf-hero .kf-sub{font-size:clamp(28px,9.4vw,42px)}
   .kf-hero .kf-line{font-size:clamp(14.5px,4.2vw,18px);margin-top:14px;margin-inline-start:62px;padding-inline:4px}
   .kf-hero .kf-yad{width:66px;right:-65px;bottom:-9.3px}
-  html.klaf .kf-map .lm-vols{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
-  html.klaf .lm-vol,html.klaf .lm-vol:hover{min-height:84px}
-  html.klaf .lm-vol b{font-size:1.5rem}
-  html.klaf .lm-jumpbox{border-width:16px}
-  html.klaf .kf-map .lm-jumpbox .lm-row{flex-wrap:wrap;gap:10px}
-  html.klaf .kf-map .lm-jumpbox #lm-jump{flex:1 0 100%}html.klaf .kf-map .lm-jumpbox .lm-row .lm-btn{flex:1}
 }
 
 /* דף הבית: כרטיסים כלוחיות, כותרת תחתונה */
@@ -136,7 +101,6 @@ html.klaf .lm-wrap.kf-home{max-width:1160px;padding-top:0}html.klaf .kf-home .ct
 html.klaf .lm-foot{background:linear-gradient(#f4e0b2,#ecd19a);border-top:2px solid #b98028;color:#4a2a0a}
 html.klaf body.lm .lm-foot a{color:#5a3508}
 html.klaf #lmNachLink a{color:#5a3508!important}
-html.klaf .kf-map .lm-jumpbox .lm-btn{min-height:48px;padding-inline:26px}
 html.klaf .kf-home .kf-shas{bottom:-34px}
 
 /* לוח הדף היומי */
@@ -168,3 +132,79 @@ html.klaf body.lm a.rs-strip b{color:#3a1f08;background:none;-webkit-text-fill-c
 html.klaf body.lm a.rs-strip span{color:#4a2a0a;opacity:1}
 html.klaf body.lm a.rs-strip img{filter:brightness(.62) contrast(1.25)}
 html.klaf body.lm #feelToggle{color:#5a3508;opacity:.9}
+
+/* ============ מפת הש"ס: ארון הש"ס במסך אחד, בלי גלילה (26.12.2026) ============ */
+.kf-map>:is(h1.lm-t,.lm-sub){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lm-wrap.kf-map,html.klaf .lm-wrap.kf-map{max-width:1760px;width:100%;padding:0 22px;--rows:2;--top:128px;--foot:34px;--ph:26px}
+html .kf-map .kf-hero{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:34px;height:var(--top);padding:0;text-align:center;position:relative;isolation:isolate}
+.kf-map .kf-shas{display:none}
+.kf-map .kf-name{grid-area:1/2;align-self:end;font-size:clamp(48px,4.7vw,76px);line-height:1.08}
+.kf-map .kf-sub{grid-area:2/2;align-self:start;font-size:clamp(23px,2.15vw,34px);line-height:1.15}
+.kf-map .kf-line{grid-area:1/3/3/4;justify-self:center;margin:0;font-size:clamp(15px,1.25vw,20px);transform:translateX(-44px);white-space:nowrap}
+.kf-map .kf-yad{width:92px;right:-91px;bottom:-13px}
+html:not(.klaf) .kf-map :is(.kf-sub,.kf-line){color:var(--cream)}
+html .kf-map .lm-jumpbox{grid-area:1/1/3/2;width:100%;max-width:440px;justify-self:center;margin:0;padding:0;background:none;border:0;box-shadow:none;filter:none}
+.kf-map .lm-jumpbox label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kf-map .lm-jumpbox .lm-row{flex-wrap:nowrap;gap:10px}
+.kf-map .lm-jumpbox #lm-jump{max-width:none;min-width:0;border-radius:24px;padding:8px 18px;min-height:46px;font-size:17px}
+.kf-map .lm-jumpbox .lm-btn{min-height:46px;padding-inline:16px;white-space:nowrap}
+.kf-map .lm-note:empty{display:none}
+.kf-map .lm-note{position:absolute;margin-top:2px}
+
+.kf-aron{position:relative;display:flex;flex-wrap:wrap;border-radius:8px 8px 5px 5px;padding:12px 14px 11px;overflow:hidden;
+  --sh:clamp(150px,calc((100dvh - 65px - var(--top) - var(--foot) - 45px)/var(--rows)),390px);
+  background:radial-gradient(ellipse 60% 46% at 50% 0,rgba(255,206,120,.34),transparent 72%),linear-gradient(180deg,#4a2a14,#2b160a);
+  box-shadow:inset 0 0 0 2px #d9a548,inset 0 0 0 9px #5b3417,inset 0 0 0 10.5px #c48c2c,inset 0 14px 26px rgba(0,0,0,.55),0 10px 26px rgba(94,56,10,.34)}
+.kf-br2,.kf-br3{flex:0 0 100%;height:0}.kf-br3{display:none}
+.kf-seder{flex:var(--n) var(--n) 1px;min-width:0;height:var(--sh);display:flex;flex-direction:column}
+.kf-krachim{flex:1;min-height:0;display:flex;align-items:flex-end;gap:1px;padding:12px 5px 0}
+.kf-seder h2{order:2;margin:0;height:var(--ph);display:flex;align-items:center;justify-content:center;font:400 17px/1 'LGVilnaXB','Vilna',serif;letter-spacing:.02em;white-space:nowrap;position:relative;z-index:1;color:#3a1f08;
+  background:linear-gradient(180deg,#8a5328,#6b3c1a 30%,#4c2910);box-shadow:0 5px 9px rgba(0,0,0,.45);-webkit-text-fill-color:#ffe3a3;color:#ffe3a3;filter:none}
+.kf-seder h2 span{white-space:pre}
+.kf-kerech{--lift:0px;position:relative;flex:var(--w) var(--w) 0;min-width:0;height:100%;max-height:360px;container-type:size;border-radius:4px 4px 1px 1px;
+  background:url(brand/klaf/shidra.webp) center/100% 100%;box-shadow:0 0 0 .5px #160a04,2px 0 5px rgba(0,0,0,.38);transform:translateY(calc(var(--lift)*-1));transition:transform .22s ease,filter .22s ease}
+body.lm a.kf-kerech,body.lm a.kf-kerech:hover{text-decoration:none;color:#ffe3a3}
+.kf-kerech b{position:absolute;left:11%;right:11%;top:18.5%;height:33%;display:flex;align-items:center;justify-content:center;text-align:center;font:700 min(34cqi,15cqh)/1.02 'LGVilna','Vilna',serif;color:#ffe2a0;text-shadow:0 1px 1px #000}
+.kf-kerech b.l4{font-size:min(38cqi,15cqh)}.kf-kerech b.l3{font-size:min(42cqi,15cqh)}.kf-kerech b.l6{font-size:min(31cqi,15cqh)}.kf-kerech b:is(.l7,.l8){font-size:min(29.5cqi,15cqh)}
+.kf-kerech i{position:absolute;inset-inline:0;top:66%;text-align:center;font:400 min(21cqi,8.5cqh)/1.12 'LGVilnaXB','Vilna',serif;font-style:normal;color:#d9ab55;text-shadow:0 1px 1px #000}
+.kf-kerech u{position:absolute;bottom:9px;left:50%;transform:translate(-50%,6px);opacity:0;pointer-events:none;z-index:9;text-decoration:none;white-space:nowrap;background:#fdf5e2;color:#2a1708;border:1px solid #b98028;border-radius:6px;padding:5px 14px 6px;font:700 19px/1.2 'LGVilna','Vilna',serif;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.45);transition:opacity .16s,transform .16s}
+.kf-kerech u small{display:block;font-size:15px;font-weight:400;color:#6b4513}
+.kf-kerech.off{filter:saturate(.35) brightness(.74)}
+.kf-kerech .lm-bar{position:absolute;left:14%;right:14%;bottom:4.5%;height:5px;margin:0;background:rgba(0,0,0,.5);border-color:#c48c2c}
+html .kf-kerech .lm-bar i{position:static;background:#ffd98a}
+.kf-kerech.yomi{--lift:9px;filter:brightness(1.12) drop-shadow(0 0 9px rgba(255,205,110,.75))}
+.kf-kerech em{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;padding:3px 5px 5px;font:700 max(12.5px,17cqi)/1.05 'LGVilna','Vilna',serif;font-style:normal;text-align:center;color:#3a1f08;background:linear-gradient(180deg,#ffe9b4,#e2b04c);border-radius:0 0 4px 4px;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+@media (hover:hover){a.kf-kerech:hover{--lift:12px;filter:brightness(1.22);z-index:5}.kf-kerech:hover{z-index:5}.kf-kerech:hover u{opacity:1;transform:translate(-50%,0)}}
+a.kf-kerech:focus-visible{--lift:12px;outline:3px solid #ffe3a3;outline-offset:-2px;z-index:5}a.kf-kerech:focus-visible u{opacity:1}
+@media (prefers-reduced-motion:no-preference){.kf-kerech{animation:kfIn .5s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*14ms)}@keyframes kfIn{from{opacity:0;transform:translateY(-22px)}}}
+/* כותרת תחתונה בשורה אחת דקה */
+html.klaf .lm-foot{padding:5px 16px;margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 22px;font-size:15px}
+.lm-foot>div{margin-top:0!important}html.klaf .lm-foot .lm-foot-in{display:none}
+body.lm.kf-one>.lm-foot{padding:3px 16px;min-height:30px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 22px;box-sizing:border-box}
+body.kf-one .lm-foot .lm-foot-in{display:none}
+html.klaf .lm-wrap.kf-home{padding-bottom:20px}
+@media (min-width:701px) and (max-width:1100px){
+  .lm-wrap.kf-map,html.klaf .lm-wrap.kf-map{--rows:3;--top:166px;--foot:46px;padding:0 12px}
+  html .kf-map .kf-hero{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;row-gap:0}
+  .kf-map .kf-name{grid-area:1/1/2/3;font-size:56px}.kf-map .kf-sub{grid-area:2/1/3/3;font-size:27px}
+  html .kf-map .lm-jumpbox{grid-area:3/1}.kf-map .kf-line{grid-area:3/2;transform:translateX(-40px)}
+  .kf-br2{display:none}.kf-br3{display:block}
+}
+@media (max-width:700px){
+  .lm-wrap.kf-map,html.klaf .lm-wrap.kf-map{padding:0 8px;--top:146px}
+  html .kf-map .kf-hero{grid-template-columns:100%;grid-template-rows:auto auto auto auto;height:auto;row-gap:0;padding:4px 0 7px}
+  .kf-map .kf-name{grid-area:1/1;font-size:43px}.kf-map .kf-sub{grid-area:2/1;font-size:23px}
+  .kf-map .kf-line{grid-area:3/1;font-size:14.5px;margin:2px 60px 5px 0;padding-bottom:3px;transform:none}
+  .kf-map .kf-yad{width:54px;right:-53px;bottom:-7.5px}
+  html .kf-map .lm-jumpbox{grid-area:4/1}.kf-map .lm-jumpbox #lm-jump{min-height:44px;font-size:16px;padding-inline:14px}.kf-map .lm-jumpbox .lm-btn,body.lm .kf-map #lm-jgo{min-height:44px;padding-inline:12px;font-size:16px}
+  .kf-aron{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 3px;padding:13px 13px 14px;--sh:clamp(33px,calc((100dvh - 63px - 156px - 27px - 20px - 14px)/11),58px)}
+  .kf-seder,.kf-krachim{display:contents}.kf-br2,.kf-br3{display:none!important}
+  .kf-seder h2{order:0;height:var(--sh);font-size:17px;background:linear-gradient(180deg,#f4d68c,#d09a3a);color:#3a1f08;-webkit-text-fill-color:#3a1f08;border-radius:3px;box-shadow:inset 0 0 0 1px #8a5a12,inset 0 0 0 3px rgba(255,243,207,.4)}
+  .kf-kerech{height:var(--sh);flex:none;border-radius:2px;background-image:url(brand/klaf/shidra-h.webp);box-shadow:0 2px 3px rgba(0,0,0,.55)}
+  .kf-kerech b,.kf-kerech b:is(.l3,.l4,.l6,.l7,.l8){inset:0 7px;height:auto;font-size:clamp(16px,4.7vw,20px);white-space:nowrap}.kf-kerech b br{display:none}
+  .kf-kerech i,.kf-kerech u{display:none}
+  .kf-kerech.yomi{--lift:0px;filter:none;box-shadow:0 0 0 2px #ffd98a,0 0 9px 2px rgba(255,205,110,.7);z-index:2}
+  .kf-kerech em{display:none}
+  .kf-kerech .lm-bar{height:3px;bottom:2px;left:12%;right:12%}
+  body.lm.kf-one>.lm-foot{display:none}
+}

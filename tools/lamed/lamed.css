@@ -415,7 +415,7 @@ body.lm .lm-foot a{color:var(--gold-300)}
 
 .lm-empty .gate-sm.inl,.lm-modal .lm-box .gate-sm.inl{margin:0 auto 10px}
 
-@media (max-width:400px){.lm-top .lm-date{display:none}.lm-top{padding-inline:10px;gap:6px}.lm-top .lm-brand .nm{font-size:21px}.lm-top .lm-brand .lg{height:34px}.lm-top .dd{margin-inline-start:auto}}
+@media (max-width:460px){.lm-top .lm-date{display:none}.lm-top{padding-inline:10px;gap:6px}.lm-top .lm-brand .nm{font-size:21px}.lm-top .lm-brand .lg{height:34px}.lm-top .dd{margin-inline-start:auto}}
 
 
 /* מסך הנבחנים למנהל (11.10.2026) */

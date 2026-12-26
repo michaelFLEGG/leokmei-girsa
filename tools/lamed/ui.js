@@ -222,23 +222,31 @@
       (yHref ? '<a class="lm-btn" href="' + yHref + '">הדף היומי</a>' : '<a class="lm-btn" href="yomi.html">הדף היומי</a>') +
       '</div><div class="lm-note" id="lm-jmsg"></div></form></div>';
     wrap.insertBefore(LG.brand.klafHero(), wrap.children[2]);
-    LG.shas().seder.forEach(function (s) {
-      var sec = el('section', 'lm-seder'), nb = s.masechtot.filter(function (m) { return m.built; }).length;
-      sec.innerHTML = '<div class="seder-h"><h2 class="foil">סדר ' + E(s.name) + '</h2><span class="ln"></span><span class="ct">' +
-        (nb ? E(LG.heb(nb)) + ' באתר מתוך ' + E(LG.heb(s.masechtot.length)) : 'טרם עלתה מסכת, מתוך ' + E(LG.heb(s.masechtot.length))) + '</span></div>';
-      var g = el('div', 'lm-vols');
+    /* ארון הש"ס (26.12.2026): כל כרך הוא מסכת, והכול במסך אחד בלי גלילה. במחשב שני מדפים, בטאבלט שלושה, ובטלפון כרכים שוכבים */
+    var hero = wrap.querySelector('.kf-hero'); hero.appendChild(wrap.querySelector('.lm-jumpbox'));
+    var aron = el('div', 'kf-aron'), k = 0;
+    LG.shas().seder.forEach(function (s, si) {
+      var sec = el('section', 'kf-seder'), g = el('div', 'kf-krachim'), h = el('h2', '', '<span>סדר </span>' + E(s.name)), wsum = 0;
       s.masechtot.forEach(function (m) {
-        var n = el(m.built ? 'a' : 'div', 'lm-vol' + (m.built ? '' : ' off'));
-        if (m.built) {
-          var st = LG.masechetStats(m.slug);
-          n.href = 'masechet.html?m=' + m.slug;
-          n.innerHTML = (yd && yd.slug === m.slug ? '<span class="rib">הדף היומי</span>' : '') + '<b>' + E(m.name) + '</b><small>' + E(LG.hebq(st.dafimTotal)) + ' דפים' + (st.cycle ? ' · מחזור ' + E(LG.hebq(st.cycle + 1)) : '') + '</small>' +
-            ((st.done || st.ext) ? UI.bar(st.done, st.ext, st.total) : '');
-        } else n.innerHTML = '<b>' + E(m.name) + '</b><small>בהכנה</small>';
+        var st = m.built ? LG.masechetStats(m.slug) : null, today = yd && yd.slug === m.slug;
+        var n = el(m.built ? 'a' : 'div', 'kf-kerech' + (m.built ? '' : ' off') + (today ? ' yomi' : ''));
+        var w = 1 + Math.max(0, Math.min(.34, ((st ? st.dafimTotal : 32) - 30) / 380)); wsum += w;
+        var info = m.built ? LG.hebq(st.dafimTotal) + ' דפים' + (st.cycle ? ' · מחזור ' + LG.hebq(st.cycle + 1) : '') : 'בהכנה';
+        n.style.cssText = '--w:' + w.toFixed(3) + ';--i:' + (k++);
+        if (m.built) n.href = 'masechet.html?m=' + m.slug;
+        n.setAttribute('aria-label', 'מסכת ' + m.name + ', ' + info + (today ? ', הדף היומי' : ''));
+        var L = m.name.split(' ').reduce(function (a, x) { return Math.max(a, x.length); }, 0);
+        n.innerHTML = '<b class="l' + L + '">' + E(m.name).replace(' ', ' <br>') + '</b><i aria-hidden="true">לאוקמי<br>גירסא</i>' +
+          (today ? '<em aria-hidden="true">הדף היומי</em>' : '') + (st && (st.done || st.ext) ? UI.bar(st.done, st.ext, st.total) : '') +
+          '<u aria-hidden="true">מסכת ' + E(m.name) + '<small>' + E(info) + '</small></u>';
         g.appendChild(n);
       });
-      sec.appendChild(g); wrap.appendChild(sec);
+      sec.style.cssText = '--n:' + wsum.toFixed(3) + ';--c:' + s.masechtot.length;
+      sec.appendChild(h); sec.appendChild(g); aron.appendChild(sec);
+      if (si === 1 || si === 3) aron.appendChild(el('i', 'kf-br3')); if (si === 2) aron.appendChild(el('i', 'kf-br2'));
     });
+    wrap.appendChild(aron);
+    document.body.classList.add('kf-one');
     root.appendChild(wrap);
     /* חיפוש מהיר */
     function go() {

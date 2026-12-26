@@ -3,7 +3,7 @@
  "jid": "chagigah-s2-mxyxb3z8",
  "slug": "chagigah",
  "title": "חגיגה פרק ראשון - הכל חייבין · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 2,
@@ -125,6 +125,14 @@
     "nose": 0,
     "lenA": 857,
     "lenB": 857
+   },
+   "abs": {
+    "bold": 5,
+    "space": 0,
+    "dash": 1,
+    "side": 6,
+    "nose": 0,
+    "widow": 1
    }
   },
   {
@@ -166,6 +174,14 @@
     "nose": 0,
     "lenA": 1460,
     "lenB": 1460
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 19,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -201,6 +217,14 @@
     "nose": 0,
     "lenA": 705,
     "lenB": 705
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 10,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -260,6 +284,14 @@
     "nose": 0,
     "lenA": 2257,
     "lenB": 2257
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 35,
+    "nose": 1,
+    "widow": 1
    }
   },
   {
@@ -298,6 +330,14 @@
     "nose": 0,
     "lenA": 950,
     "lenB": 950
+   },
+   "abs": {
+    "bold": 0,
+    "space": 1,
+    "dash": 0,
+    "side": 16,
+    "nose": 3,
+    "widow": 0
    }
   },
   {
@@ -331,6 +371,14 @@
     "nose": 0,
     "lenA": 594,
     "lenB": 594
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 11,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -365,6 +413,14 @@
     "nose": 0,
     "lenA": 657,
     "lenB": 657
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 12,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -400,6 +456,14 @@
     "nose": 0,
     "lenA": 784,
     "lenB": 784
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 11,
+    "nose": 3,
+    "widow": 0
    }
   },
   {
@@ -433,6 +497,14 @@
     "nose": 0,
     "lenA": 890,
     "lenB": 890
+   },
+   "abs": {
+    "bold": 6,
+    "space": 0,
+    "dash": 2,
+    "side": 11,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -471,6 +543,14 @@
     "nose": 0,
     "lenA": 852,
     "lenB": 852
+   },
+   "abs": {
+    "bold": 6,
+    "space": 0,
+    "dash": 2,
+    "side": 14,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -512,6 +592,14 @@
     "nose": 0,
     "lenA": 1482,
     "lenB": 1482
+   },
+   "abs": {
+    "bold": 7,
+    "space": 0,
+    "dash": 4,
+    "side": 16,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -544,6 +632,14 @@
     "nose": 0,
     "lenA": 645,
     "lenB": 645
+   },
+   "abs": {
+    "bold": 6,
+    "space": 1,
+    "dash": 1,
+    "side": 8,
+    "nose": 2,
+    "widow": 0
    }
   },
   {
@@ -579,6 +675,14 @@
     "nose": 0,
     "lenA": 567,
     "lenB": 567
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 13,
+    "nose": 1,
+    "widow": 0
    }
   },
   {
@@ -623,8 +727,70 @@
     "nose": 0,
     "lenA": 967,
     "lenB": 967
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 5,
+    "side": 20,
+    "nose": 0,
+    "widow": 0
    }
   }
  ],
- "t": 1798325990842
+ "t": 1798325998826,
+ "summary": "בפרק: 30 הדגשות במשנה, 2 רווחים, 30 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 30,
+  "space": 2,
+  "dash": 30,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 3,
+ "score": {
+  "segs": 14,
+  "perSeg": {
+   "bold": 2.14,
+   "space": 0.14,
+   "dash": 2.14,
+   "side": 14.43,
+   "nose": 1,
+   "widow": 0.14
+  },
+  "bold": 30,
+  "space": 2,
+  "dash": 30,
+  "side": 0,
+  "nose": 0,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 0,
+   "coins": 0,
+   "overLeft": 0
+  }
+ },
+ "counts": {
+  "shown": 0,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

@@ -226,17 +226,17 @@
     var hero = wrap.querySelector('.kf-hero'); hero.appendChild(wrap.querySelector('.lm-jumpbox'));
     var aron = el('div', 'kf-aron'), k = 0;
     LG.shas().seder.forEach(function (s, si) {
-      var sec = el('section', 'kf-seder'), g = el('div', 'kf-krachim'), h = el('h2', '', '<span>סדר </span>' + E(s.name)), wsum = 0;
+      var sec = el('section', 'kf-seder'), g = el('div', 'kf-krachim'), h = el('h2', '', '<span>סדר ' + E(s.name) + '</span>'), wsum = 0;
       s.masechtot.forEach(function (m) {
         var st = m.built ? LG.masechetStats(m.slug) : null, today = yd && yd.slug === m.slug;
         var n = el(m.built ? 'a' : 'div', 'kf-kerech' + (m.built ? '' : ' off') + (today ? ' yomi' : ''));
         var w = 1 + Math.max(0, Math.min(.34, ((st ? st.dafimTotal : 32) - 30) / 380)); wsum += w;
         var info = m.built ? LG.hebq(st.dafimTotal) + ' דפים' + (st.cycle ? ' · מחזור ' + LG.hebq(st.cycle + 1) : '') : 'בהכנה';
-        n.style.cssText = '--w:' + w.toFixed(3) + ';--i:' + (k++);
+        n.style.cssText = '--w:' + w.toFixed(3) + ';--i:' + k + ';--k:' + [0,5,2,7,4,1,6,3][k % 8] + ';--h:' + [100,98.6,99.4,97.8,99.8,98.2,99][k % 7] + '%'; k++;
         if (m.built) n.href = 'masechet.html?m=' + m.slug;
         n.setAttribute('aria-label', 'מסכת ' + m.name + ', ' + info + (today ? ', הדף היומי' : ''));
         var L = m.name.split(' ').reduce(function (a, x) { return Math.max(a, x.length); }, 0);
-        n.innerHTML = '<b class="l' + L + '">' + E(m.name).replace(' ', ' <br>') + '</b><i aria-hidden="true">לאוקמי<br>גירסא</i>' +
+        n.innerHTML = '<b class="l' + L + '">' + E(m.name).replace(' ', ' <br>') + '</b>' +
           (today ? '<em aria-hidden="true">הדף היומי</em>' : '') + (st && (st.done || st.ext) ? UI.bar(st.done, st.ext, st.total) : '') +
           '<u aria-hidden="true">מסכת ' + E(m.name) + '<small>' + E(info) + '</small></u>';
         g.appendChild(n);

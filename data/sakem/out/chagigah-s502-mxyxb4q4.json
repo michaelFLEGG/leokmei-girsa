@@ -3,7 +3,7 @@
  "jid": "chagigah-s502-mxyxb4q4",
  "slug": "chagigah",
  "title": "חגיגה פרק שני - אין דורשין · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 502,
@@ -160,7 +160,15 @@
     "הסבר ארוך: מהארץ לרקיע, או מסוף העולם"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 5,
+    "space": 1,
+    "dash": 2,
+    "side": 12,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s2",
@@ -213,7 +221,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 17,
+    "nose": 3,
+    "widow": 1
+   }
   },
   {
    "iid": "s3",
@@ -265,7 +281,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 16,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -316,7 +340,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 16,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -362,7 +394,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 4,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s6",
@@ -420,7 +460,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 17,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -472,7 +520,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 18,
+    "nose": 1,
+    "widow": 1
+   }
   },
   {
    "iid": "s8",
@@ -517,7 +573,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 10,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -565,7 +629,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 10,
+    "nose": 1,
+    "widow": 1
+   }
   },
   {
    "iid": "s10",
@@ -616,7 +688,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 18,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -667,7 +747,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 11,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s12",
@@ -702,6 +790,14 @@
     "nose": 0,
     "lenA": 716,
     "lenB": 716
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 7,
+    "nose": 0,
+    "widow": 0
    }
   },
   {
@@ -747,7 +843,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 4,
+    "space": 0,
+    "dash": 1,
+    "side": 9,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s14",
@@ -795,7 +899,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 13,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s15",
@@ -841,7 +953,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 9,
+    "space": 0,
+    "dash": 3,
+    "side": 12,
+    "nose": 1,
+    "widow": 0
+   }
   },
   {
    "iid": "s16",
@@ -890,7 +1010,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 2,
+    "space": 0,
+    "dash": 1,
+    "side": 13,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s17",
@@ -951,8 +1079,70 @@
     "הסבר ארוך: גוד אחית, או גוד אסיק"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 22,
+    "nose": 3,
+    "widow": 0
+   }
   }
  ],
- "t": 1798328465489
+ "t": 1798328478405,
+ "summary": "בפרק: 20 הדגשות במשנה, 1 רווחים, 23 מקפי תירוץ, 2 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 20,
+  "space": 1,
+  "dash": 23,
+  "side": 2,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 17,
+  "perSeg": {
+   "bold": 1.18,
+   "space": 0.06,
+   "dash": 1.35,
+   "side": 13.24,
+   "nose": 1.88,
+   "widow": 0.18
+  },
+  "bold": 20,
+  "space": 1,
+  "dash": 23,
+  "side": 2,
+  "nose": 10,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 2,
+  "block": 0,
+  "lenPct": 1.8,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 10,
+   "coins": 0,
+   "overLeft": 137
+  }
+ },
+ "counts": {
+  "shown": 16,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

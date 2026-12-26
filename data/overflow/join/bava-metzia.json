@@ -1,6 +1,6 @@
 {
  "slug": "bava-metzia",
- "made": "2026-12-25 14:28",
+ "made": "2026-12-26 18:13",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -10,7 +10,7 @@
  },
  "safe_ok": true,
  "n_pairs": 1430,
- "n_measured": 162,
+ "n_measured": 161,
  "n_safe": 0,
  "n_sugg": 113,
  "skipped": {
@@ -25,12 +25,12 @@
  },
  "perek": {
   "פרק ראשון": {
-   "lines": 978,
+   "lines": 977,
    "half": 99,
    "tail": 19,
    "ptail": 17,
    "paras": 646,
-   "lines2": 978,
+   "lines2": 977,
    "half2": 99,
    "tail2": 19,
    "ptail2": 17,
@@ -38,12 +38,12 @@
    "sugg": 13
   },
   "פרק שני": {
-   "lines": 763,
+   "lines": 762,
    "half": 83,
    "tail": 21,
    "ptail": 15,
    "paras": 539,
-   "lines2": 763,
+   "lines2": 762,
    "half2": 83,
    "tail2": 21,
    "ptail2": 15,

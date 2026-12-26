@@ -15,6 +15,8 @@
     var r = document.documentElement;
     var v = (d === 'dark' || d === 'auto') ? d : 'light';
     r.setAttribute('data-theme', v);
+    /* ערכת קלף וזהב: בכל דפי המעטפת, חוץ ממי שבחר מצב כהה (26.12.2026) */
+    if (document.body && document.body.getAttribute('data-page')) r.classList.toggle('klaf', v === 'light' || (v === 'auto' && !matchMedia('(prefers-color-scheme:dark)').matches));
     try { localStorage.setItem('lg-theme', v); } catch (e) { }
   };
 
@@ -165,6 +167,8 @@
       (yHas ? '<a class="lm-btn" href="' + UI.readHref(y.slug, LG.dafLabel(y.n, 0)) + '">הדף היומי · ' + E(y.name) + ' ' + E(LG.hebq(y.n)) + '</a>' : '<a class="lm-btn" href="yomi.html">הדף היומי</a>') + WAJ;
     else btns = '<a class="lm-btn pri" href="' + (yHas ? UI.readHref(y.slug, LG.dafLabel(y.n, 0)) : 'berakhot.html') + '">התחל ללמוד</a><a class="lm-btn" href="shas.html">מפת הש"ס</a>' + WAJ;
     var pre = root.querySelector('main.lm-pre');          /* השער הסטטי שצויר לפני הסקריפט: מאמצים אותו, בלי לצייר מחדש */
+    wrap.classList.add('kf-home');
+    wrap.appendChild(LG.brand.klafHero());
     wrap.appendChild(LG.brand.hero(pre && pre.querySelector('.gate-hero')));
     if (pre) pre.parentNode.removeChild(pre);
     var ctas = el('div', 'ctas', btns);
@@ -210,13 +214,14 @@
 
   /* ---------------------------------------------------------- מפת הש"ס */
   UI.shas = function (root) {
-    var wrap = el('main', 'lm-wrap');
+    var wrap = el('main', 'lm-wrap kf-map');
     var yd = window.LGDaf && LGDaf.forStr(LG.ymd(Date.now())), ym2 = yd && LG.masechet(yd.slug), yHref = ym2 && ym2.built ? UI.readHref(yd.slug, LG.dafLabel(yd.n, 0)) : null;
     wrap.innerHTML = '<h1 class="lm-t">מפת הש"ס</h1><p class="lm-sub">ששת הסדרים. מסכת שעדיין אינה באתר מוצגת כלוחית חלולה, עם "בהכנה".</p>' +
       '<div class="lm-jumpbox"><form class="lm-field" id="lm-jf" style="margin:0"><label for="lm-jump">קפיצה מהירה - למשל "חולין כב" או "בכורות יח:"</label>' +
-      '<div class="lm-row"><input id="lm-jump" type="text" placeholder="מסכת ודף" autocomplete="off"><button class="lm-btn pri" id="lm-jgo" type="submit">קפוץ</button>' +
+      '<div class="lm-row"><input id="lm-jump" type="text" placeholder="חיפוש מסכת ודף - למשל חולין כב" autocomplete="off"><button class="lm-btn pri" id="lm-jgo" type="submit">קפוץ</button>' +
       (yHref ? '<a class="lm-btn" href="' + yHref + '">הדף היומי</a>' : '<a class="lm-btn" href="yomi.html">הדף היומי</a>') +
       '</div><div class="lm-note" id="lm-jmsg"></div></form></div>';
+    wrap.insertBefore(LG.brand.klafHero(), wrap.children[2]);
     LG.shas().seder.forEach(function (s) {
       var sec = el('section', 'lm-seder'), nb = s.masechtot.filter(function (m) { return m.built; }).length;
       sec.innerHTML = '<div class="seder-h"><h2 class="foil">סדר ' + E(s.name) + '</h2><span class="ln"></span><span class="ct">' +

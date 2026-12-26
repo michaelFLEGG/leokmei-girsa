@@ -1,0 +1,163 @@
+/* klaf - ערכת "קלף וזהב" למעטפת האתר (26.12.2026, הכרעת מיכאל): רקע קלף, לוחיות זהב בפינות קעורות, כרכי ש"ס וגופני וילנא.
+   נטענת אחרי ui.css ו-lamed.css, רק בדפי המעטפת (build_lamed.PAGES), ופועלת רק כשעל html יש klaf (כל מי שלא בחר מצב כהה).
+   דף הלימוד, העורך, מצב דפוס וההדפסה אינם טוענים את הקובץ. חזרה לכחול: להוריד את המחלקה klaf ב-build_lamed.py וב-ui.js. */
+.kf-hero{display:none}
+html.klaf{color-scheme:light;
+  --navy-900:#f4e5c5;--navy-800:#fbeecb;--navy-700:#ecd6a6;--navy-room:#e3c581;
+  --gold-100:#3a1f08;--gold-300:#6e430c;--gold-500:#b98028;--gold-700:#b98028;--cream:#2a1708;--cream2:#6b4513;
+  --foil:linear-gradient(180deg,#8f5a14 15%,#643a0a 50%,#99651c 68%,#54300a 90%);--foil-glow:drop-shadow(0 1px 0 #fff1cc);
+  --n-parch:#f4e5c5;--n-sheet:#fdf5e2;--n-tx:#2a1708;--n-tx2:#6b4513;--n-line:rgba(150,102,28,.42);
+  --n-blue:#6e430c;--n-blue-ink:#fff6df;--n-blue-soft:rgba(185,128,40,.17);--n-blue-hover:#4a2a0a;--n-gd-tx:#7a4d12;--n-focus:#7a4d12;
+  --n-rd:#a02a22;--n-rd-soft:#f6ddd2;--n-gn:#2c6641;--n-gn-soft:#dfeacf;
+  --klaf:url(brand/klaf/klaf.webp);--velvet-bg:var(--klaf);
+  --plate:linear-gradient(180deg,#fdf4dc,#f1dbac);
+  --plate-frame:inset 0 0 0 1.5px #b98028,inset 0 0 0 4px #fbeecb,inset 0 0 0 5px rgba(185,128,40,.55),0 3px 8px rgba(94,56,10,.2);
+  --scrim:rgba(58,31,8,.5);
+  --c0:#f3e2ba;--c1:#e6c988;--c2:#d6a955;--c3:#9a651a;--c4:#5f380a;--c3t:#fff6df;--c4t:#fff6df;--ext:#7c7057;--prog:#dfc385}
+html.klaf:has(body.lm){background:#f4e5c5}
+html.klaf body.lm{background:#f4e5c5 var(--klaf);word-spacing:.06em;color-scheme:light;--shadow:0 2px 5px rgba(94,56,10,.14),0 10px 26px rgba(94,56,10,.22)}
+html.klaf body.lm :is(.lm-card,.lm-vol,.lm-pick,.lm-box,.lm-shiur-box,.menu,.lm-toast,.lm-hint,.qz-card){--shadow:0 2px 5px rgba(94,56,10,.14),0 10px 26px rgba(94,56,10,.22)}
+
+/* סרגל עליון */
+html.klaf .lm-top{background:linear-gradient(#fdf5e1,#f1dcae);border-bottom:2px solid #b98028;box-shadow:0 3px 12px rgba(94,56,10,.2)}
+html.klaf .lm-top nav{justify-content:center}
+html.klaf .lm-top nav a{color:#3a1f08;font-weight:500;border:solid transparent;border-width:8px 14px;border-radius:0;padding:2px 2px}
+html.klaf .lm-top nav a:hover{color:#8a5a12;border-color:transparent}
+html.klaf .lm-top nav a.on{background:none;color:#2a1708;border-image:url(brand/klaf/gold.svg) 26 fill/13px stretch}
+html.klaf .lm-top .menu{background:#fdf5e2}
+html.klaf .lm-top nav.open{background:#fdf5e2}
+
+/* כותרות */
+html.klaf h1.lm-t{color:#3a1f08}
+
+/* כפתורים: זהב (ראשי) וקלף (משני) */
+html.klaf body .lm-btn.pri,html.klaf body a.lm-btn.pri,html.klaf body.lm :is(.lm-wrap,.lm-box) button:is(.primary,.go,.btn-p){
+  background:linear-gradient(180deg,#f4d68c,#dfae4c 52%,#c88f30);border:1px solid #8a5a12;color:#2a1708;box-shadow:inset 0 1px 0 #fff3cf,inset 0 0 0 3px rgba(255,243,207,.28),0 2px 5px rgba(94,56,10,.32)}
+html.klaf body .lm-btn.pri:hover,html.klaf body a.lm-btn.pri:hover{background:linear-gradient(180deg,#f4d68c,#dfae4c 52%,#c88f30)!important;border-color:#6e430c!important}
+html.klaf body .lm-btn:not(.pri){background:linear-gradient(180deg,#fef8e8,#f3dfb4);border:1px solid #b98028;color:#4a2a0a;box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(94,56,10,.22)}
+html.klaf body .lm-btn:not(.pri):hover{background:linear-gradient(180deg,#fffaf0,#f0d8a4);border-color:#8a5a12;filter:none}
+html.klaf body .lm-btn:active{transform:translateY(1px)}
+html.klaf body .lm-btn:focus-visible{outline-color:#7a4d12}
+
+/* כרטיסים, חלונות ושדות */
+html.klaf body.lm :is(.lm-card,.qz-card){background:var(--plate);box-shadow:var(--plate-frame)}
+html.klaf .lm-modal .lm-box,html.klaf .lm-shiur-box{background:linear-gradient(180deg,#fef8e8,#f4e2b9);box-shadow:inset 0 0 0 1px #b98028,0 18px 44px rgba(58,31,8,.4);border-color:#b98028}
+html.klaf .lm-pick{background:var(--plate);box-shadow:var(--plate-frame)}
+html.klaf .lm-pick:hover{box-shadow:inset 0 0 0 2px #8a5a12,inset 0 0 0 5px #fbeecb,0 4px 10px rgba(94,56,10,.26)}
+html.klaf .lm-pick.on{background:linear-gradient(180deg,#f6dc9c,#e4b95e);box-shadow:inset 0 0 0 2px #8a5a12,inset 0 0 0 5px #fbeecb,inset 0 0 0 6px rgba(138,90,18,.6)}
+html.klaf .lm-empty{background:rgba(255,250,236,.6);box-shadow:inset 0 0 0 1px rgba(185,128,40,.5)}
+html.klaf body.lm .lm-wrap :is(input[type=text],input[type=number],input[type=date],input[type=time],select),html.klaf body.lm .lm-box :is(input,select){
+  background:#fffbf0;color:#2a1708;border:1px solid #b98028;box-shadow:inset 0 2px 4px rgba(122,77,18,.14)}
+html.klaf body.lm .lm-wrap :is(input,select):focus,html.klaf body.lm .lm-box :is(input,select):focus{border-color:#7a4d12;box-shadow:0 0 0 3px rgba(185,128,40,.3)}
+html.klaf body.lm .lm-wrap input::placeholder{color:#7a5a30;opacity:1}
+html.klaf .lm-bar,html.klaf .lm-vol .lm-bar{background:#f6e7c4;border-color:rgba(150,102,28,.6)}
+html.klaf .lm-bar i{background:linear-gradient(90deg,#8a5a12,#cf9a3a)}
+html.klaf .lm-ring .bg{stroke:#ead3a0}html.klaf .lm-ring .fg{stroke:#a86f1f}
+html.klaf .lm-dist b,html.klaf .nv-day i{background:linear-gradient(180deg,#cf9a3a,#8a5a12)}
+html.klaf .lm-tile{border:1px solid rgba(150,102,28,.42)}
+html.klaf .lm-tile:is(.r3,.r4){color:#fff6df}
+html.klaf .lm-seg{background:#fbf0d6}html.klaf .lm-seg button.on{background:#e6c172;color:#2a1708;box-shadow:inset 0 0 0 1px #8a5a12}
+html.klaf .lm-mcal .d{background:rgba(255,251,240,.7);border-color:rgba(150,102,28,.42)}
+html.klaf .lm-mcal .d.sh{background:rgba(226,197,133,.35)}
+html.klaf .lm-mcal .d.today{border-color:#7a4d12;box-shadow:0 0 0 1px #7a4d12}
+html.klaf .lm-mcal .d.yt{box-shadow:inset 0 -3px 0 #c88f30}
+html.klaf .lm-mcal .d i{background:#e3cfa0}html.klaf .lm-mcal .d i.h1{background:#d6a955}html.klaf .lm-mcal .d i.h2{background:#a86f1f;box-shadow:none}html.klaf .lm-mcal .d i.h3{background:#5f380a;box-shadow:none}
+
+/* בחן את עצמך */
+html.klaf .lm-wrap.qz .qz-door.bahur{border-color:#8a5a12;box-shadow:inset 0 1px 0 #fff3cf,inset 0 -4px 0 #8a5a12,0 4px 12px rgba(94,56,10,.3)}
+html.klaf .lm-wrap.qz :is(.qz-bahur,.qz-avrech) .qz-card,html.klaf .lm-wrap.qz.qz-bahur .qz-card:is(.qz-card,.qz-l1,.qz-l2,.qz-l3),html.klaf .lm-wrap.qz.qz-avrech .qz-card{background:var(--plate);box-shadow:var(--plate-frame)}
+html.klaf .lm-wrap.qz .qz-opt:not(.qz-right):not(.qz-wrong){background:linear-gradient(180deg,#fffaf0,#f6e6c0)}
+html.klaf .lm-wrap.qz.qz-avrech .qz-opt:not([disabled]):hover{background:linear-gradient(180deg,#fff6df,#efd6a2)}
+html.klaf .lm-wrap.qz .qz-seg button.on,html.klaf .lm-wrap.qz.qz-avrech .qz-seg button.on{background:#e6c172;border-color:#8a5a12;color:#2a1708}
+html.klaf .lm-wrap.qz.qz-avrech .qz-opt.qz-right{background:var(--gn-soft)}html.klaf .lm-wrap.qz.qz-avrech .qz-opt.qz-wrong{background:var(--rd-soft)}
+
+/* מפת הש"ס: לוחיות */
+html.klaf .lm-wrap.kf-map{max-width:1240px;padding-top:0}
+html.klaf .kf-map .seder-h{gap:18px;margin:0}
+html.klaf .kf-map .seder-h h2{order:2;font-size:clamp(1.6rem,3vw,2.1rem)}
+html.klaf .kf-map .seder-h .ct{display:none}
+html.klaf .kf-map .seder-h::before,html.klaf .kf-map .seder-h .ln{content:"";order:1;flex:1;height:13px;background:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='46' height='13'><g fill='%23a06a1a'><path d='M0 6.500 Q14 3 27 6.500 Q14 10 0 6.500Z'/><path d='M33 2l4.500 4.500l-4.500 4.500l-4.500-4.500Z' transform='translate(1 0)'/><circle cx='43' cy='6.500' r='1.600'/></g></svg>") right center/46px 13px no-repeat,
+  linear-gradient(90deg,transparent,#a06a1a) right 44px center/calc(100% - 44px) 1.5px no-repeat}
+html.klaf .kf-map .seder-h::before{order:3;transform:none}
+html.klaf .kf-map .seder-h .ln{order:1;transform:scaleX(-1)}
+html.klaf .kf-map .lm-seder{margin:34px 0 0}
+html.klaf .kf-map .lm-vols{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 14px;margin-top:18px}
+html.klaf .lm-vol,html.klaf .lm-vol:hover{background:none;box-shadow:none;border:solid transparent;border-width:10px 8px;border-image:url(brand/klaf/plate.svg) 26 fill/20px stretch;border-radius:0;padding:4px;min-height:92px;align-items:center;justify-content:center;text-align:center;filter:drop-shadow(0 3px 4px rgba(94,56,10,.2))}
+html.klaf a.lm-vol:hover{filter:brightness(1.03) drop-shadow(0 6px 8px rgba(94,56,10,.3))}
+html.klaf .lm-vol b{background:none;filter:none;color:#2a1708;-webkit-text-fill-color:#2a1708;font-family:'LGVilna','Vilna',serif;font-weight:700;font-size:1.65rem}
+html.klaf .lm-vol small{font-size:17px;color:#6b4513}
+html.klaf .lm-vol .lm-bar{width:82%;margin-top:4px}
+html.klaf .lm-vol .rib{top:-22px;left:auto;color:#fff3d4;background:#6e430c;border-radius:3px;padding:3px 12px 5px;font-size:15px}
+html.klaf .lm-vol.off,html.klaf .lm-vol.off:hover{border:solid transparent;border-width:10px 8px;border-image:url(brand/klaf/plate.svg) 26 fill/20px stretch;opacity:.8;filter:none}
+html.klaf .lm-vol.off :is(b,small){color:#6b4513;-webkit-text-fill-color:#6b4513}
+html.klaf .lm-jumpbox{background:none;box-shadow:none;border:solid transparent;border-width:14px 34px;border-radius:0;border-image:url(brand/klaf/plate.svg) 26 fill/24px stretch;padding:4px 0;margin:0 auto;max-width:1040px;filter:drop-shadow(0 4px 7px rgba(94,56,10,.24))}
+html.klaf .kf-map .lm-jumpbox label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.klaf .kf-map .lm-jumpbox #lm-jump{max-width:none;border-radius:26px;padding:10px 22px;min-height:50px}
+html.klaf .kf-map .lm-jumpbox .lm-row{flex-wrap:nowrap;gap:16px}
+html.klaf .kf-map .lm-note:empty{display:none}
+html.klaf .kf-map>:is(h1.lm-t,.lm-sub){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ראש הדף: כרכי הש"ס משמאל, השם במרכז, ושורה שנכתבת בעט דק */
+html.klaf .kf-hero{display:block;position:relative;text-align:center;padding:40px 0 30px;isolation:isolate}
+.kf-hero .kf-shas{position:absolute;left:0;bottom:0;height:300px;width:auto;z-index:-1;filter:drop-shadow(8px 10px 10px rgba(70,38,6,.28))}
+.kf-hero .kf-name{font:400 clamp(58px,8.2vw,112px)/1.12 'LGVilnaXB','Vilna',serif;letter-spacing:.012em}
+.kf-hero .kf-name span{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #ffeab5) drop-shadow(0 2px 2px rgba(74,40,6,.24));padding:0 .06em}
+.kf-hero .kf-sub{font:700 clamp(29px,4.1vw,56px)/1.2 'LGVilna','Vilna',serif;color:#3a1f08;letter-spacing:.012em}
+.kf-hero .kf-line{position:relative;display:inline-block;margin:26px 0 0;padding:0 8px 7px;font:400 clamp(17px,1.9vw,25px)/1.3 'LGVilna','Vilna',serif;color:#3a1f08;border-bottom:1px solid rgba(138,90,18,.6)}
+.kf-hero .kf-yad{position:absolute;right:-114px;bottom:-16.4px;width:116px;height:auto;pointer-events:none}
+@media (max-width:1180px){html.klaf .kf-map .lm-vols{grid-template-columns:repeat(4,minmax(0,1fr))}.kf-hero .kf-shas{height:250px}}
+@media (max-width:900px){.kf-hero .kf-shas{height:180px}.kf-hero .kf-yad{width:92px;right:-91px;bottom:-13px}}
+@media (max-width:700px){
+  html.klaf .kf-hero{padding:18px 0 22px}
+  .kf-hero .kf-shas{position:static;display:block;height:118px;margin:0 auto 8px}
+  .kf-hero .kf-name{font-size:clamp(50px,17.2vw,76px)}.kf-hero .kf-sub{font-size:clamp(28px,9.4vw,42px)}
+  .kf-hero .kf-line{font-size:clamp(14.5px,4.2vw,18px);margin-top:14px;margin-inline-start:62px;padding-inline:4px}
+  .kf-hero .kf-yad{width:66px;right:-65px;bottom:-9.3px}
+  html.klaf .kf-map .lm-vols{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  html.klaf .lm-vol,html.klaf .lm-vol:hover{min-height:84px}
+  html.klaf .lm-vol b{font-size:1.5rem}
+  html.klaf .lm-jumpbox{border-width:16px}
+  html.klaf .kf-map .lm-jumpbox .lm-row{flex-wrap:wrap;gap:10px}
+  html.klaf .kf-map .lm-jumpbox #lm-jump{flex:1 0 100%}html.klaf .kf-map .lm-jumpbox .lm-row .lm-btn{flex:1}
+}
+
+/* דף הבית: כרטיסים כלוחיות, כותרת תחתונה */
+html.klaf .gcard{color:#2a1708;border:solid transparent;border-width:14px 12px;border-image:url(brand/klaf/plate.svg) 26 fill/24px stretch;min-height:150px;display:flex;filter:drop-shadow(0 4px 6px rgba(94,56,10,.22))}
+html.klaf .gcard .gimg{display:none}
+html.klaf .gcard .gbody{position:static;flex:1;background:none;border-radius:0;gap:8px;padding:6px}
+html.klaf .gcard h3{font-size:1.7rem}html.klaf .gcard p{font-size:17px;color:#4a2a0a;display:block}
+html.klaf .gcard:hover{filter:drop-shadow(0 8px 10px rgba(94,56,10,.3))}
+html.klaf .gate-hero{display:none}
+html.klaf .kf-home .divider{margin:34px auto 26px}html.klaf .divider img{display:none}
+html.klaf .divider{gap:0}html.klaf .divider::before{background:linear-gradient(270deg,transparent,#a06a1a)}html.klaf .divider::after{background:linear-gradient(270deg,#a06a1a,transparent)}
+html.klaf :is(.lm-brand .lg,.lm-foot img,.gate-sm){filter:brightness(.62) contrast(1.25)}
+html.klaf .lm-wrap.kf-home{max-width:1160px;padding-top:0}html.klaf .kf-home .ctas{margin-top:26px}
+html.klaf .lm-foot{background:linear-gradient(#f4e0b2,#ecd19a);border-top:2px solid #b98028;color:#4a2a0a}
+html.klaf body.lm .lm-foot a{color:#5a3508}
+html.klaf #lmNachLink a{color:#5a3508!important}
+html.klaf .kf-map .lm-jumpbox .lm-btn{min-height:48px;padding-inline:26px}
+html.klaf .kf-home .kf-shas{bottom:-34px}
+
+/* לוח הדף היומי */
+html.klaf .lm-dycal .wd{color:#6e430c;border-bottom-color:rgba(150,102,28,.45)}
+html.klaf body.lm .lm-dycal button.lm-dy{background:linear-gradient(180deg,#fffaf0,#f6e6c0);border-color:rgba(150,102,28,.6);box-shadow:0 1px 3px rgba(94,56,10,.16)}
+html.klaf body.lm .lm-dycal button.lm-dy b{color:#3a1f08}
+html.klaf body.lm .lm-dycal button.lm-dy span{color:#5a3508}
+html.klaf body.lm .lm-dycal button.lm-dy:hover{border-color:#6e430c;box-shadow:0 0 0 1px rgba(138,90,18,.45),0 4px 9px rgba(94,56,10,.24)}
+html.klaf body.lm .lm-dycal button.lm-dy.done{background:linear-gradient(180deg,#f0cf7a,#d09a3a);border-color:#8a5a12}
+html.klaf body.lm .lm-dycal button.lm-dy.part{background:linear-gradient(180deg,#e9efd6,#cddcb4);border-color:#5f7f4e}
+html.klaf body.lm .lm-dycal button.lm-dy.part :is(b,span){color:#24401f}
+html.klaf body.lm .lm-dycal button.lm-dy.future{background:rgba(255,251,240,.35);border-color:rgba(150,102,28,.45);box-shadow:none;opacity:1}
+html.klaf body.lm .lm-dycal button.lm-dy.future :is(b,span){color:#6b4b22}
+html.klaf body.lm .lm-dycal button.lm-dy.today{border-color:#6e430c;box-shadow:0 0 0 2px #6e430c}
+html.klaf .qz-mul{color:#8a5a12;text-shadow:none}
+html.klaf .lm-dyhead h3{text-shadow:none;color:#3a1f08}
+html.klaf body.lm .lm-dyhead a.lm-dynav{background:linear-gradient(180deg,#fef8e8,#f3dfb4);border-color:#b98028;color:#4a2a0a}
+html.klaf .lm-dylegend{color:#4a2a0a}
+html.klaf .lm-dylegend em.none{background:#fffaf0;border:1px solid rgba(150,102,28,.6)}
+html.klaf .lm-dylegend em.part{background:#cddcb4;border:1px solid #5f7f4e}
+html.klaf .lm-dylegend em.today{border-color:#6e430c}
+html.klaf body.lm{--card2:#f1dbac}
+html.klaf .qz-prog{background:#f6e7c4}html.klaf .qz-prog i{background:linear-gradient(90deg,#8a5a12,#cf9a3a)}
+html.klaf .qz-rank{background:linear-gradient(180deg,#fef8e8,#f1dbac);border-color:#b98028;color:#3a1f08;box-shadow:0 10px 26px rgba(94,56,10,.35)}html.klaf .qz-rank b{color:#6e430c}

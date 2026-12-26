@@ -27,14 +27,14 @@ ICONS = ('<meta property="og:image" content="%s/brand/og-image.png"><meta proper
          '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icons/favicon-32.png">'
          '<link rel="icon" type="image/svg+xml" href="/brand/icons/favicon.svg"><link rel="mask-icon" href="/brand/icons/mask-icon.svg" color="#0b1c2a">'
          '<link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">'
-         '<meta name="theme-color" content="#0b1c2a">') % (BASE, BASE)
+         '<meta name="theme-color" content="#f4e5c5">') % (BASE, BASE)
 
 # מעטפת קטנה לדפי טקסט פשוטים (אודות, מקורות): סרגל כחול עם השער הקטן
 MINI_STYLE = ('@font-face{font-family:LGVilnaXB;src:url(fonts/vilna-xb.woff2) format("woff2");font-display:swap}'
-              'html{background:#060f18}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse 80% 60% at 50% 20%,#102a42,#091827 55%,#060f18);color:#f5edd6;font-family:serif;line-height:1.8}'
-              'header.mh{background:#0b1c2a;border-bottom:1px solid #8f6a1e;padding:8px 18px}'
-              'header.mh a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:400 25px/1.1 LGVilnaXB,serif;background:linear-gradient(170deg,#fbe7a1,#e6bd52 30%,#c38f2a 55%,#efcf6b 75%,#b07c1f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7)) drop-shadow(0 0 6px rgba(240,196,90,.45))}'
-              'header.mh img{height:34px;width:auto}main{flex:1 0 auto;box-sizing:border-box;width:100%;max-width:640px;margin:0 auto;padding:30px 18px}h1{font-size:28px;color:#f9e08a}a{color:#e9c35a}')
+              'html{background:#f4e5c5}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#f4e5c5 url(brand/klaf/klaf.webp);color:#2a1708;font-family:serif;line-height:1.8}'
+              'header.mh{background:linear-gradient(#fdf5e1,#f1dcae);border-bottom:2px solid #b98028;padding:8px 18px}'
+              'header.mh a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:400 25px/1.1 LGVilnaXB,serif;background:linear-gradient(180deg,#8f5a14 15%,#643a0a 50%,#99651c 68%,#54300a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #fff1cc)}'
+              'header.mh img{height:34px;width:auto;filter:brightness(.62) contrast(1.25)}main{flex:1 0 auto;box-sizing:border-box;width:100%;max-width:640px;margin:0 auto;padding:30px 18px}h1{font-size:28px;color:#3a1f08}a{color:#6e430c}')
 MINI_HEADER = ('<header class="mh"><a href="index.html"><img src="brand/shaar-v2/shaar-zohar-96.webp" alt="">לאוקמי גירסא</a>'
                '<button type="button" class="mhsh lk-sh-btn" id="lkshbtn" onclick="if(window.LKShare)LKShare.site()" aria-label="שיתוף האתר" title="שיתוף האתר">שיתוף</button></header>')
 
@@ -42,16 +42,16 @@ MINI_HEADER = ('<header class="mh"><a href="index.html"><img src="brand/shaar-v2
 def about_html():
     """דף האודות נבנה מהתבנית tools/about_template.html (8.10.2026). עדכון תוכן - רק בתבנית."""
     t = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'about_template.html'), encoding='utf-8').read()
-    hdr_style = ('header.mh{background:#0b1c2a;border-bottom:1px solid #8f6a1e;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}'
-                 'header.mh .mhsh{background:none;border:1px solid #8f6a1e;border-radius:6px;color:#f9e08a;font:700 15px serif;padding:6px 14px;min-height:40px;cursor:pointer}'
-                 'header.mh a{display:inline-flex;align-items:center;gap:10px;color:#f9e08a;text-decoration:none;font:400 24px LGVilnaTitle,serif}'
-                 'header.mh img{height:32px;width:auto}')
+    hdr_style = ('header.mh{background:linear-gradient(#fdf5e1,#f1dcae);border-bottom:2px solid #b98028;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}'
+                 'header.mh .mhsh{background:none;border:1px solid #b98028;border-radius:6px;color:#4a2a0a;font:700 15px serif;padding:6px 14px;min-height:40px;cursor:pointer}'
+                 'header.mh a{display:inline-flex;align-items:center;gap:10px;color:#3a1f08;text-decoration:none;font:400 25px LGVilnaXB,serif}'
+                 'header.mh img{height:32px;width:auto;filter:brightness(.62) contrast(1.25)}')
     return t.replace('/*MINI_STYLE*/', hdr_style).replace('<!--MINI_HEADER-->', MINI_HEADER)
 
 
 # קישור גלוי ב-HTML של דף הבית אל נ"ך המפורש (נ"ך, פרומפט 10, 2.11.2026): שאר הדף נבנה ב-JavaScript
 NACH_LINE = ('<p id="lmNachLink" style="text-align:center;margin:0;padding:10px 14px;font-size:15px">'
-             '<a href="https://nach.leokmei.com/" style="color:#e9c35a">נ״ך המפורש - פירוש משולב על כל הנ״ך</a></p>')
+             '<a href="https://nach.leokmei.com/" style="color:#6e430c">נ״ך המפורש - פירוש משולב על כל הנ״ך</a></p>')
 
 NOSCRIPT = ('<noscript><main style="max-width:640px;margin:20px auto;padding:0 18px;font-family:serif;line-height:1.8">'
             '<h1>לאוקמי גירסא - קיצור התלמוד הבבלי</h1>'

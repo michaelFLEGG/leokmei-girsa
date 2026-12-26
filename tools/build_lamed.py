@@ -96,7 +96,7 @@ def brand(site):
     for f in os.listdir(os.path.join(src, 'shaar-v2')):
         if f.endswith('.webp'):
             shutil.copy(os.path.join(src, 'shaar-v2', f), os.path.join(v2, f))
-    for sub in ('parts', 'fonts', 'icons', 'about'):
+    for sub in ('parts', 'fonts', 'icons', 'about', 'klaf'):
         d = os.path.join(dst, sub); os.makedirs(d, exist_ok=True)
         for f in os.listdir(os.path.join(src, sub)):
             shutil.copy(os.path.join(src, sub, f), os.path.join(d, f))
@@ -116,7 +116,7 @@ def brand(site):
 # שער סטטי לדף הבית: מצויר מיד, עוד לפני שהסקריפט רץ. אחר כך lamed.js מאמץ אותו (ui.js: UI.home).
 GATE_PH = 'PLACEHOLDER'
 HEAD_EXTRA = {'home': '<link rel="preload" as="image" imagesrcset="brand/shaar-v2/shaar-zohar-360.avif 360w, brand/shaar-v2/shaar-zohar-560.avif 560w, brand/shaar-v2/shaar-zohar-960.avif 960w, brand/shaar-v2/shaar-zohar-1600.avif 1600w" imagesizes="(max-width:520px) min(440px,100vw), 560px" type="image/avif" fetchpriority="high">'}
-PRE = {'home': ('<main class="lm-wrap lm-pre"><section class="gate-hero" aria-label="פתיחה" style="background-image:url(%s)"><h1 class="sr-only">לאוקמי גירסא - קיצור התלמוד הבבלי</h1>'
+PRE = {'home': ('<main class="lm-wrap lm-pre kf-home"><section class="kf-hero"><img class="kf-shas" src="brand/klaf/shas.webp" alt="" width="482" height="710" decoding="async"><div class="kf-name"><span>לאוקמי גירסא</span></div><div class="kf-sub">קיצור התלמוד הבבלי</div><p class="kf-line">קיצור הדף היומי וקיצור הש״ס, דף אחר דף<img class="kf-yad" src="brand/klaf/yad-440.webp" alt="" width="440" height="256" decoding="async"></p></section><section class="gate-hero" aria-label="פתיחה" style="background-image:url(%s)"><h1 class="sr-only">לאוקמי גירסא - קיצור התלמוד הבבלי</h1>'
                 '<a class="gate-link" href="shas.html" aria-label="כניסה למפת הש&quot;ס"><img class="gate-img" src="brand/shaar-v2/shaar-zohar-360.avif" srcset="brand/shaar-v2/shaar-zohar-360.avif 360w, brand/shaar-v2/shaar-zohar-560.avif 560w, brand/shaar-v2/shaar-zohar-960.avif 960w, brand/shaar-v2/shaar-zohar-1600.avif 1600w" sizes="(max-width:520px) min(440px,100vw), 560px" '
                 'alt="שער לאוקמי גירסא" width="560" height="843" decoding="async" fetchpriority="high" onerror="if(!this.getAttribute(\'data-fb\')){this.setAttribute(\'data-fb\',1);this.removeAttribute(\'srcset\');this.src=\'brand/shaar-v2/shaar-zohar-360.webp\'}" '
                 'onload="var h=this.closest(\'.gate-hero\');this.classList.add(\'ld\');setTimeout(function(){h.style.backgroundImage=\'none\'},520)"></a></section>'
@@ -154,6 +154,8 @@ def build(site):
     io.open(os.path.join(site, 'lamed.js'), 'w', encoding='utf-8').write(js)
     css = read(os.path.join(SRC, 'lamed.css'))
     io.open(os.path.join(site, 'lamed.css'), 'w', encoding='utf-8').write(css)
+    klaf = read(os.path.join(SRC, 'klaf.css'))   # ערכת קלף וזהב (26.12.2026): דפי המעטפת בלבד, לא דף הלימוד
+    io.open(os.path.join(site, 'klaf.css'), 'w', encoding='utf-8').write(klaf)
     ui = read(os.path.join(HERE, 'ui.css'))
     io.open(os.path.join(site, 'ui.css'), 'w', encoding='utf-8').write(ui)
     uiv = hashlib.md5(ui.encode('utf-8')).hexdigest()[:8]
@@ -162,7 +164,7 @@ def build(site):
     if os.path.exists(ep):
         io.open(os.path.join(site, 'edited-pages.json'), 'w', encoding='utf-8').write(read(ep))
     # Service Worker: גרסת המטמון נגזרת מתוכן המעטפת, כך ששינוי כלשהו מחליף את המטמון הישן
-    swv = hashlib.md5((ui + css + js + read(os.path.join(HERE, 'mobile.js')) + read(os.path.join(HERE, 'mobile.css')) + read(os.path.join(HERE, 'topbar.js')) + read(os.path.join(HERE, 'topbar.css'))).encode('utf-8')).hexdigest()[:10]
+    swv = hashlib.md5((ui + css + klaf + js + read(os.path.join(HERE, 'mobile.js')) + read(os.path.join(HERE, 'mobile.css')) + read(os.path.join(HERE, 'topbar.js')) + read(os.path.join(HERE, 'topbar.css'))).encode('utf-8')).hexdigest()[:10]
     io.open(os.path.join(site, 'sw.js'), 'w', encoding='utf-8').write(read(os.path.join(HERE, 'sw.js')).replace('__SWV__', swv))
     gallery(site)
     ph = placeholder(site)
@@ -171,15 +173,15 @@ def build(site):
         html = ('<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width,initial-scale=1">'
                 '<meta name="color-scheme" content="light dark"><title>%s</title>'
-                '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1c2a">'
+                '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f4e5c5">'
                 '%s'
-                '<script>try{var t=localStorage.getItem("lg-theme");document.documentElement.setAttribute("data-theme",t==="dark"||t==="auto"?t:"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>'
-                '<link rel="stylesheet" href="ui.css?v=%s"><link rel="stylesheet" href="lamed.css?v=%s"></head>'
+                '<script>(function(){var r=document.documentElement,t="light";try{t=localStorage.getItem("lg-theme")}catch(e){}t=t==="dark"||t==="auto"?t:"light";r.setAttribute("data-theme",t);if(t==="light"||(t==="auto"&&!matchMedia("(prefers-color-scheme:dark)").matches))r.classList.add("klaf")})()</script>'
+                '<link rel="stylesheet" href="ui.css?v=%s"><link rel="stylesheet" href="lamed.css?v=%s"><link rel="stylesheet" href="klaf.css?v=%s"></head>'
                 '<body class="lm" data-page="%s">%s<div id="lm-app">%s</div>'
                 '<script src="daf-yomi.js"></script><script src="shas.js"></script>'
                 '<script src="lamed.js?v=%s"></script>'
                 '<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>'
-                '</body></html>') % (title, HEAD_EXTRA.get(page, ''), uiv, hashlib.md5(css.encode('utf-8')).hexdigest()[:8], page, sprite, PRE.get(page, ''), js_hash())
+                '</body></html>') % (title, HEAD_EXTRA.get(page, ''), uiv, hashlib.md5(css.encode('utf-8')).hexdigest()[:8], hashlib.md5(klaf.encode('utf-8')).hexdigest()[:8], page, sprite, PRE.get(page, ''), js_hash())
         io.open(os.path.join(site, fn), 'w', encoding='utf-8').write(html)
 
 

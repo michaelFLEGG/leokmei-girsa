@@ -6,12 +6,13 @@
 @font-face{font-family:LGVilna;src:url(fonts/vilna-r.woff2) format("woff2");font-weight:400}
 @font-face{font-family:LGVilna;src:url(fonts/vilna-b.woff2) format("woff2");font-weight:700}
 @font-face{font-family:LGVilna;src:url(fonts/vilna-xb.woff2) format("woff2");font-weight:900}
+@font-face{font-family:LGVilnaXB;src:url(fonts/vilna-xb.woff2) format("woff2")}
 @font-face{font-family:LGVilnaTitle;src:url(brand/fonts/vilna-title.woff2) format("woff2")}
-:root{--navy-900:#0b1c2a;--navy-800:#0f263b;--navy-700:#173a58;--gold-100:#f9e08a;--gold-300:#e9c35a;--gold-500:#d1a23a;--gold-700:#8f6a1e;--parch:#f7f3ea;--ink:#1b1b1b;--muted:#5a5246}
+:root{--navy-900:#54300a;--navy-800:#4a2a0a;--navy-700:#6e430c;--gold-100:#3a1f08;--gold-300:#6e430c;--gold-500:#d1a23a;--gold-700:#8f6a1e;--parch:#f9f0db;--ink:#1b1b1b;--muted:#5a5246}
 *{box-sizing:border-box}
 body{margin:0;background:var(--parch);color:var(--ink);font-family:LGVilna,serif;font-size:18px;line-height:1.85}
-.velvet{background:radial-gradient(ellipse at 50% 0%,#163a58 0%,var(--navy-800) 55%,var(--navy-900) 100%);color:var(--gold-100)}
-.foil{background:linear-gradient(180deg,#f9e08a 0%,#e2b847 35%,#c8942c 55%,#eccb63 75%,#b98522 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.velvet{background:#f4e5c5 linear-gradient(180deg,#fdf4dc,#f1dbac);box-shadow:inset 0 0 0 1.5px #b98028,inset 0 0 0 4px #fbeecb,inset 0 0 0 5px rgba(185,128,40,.55);color:var(--gold-100)}
+.foil{background:linear-gradient(180deg,#8f5a14 15%,#643a0a 50%,#99651c 68%,#54300a 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 header.hero{text-align:center;padding:54px 16px 46px;border-bottom:2px solid var(--gold-700)}
 .hero h1{margin:0;font:900 clamp(38px,8vw,64px)/1.1 LGVilna,serif;letter-spacing:.2px}
 .hero .sub{font:400 clamp(20px,4vw,26px) LGVilna,serif;color:var(--gold-300);margin-top:10px}
@@ -44,7 +45,7 @@ figcaption{text-align:center;font-size:15px;color:var(--muted)}
 .tmunot img,.haskama details figure img{display:block;width:100%;max-width:100%;height:auto;border:1px solid #ddd;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .haskama img{display:block;max-width:100%;height:auto;margin:12px auto 0;border:1px solid #ddd;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .author{border-radius:6px;padding:26px 22px;text-align:center}
-.author p{margin:0;color:#f3ead0;font-size:18px}
+.author p{margin:0;color:#2a1708;font-size:18px}
 .author h2{color:var(--gold-100)}.author h2:after{background:linear-gradient(90deg,transparent,var(--gold-500),transparent)}
 .group{margin:26px 0 8px}
 .group>h3{font:900 21px LGVilna,serif;color:var(--gold-700);border-bottom:1px solid #d9c9a3;padding-bottom:4px;margin-bottom:10px}

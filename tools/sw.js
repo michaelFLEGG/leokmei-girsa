@@ -4,7 +4,7 @@
    (stale-while-revalidate), כך שתיקון שפורסם מופיע בכניסה הבאה. בקשות לשרת ההצעות וההרשאות אינן נשמרות.
    פרומפט 79: מסכתות שנשמרו ללימוד בלי חיבור (ראה למטה). */
 const V = 'lg-__SWV__';
-const SHELL = ['./', 'index.html', 'shas.html', 'masechet.html', 'lamed.html', 'quiz.html', 'ui.css', 'lamed.css', 'klaf.css', 'brand/klaf/klaf.webp', 'brand/klaf/aron.webp', 'brand/klaf/madaf.webp', 'brand/klaf/krachim.webp', 'brand/klaf/krachim-h.webp', 'brand/klaf/yad-440.webp', 'brand/klaf/plate.svg', 'brand/klaf/gold.svg', 'lamed.js', 'shas.js', 'shas.json',
+const SHELL = ['./', 'index.html', 'shas.html', 'masechet.html', 'lamed.html', 'quiz.html', 'ui.css', 'lamed.css', 'klaf.css', 'brand/klaf/klaf.webp', 'brand/klaf/sat-shas.webp', 'brand/klaf/yad-440.webp', 'brand/klaf/plate.svg', 'brand/klaf/gold.svg', 'lamed.js', 'shas.js', 'shas.json',
   'daf-yomi.js', 'hdate.js', 'manifest.webmanifest', 'brand/shaar-v2/shaar-zohar-96.webp', 'brand/shaar-v2/shaar-zohar-560.webp',
   'fonts/vilna-xb.woff2', 'fonts/vilna-r.woff2', 'fonts/vilna-b.woff2', 'fonts/vilna-m.woff2', 'fonts/frank.woff2', 'fonts/frank-b.woff2', 'brand/fonts/vilna-lt.woff2'];
 

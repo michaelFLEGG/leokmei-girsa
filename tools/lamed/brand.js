@@ -73,7 +73,7 @@
     return s;
   };
   /* ראש הדף בערכת קלף וזהב (26.12.2026): כרכי ש"ס, השם, ושורה הנכתבת בעט דק. מוצג רק כש-html.klaf (klaf.css) */
-  B.klafHero = function () { var d = document.createElement('div'); d.innerHTML = '<section class="kf-hero"><img class="kf-shas" src="brand/klaf/shas.webp" alt="" width="760" height="518" decoding="async"><div class="kf-name"><span>לאוקמי גירסא</span></div><div class="kf-sub">קיצור התלמוד הבבלי</div><p class="kf-line">קיצור הדף היומי וקיצור הש״ס, דף אחר דף<img class="kf-yad" src="brand/klaf/yad-440.webp" alt="" width="440" height="256" decoding="async"></p></section>'; return d.firstChild; };
+  B.klafHero = function () { var d = document.createElement('div'); d.innerHTML = '<section class="kf-hero"><img class="kf-shas" src="brand/klaf/sat-shas.webp" alt="" width="760" height="469" decoding="async"><div class="kf-name"><span>לאוקמי גירסא</span></div><div class="kf-sub">קיצור התלמוד הבבלי</div><p class="kf-line">קיצור הדף היומי וקיצור הש״ס, דף אחר דף<img class="kf-yad" src="brand/klaf/yad-440.webp" alt="" width="440" height="256" decoding="async"></p></section>'; return d.firstChild; };
   /* שער קטן קישוטי (alt ריק): מסכי פתיחה וסיום, הישגים */
   B.gate = function (cls) { return '<img class="gate-sm ' + (cls || '') + '" src="brand/shaar-v2/shaar-zohar-96.webp" alt="" width="64" height="96" loading="lazy" decoding="async">'; };
   /* מפריד: קו זהב נמוג ובמרכזו שער קטן */

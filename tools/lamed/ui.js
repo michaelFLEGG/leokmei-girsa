@@ -216,36 +216,31 @@
   UI.shas = function (root) {
     var wrap = el('main', 'lm-wrap kf-map');
     var yd = window.LGDaf && LGDaf.forStr(LG.ymd(Date.now())), ym2 = yd && LG.masechet(yd.slug), yHref = ym2 && ym2.built ? UI.readHref(yd.slug, LG.dafLabel(yd.n, 0)) : null;
-    wrap.innerHTML = '<h1 class="lm-t">מפת הש"ס</h1><p class="lm-sub">ששת הסדרים. מסכת שעדיין אינה באתר מוצגת כלוחית חלולה, עם "בהכנה".</p>' +
+    wrap.innerHTML = '<h1 class="lm-t">מפת הש"ס</h1><p class="lm-sub">ששת הסדרים. מסכת שעדיין אינה באתר מוצגת חיוורת, עם "בהכנה".</p>' +
       '<div class="lm-jumpbox"><form class="lm-field" id="lm-jf" style="margin:0"><label for="lm-jump">קפיצה מהירה - למשל "חולין כב" או "בכורות יח:"</label>' +
       '<div class="lm-row"><input id="lm-jump" type="text" placeholder="חיפוש מסכת ודף - למשל חולין כב" autocomplete="off"><button class="lm-btn pri" id="lm-jgo" type="submit">קפוץ</button>' +
       (yHref ? '<a class="lm-btn" href="' + yHref + '">הדף היומי</a>' : '<a class="lm-btn" href="yomi.html">הדף היומי</a>') +
       '</div><div class="lm-note" id="lm-jmsg"></div></form></div>';
     wrap.insertBefore(LG.brand.klafHero(), wrap.children[2]);
-    /* ארון הש"ס (26.12.2026): כל כרך הוא מסכת, והכול במסך אחד בלי גלילה. במחשב שני מדפים, בטאבלט שלושה, ובטלפון כרכים שוכבים */
+    /* מפת הש"ס במסך אחד בלי גלילה (26.12.2026): לוחיות קלף וזהב בשני עמודים, והסט השלם בצד. שם המסכת בגודל אחיד */
     var hero = wrap.querySelector('.kf-hero'); hero.appendChild(wrap.querySelector('.lm-jumpbox'));
-    var aron = el('div', 'kf-aron'), k = 0;
+    var side = el('div', 'kf-side'); side.appendChild(hero.querySelector('.kf-shas')); side.appendChild(hero.querySelector('.kf-line')); wrap.appendChild(side);
+    var lu = el('div', 'kf-luach'), amud = null;
     LG.shas().seder.forEach(function (s, si) {
-      var sec = el('section', 'kf-seder'), g = el('div', 'kf-krachim'), h = el('h2', '', '<span>סדר ' + E(s.name) + '</span>'), wsum = 0;
+      if (si % 3 === 0) { amud = el('div', 'kf-amud'); lu.appendChild(amud); }
+      var sec = el('section', 'lm-seder'), g = el('div', 'lm-vols');
+      sec.innerHTML = '<div class="seder-h"><h2 class="foil">סדר ' + E(s.name) + '</h2><span class="ln"></span></div>';
       s.masechtot.forEach(function (m) {
-        var st = m.built ? LG.masechetStats(m.slug) : null, today = yd && yd.slug === m.slug;
-        var n = el(m.built ? 'a' : 'div', 'kf-kerech' + (m.built ? '' : ' off') + (today ? ' yomi' : ''));
-        var w = 1 + Math.max(0, Math.min(.34, ((st ? st.dafimTotal : 32) - 30) / 380)); wsum += w;
-        var info = m.built ? LG.hebq(st.dafimTotal) + ' דפים' + (st.cycle ? ' · מחזור ' + LG.hebq(st.cycle + 1) : '') : 'בהכנה';
-        n.style.cssText = '--w:' + w.toFixed(3) + ';--i:' + k + ';--k:' + [0,5,2,7,4,1,6,3][k % 8]; k++;
+        var n = el(m.built ? 'a' : 'div', 'lm-vol' + (m.built ? '' : ' off')), st = m.built ? LG.masechetStats(m.slug) : null, today = yd && yd.slug === m.slug;
+        if (today) n.className += ' yomi';
         if (m.built) n.href = 'masechet.html?m=' + m.slug;
-        n.setAttribute('aria-label', 'מסכת ' + m.name + ', ' + info + (today ? ', הדף היומי' : ''));
-        var L = m.name.split(' ').reduce(function (a, x) { return Math.max(a, x.length); }, 0);
-        n.innerHTML = '<b class="l' + L + '">' + E(m.name).replace(' ', ' <br>') + '</b>' +
-          (today ? '<em aria-hidden="true">הדף היומי</em>' : '') + (st && (st.done || st.ext) ? UI.bar(st.done, st.ext, st.total) : '') +
-          '<u aria-hidden="true">מסכת ' + E(m.name) + '<small>' + E(info) + '</small></u>';
+        n.innerHTML = (today ? '<span class="rib">הדף היומי</span>' : '') + '<b>' + E(m.name) + '</b><small>' + (st ? E(LG.hebq(st.dafimTotal)) + ' דפים' + (st.cycle ? ' · מחזור ' + E(LG.hebq(st.cycle + 1)) : '') : 'בהכנה') + '</small>' +
+          (st && (st.done || st.ext) ? UI.bar(st.done, st.ext, st.total) : '');
         g.appendChild(n);
       });
-      sec.style.cssText = '--n:' + wsum.toFixed(3) + ';--c:' + s.masechtot.length;
-      sec.appendChild(h); sec.appendChild(g); aron.appendChild(sec);
-      if (si === 1 || si === 3) aron.appendChild(el('i', 'kf-br3')); if (si === 2) aron.appendChild(el('i', 'kf-br2'));
+      sec.appendChild(g); amud.appendChild(sec);
     });
-    wrap.appendChild(aron);
+    wrap.appendChild(lu);
     document.body.classList.add('kf-one');
     root.appendChild(wrap);
     /* חיפוש מהיר */

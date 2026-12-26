@@ -232,7 +232,7 @@
         var n = el(m.built ? 'a' : 'div', 'kf-kerech' + (m.built ? '' : ' off') + (today ? ' yomi' : ''));
         var w = 1 + Math.max(0, Math.min(.34, ((st ? st.dafimTotal : 32) - 30) / 380)); wsum += w;
         var info = m.built ? LG.hebq(st.dafimTotal) + ' דפים' + (st.cycle ? ' · מחזור ' + LG.hebq(st.cycle + 1) : '') : 'בהכנה';
-        n.style.cssText = '--w:' + w.toFixed(3) + ';--i:' + k + ';--k:' + [0,5,2,7,4,1,6,3][k % 8] + ';--h:' + [100,98.6,99.4,97.8,99.8,98.2,99][k % 7] + '%'; k++;
+        n.style.cssText = '--w:' + w.toFixed(3) + ';--i:' + k + ';--k:' + [0,5,2,7,4,1,6,3][k % 8]; k++;
         if (m.built) n.href = 'masechet.html?m=' + m.slug;
         n.setAttribute('aria-label', 'מסכת ' + m.name + ', ' + info + (today ? ', הדף היומי' : ''));
         var L = m.name.split(' ').reduce(function (a, x) { return Math.max(a, x.length); }, 0);

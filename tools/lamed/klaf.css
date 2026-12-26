@@ -161,3 +161,10 @@ html.klaf .lm-dylegend em.today{border-color:#6e430c}
 html.klaf body.lm{--card2:#f1dbac}
 html.klaf .qz-prog{background:#f6e7c4}html.klaf .qz-prog i{background:linear-gradient(90deg,#8a5a12,#cf9a3a)}
 html.klaf .qz-rank{background:linear-gradient(180deg,#fef8e8,#f1dbac);border-color:#b98028;color:#3a1f08;box-shadow:0 10px 26px rgba(94,56,10,.35)}html.klaf .qz-rank b{color:#6e430c}
+
+/* רכיבים חיצוניים בדפי המעטפת: תיבת נ"ך המפורש (rashut.js) וסמל הצליל (feel.js) */
+html.klaf body.lm a.rs-strip{background:var(--plate);box-shadow:var(--plate-frame);border-color:transparent;color:#2a1708}
+html.klaf body.lm a.rs-strip b{color:#3a1f08;background:none;-webkit-text-fill-color:#3a1f08;filter:none}
+html.klaf body.lm a.rs-strip span{color:#4a2a0a;opacity:1}
+html.klaf body.lm a.rs-strip img{filter:brightness(.62) contrast(1.25)}
+html.klaf body.lm #feelToggle{color:#5a3508;opacity:.9}

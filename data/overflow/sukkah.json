@@ -1,6 +1,6 @@
 {
  "slug": "sukkah",
- "made": "2026-12-26 18:00",
+ "made": "2026-12-27 07:06",
  "profile": "a4-large",
  "pages": {
   "a4": 27,
@@ -27,7 +27,9 @@
  "stale": [
   "u1602.1"
  ],
- "unplaced": [],
+ "unplaced": [
+  "u2236.1: שינוי בתוך פסוק או הפניה"
+ ],
  "heads": {
   "count": 3,
   "withSug": 1,

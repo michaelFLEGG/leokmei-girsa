@@ -1,0 +1,168 @@
+{
+ "slugs": {
+  "chagigah": {
+   "slug": "chagigah",
+   "jobs": [
+    {
+     "jid": "chagigah-s502-mxyxb4q4",
+     "before": 1,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 1,
+     "after": 1,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-27 03:11",
+   "all": [
+    "chagigah-s502-mxyxb4q4:ready:15/16"
+   ],
+   "after": [
+    "chagigah-s502-mxyxb4q4:ready:15/16"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "chagigah-s502-mxyxb4q4"
+   ],
+   "errors": []
+  },
+  "menachot": {
+   "slug": "menachot",
+   "jobs": [
+    {
+     "jid": "menachot-s3423-my06ef5t",
+     "before": 13,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 13,
+     "bad": [],
+     "open": 0,
+     "after": 0,
+     "st": "done",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-27 03:11",
+   "all": [
+    "menachot-s1-mxz13p4g:done:16/16",
+    "menachot-s1040-mxz13uif:done:26/26",
+    "menachot-s2481-mxz13vfv:done:25/25",
+    "menachot-s3423-mxz13x0l:done:15/15",
+    "menachot-s4066-mxz13xvz:done:16/16",
+    "menachot-s4681-mxz13yz5:done:9/9",
+    "menachot-s4984-mxz13zrk:done:12/12",
+    "menachot-s5466-mxz140rv:done:8/8",
+    "menachot-s5781-mxz13q1t:done:15/15",
+    "menachot-s6276-mxz13qus:done:14/14",
+    "menachot-s6749-mxz13rpc:done:7/7",
+    "menachot-s7014-mxz13sn9:done:14/14",
+    "menachot-s705-mxz13tle:done:9/9",
+    "menachot-s1-my0674iy:done:16/16",
+    "menachot-s5781-my0675mz:done:15/15",
+    "menachot-s6276-my0676kc:done:14/14",
+    "menachot-s6749-my0677qz:done:7/7",
+    "menachot-s7014-my0678nr:done:14/14",
+    "menachot-s705-my0679iu:done:9/9",
+    "menachot-s1040-my067apm:done:26/26",
+    "menachot-s2481-my067brh:done:25/25",
+    "menachot-s3423-my067cnl:done:15/15",
+    "menachot-s4066-my067do3:done:16/16",
+    "menachot-s4681-my067elv:done:9/9",
+    "menachot-s4984-my067fk6:done:12/12",
+    "menachot-s5466-my067gg1:done:8/8",
+    "menachot-s5781-my06e927:sent:0/0",
+    "menachot-s6276-my06e9ve:sent:0/0",
+    "menachot-s6749-my06earx:sent:0/0",
+    "menachot-s7014-my06ebkv:sent:0/0",
+    "menachot-s705-my06ecin:sent:0/0",
+    "menachot-s1040-my06ede1:done:25/25",
+    "menachot-s2481-my06eebe:done:24/24",
+    "menachot-s3423-my06ef5t:ready:0/13",
+    "menachot-s4066-my06eg4b:sent:0/0",
+    "menachot-s4681-my06eh1k:sent:0/0",
+    "menachot-s4984-my06ehxr:sent:0/0",
+    "menachot-s5466-my06eiwm:sent:0/0"
+   ],
+   "after": [
+    "menachot-s1-mxz13p4g:done:16/16",
+    "menachot-s1040-mxz13uif:done:26/26",
+    "menachot-s2481-mxz13vfv:done:25/25",
+    "menachot-s3423-mxz13x0l:done:15/15",
+    "menachot-s4066-mxz13xvz:done:16/16",
+    "menachot-s4681-mxz13yz5:done:9/9",
+    "menachot-s4984-mxz13zrk:done:12/12",
+    "menachot-s5466-mxz140rv:done:8/8",
+    "menachot-s5781-mxz13q1t:done:15/15",
+    "menachot-s6276-mxz13qus:done:14/14",
+    "menachot-s6749-mxz13rpc:done:7/7",
+    "menachot-s7014-mxz13sn9:done:14/14",
+    "menachot-s705-mxz13tle:done:9/9",
+    "menachot-s1-my0674iy:done:16/16",
+    "menachot-s5781-my0675mz:done:15/15",
+    "menachot-s6276-my0676kc:done:14/14",
+    "menachot-s6749-my0677qz:done:7/7",
+    "menachot-s7014-my0678nr:done:14/14",
+    "menachot-s705-my0679iu:done:9/9",
+    "menachot-s1040-my067apm:done:26/26",
+    "menachot-s2481-my067brh:done:25/25",
+    "menachot-s3423-my067cnl:done:15/15",
+    "menachot-s4066-my067do3:done:16/16",
+    "menachot-s4681-my067elv:done:9/9",
+    "menachot-s4984-my067fk6:done:12/12",
+    "menachot-s5466-my067gg1:done:8/8",
+    "menachot-s5781-my06e927:sent:0/0",
+    "menachot-s6276-my06e9ve:sent:0/0",
+    "menachot-s6749-my06earx:sent:0/0",
+    "menachot-s7014-my06ebkv:sent:0/0",
+    "menachot-s705-my06ecin:sent:0/0",
+    "menachot-s1040-my06ede1:done:25/25",
+    "menachot-s2481-my06eebe:done:24/24",
+    "menachot-s3423-my06ef5t:done:13/13",
+    "menachot-s4066-my06eg4b:sent:0/0",
+    "menachot-s4681-my06eh1k:sent:0/0",
+    "menachot-s4984-my06ehxr:sent:0/0",
+    "menachot-s5466-my06eiwm:sent:0/0"
+   ],
+   "emptied": [],
+   "ready_after": [],
+   "errors": []
+  },
+  "temurah": {
+   "slug": "temurah",
+   "jobs": [
+    {
+     "jid": "temurah-s163-my0c2iwi",
+     "before": 1,
+     "accept": 0,
+     "applied": 0,
+     "stale": 0,
+     "keep": 0,
+     "bad": [],
+     "open": 1,
+     "after": 1,
+     "st": "ready",
+     "pending_after": 0
+    }
+   ],
+   "started": "2026-12-27 03:11",
+   "all": [
+    "temurah-s163-my0c2iwi:ready:0/1"
+   ],
+   "after": [
+    "temurah-s163-my0c2iwi:ready:0/1"
+   ],
+   "emptied": [],
+   "ready_after": [
+    "temurah-s163-my0c2iwi"
+   ],
+   "errors": []
+  }
+ },
+ "started": "2026-12-27 03:11",
+ "reconcile": true
+}

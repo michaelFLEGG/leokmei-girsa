@@ -204,7 +204,10 @@ const isShas = (pk) => /בהירות הש"ס/.test((pk && pk.title) || '');
 const shasNewer = (jid) => { try { const k = rd(path.join(Q, jid + '.json')); if (!isShas(k)) return null;
   const per = (x) => +((x.job && x.job.perek) || x.perek || 0), tm = (x) => +((x.job && x.job.t) || 0);
   for (const f of ls(Q)) { const j = f.slice(0, -5); if (j === jid || !j.startsWith(k.slug + '-')) continue; const o = outOf(j); if (!o || o.status !== 'ready') continue;
-    const p = rd(path.join(Q, f)); if (isShas(p) && p.slug === k.slug && per(p) === per(k) && tm(p) > tm(k)) return j; } } catch (e) {} return null; };
+    const p = rd(path.join(Q, f)); if (isShas(p) && p.slug === k.slug && per(p) === per(k) && tm(p) > tm(k)) return j;
+    /* 27.12.2026: אותה הזמנה נרשמה בסנכרון פעמיים (my067 ו-my06e במנחות, נדה וכו': החבילה זהה תו בתו). העותק שכבר מוכן הוא הקובע,
+       והכפול - מיושן בכל סדר זמנים: כתיבה בו כופלת עבודה (מנחות ד, 27.12.2026: כל 24 ההצעות נרשמו keep ולא הוחלו) */
+    if (isShas(p) && p.slug === k.slug && per(p) === per(k) && JSON.stringify(p.units) === JSON.stringify(k.units)) return j; } } catch (e) {} return null; };
 /* מן הליקויים של ההצעה - רק אלה שאינם בנוסח הקיים, לפי סוג הליקוי ומספר הפעמים */
 function onlyNew(errs, base) {
   const kind = (e) => String(e).split(':')[0].replace(/\d+/g, '#').split(' בשורה ')[0].trim(), m = {};

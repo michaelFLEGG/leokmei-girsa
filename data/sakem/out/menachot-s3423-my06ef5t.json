@@ -3,7 +3,7 @@
  "jid": "menachot-s3423-my06ef5t",
  "slug": "menachot",
  "title": "מנחות פרק חמישי - כל המנחות · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 3423,
@@ -147,7 +147,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 7,
+    "nose": 3,
+    "widow": 2
+   }
   },
   {
    "iid": "s2",
@@ -180,6 +188,14 @@
     "nose": 0,
     "lenA": 1037,
     "lenB": 1037
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 11,
+    "nose": 2,
+    "widow": 1
    }
   },
   {
@@ -243,7 +259,15 @@
     "ציות: דובר בפתח שורה בלי כותרת צד: \"מרבה\" - [צד:מרבה:] והשורה מתחילה בתוכן (גם בלי נקודתיים; המנהל העביר ביד 7 פעמים בשבת ד). צלע במחלוקת בשורה אחת, או מימרא קצרה מאוד - נימוק ב-keep שפותח במילים \"מרבה במעשרות הוא\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 19,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s4",
@@ -303,7 +327,15 @@
     "ציות: דובר בפתח שורה בלי כותרת צד: \"מדרבי אחייה\" - [צד:מדרבי אחייה:] והשורה מתחילה בתוכן (גם בלי נקודתיים; המנהל העביר ביד 7 פעמים בשבת ד). צלע במחלוקת בשורה אחת, או מימרא קצרה מאוד - נימוק ב-keep שפותח במילים \"מדרבי אחייה נפקא\""
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 18,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s5",
@@ -350,7 +382,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 11,
+    "nose": 2,
+    "widow": 1
+   }
   },
   {
    "iid": "s6",
@@ -397,7 +437,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 10,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -446,7 +494,15 @@
     "הסבר ארוך: אותם, יבש בחוץ או לח בחוץ"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 9,
+    "nose": 2,
+    "widow": 2
+   }
   },
   {
    "iid": "s8",
@@ -501,7 +557,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 17,
+    "nose": 4,
+    "widow": 2
+   }
   },
   {
    "iid": "s9",
@@ -546,7 +610,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 5,
+    "nose": 2,
+    "widow": 1
+   }
   },
   {
    "iid": "s10",
@@ -600,7 +672,15 @@
     "הסבר ארוך: אפשר ללקטה, או דלא מיבלעא"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 3,
+    "side": 12,
+    "nose": 4,
+    "widow": 2
+   }
   },
   {
    "iid": "s11",
@@ -648,7 +728,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 7,
+    "nose": 3,
+    "widow": 1
+   }
   },
   {
    "iid": "s12",
@@ -703,7 +791,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 13,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -739,6 +835,14 @@
     "nose": 0,
     "lenA": 1316,
     "lenB": 1316
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 13,
+    "nose": 1,
+    "widow": 1
    }
   },
   {
@@ -790,7 +894,15 @@
     "הסבר ארוך: על שום כלי, או על שום מעשיהן"
    ],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 8,
+    "nose": 3,
+    "widow": 1
+   }
   },
   {
    "iid": "s15",
@@ -841,8 +953,70 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 12,
+    "nose": 2,
+    "widow": 4
+   }
   }
  ],
- "t": 1798340871076
+ "t": 1798340893456,
+ "summary": "בפרק: 0 הדגשות במשנה, 0 רווחים, 10 מקפי תירוץ, 5 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 0,
+  "dash": 10,
+  "side": 5,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 15,
+  "perSeg": {
+   "bold": 0,
+   "space": 0,
+   "dash": 0.67,
+   "side": 11.47,
+   "nose": 2.67,
+   "widow": 1.2
+  },
+  "bold": 0,
+  "space": 0,
+  "dash": 10,
+  "side": 5,
+  "nose": 11,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 7,
+  "block": 0,
+  "lenPct": 1.8,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 11,
+   "coins": 0,
+   "overLeft": 199
+  }
+ },
+ "counts": {
+  "shown": 13,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

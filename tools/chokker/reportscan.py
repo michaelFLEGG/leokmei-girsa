@@ -647,6 +647,44 @@ def main():
                 hits.append({'rule': 'R55-edit-orphan-file', 'page': 'edits', 'text': 'קובץ עריכות של מסכת שאינה בספר', 'n': len(_orph), 'sample': ', '.join(_orph[:6])})
         except Exception as _ex:
             hits.append({'rule': 'R51-rotation-bad', 'page': 'rotation', 'text': 'בדיקות R51-R55 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
+        # R56-R60 (המוח 27.12.2026)
+        try:
+            _dsh, _dup, _unb = [], [], []
+            for _f in sorted(os.listdir(_ed6)):
+                if not _f.endswith('.json'):
+                    continue
+                try:
+                    _es = json.load(io.open(os.path.join(_ed6, _f), encoding='utf-8')).get('edits') or []
+                except Exception:
+                    continue
+                _seen = {}
+                for e in _es:
+                    if e.get('tlusha') or e.get('p87dup'):
+                        continue
+                    w, n_, nh = e.get('was') or '', e.get('now') or '', e.get('nowH') or ''
+                    if isinstance(n_, str) and isinstance(w, str) and re.search(r'[\u2013\u2014]', n_) and not re.search(r'[\u2013\u2014]', w):
+                        _dsh.append(_f[:-5])   # R56: עריכה שמכניסה מקף ארוך או בינוני
+                    k = e.get('k')
+                    if k:
+                        _seen[k] = _seen.get(k, 0) + 1
+                    if isinstance(nh, str) and nh.count('<i') != nh.count('</i>'):
+                        _unb.append(_f[:-5])   # R58: תגית נטולת סגירה בעריכה
+                if any(v > 1 for v in _seen.values()):
+                    _dup.append(_f[:-5])   # R57: אותו מפתח נערך פעמיים בקובץ אחד
+            if _dsh:
+                hits.append({'rule': 'R56-edit-adds-dash', 'page': 'edits', 'text': 'עריכה שמכניסה מקף ארוך או בינוני', 'n': len(_dsh), 'sample': ', '.join(sorted(set(_dsh))[:6])})
+            if _dup:
+                hits.append({'rule': 'R57-edit-duplicate-key', 'page': 'edits', 'text': 'אותו מפתח יחידה נערך פעמיים באותו קובץ עריכות', 'n': len(_dup), 'sample': ', '.join(_dup[:6])})
+            if _unb:
+                hits.append({'rule': 'R58-edit-unbalanced-tag', 'page': 'edits', 'text': 'עריכה עם תגית i שאינה מאוזנת', 'n': len(_unb), 'sample': ', '.join(sorted(set(_unb))[:6])})
+            _fs = os.path.getsize(os.path.join(ROOT, 'data', 'chokker', 'findings.json')) / 1e6
+            if _fs > 12:
+                hits.append({'rule': 'R59-findings-bloat', 'page': 'findings', 'text': 'קובץ הממצאים גדול מ-12 מגה (איטי להליכה ולמוח)', 'n': 1, 'sample': '%.1f MB' % _fs})
+            _tot = sum(os.path.getsize(os.path.join(dp, fn)) for dp, _, fns in os.walk(os.path.join(ROOT, 'data', 'chokker')) for fn in fns) / 1e6
+            if _tot > 120:
+                hits.append({'rule': 'R60-chokker-dir-bloat', 'page': 'runs', 'text': 'תיקיית החוקר גדולה מ-120 מגה (משכפלים אותה בכל משימת ענן)', 'n': 1, 'sample': '%.0f MB' % _tot})
+        except Exception as _ex:
+            hits.append({'rule': 'R56-edit-adds-dash', 'page': 'edits', 'text': 'בדיקות R56-R60 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
         # R48: זרימת עבודה שדוחפת למאגר בלי pull --rebase לפני (נכשלת כשמשימה אחרת דחפה ביניהם)
         _nr = []
         for _f in sorted(os.listdir(_wf)) if os.path.isdir(_wf) else []:

@@ -3,7 +3,7 @@
  "jid": "menachot-s1040-my06ede1",
  "slug": "menachot",
  "title": "מנחות פרק שלישי - הקומץ רבה · בהירות הש\"ס (קבלה אוטומטית)",
- "status": "work",
+ "status": "ready",
  "plan": [
   {
    "from": 1040,
@@ -216,7 +216,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 15,
+    "nose": 2,
+    "widow": 3
+   }
   },
   {
    "iid": "s2",
@@ -272,7 +280,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 13,
+    "nose": 3,
+    "widow": 6
+   }
   },
   {
    "iid": "s3",
@@ -328,7 +344,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 4,
+    "side": 19,
+    "nose": 4,
+    "widow": 1
+   }
   },
   {
    "iid": "s4",
@@ -385,7 +409,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 21,
+    "nose": 3,
+    "widow": 2
+   }
   },
   {
    "iid": "s5",
@@ -441,7 +473,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 17,
+    "nose": 5,
+    "widow": 1
+   }
   },
   {
    "iid": "s6",
@@ -494,7 +534,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 16,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s7",
@@ -548,7 +596,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 2,
+    "side": 14,
+    "nose": 3,
+    "widow": 1
+   }
   },
   {
    "iid": "s8",
@@ -605,7 +661,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 16,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s9",
@@ -661,7 +725,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 17,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s10",
@@ -715,7 +787,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 16,
+    "nose": 2,
+    "widow": 0
+   }
   },
   {
    "iid": "s11",
@@ -769,7 +849,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 11,
+    "nose": 4,
+    "widow": 3
+   }
   },
   {
    "iid": "s12",
@@ -827,7 +915,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 20,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s13",
@@ -883,7 +979,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 14,
+    "nose": 4,
+    "widow": 3
+   }
   },
   {
    "iid": "s14",
@@ -939,7 +1043,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 14,
+    "nose": 6,
+    "widow": 0
+   }
   },
   {
    "iid": "s15",
@@ -994,7 +1106,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 15,
+    "nose": 4,
+    "widow": 0
+   }
   },
   {
    "iid": "s16",
@@ -1051,7 +1171,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 20,
+    "nose": 4,
+    "widow": 1
+   }
   },
   {
    "iid": "s17",
@@ -1114,7 +1242,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 23,
+    "nose": 5,
+    "widow": 2
+   }
   },
   {
    "iid": "s18",
@@ -1166,7 +1302,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 17,
+    "nose": 3,
+    "widow": 0
+   }
   },
   {
    "iid": "s19",
@@ -1222,7 +1366,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 15,
+    "nose": 6,
+    "widow": 1
+   }
   },
   {
    "iid": "s20",
@@ -1274,7 +1426,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 16,
+    "nose": 4,
+    "widow": 2
+   }
   },
   {
    "iid": "s21",
@@ -1326,7 +1486,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 13,
+    "nose": 5,
+    "widow": 0
+   }
   },
   {
    "iid": "s22",
@@ -1380,7 +1548,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 13,
+    "nose": 7,
+    "widow": 0
+   }
   },
   {
    "iid": "s23",
@@ -1437,7 +1613,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 19,
+    "nose": 4,
+    "widow": 2
+   }
   },
   {
    "iid": "s24",
@@ -1490,7 +1674,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 1,
+    "side": 15,
+    "nose": 5,
+    "widow": 1
+   }
   },
   {
    "iid": "s25",
@@ -1549,7 +1741,15 @@
    "adds": [],
    "warn": [],
    "read": [],
-   "keep": []
+   "keep": [],
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 21,
+    "nose": 5,
+    "widow": 1
+   }
   },
   {
    "iid": "s26",
@@ -1595,8 +1795,70 @@
     "nose": 0,
     "lenA": 1612,
     "lenB": 1612
+   },
+   "abs": {
+    "bold": 0,
+    "space": 0,
+    "dash": 0,
+    "side": 17,
+    "nose": 5,
+    "widow": 1
    }
   }
  ],
- "t": 1798337584464
+ "t": 1798337594432,
+ "summary": "בפרק: 0 הדגשות במשנה, 0 רווחים, 10 מקפי תירוץ, 0 כותרות צד חדשות, 0 עיטורים נמחקו",
+ "compliance": {
+  "bold": 0,
+  "space": 0,
+  "dash": 10,
+  "side": 0,
+  "hatz": 0
+ },
+ "learnedNew": 0,
+ "score": {
+  "segs": 26,
+  "perSeg": {
+   "bold": 0,
+   "space": 0,
+   "dash": 0.38,
+   "side": 16.42,
+   "nose": 4.04,
+   "widow": 1.19
+  },
+  "bold": 0,
+  "space": 0,
+  "dash": 10,
+  "side": 0,
+  "nose": 1,
+  "hatz": 0,
+  "abbr": 0,
+  "warnLeft": 0,
+  "block": 0,
+  "lenPct": 0.1,
+  "model": {
+   "segs": 28,
+   "perSeg": {
+    "bold": 1.18,
+    "space": 0.04,
+    "dash": 0.07,
+    "side": 6.96,
+    "nose": 0.36,
+    "widow": 0.68
+   },
+   "lenPct": 4.8
+  },
+  "round2": {
+   "merges": 0,
+   "newTitles": 1,
+   "coins": 0,
+   "overLeft": 422
+  }
+ },
+ "counts": {
+  "shown": 25,
+  "spatial": 0,
+  "adds": 0,
+  "missing": 0
+ }
 }

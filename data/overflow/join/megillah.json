@@ -1,6 +1,6 @@
 {
  "slug": "megillah",
- "made": "2026-12-26 18:34",
+ "made": "2026-12-27 07:08",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -10,7 +10,7 @@
  },
  "safe_ok": true,
  "n_pairs": 389,
- "n_measured": 33,
+ "n_measured": 34,
  "n_safe": 0,
  "n_sugg": 19,
  "skipped": {
@@ -24,14 +24,14 @@
  "perek": {
   "פרק ראשון": {
    "lines": 962,
-   "half": 101,
-   "tail": 15,
-   "ptail": 13,
+   "half": 102,
+   "tail": 17,
+   "ptail": 14,
    "paras": 624,
    "lines2": 962,
-   "half2": 101,
-   "tail2": 15,
-   "ptail2": 13,
+   "half2": 102,
+   "tail2": 17,
+   "ptail2": 14,
    "safe": 0,
    "sugg": 13
   },

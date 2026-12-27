@@ -1,0 +1,28 @@
+{
+ "slug": "chagigah",
+ "jobs": [
+  {
+   "jid": "chagigah-s502-mxyxb4q4",
+   "before": 1,
+   "accept": 0,
+   "applied": 1,
+   "stale": 0,
+   "keep": 0,
+   "bad": [],
+   "open": 0,
+   "after": 0,
+   "st": "done",
+   "pending_after": 0
+  }
+ ],
+ "started": "2026-12-27 10:08",
+ "all": [
+  "chagigah-s502-mxyxb4q4:ready:15/16"
+ ],
+ "after": [
+  "chagigah-s502-mxyxb4q4:done:16/16"
+ ],
+ "emptied": [],
+ "ready_after": [],
+ "errors": []
+}

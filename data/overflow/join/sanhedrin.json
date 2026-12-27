@@ -1,6 +1,6 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-27 04:24",
+ "made": "2026-12-27 07:01",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -10,7 +10,7 @@
  },
  "safe_ok": true,
  "n_pairs": 2103,
- "n_measured": 311,
+ "n_measured": 310,
  "n_safe": 0,
  "n_sugg": 207,
  "skipped": {
@@ -92,27 +92,27 @@
   },
   "פרק שישי": {
    "lines": 599,
-   "half": 64,
+   "half": 63,
    "tail": 14,
    "ptail": 12,
    "paras": 394,
    "lines2": 599,
-   "half2": 64,
+   "half2": 63,
    "tail2": 14,
    "ptail2": 12,
    "safe": 0,
    "sugg": 13
   },
   "פרק שביעי": {
-   "lines": 1433,
-   "half": 166,
+   "lines": 1432,
+   "half": 165,
    "tail": 47,
-   "ptail": 27,
+   "ptail": 26,
    "paras": 988,
-   "lines2": 1433,
-   "half2": 166,
+   "lines2": 1432,
+   "half2": 165,
    "tail2": 47,
-   "ptail2": 27,
+   "ptail2": 26,
    "safe": 0,
    "sugg": 61
   },
@@ -156,15 +156,15 @@
    "sugg": 4
   },
   "פרק י''א": {
-   "lines": 2577,
-   "half": 221,
-   "tail": 59,
-   "ptail": 46,
+   "lines": 2574,
+   "half": 219,
+   "tail": 57,
+   "ptail": 44,
    "paras": 1512,
-   "lines2": 2577,
-   "half2": 221,
-   "tail2": 59,
-   "ptail2": 46,
+   "lines2": 2574,
+   "half2": 219,
+   "tail2": 57,
+   "ptail2": 44,
    "safe": 0,
    "sugg": 63
   }

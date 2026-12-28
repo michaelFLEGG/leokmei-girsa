@@ -40,8 +40,8 @@
   {
    "long": "אמר לו",
    "short": "א\"ל",
-   "nLong": 504,
-   "nShort": 3682,
+   "nLong": 503,
+   "nShort": 3680,
    "kind": "abbr"
   },
   {
@@ -54,7 +54,7 @@
   {
    "long": "דברי תורה",
    "short": "ד\"ת",
-   "nLong": 60,
+   "nLong": 61,
    "nShort": 53,
    "kind": "abbr"
   },
@@ -167,7 +167,7 @@
    "long": "יום טוב",
    "short": "יו\"ט",
    "nLong": 38,
-   "nShort": 200,
+   "nShort": 201,
    "kind": "abbr"
   },
   {
@@ -195,7 +195,7 @@
    "long": "תלמוד לומר",
    "short": "ת\"ל",
    "nLong": 38,
-   "nShort": 431,
+   "nShort": 428,
    "kind": "abbr"
   },
   {
@@ -286,7 +286,7 @@
    "long": "שם שמים",
    "short": "ש\"ש",
    "nLong": 26,
-   "nShort": 47,
+   "nShort": 48,
    "kind": "abbr"
   },
   {
@@ -313,8 +313,8 @@
   {
    "long": "לא תעשה",
    "short": "ל\"ת",
-   "nLong": 83,
-   "nShort": 69,
+   "nLong": 85,
+   "nShort": 74,
    "kind": "abbr"
   },
   {
@@ -335,7 +335,7 @@
    "long": "שתי",
    "short": "ב'",
    "nLong": 1083,
-   "nShort": 677,
+   "nShort": 676,
    "kind": "num"
   },
   {
@@ -377,20 +377,20 @@
    "long": "חמש",
    "short": "ה'",
    "nLong": 316,
-   "nShort": 1583,
+   "nShort": 1586,
    "kind": "num"
   },
   {
    "long": "חמשה",
    "short": "ה'",
-   "nLong": 320,
-   "nShort": 1583,
+   "nLong": 319,
+   "nShort": 1586,
    "kind": "num"
   },
   {
    "long": "ששה",
    "short": "ו'",
-   "nLong": 248,
+   "nLong": 247,
    "nShort": 91,
    "kind": "num"
   },

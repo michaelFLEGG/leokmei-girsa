@@ -1,6 +1,6 @@
 {
  "slug": "chullin",
- "made": "2026-12-27 06:48",
+ "made": "2026-12-28 14:05",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -130,13 +130,13 @@
   },
   "פרק אחד עשר": {
    "lines": 262,
-   "half": 41,
-   "tail": 10,
+   "half": 42,
+   "tail": 11,
    "ptail": 8,
    "paras": 168,
    "lines2": 262,
-   "half2": 41,
-   "tail2": 10,
+   "half2": 42,
+   "tail2": 11,
    "ptail2": 8,
    "safe": 0,
    "sugg": 20

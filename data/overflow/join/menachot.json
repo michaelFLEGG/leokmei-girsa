@@ -1,6 +1,6 @@
 {
  "slug": "menachot",
- "made": "2026-12-27 06:59",
+ "made": "2026-12-28 14:06",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -105,12 +105,12 @@
   },
   "פרק שביעי": {
    "lines": 264,
-   "half": 44,
+   "half": 45,
    "tail": 14,
    "ptail": 9,
-   "paras": 187,
+   "paras": 186,
    "lines2": 264,
-   "half2": 44,
+   "half2": 45,
    "tail2": 14,
    "ptail2": 9,
    "safe": 0,

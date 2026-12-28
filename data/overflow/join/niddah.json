@@ -1,6 +1,6 @@
 {
  "slug": "niddah",
- "made": "2026-12-28 14:11",
+ "made": "2026-12-28 18:51",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -88,15 +88,15 @@
    "sugg": 33
   },
   "פרק שישי": {
-   "lines": 448,
-   "half": 73,
-   "tail": 21,
-   "ptail": 13,
+   "lines": 447,
+   "half": 72,
+   "tail": 20,
+   "ptail": 12,
    "paras": 295,
-   "lines2": 448,
-   "half2": 73,
-   "tail2": 21,
-   "ptail2": 13,
+   "lines2": 447,
+   "half2": 72,
+   "tail2": 20,
+   "ptail2": 12,
    "safe": 0,
    "sugg": 24
   },

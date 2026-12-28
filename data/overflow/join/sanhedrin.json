@@ -1,6 +1,6 @@
 {
  "slug": "sanhedrin",
- "made": "2026-12-27 07:01",
+ "made": "2026-12-28 14:00",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -143,13 +143,13 @@
    "sugg": 9
   },
   "פרק עשירי": {
-   "lines": 421,
-   "half": 40,
+   "lines": 419,
+   "half": 39,
    "tail": 10,
    "ptail": 8,
    "paras": 337,
-   "lines2": 421,
-   "half2": 40,
+   "lines2": 419,
+   "half2": 39,
    "tail2": 10,
    "ptail2": 8,
    "safe": 0,

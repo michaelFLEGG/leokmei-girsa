@@ -685,6 +685,60 @@ def main():
                 hits.append({'rule': 'R60-chokker-dir-bloat', 'page': 'runs', 'text': 'תיקיית החוקר גדולה מ-120 מגה (משכפלים אותה בכל משימת ענן)', 'n': 1, 'sample': '%.0f MB' % _tot})
         except Exception as _ex:
             hits.append({'rule': 'R56-edit-adds-dash', 'page': 'edits', 'text': 'בדיקות R56-R60 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
+        # R61-R65 (המוח 28.12.2026)
+        try:
+            # R61: קובץ עריכות שאינו נפרש (שאר הבדיקות מדלגות עליו בשקט, והעריכות בו אינן נקראות)
+            _bad61, _badk = [], []
+            for _f in sorted(os.listdir(_ed6)):
+                if not _f.endswith('.json'):
+                    continue
+                try:
+                    _j = json.load(io.open(os.path.join(_ed6, _f), encoding='utf-8'))
+                    if not isinstance(_j.get('edits', []), list):
+                        _bad61.append(_f[:-5])
+                    for e in _j.get('edits') or []:
+                        k = e.get('k')
+                        if k is not None and not re.match(r'^[a-z]+\d+(\.(\d+|w))*(~\d+)?$', str(k)):
+                            _badk.append(_f[:-5])   # R62: מפתח יחידה בצורה זרה
+                            break
+                except Exception:
+                    _bad61.append(_f[:-5])
+            if _bad61:
+                hits.append({'rule': 'R61-edits-file-unparsable', 'page': 'edits', 'text': 'קובץ עריכות שאינו נפרש כתקין (העריכות בו אינן נקראות)', 'n': len(_bad61), 'sample': ', '.join(_bad61[:6])})
+            if _badk:
+                hits.append({'rule': 'R62-edit-key-format', 'page': 'edits', 'text': 'עריכה עם מפתח יחידה בצורה זרה (לא תמצא את יעדה)', 'n': len(_badk), 'sample': ', '.join(sorted(set(_badk))[:6])})
+            # R63: נתיב בקובץ ההוראות CLAUDE.md שאינו קיים עוד (הוראה שמפנה לריק)
+            _cm = os.path.join(ROOT, 'CLAUDE.md')
+            _dead = []
+            if os.path.exists(_cm):
+                for _m in sorted(set(re.findall(r'`((?:tools|data|docs|input|\.github)/[^`\s*<>]+)`', io.open(_cm, encoding='utf-8').read()))):
+                    if _m != 'docs/notify-me.md' and not os.path.exists(os.path.join(ROOT, _m.rstrip('/'))):   # notify-me.md במאגר zohar-nikud
+                        _dead.append(_m)
+            if _dead:
+                hits.append({'rule': 'R63-claude-md-dead-path', 'page': 'CLAUDE.md', 'text': 'נתיב שמוזכר בהוראות הקבועות אינו קיים במאגר', 'n': len(_dead), 'sample': ', '.join(_dead[:5])})
+            # R64: ירידת כיסוי: מספר המסכים הלילה נמוך מ-70 אחוז מהחציון של שבע הריצות הקודמות
+            _rd = os.path.join(ROOT, 'data', 'chokker', 'runs')
+            _prev = []
+            for _d in sorted(os.listdir(_rd))[-9:-1] if os.path.isdir(_rd) else []:
+                try:
+                    _prev.append(json.load(io.open(os.path.join(_rd, _d, 'stats.json'), encoding='utf-8')).get('screens') or 0)
+                except Exception:
+                    pass
+            try:
+                _now = json.load(io.open(os.path.join(run, 'stats.json'), encoding='utf-8')).get('screens') or 0
+            except Exception:
+                _now = None
+            _prev = sorted(x for x in _prev if x)
+            if _now is not None and len(_prev) >= 3 and _now < 0.7 * _prev[len(_prev) // 2]:
+                hits.append({'rule': 'R64-coverage-drop', 'page': 'runs', 'text': 'מספר המסכים שנבדקו הלילה ירד מתחת ל-70 אחוז מהחציון (ההליכה דילגה על חלק)', 'n': 1, 'sample': '%d מול חציון %d' % (_now, _prev[len(_prev) // 2])})
+            # R65: מצב לא מוכר ביומן הממצאים (שגיאת כתיב ב-note.py שוברת את הספירות בשקט)
+            _ok = {'פתוח', 'תוקן', 'אומת', 'חזר', 'נעלם', 'לבעלים', 'הוכרע', 'כוזב', 'נשאל'}
+            _fd = json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'findings.json'), encoding='utf-8')).get('findings') or {}
+            _st = sorted({str(x.get('status')) for x in _fd.values()} - _ok)
+            if _st:
+                hits.append({'rule': 'R65-finding-status-unknown', 'page': 'findings', 'text': 'ביומן הממצאים יש מצב שאינו מוכר', 'n': len(_st), 'sample': ', '.join(_st[:6])})
+        except Exception as _ex:
+            hits.append({'rule': 'R61-edits-file-unparsable', 'page': 'edits', 'text': 'בדיקות R61-R65 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
         # R48: זרימת עבודה שדוחפת למאגר בלי pull --rebase לפני (נכשלת כשמשימה אחרת דחפה ביניהם)
         _nr = []
         for _f in sorted(os.listdir(_wf)) if os.path.isdir(_wf) else []:

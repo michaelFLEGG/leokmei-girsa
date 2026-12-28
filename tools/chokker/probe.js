@@ -132,7 +132,7 @@
        ולא סימן קטן בתוך שורת הטקסט עצמה (תווית משנה, סמל הזוהר): מטרה בתוך טקסט פטורה מגודל מגע (WCAG 2.5.8) */
     if (r.right < 0 || r.left > innerWidth || parked(b) && (r.right > innerWidth + 3 || r.left < -3)) return;
     if (b.closest('#flow .row')) return;
-    if (getComputedStyle(b).display === 'inline' && b.parentElement && txt(b.parentElement).length > txt(b).length + 20) return;
+    if (/^inline/.test(getComputedStyle(b).display) && b.parentElement && txt(b.parentElement).length > txt(b).length + 20) return;
     if ((r.width < 24 || r.height < 24) && crowded(r)) add('G04-tap-small', 'low', b, 'כפתור קטן מדי למגע (' + Math.round(r.width) + 'x' + Math.round(r.height) + '): ' + (b.title || txt(b)).slice(0, 30));
   });
   /* גופן חלופי: הגופן הראשון ברשימה לא נטען, והדפדפן צייר בגופן מערכת */
@@ -183,7 +183,9 @@
         var at = txt(a).replace(/[.:]+$/, ''); if (!at) return;
         /* החוקר 29.11.2026: אות המספור ("א.", "יא.") והקו אינם מילים בכותרת הצד */
         var words = at.split(/\s+/).filter(function (w) { return w && !/^[-–]$/.test(w) && !/^[א-ת]{1,2}[.:]$/.test(w); });
-        if (words.length > 3) add('L13-side-long', 'med', a, 'כותרת צד ארוכה מ-3 מילים: ' + at);
+        /* החוקר 28.12.2026: שם חכם ארוך ("אבא יוסי בן דוסאי") אינו כותרת צד ארוכה: אי אפשר לקצר שם */
+        var isName = words.length <= 5 && /^(אבא|רבי|רבן|ר'|רב|שמואל|אביי|רבא)\s/.test(at) && !/[,:'"]/.test(at.slice(0, -1));
+        if (words.length > 3 && !isName) add('L13-side-long', 'med', a, 'כותרת צד ארוכה מ-3 מילים: ' + at);
         var ar = a.getBoundingClientRect();
         if (main) { var mr = main.getBoundingClientRect(); if (ar.left < mr.right - 2 && ar.right > mr.left + 2 && ar.top < mr.bottom && ar.bottom > mr.top) add('L14-side-in-text', 'high', a, 'כותרת צד נכנסת לשדה הטקסט: ' + at); }
         if (a.scrollHeight > a.clientHeight + 3 || ar.height > parseFloat(getComputedStyle(row).lineHeight || 20) * 1.9) add('L15-side-two-lines', 'med', a, 'כותרת צד נשברת לשתי שורות: ' + at);

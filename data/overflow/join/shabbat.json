@@ -1,6 +1,6 @@
 {
  "slug": "shabbat",
- "made": "2026-12-27 07:03",
+ "made": "2026-12-28 13:46",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -39,12 +39,12 @@
    "sugg": 20
   },
   "פרק שני": {
-   "lines": 1050,
+   "lines": 1051,
    "half": 123,
    "tail": 32,
    "ptail": 18,
-   "paras": 709,
-   "lines2": 1049,
+   "paras": 710,
+   "lines2": 1050,
    "half2": 122,
    "tail2": 31,
    "ptail2": 18,
@@ -78,15 +78,15 @@
    "sugg": 7
   },
   "פרק חמישי": {
-   "lines": 233,
-   "half": 27,
-   "tail": 11,
-   "ptail": 4,
+   "lines": 234,
+   "half": 28,
+   "tail": 12,
+   "ptail": 5,
    "paras": 179,
-   "lines2": 233,
-   "half2": 27,
-   "tail2": 11,
-   "ptail2": 4,
+   "lines2": 234,
+   "half2": 28,
+   "tail2": 12,
+   "ptail2": 5,
    "safe": 0,
    "sugg": 1
   },

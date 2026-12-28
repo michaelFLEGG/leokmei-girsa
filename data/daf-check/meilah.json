@@ -10,7 +10,7 @@
  "n_missing": 0,
  "n_dup": 0,
  "n_back": 0,
- "when": "2026-12-27T06:01:26Z",
+ "when": "2026-12-28T06:51:12Z",
  "mode": "book",
  "props": [
   {
@@ -34,8 +34,8 @@
   {
    "op": "moved",
    "daf": "יב.",
-   "now_at": 437,
-   "pred_at": 438,
+   "now_at": 436,
+   "pred_at": 437,
    "shift_units": 1,
    "ok": 0,
    "why": "הציון קיים, והחזוי במרחק 1 יחידות"
@@ -43,8 +43,8 @@
   {
    "op": "moved",
    "daf": "כ:",
-   "now_at": 867,
-   "pred_at": 868,
+   "now_at": 866,
+   "pred_at": 867,
    "shift_units": 1,
    "ok": 0,
    "why": "הציון קיים, והחזוי במרחק 1 יחידות"
@@ -52,8 +52,8 @@
   {
    "op": "moved",
    "daf": "כא.",
-   "now_at": 893,
-   "pred_at": 896,
+   "now_at": 892,
+   "pred_at": 895,
    "shift_units": 1,
    "ok": 0,
    "why": "הציון קיים, והחזוי במרחק 1 יחידות"

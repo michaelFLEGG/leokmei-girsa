@@ -1,6 +1,6 @@
 {
  "slug": "ketubot",
- "made": "2026-12-28 13:53",
+ "made": "2026-12-29 13:49",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -25,12 +25,12 @@
   "פרק ראשון": {
    "lines": 449,
    "half": 44,
-   "tail": 9,
+   "tail": 8,
    "ptail": 2,
    "paras": 422,
    "lines2": 449,
    "half2": 44,
-   "tail2": 9,
+   "tail2": 8,
    "ptail2": 2,
    "safe": 0,
    "sugg": 4

@@ -27,7 +27,7 @@
    "long": "ואחר כך",
    "short": "ואח\"כ",
    "nLong": 91,
-   "nShort": 760,
+   "nShort": 761,
    "kind": "abbr"
   },
   {
@@ -41,14 +41,14 @@
    "long": "אמר לו",
    "short": "א\"ל",
    "nLong": 503,
-   "nShort": 3680,
+   "nShort": 3684,
    "kind": "abbr"
   },
   {
    "long": "שמע מינה",
    "short": "ש\"מ",
    "nLong": 19,
-   "nShort": 805,
+   "nShort": 808,
    "kind": "abbr"
   },
   {
@@ -117,7 +117,7 @@
   {
    "long": "אם כן",
    "short": "א\"כ",
-   "nLong": 136,
+   "nLong": 137,
    "nShort": 554,
    "kind": "abbr"
   },
@@ -153,7 +153,7 @@
    "long": "בית דין",
    "short": "ב\"ד",
    "nLong": 139,
-   "nShort": 577,
+   "nShort": 578,
    "kind": "abbr"
   },
   {
@@ -236,7 +236,7 @@
   {
    "long": "בני אדם",
    "short": "בנ\"א",
-   "nLong": 214,
+   "nLong": 213,
    "nShort": 53,
    "kind": "abbr"
   },
@@ -265,7 +265,7 @@
    "long": "יום הכפורים",
    "short": "יוה\"כ",
    "nLong": 33,
-   "nShort": 166,
+   "nShort": 167,
    "kind": "abbr"
   },
   {
@@ -313,8 +313,8 @@
   {
    "long": "לא תעשה",
    "short": "ל\"ת",
-   "nLong": 85,
-   "nShort": 74,
+   "nLong": 84,
+   "nShort": 79,
    "kind": "abbr"
   },
   {
@@ -363,14 +363,14 @@
    "long": "ארבע",
    "short": "ד'",
    "nLong": 466,
-   "nShort": 634,
+   "nShort": 635,
    "kind": "num"
   },
   {
    "long": "ארבעה",
    "short": "ד'",
    "nLong": 401,
-   "nShort": 634,
+   "nShort": 635,
    "kind": "num"
   },
   {

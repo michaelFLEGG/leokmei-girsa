@@ -193,14 +193,14 @@
    "page": "shabbat",
    "text": "בדוח המשניות (data/fold/mishna-check.json): משנה חסרה או שגויה בוודאות",
    "n": 1,
-   "sample": "{'daf': 'ק.', 'k': 'u7345.1', 'cov': 0.07, 'text': 'מבוי ששוה לתוכו ונעשה מדרון "
+   "sample": "{'daf': 'ק.', 'k': 'u7346.1', 'cov': 0.07, 'text': 'מבוי ששוה לתוכו ונעשה מדרון "
   },
   {
    "rule": "R01-report-certain",
    "page": "sanhedrin",
    "text": "בדוח המשניות (data/fold/mishna-check.json): משנה כפולה",
    "n": 1,
-   "sample": "{'daf': 'פד.', 'k': 'u7564', 'same_as': ['פד.', 'u7527'], 'text': 'אלו הן הנחנקי"
+   "sample": "{'daf': 'פד.', 'k': 'u7575', 'same_as': ['פד.', 'u7538'], 'text': 'אלו הן הנחנקי"
   },
   {
    "rule": "R01-report-certain",
@@ -221,7 +221,7 @@
    "page": "*",
    "text": "ממצאים שנשארו פתוחים 10 לילות ומעלה בלי תיקון או הכרעה: לתקן, לסמן כוזב או לשאול",
    "n": 2,
-   "sample": "P04-white-gap:8f50a8(34), P07-engine-warn:97f877(30)"
+   "sample": "P04-white-gap:8f50a8(35), P07-engine-warn:97f877(31)"
   },
   {
    "rule": "R03-tlushot-unhandled",
@@ -248,13 +248,6 @@
    "n": 1
   },
   {
-   "rule": "R23-edits-shrank",
-   "page": "edits",
-   "text": "מספר העריכות בשכבה ירד מאז הריצה הקודמת (ייתכן קיפול תקין; לוודא)",
-   "n": 21,
-   "sample": "arakhin.json 109>108, bava-kamma.json 553>549, bekhorot.json 152>34, chullin.json 139>0, gittin.json 27>3, horayot.json 1>0"
-  },
-  {
    "rule": "R24-human-tlusha-recent",
    "page": "tlushot",
    "text": "עריכות אדם שנרשמו תלושות בימים האחרונים (לאמת מול הדף שהן אינן אבודות)",
@@ -265,8 +258,15 @@
    "rule": "R29-high-aged",
    "page": "findings",
    "text": "ממצאי high פתוחים חמישה לילות ומעלה",
-   "n": 4,
-   "sample": "8f50a875ef21, 3f391cc54a16, 402ef6b38434, 3af69209b15c"
+   "n": 5,
+   "sample": "8f50a875ef21, 3f391cc54a16, 402ef6b38434, 4c8e599410bf, 2594b59d4d5d"
+  },
+  {
+   "rule": "R66-open-not-seen",
+   "page": "findings",
+   "text": "ממצא פתוח שלא נראה בהליכה שלושה ימים (לסגור כנעלם או לבדוק)",
+   "n": 12,
+   "sample": "3f391cc54a16, 048497b67963, 04a1cb781d23, 568b8214c5de, e527cfa23e05, 9b850910eca8"
   }
  ]
 }

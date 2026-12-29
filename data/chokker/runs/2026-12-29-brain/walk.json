@@ -1,0 +1,4221 @@
+{
+ "started": "2026-12-29T09:28:59.984308Z",
+ "screens": [
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "mode": "flow",
+   "t_dom": 2.65,
+   "t_first_row": 2.96,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "1",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה hs",
+      "rect": [
+       333,
+       884,
+       12,
+       8
+      ],
+      "daf": "ג.",
+      "sample": "דרש:",
+      "px": 7.5
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       333,
+       936,
+       10,
+       8
+      ],
+      "daf": "ג:",
+      "sample": "למ\"ד",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 3
+    },
+    "rows": 177,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 164
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nedarim/phone/flow-0000.jpg",
+     "dh": "363b3f393f0f0f07"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nedarim/phone/flow-0001.jpg",
+     "dh": "363b3f393f0f0f07"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "tablet-p",
+   "mode": "flow",
+   "t_dom": 0.93,
+   "t_first_row": 1.09,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 177,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 164
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nedarim/tablet-p/flow-0000.jpg",
+     "dh": "160f0f1f0f0f0f8e"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nedarim/tablet-p/flow-0001.jpg",
+     "dh": "160f0f1f0f0f0f8e"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "tablet-p",
+   "mode": "book",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 186,
+    "fonts": {
+     "Vilna": 217,
+     "VilnaG": 17,
+     "Frank": 183
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nedarim/tablet-p/book-0000.jpg",
+     "dh": "1680969e1e8e0e8c"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nedarim/tablet-p/book-0001.jpg",
+     "dh": "1680969e1e8e0e8c"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "tablet-l",
+   "mode": "flow",
+   "t_dom": 0.48,
+   "t_first_row": 0.67,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 184,
+    "fonts": {
+     "Vilna": 213,
+     "VilnaG": 13,
+     "Frank": 176
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nedarim/tablet-l/flow-0000.jpg",
+     "dh": "1a4c5a5a4a1e1eea"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nedarim/tablet-l/flow-0001.jpg",
+     "dh": "1a4c5a5a4a1e1eea"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "tablet-l",
+   "mode": "book",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 184,
+    "fonts": {
+     "Vilna": 213,
+     "VilnaG": 13,
+     "Frank": 179
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nedarim/tablet-l/book-0000.jpg",
+     "dh": "1a4c5a5a4a1e1eea"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nedarim/tablet-l/book-0001.jpg",
+     "dh": "1a4c5a5a4a1e1eea"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "mode": "flow",
+   "t_dom": 0.4,
+   "t_first_row": 0.64,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       853,
+       11088,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 296
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nedarim/desktop/flow-0000.jpg",
+     "dh": "4e4c4e4e4e4e0f8c"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nedarim/desktop/flow-0001.jpg",
+     "dh": "4e4c4e4e4e4e0f8c"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "mode": "book",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 184,
+    "fonts": {
+     "Vilna": 215,
+     "VilnaG": 15,
+     "Frank": 181
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nedarim/desktop/book-0000.jpg",
+     "dh": "7637333333333384"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nedarim/desktop/book-0001.jpg",
+     "dh": "7637333333333384"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "wide",
+   "mode": "flow",
+   "t_dom": 0.71,
+   "t_first_row": 0.96,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       1093,
+       11088,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 296
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nedarim/wide/flow-0000.jpg",
+     "dh": "4c0c4c4c4c0c4d8e"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nedarim/wide/flow-0001.jpg",
+     "dh": "4c0c4c4c4c0c4d8e"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "wide",
+   "mode": "book",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 184,
+    "fonts": {
+     "Vilna": 215,
+     "VilnaG": 15,
+     "Frank": 181
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nedarim/wide/book-0000.jpg",
+     "dh": "3726363636b63756"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nedarim/wide/book-0001.jpg",
+     "dh": "3726363636b63756"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "breaker",
+   "vp": "mixed",
+   "mode": "breaker",
+   "probe": {
+    "v": []
+   },
+   "errors": []
+  }
+ ],
+ "print": [
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק ראשון|כל כינויי",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%9B%D7%9C+%D7%9B%D7%99%D7%A0%D7%95%D7%99%D7%99&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%91.&to=%D7%99%D7%92.",
+   "state": "done",
+   "t_layout": 30.4,
+   "report": {
+    "warn": [
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ע', ע\"ב, קי\"ג, קנ\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast",
+     "balMid",
+     "pooled"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-1-a4lg.pdf",
+   "measure": {
+    "pages": 7,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 7,
+     "right_bottom_mm": 94.7,
+     "left_bottom_mm": 101.3,
+     "diff_mm": 6.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 7,
+     "BAAAAA+BAWVilna-Bold": 7,
+     "CAAAAA+BAVilna-Regular": 7,
+     "DAAAAA+PFTFrank-Bold": 7,
+     "EAAAAA+FrankRuehl": 7
+    },
+    "thumbs": [
+     "shots/nedarim/print/1-a4lg-p001.jpg",
+     "shots/nedarim/print/1-a4lg-p002.jpg",
+     "shots/nedarim/print/1-a4lg-p003.jpg",
+     "shots/nedarim/print/1-a4lg-p004.jpg",
+     "shots/nedarim/print/1-a4lg-p005.jpg",
+     "shots/nedarim/print/1-a4lg-p006.jpg",
+     "shots/nedarim/print/1-a4lg-p007.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק ראשון|כל כינויי",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%9B%D7%9C+%D7%9B%D7%99%D7%A0%D7%95%D7%99%D7%99&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%91.&to=%D7%99%D7%92.",
+   "state": "done",
+   "t_layout": 37.5,
+   "report": {
+    "warn": [
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ע', ע\"ב, קי\"ג, קנ\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast",
+     "balMid"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-1-b5lg.pdf",
+   "measure": {
+    "pages": 7,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 7,
+     "right_bottom_mm": 81.5,
+     "left_bottom_mm": 86.9,
+     "diff_mm": 5.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 7,
+     "BAAAAA+BAWVilna-Bold": 7,
+     "CAAAAA+BAVilna-Regular": 7,
+     "DAAAAA+PFTFrank-Bold": 7,
+     "EAAAAA+FrankRuehl": 7
+    },
+    "thumbs": [
+     "shots/nedarim/print/1-b5lg-p001.jpg",
+     "shots/nedarim/print/1-b5lg-p002.jpg",
+     "shots/nedarim/print/1-b5lg-p003.jpg",
+     "shots/nedarim/print/1-b5lg-p004.jpg",
+     "shots/nedarim/print/1-b5lg-p005.jpg",
+     "shots/nedarim/print/1-b5lg-p006.jpg",
+     "shots/nedarim/print/1-b5lg-p007.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק ראשון|כל כינויי",
+   "profile": "book",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%9B%D7%9C+%D7%9B%D7%99%D7%A0%D7%95%D7%99%D7%99&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%91.&to=%D7%99%D7%92.&lay=book",
+   "state": "done",
+   "t_layout": 29.4,
+   "report": {
+    "warn": [
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ע', ע\"ב, קי\"ג, קנ\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast",
+     "balMid",
+     "pooled"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-1-book.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     297.0,
+     209.9
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 193.9,
+     "left_bottom_mm": 194.5,
+     "diff_mm": 0.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 7,
+     "BAAAAA+BAWVilna-Bold": 7,
+     "CAAAAA+BAVilna-Regular": 7,
+     "DAAAAA+PFTFrank-Bold": 7,
+     "EAAAAA+FrankRuehl": 7
+    },
+    "thumbs": [
+     "shots/nedarim/print/1-book-p001.jpg",
+     "shots/nedarim/print/1-book-p002.jpg",
+     "shots/nedarim/print/1-book-p003.jpg",
+     "shots/nedarim/print/1-book-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק שני|ואלו מותרין",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99%7C%D7%95%D7%90%D7%9C%D7%95+%D7%9E%D7%95%D7%AA%D7%A8%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%99%D7%92%3A&to=%D7%9B.",
+   "state": "done",
+   "t_layout": 7.5,
+   "report": {
+    "warn": [
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ט\"ו, כ\"ד, ל\"ט, ס\"ה"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-2-a4lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 76.2,
+     "left_bottom_mm": 86.8,
+     "diff_mm": 10.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+PFTFrank-Bold": 6,
+     "EAAAAA+FrankRuehl": 5,
+     "": 1
+    },
+    "thumbs": [
+     "shots/nedarim/print/2-a4lg-p001.jpg",
+     "shots/nedarim/print/2-a4lg-p002.jpg",
+     "shots/nedarim/print/2-a4lg-p003.jpg",
+     "shots/nedarim/print/2-a4lg-p004.jpg",
+     "shots/nedarim/print/2-a4lg-p005.jpg",
+     "shots/nedarim/print/2-a4lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ואלו מותרין"
+    ],
+    "hadran_late": [
+     "ואלו מותרין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק שני|ואלו מותרין",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99%7C%D7%95%D7%90%D7%9C%D7%95+%D7%9E%D7%95%D7%AA%D7%A8%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%99%D7%92%3A&to=%D7%9B.",
+   "state": "done",
+   "t_layout": 6.3,
+   "report": {
+    "warn": [
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ט\"ו, כ\"ד, ל\"ט, ס\"ה"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-2-b5lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 66.6,
+     "left_bottom_mm": 75.2,
+     "diff_mm": 8.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+PFTFrank-Bold": 6,
+     "EAAAAA+FrankRuehl": 5,
+     "": 1
+    },
+    "thumbs": [
+     "shots/nedarim/print/2-b5lg-p001.jpg",
+     "shots/nedarim/print/2-b5lg-p002.jpg",
+     "shots/nedarim/print/2-b5lg-p003.jpg",
+     "shots/nedarim/print/2-b5lg-p004.jpg",
+     "shots/nedarim/print/2-b5lg-p005.jpg",
+     "shots/nedarim/print/2-b5lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ואלו מותרין"
+    ],
+    "hadran_late": [
+     "ואלו מותרין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק שלישי|ארבעה נדרים",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%90%D7%A8%D7%91%D7%A2%D7%94+%D7%A0%D7%93%D7%A8%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9B%3A&to=%D7%9C%D7%91.",
+   "state": "done",
+   "t_layout": 10.2,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "chapOpenHead",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "markRuns",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-3-a4lg.pdf",
+   "measure": {
+    "pages": 8,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 7,
+     "right_bottom_mm": 125.2,
+     "left_bottom_mm": 166.9,
+     "diff_mm": 41.7
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 8,
+     "BAAAAA+BAWVilna-Bold": 8,
+     "CAAAAA+BAVilna-Regular": 8,
+     "DAAAAA+PFTFrank-Bold": 8,
+     "EAAAAA+FrankRuehl": 7
+    },
+    "thumbs": [
+     "shots/nedarim/print/3-a4lg-p001.jpg",
+     "shots/nedarim/print/3-a4lg-p002.jpg",
+     "shots/nedarim/print/3-a4lg-p003.jpg",
+     "shots/nedarim/print/3-a4lg-p004.jpg",
+     "shots/nedarim/print/3-a4lg-p005.jpg",
+     "shots/nedarim/print/3-a4lg-p006.jpg",
+     "shots/nedarim/print/3-a4lg-p007.jpg",
+     "shots/nedarim/print/3-a4lg-p008.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ארבעה נדרים"
+    ],
+    "hadran_late": [
+     "ארבעה נדרים"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק שלישי|ארבעה נדרים",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%90%D7%A8%D7%91%D7%A2%D7%94+%D7%A0%D7%93%D7%A8%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9B%3A&to=%D7%9C%D7%91.",
+   "state": "done",
+   "t_layout": 10.5,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "chapOpenHead",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "markRuns",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-3-b5lg.pdf",
+   "measure": {
+    "pages": 8,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 7,
+     "right_bottom_mm": 106.2,
+     "left_bottom_mm": 140.0,
+     "diff_mm": 33.8
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 8,
+     "BAAAAA+BAWVilna-Bold": 8,
+     "CAAAAA+BAVilna-Regular": 8,
+     "DAAAAA+PFTFrank-Bold": 8,
+     "EAAAAA+FrankRuehl": 7
+    },
+    "thumbs": [
+     "shots/nedarim/print/3-b5lg-p001.jpg",
+     "shots/nedarim/print/3-b5lg-p002.jpg",
+     "shots/nedarim/print/3-b5lg-p003.jpg",
+     "shots/nedarim/print/3-b5lg-p004.jpg",
+     "shots/nedarim/print/3-b5lg-p005.jpg",
+     "shots/nedarim/print/3-b5lg-p006.jpg",
+     "shots/nedarim/print/3-b5lg-p007.jpg",
+     "shots/nedarim/print/3-b5lg-p008.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ארבעה נדרים"
+    ],
+    "hadran_late": [
+     "ארבעה נדרים"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק רביעי|אין בין המודר",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%91%D7%99%D7%A2%D7%99%7C%D7%90%D7%99%D7%9F+%D7%91%D7%99%D7%9F+%D7%94%D7%9E%D7%95%D7%93%D7%A8&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9C%D7%91%3A&to=%D7%9E%D7%94.",
+   "state": "done",
+   "t_layout": 24.4,
+   "report": {
+    "warn": [
+     "2 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: כ\"ה, ק\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-4-a4lg.pdf",
+   "measure": {
+    "pages": 9,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [
+     [
+      2,
+      41.1
+     ]
+    ],
+    "balance_last": {
+     "page": 8,
+     "right_bottom_mm": 158.2,
+     "left_bottom_mm": 156.8,
+     "diff_mm": 1.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 9,
+     "BAAAAA+BAWVilna-Bold": 9,
+     "CAAAAA+BAVilna-Regular": 9,
+     "DAAAAA+FrankRuehl": 8,
+     "EAAAAA+PFTFrank-Bold": 9
+    },
+    "thumbs": [
+     "shots/nedarim/print/4-a4lg-p001.jpg",
+     "shots/nedarim/print/4-a4lg-p002.jpg",
+     "shots/nedarim/print/4-a4lg-p003.jpg",
+     "shots/nedarim/print/4-a4lg-p004.jpg",
+     "shots/nedarim/print/4-a4lg-p005.jpg",
+     "shots/nedarim/print/4-a4lg-p006.jpg",
+     "shots/nedarim/print/4-a4lg-p007.jpg",
+     "shots/nedarim/print/4-a4lg-p008.jpg",
+     "shots/nedarim/print/4-a4lg-p009.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "אין בין המודר"
+    ],
+    "hadran_late": [
+     "אין בין המודר"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק רביעי|אין בין המודר",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%91%D7%99%D7%A2%D7%99%7C%D7%90%D7%99%D7%9F+%D7%91%D7%99%D7%9F+%D7%94%D7%9E%D7%95%D7%93%D7%A8&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9C%D7%91%3A&to=%D7%9E%D7%94.",
+   "state": "done",
+   "t_layout": 25.6,
+   "report": {
+    "warn": [
+     "2 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: כ\"ה, ק\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-4-b5lg.pdf",
+   "measure": {
+    "pages": 9,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [
+     [
+      2,
+      33.0
+     ]
+    ],
+    "balance_last": {
+     "page": 8,
+     "right_bottom_mm": 132.9,
+     "left_bottom_mm": 131.9,
+     "diff_mm": 1.1
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 9,
+     "BAAAAA+BAWVilna-Bold": 9,
+     "CAAAAA+BAVilna-Regular": 9,
+     "DAAAAA+FrankRuehl": 8,
+     "EAAAAA+PFTFrank-Bold": 9
+    },
+    "thumbs": [
+     "shots/nedarim/print/4-b5lg-p001.jpg",
+     "shots/nedarim/print/4-b5lg-p002.jpg",
+     "shots/nedarim/print/4-b5lg-p003.jpg",
+     "shots/nedarim/print/4-b5lg-p004.jpg",
+     "shots/nedarim/print/4-b5lg-p005.jpg",
+     "shots/nedarim/print/4-b5lg-p006.jpg",
+     "shots/nedarim/print/4-b5lg-p007.jpg",
+     "shots/nedarim/print/4-b5lg-p008.jpg",
+     "shots/nedarim/print/4-b5lg-p009.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "אין בין המודר"
+    ],
+    "hadran_late": [
+     "אין בין המודר"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק חמישי|השותפין",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%97%D7%9E%D7%99%D7%A9%D7%99%7C%D7%94%D7%A9%D7%95%D7%AA%D7%A4%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9E%D7%94%3A&to=%D7%9E%D7%97%3A",
+   "state": "done",
+   "t_layout": 10.1,
+   "report": {
+    "warn": [
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: כ\"ה, כ\"ח, כ\"ט, נ\"ד"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast",
+     "balMid"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-5-a4lg.pdf",
+   "measure": {
+    "pages": 3,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 2,
+     "right_bottom_mm": 218.5,
+     "left_bottom_mm": 270.1,
+     "diff_mm": 51.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 3,
+     "BAAAAA+BAWVilna-Bold": 3,
+     "CAAAAA+BAVilna-Regular": 3,
+     "DAAAAA+PFTFrank-Bold": 3,
+     "EAAAAA+FrankRuehl": 2
+    },
+    "thumbs": [
+     "shots/nedarim/print/5-a4lg-p001.jpg",
+     "shots/nedarim/print/5-a4lg-p002.jpg",
+     "shots/nedarim/print/5-a4lg-p003.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "השותפין"
+    ],
+    "hadran_late": [
+     "השותפין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק חמישי|השותפין",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%97%D7%9E%D7%99%D7%A9%D7%99%7C%D7%94%D7%A9%D7%95%D7%AA%D7%A4%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9E%D7%94%3A&to=%D7%9E%D7%97%3A",
+   "state": "done",
+   "t_layout": 9.7,
+   "report": {
+    "warn": [
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: כ\"ה, כ\"ח, כ\"ט, נ\"ד"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-5-b5lg.pdf",
+   "measure": {
+    "pages": 3,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 2,
+     "right_bottom_mm": 181.8,
+     "left_bottom_mm": 223.6,
+     "diff_mm": 41.8
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 3,
+     "BAAAAA+BAWVilna-Bold": 3,
+     "CAAAAA+BAVilna-Regular": 3,
+     "DAAAAA+PFTFrank-Bold": 3,
+     "EAAAAA+FrankRuehl": 2
+    },
+    "thumbs": [
+     "shots/nedarim/print/5-b5lg-p001.jpg",
+     "shots/nedarim/print/5-b5lg-p002.jpg",
+     "shots/nedarim/print/5-b5lg-p003.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "השותפין"
+    ],
+    "hadran_late": [
+     "השותפין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק שישי|הנודר מן המבושל",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%99%D7%A9%D7%99%7C%D7%94%D7%A0%D7%95%D7%93%D7%A8+%D7%9E%D7%9F+%D7%94%D7%9E%D7%91%D7%95%D7%A9%D7%9C&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9E%D7%98.&to=%D7%A0%D7%92%3A",
+   "state": "done",
+   "t_layout": 14.4,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: צ\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-6-a4lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 94.9,
+     "left_bottom_mm": 74.6,
+     "diff_mm": 20.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+PFTFrank-Bold": 5,
+     "EAAAAA+FrankRuehl": 5
+    },
+    "thumbs": [
+     "shots/nedarim/print/6-a4lg-p001.jpg",
+     "shots/nedarim/print/6-a4lg-p002.jpg",
+     "shots/nedarim/print/6-a4lg-p003.jpg",
+     "shots/nedarim/print/6-a4lg-p004.jpg",
+     "shots/nedarim/print/6-a4lg-p005.jpg",
+     "shots/nedarim/print/6-a4lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הנודר מן המבושל"
+    ],
+    "hadran_late": [
+     "הנודר מן המבושל"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק שישי|הנודר מן המבושל",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%99%D7%A9%D7%99%7C%D7%94%D7%A0%D7%95%D7%93%D7%A8+%D7%9E%D7%9F+%D7%94%D7%9E%D7%91%D7%95%D7%A9%D7%9C&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9E%D7%98.&to=%D7%A0%D7%92%3A",
+   "state": "done",
+   "t_layout": 15.1,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: צ\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-6-b5lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 81.7,
+     "left_bottom_mm": 65.2,
+     "diff_mm": 16.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+PFTFrank-Bold": 5,
+     "EAAAAA+FrankRuehl": 5
+    },
+    "thumbs": [
+     "shots/nedarim/print/6-b5lg-p001.jpg",
+     "shots/nedarim/print/6-b5lg-p002.jpg",
+     "shots/nedarim/print/6-b5lg-p003.jpg",
+     "shots/nedarim/print/6-b5lg-p004.jpg",
+     "shots/nedarim/print/6-b5lg-p005.jpg",
+     "shots/nedarim/print/6-b5lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הנודר מן המבושל"
+    ],
+    "hadran_late": [
+     "הנודר מן המבושל"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק שביעי|הנודר מן הירק",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%91%D7%99%D7%A2%D7%99%7C%D7%94%D7%A0%D7%95%D7%93%D7%A8+%D7%9E%D7%9F+%D7%94%D7%99%D7%A8%D7%A7&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%A0%D7%93.&to=%D7%A0%D7%98%3A",
+   "state": "done",
+   "t_layout": 24.1,
+   "report": {
+    "warn": [
+     "עוגן תוספות: קמ\"ג (פרק 7, ס.): העוגן שנקבע (\"קונם יין שאני טועם\") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה",
+     "עוגן תוספות: קמ\"ד (פרק 7, ס.): העוגן שנקבע (\"קונם יין שאני טועם\") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה",
+     "עוגן תוספות: קמ\"ה (פרק 7, ס.): העוגן שנקבע (\"קונם יין שאני טועם\") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה",
+     "עוגן תוספות: קמ\"ו (פרק 7, ס.): העוגן שנקבע (\"קונם יין שאני טועם\") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה",
+     "2 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: י', צ\"ד"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-7-a4lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 79.6,
+     "left_bottom_mm": 56.0,
+     "diff_mm": 23.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+PFTFrank-Bold": 6,
+     "EAAAAA+FrankRuehl": 6
+    },
+    "thumbs": [
+     "shots/nedarim/print/7-a4lg-p001.jpg",
+     "shots/nedarim/print/7-a4lg-p002.jpg",
+     "shots/nedarim/print/7-a4lg-p003.jpg",
+     "shots/nedarim/print/7-a4lg-p004.jpg",
+     "shots/nedarim/print/7-a4lg-p005.jpg",
+     "shots/nedarim/print/7-a4lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הנודר מן הירק"
+    ],
+    "hadran_late": [
+     "הנודר מן הירק"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק שביעי|הנודר מן הירק",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%91%D7%99%D7%A2%D7%99%7C%D7%94%D7%A0%D7%95%D7%93%D7%A8+%D7%9E%D7%9F+%D7%94%D7%99%D7%A8%D7%A7&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%A0%D7%93.&to=%D7%A0%D7%98%3A",
+   "state": "done",
+   "t_layout": 24.7,
+   "report": {
+    "warn": [
+     "עוגן תוספות: קמ\"ג (פרק 7, ס.): העוגן שנקבע (\"קונם יין שאני טועם\") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה",
+     "עוגן תוספות: קמ\"ד (פרק 7, ס.): העוגן שנקבע (\"קונם יין שאני טועם\") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה",
+     "עוגן תוספות: קמ\"ה (פרק 7, ס.): העוגן שנקבע (\"קונם יין שאני טועם\") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה",
+     "עוגן תוספות: קמ\"ו (פרק 7, ס.): העוגן שנקבע (\"קונם יין שאני טועם\") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה",
+     "2 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: י', צ\"ד"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-7-b5lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 69.3,
+     "left_bottom_mm": 50.2,
+     "diff_mm": 19.1
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+PFTFrank-Bold": 6,
+     "EAAAAA+FrankRuehl": 6
+    },
+    "thumbs": [
+     "shots/nedarim/print/7-b5lg-p001.jpg",
+     "shots/nedarim/print/7-b5lg-p002.jpg",
+     "shots/nedarim/print/7-b5lg-p003.jpg",
+     "shots/nedarim/print/7-b5lg-p004.jpg",
+     "shots/nedarim/print/7-b5lg-p005.jpg",
+     "shots/nedarim/print/7-b5lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הנודר מן הירק"
+    ],
+    "hadran_late": [
+     "הנודר מן הירק"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק שמיני|קונם יין",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9E%D7%99%D7%A0%D7%99%7C%D7%A7%D7%95%D7%A0%D7%9D+%D7%99%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%A1.&to=%D7%A1%D7%92%3A",
+   "state": "done",
+   "t_layout": 9.6,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-8-a4lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [
+     [
+      1,
+      27.4
+     ]
+    ],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 215.3,
+     "left_bottom_mm": 201.6,
+     "diff_mm": 13.8
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 4
+    },
+    "thumbs": [
+     "shots/nedarim/print/8-a4lg-p001.jpg",
+     "shots/nedarim/print/8-a4lg-p002.jpg",
+     "shots/nedarim/print/8-a4lg-p003.jpg",
+     "shots/nedarim/print/8-a4lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "קונם יין"
+    ],
+    "hadran_late": [
+     "קונם יין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק שמיני|קונם יין",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9E%D7%99%D7%A0%D7%99%7C%D7%A7%D7%95%D7%A0%D7%9D+%D7%99%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%A1.&to=%D7%A1%D7%92%3A",
+   "state": "done",
+   "t_layout": 9.0,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-8-b5lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 179.2,
+     "left_bottom_mm": 168.1,
+     "diff_mm": 11.1
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 4
+    },
+    "thumbs": [
+     "shots/nedarim/print/8-b5lg-p001.jpg",
+     "shots/nedarim/print/8-b5lg-p002.jpg",
+     "shots/nedarim/print/8-b5lg-p003.jpg",
+     "shots/nedarim/print/8-b5lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "קונם יין"
+    ],
+    "hadran_late": [
+     "קונם יין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק תשיעי|רבי אליעזר",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%AA%D7%A9%D7%99%D7%A2%D7%99%7C%D7%A8%D7%91%D7%99+%D7%90%D7%9C%D7%99%D7%A2%D7%96%D7%A8&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%A1%D7%93.&to=%D7%A1%D7%95.",
+   "state": "done",
+   "t_layout": 6.6,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ל\"ד"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-9-a4lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 106.6,
+     "left_bottom_mm": 92.0,
+     "diff_mm": 14.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/nedarim/print/9-a4lg-p001.jpg",
+     "shots/nedarim/print/9-a4lg-p002.jpg",
+     "shots/nedarim/print/9-a4lg-p003.jpg",
+     "shots/nedarim/print/9-a4lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "רבי אליעזר"
+    ],
+    "hadran_late": [
+     "רבי אליעזר"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק תשיעי|רבי אליעזר",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%AA%D7%A9%D7%99%D7%A2%D7%99%7C%D7%A8%D7%91%D7%99+%D7%90%D7%9C%D7%99%D7%A2%D7%96%D7%A8&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%A1%D7%93.&to=%D7%A1%D7%95.",
+   "state": "done",
+   "t_layout": 7.1,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ל\"ד"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-9-b5lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 91.2,
+     "left_bottom_mm": 79.4,
+     "diff_mm": 11.8
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/nedarim/print/9-b5lg-p001.jpg",
+     "shots/nedarim/print/9-b5lg-p002.jpg",
+     "shots/nedarim/print/9-b5lg-p003.jpg",
+     "shots/nedarim/print/9-b5lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "רבי אליעזר"
+    ],
+    "hadran_late": [
+     "רבי אליעזר"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק עשירי|נערה המאורסה",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A2%D7%A9%D7%99%D7%A8%D7%99%7C%D7%A0%D7%A2%D7%A8%D7%94+%D7%94%D7%9E%D7%90%D7%95%D7%A8%D7%A1%D7%94&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%A1%D7%95%3A&to=%D7%A2%D7%97%3A",
+   "state": "done",
+   "t_layout": 7.1,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: נ\"ה"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-10-a4lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [
+     [
+      1,
+      31.0
+     ]
+    ],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 133.1,
+     "left_bottom_mm": 145.8,
+     "diff_mm": 12.7
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+FrankRuehl": 5,
+     "EAAAAA+PFTFrank-Bold": 6
+    },
+    "thumbs": [
+     "shots/nedarim/print/10-a4lg-p001.jpg",
+     "shots/nedarim/print/10-a4lg-p002.jpg",
+     "shots/nedarim/print/10-a4lg-p003.jpg",
+     "shots/nedarim/print/10-a4lg-p004.jpg",
+     "shots/nedarim/print/10-a4lg-p005.jpg",
+     "shots/nedarim/print/10-a4lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "נערה המאורסה"
+    ],
+    "hadran_late": [
+     "נערה המאורסה"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק עשירי|נערה המאורסה",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A2%D7%A9%D7%99%D7%A8%D7%99%7C%D7%A0%D7%A2%D7%A8%D7%94+%D7%94%D7%9E%D7%90%D7%95%D7%A8%D7%A1%D7%94&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%A1%D7%95%3A&to=%D7%A2%D7%97%3A",
+   "state": "done",
+   "t_layout": 7.2,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: נ\"ה"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-10-b5lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 112.7,
+     "left_bottom_mm": 122.9,
+     "diff_mm": 10.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+FrankRuehl": 5,
+     "EAAAAA+PFTFrank-Bold": 6
+    },
+    "thumbs": [
+     "shots/nedarim/print/10-b5lg-p001.jpg",
+     "shots/nedarim/print/10-b5lg-p002.jpg",
+     "shots/nedarim/print/10-b5lg-p003.jpg",
+     "shots/nedarim/print/10-b5lg-p004.jpg",
+     "shots/nedarim/print/10-b5lg-p005.jpg",
+     "shots/nedarim/print/10-b5lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "נערה המאורסה"
+    ],
+    "hadran_late": [
+     "נערה המאורסה"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק אחד עשר|ואלו נדרים",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%90%D7%97%D7%93+%D7%A2%D7%A9%D7%A8%7C%D7%95%D7%90%D7%9C%D7%95+%D7%A0%D7%93%D7%A8%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%A2%D7%98.&to=%D7%A6%D7%90%3A",
+   "state": "done",
+   "t_layout": 40.5,
+   "report": {
+    "warn": [
+     "3 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ע\"ד, קמ\"ח, קפ\"ח"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-11-a4lg.pdf",
+   "measure": {
+    "pages": 9,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 8,
+     "right_bottom_mm": 52.6,
+     "left_bottom_mm": 62.4,
+     "diff_mm": 9.8
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 9,
+     "BAAAAA+BAWVilna-Bold": 9,
+     "CAAAAA+BAVilna-Regular": 9,
+     "DAAAAA+PFTFrank-Bold": 8,
+     "EAAAAA+FrankRuehl": 8
+    },
+    "thumbs": [
+     "shots/nedarim/print/11-a4lg-p001.jpg",
+     "shots/nedarim/print/11-a4lg-p002.jpg",
+     "shots/nedarim/print/11-a4lg-p003.jpg",
+     "shots/nedarim/print/11-a4lg-p004.jpg",
+     "shots/nedarim/print/11-a4lg-p005.jpg",
+     "shots/nedarim/print/11-a4lg-p006.jpg",
+     "shots/nedarim/print/11-a4lg-p007.jpg",
+     "shots/nedarim/print/11-a4lg-p008.jpg",
+     "shots/nedarim/print/11-a4lg-p009.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ואלו נדרים וסליקא לה מסכת נדרים"
+    ],
+    "hadran_late": [
+     "ואלו נדרים וסליקא לה מסכת נדרים"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "perek": "פרק אחד עשר|ואלו נדרים",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nedarim.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%90%D7%97%D7%93+%D7%A2%D7%A9%D7%A8%7C%D7%95%D7%90%D7%9C%D7%95+%D7%A0%D7%93%D7%A8%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%A2%D7%98.&to=%D7%A6%D7%90%3A",
+   "state": "done",
+   "t_layout": 50.7,
+   "report": {
+    "warn": [
+     "3 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ע\"ד, קמ\"ח, קפ\"ח"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat"
+    ],
+    "error": null
+   },
+   "pdf": "print/nedarim-11-b5lg.pdf",
+   "measure": {
+    "pages": 9,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 8,
+     "right_bottom_mm": 47.5,
+     "left_bottom_mm": 55.4,
+     "diff_mm": 7.9
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 9,
+     "BAAAAA+BAWVilna-Bold": 9,
+     "CAAAAA+BAVilna-Regular": 9,
+     "DAAAAA+PFTFrank-Bold": 8,
+     "EAAAAA+FrankRuehl": 8
+    },
+    "thumbs": [
+     "shots/nedarim/print/11-b5lg-p001.jpg",
+     "shots/nedarim/print/11-b5lg-p002.jpg",
+     "shots/nedarim/print/11-b5lg-p003.jpg",
+     "shots/nedarim/print/11-b5lg-p004.jpg",
+     "shots/nedarim/print/11-b5lg-p005.jpg",
+     "shots/nedarim/print/11-b5lg-p006.jpg",
+     "shots/nedarim/print/11-b5lg-p007.jpg",
+     "shots/nedarim/print/11-b5lg-p008.jpg",
+     "shots/nedarim/print/11-b5lg-p009.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ואלו נדרים וסליקא לה מסכת נדרים"
+    ],
+    "hadran_late": [
+     "ואלו נדרים וסליקא לה מסכת נדרים"
+    ]
+   },
+   "errors": []
+  }
+ ],
+ "buttons": [
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "לדף הבית",
+   "i": 0,
+   "key": "לדף הבית#1",
+   "shot": "shots/nedarim/phone/btn-000.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilnaXB": 5,
+     "LGVilna": 9,
+     "Vilna": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "בחירת מסכת או דף",
+   "i": 1,
+   "key": "בחירת מסכת או דף#1",
+   "shot": "shots/nedarim/phone/btn-001.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "1",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה hs",
+      "rect": [
+       333,
+       884,
+       12,
+       8
+      ],
+      "daf": "ג.",
+      "sample": "דרש:",
+      "px": 7.5
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       333,
+       936,
+       10,
+       8
+      ],
+      "daf": "ג:",
+      "sample": "למ\"ד",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 3
+    },
+    "rows": 177,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 167
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "חזרה מהירה",
+   "i": 2,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/nedarim/phone/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "1",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה hs",
+      "rect": [
+       314,
+       343,
+       12,
+       8
+      ],
+      "daf": "ג.",
+      "sample": "דרש:",
+      "px": 7.5
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       315,
+       398,
+       10,
+       8
+      ],
+      "daf": "ג:",
+      "sample": "למ\"ד",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 3
+    },
+    "rows": 161,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 167
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "חיפוש",
+   "i": 3,
+   "key": "חיפוש#1",
+   "shot": "shots/nedarim/phone/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "1",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה hs",
+      "rect": [
+       315,
+       341,
+       11,
+       6
+      ],
+      "daf": "ג.",
+      "sample": "דרש:",
+      "px": 7
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       316,
+       395,
+       9,
+       7
+      ],
+      "daf": "ג:",
+      "sample": "למ\"ד",
+      "px": 6.5
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 3
+    },
+    "rows": 161,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 167
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%92.",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "בית",
+   "i": 4,
+   "key": "בית#1",
+   "shot": "shots/nedarim/phone/btn-004.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilnaXB": 5,
+     "LGVilna": 9,
+     "Vilna": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "דף קודם",
+   "i": 5,
+   "key": "דף קודם#1",
+   "shot": "shots/nedarim/phone/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       5,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "1",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה hs",
+      "rect": [
+       315,
+       264,
+       11,
+       6
+      ],
+      "daf": "ג.",
+      "sample": "דרש:",
+      "px": 7
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       316,
+       318,
+       9,
+       7
+      ],
+      "daf": "ג:",
+      "sample": "למ\"ד",
+      "px": 6.5
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 3
+    },
+    "rows": 161,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 167
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "דף הבא",
+   "i": 6,
+   "key": "דף הבא#1",
+   "shot": "shots/nedarim/phone/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       -248,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "1",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה hs",
+      "rect": [
+       315,
+       11,
+       11,
+       6
+      ],
+      "daf": "ג.",
+      "sample": "דרש:",
+      "px": 7
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       316,
+       65,
+       9,
+       7
+      ],
+      "daf": "ג:",
+      "sample": "למ\"ד",
+      "px": 6.5
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 3
+    },
+    "rows": 161,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 167
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%92%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "גמרא",
+   "i": 7,
+   "key": "גמרא#1",
+   "shot": "shots/nedarim/phone/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       53,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "1",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה hs",
+      "rect": [
+       315,
+       312,
+       11,
+       6
+      ],
+      "daf": "ג.",
+      "sample": "דרש:",
+      "px": 7
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       316,
+       366,
+       9,
+       7
+      ],
+      "daf": "ג:",
+      "sample": "למ\"ד",
+      "px": 6.5
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 3
+    },
+    "rows": 161,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 167
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%92.",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "תוס'",
+   "i": 8,
+   "key": "תוס'#1",
+   "shot": "shots/nedarim/phone/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "1",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה hs",
+      "rect": [
+       315,
+       341,
+       11,
+       6
+      ],
+      "daf": "ג.",
+      "sample": "דרש:",
+      "px": 7
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       316,
+       395,
+       9,
+       7
+      ],
+      "daf": "ג:",
+      "sample": "למ\"ד",
+      "px": 6.5
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 3
+    },
+    "rows": 161,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 167
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%92.",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "עוד",
+   "i": 10,
+   "key": "עוד#1",
+   "shot": "shots/nedarim/phone/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G04-tap-small",
+      "sev": "low",
+      "text": "כפתור קטן מדי למגע (63x20): חזרה לדף המלא",
+      "rect": [
+       85,
+       735,
+       63,
+       20
+      ]
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "1",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה hs",
+      "rect": [
+       314,
+       343,
+       12,
+       8
+      ],
+      "daf": "ג.",
+      "sample": "דרש:",
+      "px": 7.5
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       315,
+       398,
+       10,
+       8
+      ],
+      "daf": "ג:",
+      "sample": "למ\"ד",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G04-tap-small": 1,
+     "G07-tiny-text": 3
+    },
+    "rows": 161,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 167
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "phone",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 11,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/nedarim/phone/btn-011.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G04-tap-small",
+      "sev": "low",
+      "text": "כפתור קטן מדי למגע (63x20): חזרה לדף המלא",
+      "rect": [
+       85,
+       735,
+       63,
+       20
+      ]
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "1",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה hs",
+      "rect": [
+       314,
+       343,
+       12,
+       8
+      ],
+      "daf": "ג.",
+      "sample": "דרש:",
+      "px": 7.5
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       315,
+       398,
+       10,
+       8
+      ],
+      "daf": "ג:",
+      "sample": "למ\"ד",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G04-tap-small": 1,
+     "G07-tiny-text": 3
+    },
+    "rows": 161,
+    "fonts": {
+     "Vilna": 206,
+     "Frank": 167
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "דף הבית",
+   "i": 0,
+   "key": "דף הבית#1",
+   "shot": "shots/nedarim/desktop/btn-000.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilnaXB": 5,
+     "LGVilna": 9,
+     "Vilna": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "נ״ך המפורש",
+   "i": 2,
+   "key": "נ״ך המפורש#1",
+   "shot": "shots/nedarim/desktop/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       853,
+       11088,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מסכת",
+   "i": 3,
+   "key": "מסכת#1",
+   "shot": "shots/nedarim/desktop/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       853,
+       11088,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "דף קודם (Ctrl+חץ ימינה)",
+   "i": 4,
+   "key": "דף קודם (Ctrl+חץ ימינה)#1",
+   "shot": "shots/nedarim/desktop/btn-004.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       853,
+       11008,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "דף",
+   "i": 5,
+   "key": "דף#1",
+   "shot": "shots/nedarim/desktop/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       853,
+       11088,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "דף הבא (Ctrl+חץ שמאלה)",
+   "i": 6,
+   "key": "דף הבא (Ctrl+חץ שמאלה)#1",
+   "shot": "shots/nedarim/desktop/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       853,
+       10511,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%92.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "הגמרא בצד הדף (מ)",
+   "i": 7,
+   "key": "הגמרא בצד הדף (מ)#1",
+   "shot": "shots/nedarim/desktop/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       1213,
+       11088,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א",
+   "i": 8,
+   "key": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א#1",
+   "shot": "shots/nedarim/desktop/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       853,
+       11088,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "תצוגה",
+   "i": 10,
+   "key": "תצוגה#1",
+   "shot": "shots/nedarim/desktop/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       853,
+       11088,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "שיתוף",
+   "i": 11,
+   "key": "שיתוף#1",
+   "shot": "shots/nedarim/desktop/btn-011.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       853,
+       11088,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 318,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "חזרה מהירה",
+   "i": 12,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/nedarim/desktop/btn-012.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       753,
+       7092,
+       92,
+       16
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 295,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "עוד",
+   "i": 13,
+   "key": "עוד#1",
+   "shot": "shots/nedarim/desktop/btn-013.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       778,
+       5980,
+       66,
+       11
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 295,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%92.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 15,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#1",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 16,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#2",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 17,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#3",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 18,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#4",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 19,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#5",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 20,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#6",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 21,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#7",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 22,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#8",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 23,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#9",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 24,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#10",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 25,
+   "key": "צורת הדף (Alt+צ)#1",
+   "shot": "shots/nedarim/desktop/btn-025.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       1110,
+       5980,
+       66,
+       11
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 295,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%92.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 26,
+   "key": "צורת הדף (Alt+צ)#2",
+   "shot": "shots/nedarim/desktop/btn-026.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       1110,
+       5980,
+       66,
+       11
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 295,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%92.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 27,
+   "key": "צורת הדף (Alt+צ)#3",
+   "shot": "shots/nedarim/desktop/btn-027.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       1110,
+       5980,
+       66,
+       11
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 295,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%92.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 28,
+   "key": "צורת הדף (Alt+צ)#4",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 29,
+   "key": "צורת הדף (Alt+צ)#5",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 30,
+   "key": "צורת הדף (Alt+צ)#6",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 31,
+   "key": "צורת הדף (Alt+צ)#7",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 32,
+   "key": "צורת הדף (Alt+צ)#8",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 33,
+   "key": "צורת הדף (Alt+צ)#9",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 34,
+   "key": "צורת הדף (Alt+צ)#10",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nedarim",
+   "vp": "desktop",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 35,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/nedarim/desktop/btn-035.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "L13-side-long",
+      "sev": "med",
+      "text": "כותרת צד ארוכה מ-3 מילים: ורב אשי לא כאביי",
+      "rect": [
+       778,
+       5980,
+       66,
+       11
+      ],
+      "daf": "טז."
+     }
+    ],
+    "counts": {
+     "L13-side-long": 1
+    },
+    "rows": 295,
+    "fonts": {
+     "Vilna": 374,
+     "Frank": 300
+    },
+    "url": "https://leokmei.com/nedarim.html#p=0&daf=%D7%92.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  }
+ ],
+ "net": {
+  "phone": {
+   "foreign": {
+    "static.cloudflareinsights.com": 11,
+    "leokmei-suggest.m7654301.workers.dev": 48
+   },
+   "bad": {},
+   "requests": 496
+  },
+  "tablet-p": {
+   "foreign": {
+    "static.cloudflareinsights.com": 1,
+    "leokmei-suggest.m7654301.workers.dev": 5
+   },
+   "bad": {},
+   "requests": 64
+  },
+  "tablet-l": {
+   "foreign": {
+    "static.cloudflareinsights.com": 1,
+    "leokmei-suggest.m7654301.workers.dev": 5
+   },
+   "bad": {},
+   "requests": 64
+  },
+  "desktop": {
+   "foreign": {
+    "static.cloudflareinsights.com": 38,
+    "leokmei-suggest.m7654301.workers.dev": 201,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "k.clarity.ms": 3,
+    "cloudflareinsights.com": 1
+   },
+   "bad": {},
+   "requests": 2185
+  },
+  "wide": {
+   "foreign": {
+    "static.cloudflareinsights.com": 1,
+    "leokmei-suggest.m7654301.workers.dev": 5
+   },
+   "bad": {},
+   "requests": 64
+  }
+ },
+ "errors": [],
+ "daf_order": {
+  "nedarim": []
+ },
+ "breaker_metrics": {
+  "slow3g": {
+   "first_row_s": 18.6,
+   "kb": 1569
+  },
+  "sitemap_urls": 5124,
+  "contrast_dark": 16.34138284684401,
+  "contrast_hc": 21,
+  "text200_overflow": 0,
+  "nojs_text": 114
+ },
+ "finished": "2026-12-29T09:42:37.856768Z",
+ "args": {
+  "site": "leokmei",
+  "only": "nedarim",
+  "out": "",
+  "parts": "flow,buttons,print",
+  "viewports": "",
+  "print_profiles": "a4lg,b5lg,book",
+  "all_booklets": false,
+  "max_tiles": 400,
+  "sample": 24,
+  "max_buttons": 60,
+  "max_pages": 40,
+  "pause": 1.5,
+  "shard": "",
+  "no_breaker": false,
+  "breaker_slug": "bava-batra",
+  "breaker_missing": "כ."
+ }
+}

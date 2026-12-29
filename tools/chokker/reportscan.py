@@ -739,6 +739,39 @@ def main():
                 hits.append({'rule': 'R65-finding-status-unknown', 'page': 'findings', 'text': 'ביומן הממצאים יש מצב שאינו מוכר', 'n': len(_st), 'sample': ', '.join(_st[:6])})
         except Exception as _ex:
             hits.append({'rule': 'R61-edits-file-unparsable', 'page': 'edits', 'text': 'בדיקות R61-R65 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
+        # R66-R70 (המוח 29.12.2026)
+        try:
+            import datetime as _dt
+            _today = _dt.date.today().isoformat()
+            _fd2 = json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'findings.json'), encoding='utf-8')).get('findings') or {}
+            # R66: ממצא פתוח שלא נראה בהליכה שלושה ימים (נשאר פתוח בלי להתעדכן: חור בשרשרת)
+            _lim = (_dt.date.today() - _dt.timedelta(days=3)).isoformat()
+            _old = [k for k, x in _fd2.items() if x.get('status') == 'פתוח' and str(x.get('last') or '9999') < _lim]
+            if _old:
+                hits.append({'rule': 'R66-open-not-seen', 'page': 'findings', 'text': 'ממצא פתוח שלא נראה בהליכה שלושה ימים (לסגור כנעלם או לבדוק)', 'n': len(_old), 'sample': ', '.join(_old[:6])})
+            # R67: יומן השובר בלי רשומה להיום (אחרי שהמוח אמור היה לרוץ)
+            _bl = os.path.join(ROOT, 'data', 'chokker', 'breaker-log.md')
+            _dd = _dt.date.today()
+            _tag = '%d.%d.%d' % (_dd.day, _dd.month, _dd.year)
+            if os.path.exists(_bl) and _tag not in io.open(_bl, encoding='utf-8').read()[-6000:] and _dt.datetime.utcnow().hour >= 14:
+                hits.append({'rule': 'R67-breaker-log-missing-today', 'page': 'breaker-log', 'text': 'ביומן השובר אין רשומה להיום', 'n': 1, 'sample': _tag})
+            # R68: סבב העיניים מצביע על מסכת שאינה בספר
+            _rot = json.load(io.open(os.path.join(ROOT, 'data', 'chokker', 'rotation.json'), encoding='utf-8'))
+            _bk = json.load(io.open(os.path.join(ROOT, 'data', 'book.json'), encoding='utf-8'))
+            _bks = json.dumps(_bk, ensure_ascii=False)
+            if _rot.get('next') and ('"%s"' % _rot['next']) not in _bks:
+                hits.append({'rule': 'R68-rotation-unknown-masechet', 'page': 'rotation', 'text': 'הסבב מצביע על מסכת שאינה ב-book.json', 'n': 1, 'sample': str(_rot.get('next'))})
+            # R69: תיקיית ריצה עם stats.json אך בלי walk.json.gz (נתוני ההליכה אבדו)
+            _rd2 = os.path.join(ROOT, 'data', 'chokker', 'runs')
+            _nw = [d for d in sorted(os.listdir(_rd2))[-5:] if os.path.exists(os.path.join(_rd2, d, 'stats.json')) and not os.path.exists(os.path.join(_rd2, d, 'walk.json.gz')) and not os.path.exists(os.path.join(_rd2, d, 'walk.json'))]
+            if _nw:
+                hits.append({'rule': 'R69-run-no-walk-data', 'page': 'runs', 'text': 'ריצה עם סיכום אך בלי נתוני הליכה', 'n': len(_nw), 'sample': ', '.join(_nw)})
+            # R70: ממצא שסומן תוקן ואחר כך חזר יותר משלוש פעמים (תיקון שאינו מחזיק)
+            _flap = [k for k, x in _fd2.items() if sum(1 for h in x.get('history') or [] if len(h) > 1 and h[1] == 'חזר') >= 3]
+            if _flap:
+                hits.append({'rule': 'R70-fix-flapping', 'page': 'findings', 'text': 'ממצא שחזר שלוש פעמים ומעלה: התיקון אינו מחזיק, לבדוק שורש', 'n': len(_flap), 'sample': ', '.join(_flap[:6])})
+        except Exception as _ex:
+            hits.append({'rule': 'R66-open-not-seen', 'page': 'findings', 'text': 'בדיקות R66-R70 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
         # R48: זרימת עבודה שדוחפת למאגר בלי pull --rebase לפני (נכשלת כשמשימה אחרת דחפה ביניהם)
         _nr = []
         for _f in sorted(os.listdir(_wf)) if os.path.isdir(_wf) else []:

@@ -2140,6 +2140,56 @@
    "src": "המוח 24.12.2026",
    "check": "reportscan.py",
    "fix": "בדיקה"
+  },
+  {
+   "id": "R66-open-not-seen",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "ממצא פתוח נראה בהליכה בשלושת הימים האחרונים",
+   "src": "המוח 29.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R67-breaker-log-missing-today",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "ביומן השובר יש רשומה להיום",
+   "src": "המוח 29.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R68-rotation-unknown-masechet",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "הסבב מצביע על מסכת שקיימת בספר",
+   "src": "המוח 29.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R69-run-no-walk-data",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "לכל ריצה עם סיכום יש נתוני הליכה",
+   "src": "המוח 29.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R70-fix-flapping",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "ממצא אינו חוזר שלוש פעמים אחרי תיקון",
+   "src": "המוח 29.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
   }
  ]
 }

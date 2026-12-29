@@ -1,28 +1,27 @@
 {
  "slug": "bekhorot",
- "made": "2026-12-29 13:57",
+ "made": "2026-12-29 18:49",
  "profile": "a4-large",
  "pages": {
   "a4": 55,
   "a4-large": 58
  },
  "sq25": {
-  "a4": 74,
+  "a4": 73,
   "a4-large": 159
  },
- "count": 219,
+ "count": 218,
  "firstTool": {
   "5": 136,
   "2": 10,
-  "3": 1,
-  "4": 1
+  "3": 2
  },
  "joinCands": 50,
  "halfJoin": {
   "n": 104,
   "stale": 11
  },
- "mechSplitCands": 1,
+ "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 117,
  "stale": [
@@ -952,9 +951,25 @@
    "miss": 9,
    "long": true,
    "tail": false,
-   "sug": [],
-   "tool6": true,
-   "leave": true
+   "sug": [
+    {
+     "tool": 3,
+     "find": "ובאמת כרבנן לא מועמדת מתני' שהרי רב כרשב\"ל שאמר דלרבנן",
+     "replace": "וכרבנן לא מועמדת מתני', שרב כרשב\"ל, דלרבנן",
+     "why": "בלי 'באמת', 'הרי' ו'שאמר'",
+     "kind": "replace",
+     "html": "וכרבנן לא מועמדת מתני', שרב כרשב\"ל, דלרבנן קדשי בדק הבית היו בכלל העמדה והערכה, קדשי מזבח לא היו בכלל העמדה והערכה, וממילא לא כרבנן, שבסיפא: ואם מתו יקברו.",
+     "ok": {
+      "large": [
+       3
+      ],
+      "a4": [
+       3
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u1000.3",
@@ -1440,50 +1455,6 @@
    "sug": [],
    "tool6": true,
    "leave": true
-  },
-  {
-   "key": "u1668.1",
-   "id": "e7b2bfd46241f450",
-   "u": 1668,
-   "li": 1,
-   "daf": "כה.",
-   "cls": "b0 a0",
-   "mc": "main",
-   "html": "<i class=\"am\">ומדרב</i> <i class=\"am\">כריבה&quot;מ</i> <i class=\"hs\">דתולש אינו גוזז</i>, <i class=\"am\">ריבה&quot;מ</i> סבר <i class=\"am\">כרב</i> <i class=\"hs\">דאין מתכוין אסור</i>, וכי סבר כן?",
-   "ph": "<i class=\"am\">ומדרב</i> <i class=\"am\">כריבה&quot;מ</i> <i class=\"hs\">דתולש אינו גוזז</i>, <i class=\"am\">ריבה&quot;מ</i> סבר <i class=\"am\">כרב</i> <i class=\"hs\">דאין מתכוין אסור</i>, וכי סבר כן?",
-   "text": "ומדרב כריבה\"מ דתולש אינו גוזז, ריבה\"מ סבר כרב דאין מתכוין אסור, וכי סבר כן?",
-   "over": "סבר כן?",
-   "nA4": 1,
-   "nLarge": 2,
-   "missPx": 28.1,
-   "miss": 7,
-   "long": false,
-   "tail": false,
-   "sug": [
-    {
-     "tool": 4,
-     "split_before": "ריבה\"מ ס",
-     "side": "",
-     "kind": "split",
-     "parts": [
-      "<i class=\"am\">ומדרב</i> <i class=\"am\">כריבה&quot;מ</i> <i class=\"hs\">דתולש אינו גוזז</i>,",
-      "<i class=\"am\">ריבה&quot;מ</i> סבר <i class=\"am\">כרב</i> <i class=\"hs\">דאין מתכוין אסור</i>, וכי סבר כן?"
-     ],
-     "why": "חיתוך אחרי סימן פיסוק",
-     "src": "mech",
-     "ok": {
-      "large": [
-       1,
-       1
-      ],
-      "a4": [
-       1,
-       1
-      ]
-     }
-    }
-   ],
-   "tool6": false
   },
   {
    "key": "u1688.1",

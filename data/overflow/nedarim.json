@@ -1,6 +1,6 @@
 {
  "slug": "nedarim",
- "made": "2026-12-29 22:49",
+ "made": "2026-12-30 02:52",
  "profile": "a4-large",
  "pages": {
   "a4": 52,
@@ -13,7 +13,7 @@
  "count": 76,
  "firstTool": {
   "5": 40,
-  "3": 2,
+  "3": 4,
   "2": 1
  },
  "joinCands": 20,
@@ -24,9 +24,7 @@
  "mechSplitCands": 0,
  "ctlMismatch": [],
  "rejected": 28,
- "stale": [
-  "u3508.1"
- ],
+ "stale": [],
  "unplaced": [],
  "heads": {
   "count": 71,
@@ -957,9 +955,25 @@
    "miss": 3,
    "long": true,
    "tail": false,
-   "sug": [],
-   "tool6": true,
-   "leave": true
+   "sug": [
+    {
+     "tool": 3,
+     "find": "דמיירי שאמר",
+     "replace": "דאמר",
+     "why": "'דאמר' די, בלי 'דמיירי'",
+     "kind": "replace",
+     "html": "מקונם יין שאני טועם השנה, נתעברה השנה אסור בה ובעיבורה. <i class=\"hs\">ואי כדתני - מה קמ\"ל ובהכרח דאמר </i><i class=\"b\">שנה, </i><i class=\"hs\">וכהשנה דמי וה&quot;נ יום כהיום</i>",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u2751.1",
@@ -1038,9 +1052,25 @@
    "miss": 6,
    "long": true,
    "tail": false,
-   "sug": [],
-   "tool6": true,
-   "leave": true
+   "sug": [
+    {
+     "tool": 3,
+     "find": "וחזר המקיים ונשאל על הקמתו",
+     "replace": "ונשאל המקיים",
+     "why": "'ונשאל המקיים' כבר אומר על הקמתו",
+     "kind": "replace",
+     "html": "לכה\"ג דהפר אחד מהן וקיים אחד, ונשאל המקיים, דלא אמרי' מה שהקים זה עקר, <i class=\"am\">קמ&quot;ל</i> דמפירין שניהם בבת אחת.",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u3019.1",

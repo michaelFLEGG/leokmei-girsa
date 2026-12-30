@@ -1,6 +1,6 @@
 {
  "slug": "temurah",
- "made": "2026-12-30 10:48",
+ "made": "2026-12-30 13:59",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -24,13 +24,13 @@
  },
  "perek": {
   "פרק א'": {
-   "lines": 817,
-   "half": 93,
+   "lines": 815,
+   "half": 91,
    "tail": 20,
    "ptail": 18,
-   "paras": 583,
-   "lines2": 817,
-   "half2": 93,
+   "paras": 581,
+   "lines2": 815,
+   "half2": 91,
    "tail2": 20,
    "ptail2": 18,
    "safe": 0,

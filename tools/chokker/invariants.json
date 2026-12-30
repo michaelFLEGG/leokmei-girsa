@@ -2190,6 +2190,56 @@
    "src": "המוח 29.12.2026",
    "check": "reportscan.py",
    "fix": "בדיקה"
+  },
+  {
+   "id": "R71-rotation-next-in-done",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "המסכת הבאה בסבב אינה ברשימת הגמורות",
+   "src": "המוח 30.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R72-invariant-duplicate-id",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "אין מזהה כפול בקטלוג הכללים",
+   "src": "המוח 30.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R73-rule-without-check",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "לכל כלל שנרשם כנבדק ב-reportscan יש בדיקה בקוד",
+   "src": "המוח 30.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R74-run-no-message",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "לכל ריצה (חוץ משבת) יש הודעה יומית שמורה",
+   "src": "המוח 30.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R75-breaker-under-five",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "ביומן השובר כל רשומה נושאת לפחות חמישה רעיונות",
+   "src": "המוח 30.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
   }
  ]
 }

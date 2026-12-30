@@ -1,0 +1,4057 @@
+{
+ "started": "2026-12-30T09:32:11.158806Z",
+ "screens": [
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "mode": "flow",
+   "t_dom": 1.99,
+   "t_first_row": 2.38,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1
+    },
+    "rows": 112,
+    "fonts": {
+     "Vilna": 122,
+     "Frank": 98
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nazir/phone/flow-0000.jpg",
+     "dh": "260f1e393f1f1f0d"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nazir/phone/flow-0001.jpg",
+     "dh": "260f1e393f1f1f0d"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "tablet-p",
+   "mode": "flow",
+   "t_dom": 0.79,
+   "t_first_row": 0.84,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 112,
+    "fonts": {
+     "Vilna": 120,
+     "Frank": 96
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nazir/tablet-p/flow-0000.jpg",
+     "dh": "060f0f0f1b0f0f8e"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nazir/tablet-p/flow-0001.jpg",
+     "dh": "060f0f0f1b0f0f8e"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "tablet-p",
+   "mode": "book",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 125,
+    "fonts": {
+     "Vilna": 128,
+     "VilnaG": 13,
+     "Frank": 111
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nazir/tablet-p/book-0000.jpg",
+     "dh": "16a0b6969e9e1e8c"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nazir/tablet-p/book-0001.jpg",
+     "dh": "16a0b6969e9e1e8c"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "tablet-l",
+   "mode": "flow",
+   "t_dom": 0.42,
+   "t_first_row": 0.55,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 124,
+    "fonts": {
+     "Vilna": 124,
+     "VilnaG": 10,
+     "Frank": 105
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nazir/tablet-l/flow-0000.jpg",
+     "dh": "5a5c5e5a5a5e1eea"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nazir/tablet-l/flow-0001.jpg",
+     "dh": "5a5c5e5a5a5e1eea"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "tablet-l",
+   "mode": "book",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 124,
+    "fonts": {
+     "Vilna": 126,
+     "VilnaG": 10,
+     "Frank": 107
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nazir/tablet-l/book-0000.jpg",
+     "dh": "5a5c5e5a5a5e1eea"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nazir/tablet-l/book-0001.jpg",
+     "dh": "5a5c5e5a5a5e1eea"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "mode": "flow",
+   "t_dom": 0.31,
+   "t_first_row": 0.45,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       471,
+       7487,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       471,
+       10019,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       471,
+       10602,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       471,
+       13001,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       471,
+       13084,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 219,
+     "Frank": 185
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nazir/desktop/flow-0000.jpg",
+     "dh": "4e0c4e4e4e4c0f8c"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nazir/desktop/flow-0001.jpg",
+     "dh": "4e0c4e4e4e4c0f8c"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "mode": "book",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 124,
+    "fonts": {
+     "Vilna": 127,
+     "VilnaG": 11,
+     "Frank": 108
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nazir/desktop/book-0000.jpg",
+     "dh": "7333333333332b8c"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nazir/desktop/book-0001.jpg",
+     "dh": "7333333333332b8c"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "wide",
+   "mode": "flow",
+   "t_dom": 0.8,
+   "t_first_row": 0.97,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       711,
+       7487,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       711,
+       10019,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       711,
+       10602,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       711,
+       13000,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       711,
+       13083,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 219,
+     "Frank": 185
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nazir/wide/flow-0000.jpg",
+     "dh": "4c4c4c4c4c0c4d8e"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nazir/wide/flow-0001.jpg",
+     "dh": "4c4c4c4c4c0c4d8e"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "wide",
+   "mode": "book",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 124,
+    "fonts": {
+     "Vilna": 127,
+     "VilnaG": 11,
+     "Frank": 108
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/nazir/wide/book-0000.jpg",
+     "dh": "363636363636378e"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/nazir/wide/book-0001.jpg",
+     "dh": "363636363636378e"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "breaker",
+   "vp": "mixed",
+   "mode": "breaker",
+   "probe": {
+    "v": []
+   },
+   "errors": []
+  }
+ ],
+ "print": [
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק ראשון|כל כינויי",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%9B%D7%9C+%D7%9B%D7%99%D7%A0%D7%95%D7%99%D7%99&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%91.&to=%D7%97.",
+   "state": "done",
+   "t_layout": 25.5,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: א', ו', ז', ח'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast",
+     "pooled"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-1-a4lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 220.9,
+     "left_bottom_mm": 221.4,
+     "diff_mm": 0.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+PFTFrank-Bold": 5,
+     "EAAAAA+FrankRuehl": 5
+    },
+    "thumbs": [
+     "shots/nazir/print/1-a4lg-p001.jpg",
+     "shots/nazir/print/1-a4lg-p002.jpg",
+     "shots/nazir/print/1-a4lg-p003.jpg",
+     "shots/nazir/print/1-a4lg-p004.jpg",
+     "shots/nazir/print/1-a4lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק ראשון|כל כינויי",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%9B%D7%9C+%D7%9B%D7%99%D7%A0%D7%95%D7%99%D7%99&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%91.&to=%D7%97.",
+   "state": "done",
+   "t_layout": 24.6,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: א', ו', ז', ח'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-1-b5lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 183.7,
+     "left_bottom_mm": 184.2,
+     "diff_mm": 0.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+PFTFrank-Bold": 5,
+     "EAAAAA+FrankRuehl": 5
+    },
+    "thumbs": [
+     "shots/nazir/print/1-b5lg-p001.jpg",
+     "shots/nazir/print/1-b5lg-p002.jpg",
+     "shots/nazir/print/1-b5lg-p003.jpg",
+     "shots/nazir/print/1-b5lg-p004.jpg",
+     "shots/nazir/print/1-b5lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק ראשון|כל כינויי",
+   "profile": "book",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%9B%D7%9C+%D7%9B%D7%99%D7%A0%D7%95%D7%99%D7%99&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%91.&to=%D7%97.&lay=book",
+   "state": "done",
+   "t_layout": 24.4,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: א', ו', ז', ח'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast",
+     "pooled"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-1-book.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     297.0,
+     209.9
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 195.1,
+     "left_bottom_mm": 156.5,
+     "diff_mm": 38.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+PFTFrank-Bold": 5,
+     "EAAAAA+FrankRuehl": 5
+    },
+    "thumbs": [
+     "shots/nazir/print/1-book-p001.jpg",
+     "shots/nazir/print/1-book-p002.jpg",
+     "shots/nazir/print/1-book-p003.jpg",
+     "shots/nazir/print/1-book-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק שני|הריני נזיר",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99%7C%D7%94%D7%A8%D7%99%D7%A0%D7%99+%D7%A0%D7%96%D7%99%D7%A8&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%97%3A&to=%D7%98%D7%95%3A",
+   "state": "done",
+   "t_layout": 21.8,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "7 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: א', ב', ד', ו', ז', כ\"ו, ל\"ו"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-2-a4lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 275.6,
+     "left_bottom_mm": 274.3,
+     "diff_mm": 1.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+PFTFrank-Bold": 6,
+     "EAAAAA+FrankRuehl": 5
+    },
+    "thumbs": [
+     "shots/nazir/print/2-a4lg-p001.jpg",
+     "shots/nazir/print/2-a4lg-p002.jpg",
+     "shots/nazir/print/2-a4lg-p003.jpg",
+     "shots/nazir/print/2-a4lg-p004.jpg",
+     "shots/nazir/print/2-a4lg-p005.jpg",
+     "shots/nazir/print/2-a4lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הריני נזיר"
+    ],
+    "hadran_late": [
+     "הריני נזיר"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק שני|הריני נזיר",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99%7C%D7%94%D7%A8%D7%99%D7%A0%D7%99+%D7%A0%D7%96%D7%99%D7%A8&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%97%3A&to=%D7%98%D7%95%3A",
+   "state": "done",
+   "t_layout": 20.9,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "7 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: א', ב', ד', ו', ז', כ\"ו, ל\"ו"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-2-b5lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 230.4,
+     "left_bottom_mm": 229.8,
+     "diff_mm": 0.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+PFTFrank-Bold": 6,
+     "EAAAAA+FrankRuehl": 5
+    },
+    "thumbs": [
+     "shots/nazir/print/2-b5lg-p001.jpg",
+     "shots/nazir/print/2-b5lg-p002.jpg",
+     "shots/nazir/print/2-b5lg-p003.jpg",
+     "shots/nazir/print/2-b5lg-p004.jpg",
+     "shots/nazir/print/2-b5lg-p005.jpg",
+     "shots/nazir/print/2-b5lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הריני נזיר"
+    ],
+    "hadran_late": [
+     "הריני נזיר"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק שלישי|מי שאמר",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%9E%D7%99+%D7%A9%D7%90%D7%9E%D7%A8&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%98%D7%96.&to=%D7%9B.",
+   "state": "done",
+   "t_layout": 28.4,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "2 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: י\"א, כ\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-3-a4lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 202.1,
+     "left_bottom_mm": 215.0,
+     "diff_mm": 13.0
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+FrankRuehl": 4,
+     "EAAAAA+PFTFrank-Bold": 4
+    },
+    "thumbs": [
+     "shots/nazir/print/3-a4lg-p001.jpg",
+     "shots/nazir/print/3-a4lg-p002.jpg",
+     "shots/nazir/print/3-a4lg-p003.jpg",
+     "shots/nazir/print/3-a4lg-p004.jpg",
+     "shots/nazir/print/3-a4lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "מי שאמר"
+    ],
+    "hadran_late": [
+     "מי שאמר"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק שלישי|מי שאמר",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%9E%D7%99+%D7%A9%D7%90%D7%9E%D7%A8&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%98%D7%96.&to=%D7%9B.",
+   "state": "done",
+   "t_layout": 26.6,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "2 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: י\"א, כ\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-3-b5lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 168.5,
+     "left_bottom_mm": 179.0,
+     "diff_mm": 10.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+FrankRuehl": 4,
+     "EAAAAA+PFTFrank-Bold": 4
+    },
+    "thumbs": [
+     "shots/nazir/print/3-b5lg-p001.jpg",
+     "shots/nazir/print/3-b5lg-p002.jpg",
+     "shots/nazir/print/3-b5lg-p003.jpg",
+     "shots/nazir/print/3-b5lg-p004.jpg",
+     "shots/nazir/print/3-b5lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "מי שאמר"
+    ],
+    "hadran_late": [
+     "מי שאמר"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק רביעי|מי שאמר",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%91%D7%99%D7%A2%D7%99%7C%D7%9E%D7%99+%D7%A9%D7%90%D7%9E%D7%A8&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9B%3A&to=%D7%9C%D7%90.",
+   "state": "done",
+   "t_layout": 40.0,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ל\"ח"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-4-a4lg.pdf",
+   "measure": {
+    "pages": 9,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [
+     [
+      7,
+      30.5
+     ]
+    ],
+    "balance_last": {
+     "page": 8,
+     "right_bottom_mm": 95.7,
+     "left_bottom_mm": 85.1,
+     "diff_mm": 10.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 9,
+     "BAAAAA+BAWVilna-Bold": 9,
+     "CAAAAA+BAVilna-Regular": 9,
+     "DAAAAA+PFTFrank-Bold": 9,
+     "EAAAAA+FrankRuehl": 8
+    },
+    "thumbs": [
+     "shots/nazir/print/4-a4lg-p001.jpg",
+     "shots/nazir/print/4-a4lg-p002.jpg",
+     "shots/nazir/print/4-a4lg-p003.jpg",
+     "shots/nazir/print/4-a4lg-p004.jpg",
+     "shots/nazir/print/4-a4lg-p005.jpg",
+     "shots/nazir/print/4-a4lg-p006.jpg",
+     "shots/nazir/print/4-a4lg-p007.jpg",
+     "shots/nazir/print/4-a4lg-p008.jpg",
+     "shots/nazir/print/4-a4lg-p009.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "מי שאמר"
+    ],
+    "hadran_late": [
+     "מי שאמר"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק רביעי|מי שאמר",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%91%D7%99%D7%A2%D7%99%7C%D7%9E%D7%99+%D7%A9%D7%90%D7%9E%D7%A8&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9B%3A&to=%D7%9C%D7%90.",
+   "state": "done",
+   "t_layout": 42.6,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ל\"ח"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-4-b5lg.pdf",
+   "measure": {
+    "pages": 9,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [
+     [
+      7,
+      25.4
+     ]
+    ],
+    "balance_last": {
+     "page": 8,
+     "right_bottom_mm": 82.4,
+     "left_bottom_mm": 73.8,
+     "diff_mm": 8.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 9,
+     "BAAAAA+BAWVilna-Bold": 9,
+     "CAAAAA+BAVilna-Regular": 9,
+     "DAAAAA+PFTFrank-Bold": 9,
+     "EAAAAA+FrankRuehl": 8
+    },
+    "thumbs": [
+     "shots/nazir/print/4-b5lg-p001.jpg",
+     "shots/nazir/print/4-b5lg-p002.jpg",
+     "shots/nazir/print/4-b5lg-p003.jpg",
+     "shots/nazir/print/4-b5lg-p004.jpg",
+     "shots/nazir/print/4-b5lg-p005.jpg",
+     "shots/nazir/print/4-b5lg-p006.jpg",
+     "shots/nazir/print/4-b5lg-p007.jpg",
+     "shots/nazir/print/4-b5lg-p008.jpg",
+     "shots/nazir/print/4-b5lg-p009.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "מי שאמר"
+    ],
+    "hadran_late": [
+     "מי שאמר"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק חמישי|בית שמאי",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%97%D7%9E%D7%99%D7%A9%D7%99%7C%D7%91%D7%99%D7%AA+%D7%A9%D7%9E%D7%90%D7%99&tos=1&duplex=0&dry=1&profile=a4lg&from=&to=%D7%9C%D7%92%3A",
+   "state": "done",
+   "t_layout": 12.5,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "עוגן תוספות: א' (פרק 5, ל:): העוגן שנקבע (\"בנזירות סתם ובטהור\") נמצא בפרק אחר - הוצמדה למילות הדיבור המתחיל בפרק שלה",
+     "9 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ב', ג', ד', ה', ו', ז', ח', ט', י'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-5-a4lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 92.3,
+     "left_bottom_mm": 116.4,
+     "diff_mm": 24.1
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/nazir/print/5-a4lg-p001.jpg",
+     "shots/nazir/print/5-a4lg-p002.jpg",
+     "shots/nazir/print/5-a4lg-p003.jpg",
+     "shots/nazir/print/5-a4lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "בית שמאי"
+    ],
+    "hadran_late": [
+     "בית שמאי"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק חמישי|בית שמאי",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%97%D7%9E%D7%99%D7%A9%D7%99%7C%D7%91%D7%99%D7%AA+%D7%A9%D7%9E%D7%90%D7%99&tos=1&duplex=0&dry=1&profile=b5lg&from=&to=%D7%9C%D7%92%3A",
+   "state": "done",
+   "t_layout": 10.7,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "עוגן תוספות: א' (פרק 5, ל:): העוגן שנקבע (\"בנזירות סתם ובטהור\") נמצא בפרק אחר - הוצמדה למילות הדיבור המתחיל בפרק שלה",
+     "9 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ב', ג', ד', ה', ו', ז', ח', ט', י'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-5-b5lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 79.6,
+     "left_bottom_mm": 99.1,
+     "diff_mm": 19.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/nazir/print/5-b5lg-p001.jpg",
+     "shots/nazir/print/5-b5lg-p002.jpg",
+     "shots/nazir/print/5-b5lg-p003.jpg",
+     "shots/nazir/print/5-b5lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "בית שמאי"
+    ],
+    "hadran_late": [
+     "בית שמאי"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק שישי|שלושה מינין",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%99%D7%A9%D7%99%7C%D7%A9%D7%9C%D7%95%D7%A9%D7%94+%D7%9E%D7%99%D7%A0%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9C%D7%93.&to=%D7%9E%D7%95%3A",
+   "state": "done",
+   "t_layout": 67.7,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "8 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ל\"ד, נ\"ז, נ\"ח, צ\"ז, צ\"ח, קס\"ד, ר\"ח, רל\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "balMid"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-6-a4lg.pdf",
+   "measure": {
+    "pages": 12,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 1,
+     "right_bottom_mm": 92.3,
+     "left_bottom_mm": 116.4,
+     "diff_mm": 24.1
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 12,
+     "BAAAAA+PFTFrank-Bold": 11,
+     "CAAAAA+FrankRuehl": 11,
+     "DAAAAA+BAVilna-Regular": 12,
+     "EAAAAA+BAWVilna-Bold": 12
+    },
+    "thumbs": [
+     "shots/nazir/print/6-a4lg-p001.jpg",
+     "shots/nazir/print/6-a4lg-p002.jpg",
+     "shots/nazir/print/6-a4lg-p003.jpg",
+     "shots/nazir/print/6-a4lg-p004.jpg",
+     "shots/nazir/print/6-a4lg-p005.jpg",
+     "shots/nazir/print/6-a4lg-p006.jpg",
+     "shots/nazir/print/6-a4lg-p007.jpg",
+     "shots/nazir/print/6-a4lg-p008.jpg",
+     "shots/nazir/print/6-a4lg-p009.jpg",
+     "shots/nazir/print/6-a4lg-p010.jpg",
+     "shots/nazir/print/6-a4lg-p011.jpg",
+     "shots/nazir/print/6-a4lg-p012.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "בית שמאי"
+    ],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק שישי|שלושה מינין",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%99%D7%A9%D7%99%7C%D7%A9%D7%9C%D7%95%D7%A9%D7%94+%D7%9E%D7%99%D7%A0%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9C%D7%93.&to=%D7%9E%D7%95%3A",
+   "state": "done",
+   "t_layout": 71.7,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "8 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ל\"ד, נ\"ז, נ\"ח, צ\"ז, צ\"ח, קס\"ד, ר\"ח, רל\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-6-b5lg.pdf",
+   "measure": {
+    "pages": 12,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 1,
+     "right_bottom_mm": 79.6,
+     "left_bottom_mm": 99.1,
+     "diff_mm": 19.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 12,
+     "BAAAAA+PFTFrank-Bold": 11,
+     "CAAAAA+FrankRuehl": 11,
+     "DAAAAA+BAVilna-Regular": 12,
+     "EAAAAA+BAWVilna-Bold": 12
+    },
+    "thumbs": [
+     "shots/nazir/print/6-b5lg-p001.jpg",
+     "shots/nazir/print/6-b5lg-p002.jpg",
+     "shots/nazir/print/6-b5lg-p003.jpg",
+     "shots/nazir/print/6-b5lg-p004.jpg",
+     "shots/nazir/print/6-b5lg-p005.jpg",
+     "shots/nazir/print/6-b5lg-p006.jpg",
+     "shots/nazir/print/6-b5lg-p007.jpg",
+     "shots/nazir/print/6-b5lg-p008.jpg",
+     "shots/nazir/print/6-b5lg-p009.jpg",
+     "shots/nazir/print/6-b5lg-p010.jpg",
+     "shots/nazir/print/6-b5lg-p011.jpg",
+     "shots/nazir/print/6-b5lg-p012.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "בית שמאי"
+    ],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק שביעי|כהן גדול",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%91%D7%99%D7%A2%D7%99%7C%D7%9B%D7%94%D7%9F+%D7%92%D7%93%D7%95%D7%9C&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9E%D7%96.&to=%D7%A0%D7%95%3A",
+   "state": "done",
+   "t_layout": 56.9,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "3 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ק\"ט, קל\"ה, קנ\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "pooled",
+     "balDbg",
+     "perekBalanced",
+     "ySlices"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-7-a4lg.pdf",
+   "measure": {
+    "pages": 10,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 1,
+     "right_bottom_mm": 86.5,
+     "left_bottom_mm": 76.4,
+     "diff_mm": 10.1
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 10,
+     "BAAAAA+BAWVilna-Bold": 10,
+     "CAAAAA+BAVilna-Regular": 10,
+     "DAAAAA+FrankRuehl": 10,
+     "EAAAAA+PFTFrank-Bold": 8
+    },
+    "thumbs": [
+     "shots/nazir/print/7-a4lg-p001.jpg",
+     "shots/nazir/print/7-a4lg-p002.jpg",
+     "shots/nazir/print/7-a4lg-p003.jpg",
+     "shots/nazir/print/7-a4lg-p004.jpg",
+     "shots/nazir/print/7-a4lg-p005.jpg",
+     "shots/nazir/print/7-a4lg-p006.jpg",
+     "shots/nazir/print/7-a4lg-p007.jpg",
+     "shots/nazir/print/7-a4lg-p008.jpg",
+     "shots/nazir/print/7-a4lg-p009.jpg",
+     "shots/nazir/print/7-a4lg-p010.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "שלשה מינין"
+    ],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק שביעי|כהן גדול",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%91%D7%99%D7%A2%D7%99%7C%D7%9B%D7%94%D7%9F+%D7%92%D7%93%D7%95%D7%9C&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9E%D7%96.&to=%D7%A0%D7%95%3A",
+   "state": "done",
+   "t_layout": 54.9,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "3 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ק\"ט, קל\"ה, קנ\"ב"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "pooled",
+     "balDbg",
+     "perekBalanced"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-7-b5lg.pdf",
+   "measure": {
+    "pages": 10,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 1,
+     "right_bottom_mm": 74.9,
+     "left_bottom_mm": 66.7,
+     "diff_mm": 8.1
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 10,
+     "BAAAAA+BAWVilna-Bold": 10,
+     "CAAAAA+BAVilna-Regular": 10,
+     "DAAAAA+FrankRuehl": 10,
+     "EAAAAA+PFTFrank-Bold": 8
+    },
+    "thumbs": [
+     "shots/nazir/print/7-b5lg-p001.jpg",
+     "shots/nazir/print/7-b5lg-p002.jpg",
+     "shots/nazir/print/7-b5lg-p003.jpg",
+     "shots/nazir/print/7-b5lg-p004.jpg",
+     "shots/nazir/print/7-b5lg-p005.jpg",
+     "shots/nazir/print/7-b5lg-p006.jpg",
+     "shots/nazir/print/7-b5lg-p007.jpg",
+     "shots/nazir/print/7-b5lg-p008.jpg",
+     "shots/nazir/print/7-b5lg-p009.jpg",
+     "shots/nazir/print/7-b5lg-p010.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "שלשה מינין"
+    ],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק שמיני|שני נזירים",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9E%D7%99%D7%A0%D7%99%7C%D7%A9%D7%A0%D7%99+%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%A0%D7%96.&to=%D7%A1%3A",
+   "state": "done",
+   "t_layout": 10.3,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-8-a4lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 190.2,
+     "left_bottom_mm": 190.2,
+     "diff_mm": 0.0
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/nazir/print/8-a4lg-p001.jpg",
+     "shots/nazir/print/8-a4lg-p002.jpg",
+     "shots/nazir/print/8-a4lg-p003.jpg",
+     "shots/nazir/print/8-a4lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "שני נזירים"
+    ],
+    "hadran_late": [
+     "שני נזירים"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק שמיני|שני נזירים",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9E%D7%99%D7%A0%D7%99%7C%D7%A9%D7%A0%D7%99+%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%A0%D7%96.&to=%D7%A1%3A",
+   "state": "done",
+   "t_layout": 9.7,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-8-b5lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 158.9,
+     "left_bottom_mm": 158.9,
+     "diff_mm": 0.0
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/nazir/print/8-b5lg-p001.jpg",
+     "shots/nazir/print/8-b5lg-p002.jpg",
+     "shots/nazir/print/8-b5lg-p003.jpg",
+     "shots/nazir/print/8-b5lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "שני נזירים"
+    ],
+    "hadran_late": [
+     "שני נזירים"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק תשיעי|הכותים אין להם",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%AA%D7%A9%D7%99%D7%A2%D7%99%7C%D7%94%D7%9B%D7%95%D7%AA%D7%99%D7%9D+%D7%90%D7%99%D7%9F+%D7%9C%D7%94%D7%9D&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%A1%D7%90.&to=%D7%A1%D7%95%3A",
+   "state": "done",
+   "t_layout": 18.9,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "3 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ח', כ\"א, פ\"ה"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-9-a4lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 67.7,
+     "left_bottom_mm": 61.1,
+     "diff_mm": 6.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+FrankRuehl": 5,
+     "EAAAAA+PFTFrank-Bold": 5
+    },
+    "thumbs": [
+     "shots/nazir/print/9-a4lg-p001.jpg",
+     "shots/nazir/print/9-a4lg-p002.jpg",
+     "shots/nazir/print/9-a4lg-p003.jpg",
+     "shots/nazir/print/9-a4lg-p004.jpg",
+     "shots/nazir/print/9-a4lg-p005.jpg",
+     "shots/nazir/print/9-a4lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הכותים אין להם נזירות וסליקא לה מסכת נזי"
+    ],
+    "hadran_late": [
+     "הכותים אין להם נזירות וסליקא לה מסכת נזי"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "perek": "פרק תשיעי|הכותים אין להם",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/nazir.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%AA%D7%A9%D7%99%D7%A2%D7%99%7C%D7%94%D7%9B%D7%95%D7%AA%D7%99%D7%9D+%D7%90%D7%99%D7%9F+%D7%9C%D7%94%D7%9D&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%A1%D7%90.&to=%D7%A1%D7%95%3A",
+   "state": "done",
+   "t_layout": 17.3,
+   "report": {
+    "warn": [
+     "שורות מבנה שגויות בספר שאינן מודפסות (לתיקון בספר): לא. \"(כ: - ל:)\" (טווח כפול)",
+     "3 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ח', כ\"א, פ\"ה"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "ySlices",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/nazir-9-b5lg.pdf",
+   "measure": {
+    "pages": 6,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 5,
+     "right_bottom_mm": 59.7,
+     "left_bottom_mm": 54.3,
+     "diff_mm": 5.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 6,
+     "BAAAAA+BAWVilna-Bold": 6,
+     "CAAAAA+BAVilna-Regular": 6,
+     "DAAAAA+FrankRuehl": 5,
+     "EAAAAA+PFTFrank-Bold": 5
+    },
+    "thumbs": [
+     "shots/nazir/print/9-b5lg-p001.jpg",
+     "shots/nazir/print/9-b5lg-p002.jpg",
+     "shots/nazir/print/9-b5lg-p003.jpg",
+     "shots/nazir/print/9-b5lg-p004.jpg",
+     "shots/nazir/print/9-b5lg-p005.jpg",
+     "shots/nazir/print/9-b5lg-p006.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "הכותים אין להם נזירות וסליקא לה מסכת נזי"
+    ],
+    "hadran_late": [
+     "הכותים אין להם נזירות וסליקא לה מסכת נזי"
+    ]
+   },
+   "errors": []
+  }
+ ],
+ "buttons": [
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "לדף הבית",
+   "i": 0,
+   "key": "לדף הבית#1",
+   "shot": "shots/nazir/phone/btn-000.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilnaXB": 5,
+     "LGVilna": 9,
+     "Vilna": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "בחירת מסכת או דף",
+   "i": 1,
+   "key": "בחירת מסכת או דף#1",
+   "shot": "shots/nazir/phone/btn-001.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1
+    },
+    "rows": 112,
+    "fonts": {
+     "Vilna": 122,
+     "Frank": 98
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "חזרה מהירה",
+   "i": 2,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/nazir/phone/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1
+    },
+    "rows": 96,
+    "fonts": {
+     "Vilna": 122,
+     "Frank": 98
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "חיפוש",
+   "i": 3,
+   "key": "חיפוש#1",
+   "shot": "shots/nazir/phone/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1
+    },
+    "rows": 96,
+    "fonts": {
+     "Vilna": 122,
+     "Frank": 98
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "בית",
+   "i": 4,
+   "key": "בית#1",
+   "shot": "shots/nazir/phone/btn-004.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilnaXB": 5,
+     "LGVilna": 9,
+     "Vilna": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "דף קודם",
+   "i": 5,
+   "key": "דף קודם#1",
+   "shot": "shots/nazir/phone/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       43,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1
+    },
+    "rows": 96,
+    "fonts": {
+     "Vilna": 122,
+     "Frank": 98
+    },
+    "url": "https://leokmei.com/nazir.html#p=0&daf=%D7%91.",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "דף הבא",
+   "i": 6,
+   "key": "דף הבא#1",
+   "shot": "shots/nazir/phone/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       -188,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1
+    },
+    "rows": 96,
+    "fonts": {
+     "Vilna": 122,
+     "Frank": 98
+    },
+    "url": "https://leokmei.com/nazir.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "גמרא",
+   "i": 7,
+   "key": "גמרא#1",
+   "shot": "shots/nazir/phone/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       53,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1
+    },
+    "rows": 96,
+    "fonts": {
+     "Vilna": 122,
+     "Frank": 98
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "תוס'",
+   "i": 8,
+   "key": "תוס'#1",
+   "shot": "shots/nazir/phone/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1
+    },
+    "rows": 96,
+    "fonts": {
+     "Vilna": 122,
+     "Frank": 98
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "עוד",
+   "i": 10,
+   "key": "עוד#1",
+   "shot": "shots/nazir/phone/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1
+    },
+    "rows": 96,
+    "fonts": {
+     "Vilna": 122,
+     "Frank": 98
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "phone",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 11,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/nazir/phone/btn-011.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       82,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "2",
+      "sample": "משנה א",
+      "px": 7.3
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 1
+    },
+    "rows": 96,
+    "fonts": {
+     "Vilna": 122,
+     "Frank": 98
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "דף הבית",
+   "i": 0,
+   "key": "דף הבית#1",
+   "shot": "shots/nazir/desktop/btn-000.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilnaXB": 5,
+     "LGVilna": 9,
+     "Vilna": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "נ״ך המפורש",
+   "i": 2,
+   "key": "נ״ך המפורש#1",
+   "shot": "shots/nazir/desktop/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       471,
+       7487,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       471,
+       10019,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       471,
+       10602,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       471,
+       13000,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       471,
+       13083,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מסכת",
+   "i": 3,
+   "key": "מסכת#1",
+   "shot": "shots/nazir/desktop/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       471,
+       7487,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       471,
+       10019,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       471,
+       10602,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       471,
+       13000,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       471,
+       13083,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "דף קודם (Ctrl+חץ ימינה)",
+   "i": 4,
+   "key": "דף קודם (Ctrl+חץ ימינה)#1",
+   "shot": "shots/nazir/desktop/btn-004.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       471,
+       7458,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       471,
+       9990,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       471,
+       10573,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       471,
+       12971,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       471,
+       13054,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0&daf=%D7%91.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "דף",
+   "i": 5,
+   "key": "דף#1",
+   "shot": "shots/nazir/desktop/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       471,
+       7487,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       471,
+       10019,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       471,
+       10602,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       471,
+       13000,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       471,
+       13083,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "דף הבא (Ctrl+חץ שמאלה)",
+   "i": 6,
+   "key": "דף הבא (Ctrl+חץ שמאלה)#1",
+   "shot": "shots/nazir/desktop/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       471,
+       6819,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       471,
+       9351,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       471,
+       9934,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       471,
+       12332,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       471,
+       12415,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "הגמרא בצד הדף (מ)",
+   "i": 7,
+   "key": "הגמרא בצד הדף (מ)#1",
+   "shot": "shots/nazir/desktop/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       831,
+       7487,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       831,
+       10019,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       831,
+       10602,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       831,
+       13000,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       831,
+       13083,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א",
+   "i": 8,
+   "key": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א#1",
+   "shot": "shots/nazir/desktop/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       471,
+       7487,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       471,
+       10019,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       471,
+       10602,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       471,
+       13000,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       471,
+       13083,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "תצוגה",
+   "i": 10,
+   "key": "תצוגה#1",
+   "shot": "shots/nazir/desktop/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       471,
+       7487,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       471,
+       10019,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       471,
+       10602,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       471,
+       13000,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       471,
+       13083,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "שיתוף",
+   "i": 11,
+   "key": "שיתוף#1",
+   "shot": "shots/nazir/desktop/btn-011.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ב\"ש ס\"ל כר\"מ : דאין אדם מוציא דבריו לבטלה…",
+      "rect": [
+       471,
+       7487,
+       498,
+       104
+      ],
+      "daf": "ט."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …דאלת\"ה דתני סיפא : הרי עלי לגלח חצי נזיר, ושמ…",
+      "rect": [
+       471,
+       10019,
+       498,
+       41
+      ],
+      "daf": "יא:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …יב: אלא ה\"ק : אי אמצא שהוא נזיר אגלחו וא…",
+      "rect": [
+       471,
+       10602,
+       498,
+       62
+      ],
+      "daf": "יב:"
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …תנן : נולד לו עד שבעים - לא הפסי…",
+      "rect": [
+       471,
+       13000,
+       498,
+       83
+      ],
+      "daf": "טו."
+     },
+     {
+      "rule": "T08-space-before-punct",
+      "sev": "low",
+      "text": "רווח לפני סימן פיסוק: …ת\"ש מסיפא : נולד אחר שבעים - סותר שבעי…",
+      "rect": [
+       471,
+       13083,
+       498,
+       124
+      ],
+      "daf": "טו."
+     }
+    ],
+    "counts": {
+     "T08-space-before-punct": 5
+    },
+    "rows": 208,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "חזרה מהירה",
+   "i": 12,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/nazir/desktop/btn-012.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 175,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "עוד",
+   "i": 13,
+   "key": "עוד#1",
+   "shot": "shots/nazir/desktop/btn-013.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 175,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 15,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#1",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 16,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#2",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 17,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#3",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 18,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#4",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 19,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#5",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 20,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#6",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 21,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#7",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 22,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#8",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 23,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#9",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 24,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#10",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 25,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#11",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 26,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#12",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 27,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#13",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 28,
+   "key": "צורת הדף (Alt+צ)#1",
+   "shot": "shots/nazir/desktop/btn-028.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 175,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 29,
+   "key": "צורת הדף (Alt+צ)#2",
+   "shot": "shots/nazir/desktop/btn-029.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 175,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 30,
+   "key": "צורת הדף (Alt+צ)#3",
+   "shot": "shots/nazir/desktop/btn-030.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 175,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 31,
+   "key": "צורת הדף (Alt+צ)#4",
+   "shot": "shots/nazir/desktop/btn-031.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 175,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 32,
+   "key": "צורת הדף (Alt+צ)#5",
+   "shot": "shots/nazir/desktop/btn-032.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 175,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 33,
+   "key": "צורת הדף (Alt+צ)#6",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 34,
+   "key": "צורת הדף (Alt+צ)#7",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 35,
+   "key": "צורת הדף (Alt+צ)#8",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 36,
+   "key": "צורת הדף (Alt+צ)#9",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 37,
+   "key": "צורת הדף (Alt+צ)#10",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 38,
+   "key": "צורת הדף (Alt+צ)#11",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 39,
+   "key": "צורת הדף (Alt+צ)#12",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 40,
+   "key": "צורת הדף (Alt+צ)#13",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "nazir",
+   "vp": "desktop",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 41,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/nazir/desktop/btn-041.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 175,
+    "fonts": {
+     "Vilna": 222,
+     "Frank": 187
+    },
+    "url": "https://leokmei.com/nazir.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  }
+ ],
+ "net": {
+  "phone": {
+   "foreign": {
+    "static.cloudflareinsights.com": 11,
+    "leokmei-suggest.m7654301.workers.dev": 51
+   },
+   "bad": {},
+   "requests": 499
+  },
+  "tablet-p": {
+   "foreign": {
+    "static.cloudflareinsights.com": 1,
+    "leokmei-suggest.m7654301.workers.dev": 5
+   },
+   "bad": {},
+   "requests": 64
+  },
+  "tablet-l": {
+   "foreign": {
+    "static.cloudflareinsights.com": 1,
+    "leokmei-suggest.m7654301.workers.dev": 5
+   },
+   "bad": {},
+   "requests": 64
+  },
+  "desktop": {
+   "foreign": {
+    "static.cloudflareinsights.com": 36,
+    "leokmei-suggest.m7654301.workers.dev": 198,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "k.clarity.ms": 3,
+    "cloudflareinsights.com": 1
+   },
+   "bad": {},
+   "requests": 2006
+  },
+  "wide": {
+   "foreign": {
+    "static.cloudflareinsights.com": 1,
+    "leokmei-suggest.m7654301.workers.dev": 5
+   },
+   "bad": {},
+   "requests": 64
+  }
+ },
+ "errors": [],
+ "daf_order": {
+  "nazir": [
+   [
+    60,
+    "לא:",
+    "משנה:",
+    "תווית שאינה דף"
+   ]
+  ]
+ },
+ "breaker_metrics": {
+  "slow3g": {
+   "first_row_s": 18.5,
+   "kb": 1568
+  },
+  "sitemap_urls": 5124,
+  "contrast_dark": 16.34138284684401,
+  "contrast_hc": 21,
+  "text200_overflow": 0,
+  "nojs_text": 114
+ },
+ "finished": "2026-12-30T09:48:38.115745Z",
+ "args": {
+  "site": "leokmei",
+  "only": "nazir",
+  "out": "",
+  "parts": "flow,buttons,print",
+  "viewports": "",
+  "print_profiles": "a4lg,b5lg,book",
+  "all_booklets": false,
+  "max_tiles": 400,
+  "sample": 24,
+  "max_buttons": 60,
+  "max_pages": 40,
+  "pause": 1.5,
+  "shard": "",
+  "no_breaker": false,
+  "breaker_slug": "bava-batra",
+  "breaker_missing": "כ."
+ }
+}

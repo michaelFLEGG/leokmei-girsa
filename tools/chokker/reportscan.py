@@ -772,6 +772,46 @@ def main():
                 hits.append({'rule': 'R70-fix-flapping', 'page': 'findings', 'text': 'ממצא שחזר שלוש פעמים ומעלה: התיקון אינו מחזיק, לבדוק שורש', 'n': len(_flap), 'sample': ', '.join(_flap[:6])})
         except Exception as _ex:
             hits.append({'rule': 'R66-open-not-seen', 'page': 'findings', 'text': 'בדיקות R66-R70 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
+        # R71-R75 (המוח 30.12.2026)
+        try:
+            import datetime as _dt3
+            _cr = os.path.join(ROOT, 'data', 'chokker')
+            _rot3 = json.load(io.open(os.path.join(_cr, 'rotation.json'), encoding='utf-8'))
+            # R71: הסבב מצביע על מסכת שכבר ברשימת done (הסבב נתקע ואינו מתקדם)
+            if _rot3.get('next') in (_rot3.get('done') or []):
+                hits.append({'rule': 'R71-rotation-next-in-done', 'page': 'rotation', 'text': 'המסכת הבאה בסבב כבר ברשימת הגמורות', 'n': 1, 'sample': str(_rot3.get('next'))})
+            # R72: מזהה כפול בקטלוג הכללים (כלל אחד מסתיר את חברו)
+            _ids = [r.get('id') for r in json.load(io.open(os.path.join(_cr.replace('data', 'tools'), 'invariants.json'), encoding='utf-8')).get('rules', [])]
+            _dup = sorted({i for i in _ids if _ids.count(i) > 1})
+            if _dup:
+                hits.append({'rule': 'R72-invariant-duplicate-id', 'page': 'invariants', 'text': 'מזהה כפול בקטלוג הכללים', 'n': len(_dup), 'sample': ', '.join(_dup[:6])})
+            # R73: כלל שנרשם כנבדק ב-reportscan.py בלי שהמזהה מופיע בקוד (בדיקה דמה)
+            _src = io.open(os.path.join(ROOT, 'tools', 'chokker', 'reportscan.py'), encoding='utf-8').read()
+            _ghost = [r['id'] for r in json.load(io.open(os.path.join(ROOT, 'tools', 'chokker', 'invariants.json'), encoding='utf-8')).get('rules', []) if r.get('check') == 'reportscan.py' and r.get('id') and ("'%s'" % r['id']) not in _src and r['id'].split('-')[0] not in ('R%02d' % 0,) and not any(("'%s" % r['id'].split('-')[0]) in l for l in _src.splitlines())]
+            if _ghost:
+                hits.append({'rule': 'R73-rule-without-check', 'page': 'invariants', 'text': 'כלל שנרשם כנבדק ב-reportscan.py ואין לו בדיקה בקוד', 'n': len(_ghost), 'sample': ', '.join(_ghost[:6])})
+            # R74: ריצה מארבעת הימים האחרונים בלי message.md (ההודעה היומית לא נשלחה/לא נשמרה; שבת פטורה)
+            _rd3 = os.path.join(_cr, 'runs')
+            _nm = []
+            for _d in sorted(os.listdir(_rd3))[-8:]:
+                if not re.match(r'^\d{4}-\d\d-\d\d$', _d):
+                    continue
+                _dd3 = _dt3.date.fromisoformat(_d)
+                if _dd3.weekday() == 5 or (_dt3.date.today() - _dd3).days < 2 or (_dt3.date.today() - _dd3).days > 4:
+                    continue
+                if not os.path.exists(os.path.join(_rd3, _d, 'message.md')):
+                    _nm.append(_d)
+            if _nm:
+                hits.append({'rule': 'R74-run-no-message', 'page': 'runs', 'text': 'ריצה בלי הודעה יומית שמורה (message.md)', 'n': len(_nm), 'sample': ', '.join(_nm)})
+            # R75: ברשומה האחרונה ביומן השובר פחות מחמישה רעיונות
+            _bl3 = io.open(os.path.join(_cr, 'breaker-log.md'), encoding='utf-8').read()
+            _secs = re.split(r'\n## ', _bl3)
+            if len(_secs) > 1:
+                _n3 = len(re.findall(r'^\d+\. ', _secs[-1], re.M))
+                if 0 < _n3 < 5:
+                    hits.append({'rule': 'R75-breaker-under-five', 'page': 'breaker-log', 'text': 'ברשומה האחרונה ביומן השובר פחות מחמישה רעיונות', 'n': 1, 'sample': _secs[-1][:20].strip()})
+        except Exception as _ex:
+            hits.append({'rule': 'R66-open-not-seen', 'page': 'findings', 'text': 'בדיקות R71-R75 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
         # R48: זרימת עבודה שדוחפת למאגר בלי pull --rebase לפני (נכשלת כשמשימה אחרת דחפה ביניהם)
         _nr = []
         for _f in sorted(os.listdir(_wf)) if os.path.isdir(_wf) else []:

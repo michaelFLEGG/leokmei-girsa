@@ -1,6 +1,6 @@
 {
  "slug": "bekhorot",
- "made": "2026-12-30 14:48",
+ "made": "2026-12-31 13:58",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -129,12 +129,12 @@
    "sugg": 11
   },
   "פרק תשיעי": {
-   "lines": 474,
+   "lines": 476,
    "half": 70,
    "tail": 22,
    "ptail": 17,
-   "paras": 341,
-   "lines2": 474,
+   "paras": 342,
+   "lines2": 476,
    "half2": 70,
    "tail2": 22,
    "ptail2": 17,

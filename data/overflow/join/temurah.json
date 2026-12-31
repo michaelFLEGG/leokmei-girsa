@@ -1,6 +1,6 @@
 {
  "slug": "temurah",
- "made": "2026-12-31 14:00",
+ "made": "2026-12-31 14:47",
  "th": {
   "safe_x": 0.35,
   "sugg_x": 0.6,
@@ -26,13 +26,13 @@
   "פרק א'": {
    "lines": 812,
    "half": 89,
-   "tail": 21,
-   "ptail": 19,
-   "paras": 580,
+   "tail": 20,
+   "ptail": 18,
+   "paras": 581,
    "lines2": 812,
    "half2": 89,
-   "tail2": 21,
-   "ptail2": 19,
+   "tail2": 20,
+   "ptail2": 18,
    "safe": 0,
    "sugg": 11
   },

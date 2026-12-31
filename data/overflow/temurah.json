@@ -1,30 +1,29 @@
 {
  "slug": "temurah",
- "made": "2026-12-31 14:00",
+ "made": "2026-12-31 14:47",
  "profile": "a4-large",
  "pages": {
   "a4": 34,
   "a4-large": 38
  },
  "sq25": {
-  "a4": 53,
+  "a4": 52,
   "a4-large": 100
  },
- "count": 113,
+ "count": 112,
  "firstTool": {
-  "3": 6,
+  "3": 7,
   "5": 54,
-  "2": 4,
-  "4": 1
+  "2": 4
  },
- "joinCands": 26,
+ "joinCands": 25,
  "halfJoin": {
   "n": 42,
   "stale": 4
  },
- "mechSplitCands": 1,
+ "mechSplitCands": 0,
  "ctlMismatch": [],
- "rejected": 60,
+ "rejected": 58,
  "stale": [
   "u1077.1",
   "u1189.1",
@@ -549,9 +548,25 @@
    "miss": 6,
    "long": true,
    "tail": false,
-   "sug": [],
-   "tool6": true,
-   "leave": true
+   "sug": [
+    {
+     "tool": 3,
+     "find": "אומר מה שבמעיה של זו עולה, ילדה זכר - הרי זו עולה",
+     "replace": "אומר מה שבמעיה עולה, ילדה זכר - עולה",
+     "why": "השמטת \"של זו\" ו\"הרי זו\"",
+     "kind": "replace",
+     "html": "כיצד מערימין על הבכור? המבכרת שהיתה מעוברת, אומר מה שבמעיה עולה, ילדה זכר - עולה, וש\"מ: קדוש עובר!",
+     "ok": {
+      "large": [
+       2
+      ],
+      "a4": [
+       2
+      ]
+     }
+    }
+   ],
+   "tool6": false
   },
   {
    "key": "u866.1",
@@ -573,50 +588,6 @@
    "tail": false,
    "sug": [],
    "tool6": true
-  },
-  {
-   "key": "u897.2",
-   "id": "1e75902180fccf1b",
-   "u": 897,
-   "li": 2,
-   "daf": "יא:",
-   "cls": "b0 a0",
-   "mc": "main",
-   "html": "<i class=\"am\">בין רבא לרב ששת לר&quot;א</i>: ניטלה ירך וחלל שלה - נבילה, <i class=\"am\">רבא</i> <i class=\"am\">כר&quot;א</i>, <i class=\"am\">ור&quot;ש</i> חלק.",
-   "ph": "<i class=\"am\">בין רבא לרב ששת לר&quot;א</i>: ניטלה ירך וחלל שלה - נבילה, <i class=\"am\">רבא</i> <i class=\"am\">כר&quot;א</i>, <i class=\"am\">ור&quot;ש</i> חלק.",
-   "text": "בין רבא לרב ששת לר\"א: ניטלה ירך וחלל שלה - נבילה, רבא כר\"א, ור\"ש חלק.",
-   "over": "ור\"ש חלק.",
-   "nA4": 1,
-   "nLarge": 2,
-   "missPx": 31.5,
-   "miss": 7,
-   "long": false,
-   "tail": false,
-   "sug": [
-    {
-     "tool": 4,
-     "split_before": "רבא כר",
-     "side": "",
-     "kind": "split",
-     "parts": [
-      "<i class=\"am\">בין רבא לרב ששת לר&quot;א</i>: ניטלה ירך וחלל שלה - נבילה,",
-      "<i class=\"am\">רבא</i> <i class=\"am\">כר&quot;א</i>, <i class=\"am\">ור&quot;ש</i> חלק."
-     ],
-     "why": "חיתוך אחרי סימן פיסוק",
-     "src": "mech",
-     "ok": {
-      "large": [
-       1,
-       1
-      ],
-      "a4": [
-       1,
-       1
-      ]
-     }
-    }
-   ],
-   "tool6": false
   },
   {
    "key": "u982.1",

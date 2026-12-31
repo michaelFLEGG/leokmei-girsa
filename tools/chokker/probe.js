@@ -88,6 +88,7 @@
       if (!/[א-ת][\u0591-\u05c7]*\+[א-ת]/.test(n.nodeValue)) continue;
       var e = n.parentElement; if (!e || !vis(e)) continue;
       if (/vilna/i.test(getComputedStyle(e).fontFamily.split(',')[0])) continue;
+      if (e.closest && e.closest('.ps')) continue;   /* המוח 31.12.2026: פסוק (i.ps): + הוא מתיחת אות מכוונת, גם כשהגופן טרם נטען במסך הטאבלט */
       add('T13-plus-in-word', 'high', e, 'סימן + גלוי בתוך מילה: ' + n.nodeValue.trim().slice(0, 60));
     }
   })();

@@ -11,6 +11,7 @@
 עדינות כלפי האתר: דפדפן אמיתי, בקשה אחת בכל פעם, השהיה בין דפים (חסימת Cloudflare חסמה בעבר את המשרד).
 User-Agent מסומן LeokmeiChokker, כדי שמונה ההדפסות ונתוני הגלישה יוכלו לסנן את החוקר.
 """
+import warnings; warnings.filterwarnings('ignore')   # המוח 31.12.2026: בלי רעש DeprecationWarning ביומנים
 import os, sys, io, json, time, re, argparse, datetime, random, subprocess, traceback
 from urllib.parse import urlparse, urljoin
 

@@ -1,0 +1,3484 @@
+{
+ "started": "2026-12-31T09:31:43.838271Z",
+ "screens": [
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "mode": "flow",
+   "t_dom": 1.75,
+   "t_first_row": 1.91,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "3",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       333,
+       14416,
+       10,
+       8
+      ],
+      "daf": "יא.",
+      "sample": "כר\"א",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2
+    },
+    "rows": 526,
+    "fonts": {
+     "Vilna": 474,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/sotah/phone/flow-0000.jpg",
+     "dh": "361f0f170f3d3347"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/sotah/phone/flow-0001.jpg",
+     "dh": "361f0f170f3d3347"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "tablet-p",
+   "mode": "flow",
+   "t_dom": 0.85,
+   "t_first_row": 1.03,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 526,
+    "fonts": {
+     "Vilna": 474,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/sotah/tablet-p/flow-0000.jpg",
+     "dh": "060f0f060e0e0f86"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/sotah/tablet-p/flow-0001.jpg",
+     "dh": "060f0f060e0e0f86"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "tablet-p",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "T13-plus-in-word",
+      "sev": "high",
+      "text": "סימן + גלוי בתוך מילה: · 'ל+עולם בהם תעבודו' רי''ש: רשות. ר''ע: חוב",
+      "rect": [
+       -3184,
+       80,
+       218,
+       19
+      ]
+     }
+    ],
+    "counts": {
+     "T13-plus-in-word": 1
+    },
+    "rows": 542,
+    "fonts": {
+     "Vilna": 468,
+     "VilnaG": 39,
+     "Frank": 437
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 820,
+    "h": 1180
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/sotah/tablet-p/book-0000.jpg",
+     "dh": "36821e0e9e9e0eac"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/sotah/tablet-p/book-0001.jpg",
+     "dh": "36821e0e9e9e0eac"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "tablet-l",
+   "mode": "flow",
+   "t_dom": 0.42,
+   "t_first_row": 0.55,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [
+     {
+      "rule": "T13-plus-in-word",
+      "sev": "high",
+      "text": "סימן + גלוי בתוך מילה: · 'ל+עולם בהם תעבודו' רי''ש: רשות. ר''ע: חוב",
+      "rect": [
+       -1422,
+       77,
+       156,
+       14
+      ]
+     }
+    ],
+    "counts": {
+     "T13-plus-in-word": 1
+    },
+    "rows": 536,
+    "fonts": {
+     "Vilna": 468,
+     "VilnaG": 30,
+     "Frank": 430
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/sotah/tablet-l/flow-0000.jpg",
+     "dh": "4a5a4a5a5e0e4ee2"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/sotah/tablet-l/flow-0001.jpg",
+     "dh": "4a5a4a5a5e0e4ee2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "tablet-l",
+   "mode": "book",
+   "probe": {
+    "v": [
+     {
+      "rule": "T13-plus-in-word",
+      "sev": "high",
+      "text": "סימן + גלוי בתוך מילה: · 'ל+עולם בהם תעבודו' רי''ש: רשות. ר''ע: חוב",
+      "rect": [
+       -1422,
+       77,
+       156,
+       14
+      ]
+     }
+    ],
+    "counts": {
+     "T13-plus-in-word": 1
+    },
+    "rows": 536,
+    "fonts": {
+     "Vilna": 467,
+     "VilnaG": 30,
+     "Frank": 440
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1180,
+    "h": 820
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/sotah/tablet-l/book-0000.jpg",
+     "dh": "4a5a4a5a5e0e4ee2"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/sotah/tablet-l/book-0001.jpg",
+     "dh": "4a5a4a5a5e0e4ee2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "mode": "flow",
+   "t_dom": 0.39,
+   "t_first_row": 0.52,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 474,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/sotah/desktop/flow-0000.jpg",
+     "dh": "4c4c4c4c4e4e0194"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/sotah/desktop/flow-0001.jpg",
+     "dh": "4c4c4c4c4e4e0194"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "mode": "book",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 543,
+    "fonts": {
+     "Vilna": 466,
+     "VilnaG": 34,
+     "Frank": 441
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/sotah/desktop/book-0000.jpg",
+     "dh": "36333333333b3384"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/sotah/desktop/book-0001.jpg",
+     "dh": "36333333333b3384"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "wide",
+   "mode": "flow",
+   "t_dom": 0.73,
+   "t_first_row": 0.99,
+   "t_reveal": 0.0,
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 474,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/sotah/wide/flow-0000.jpg",
+     "dh": "4c0c4c0c4c4c0d86"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/sotah/wide/flow-0001.jpg",
+     "dh": "4c0c4c0c4c4c0d86"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "wide",
+   "mode": "book",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 543,
+    "fonts": {
+     "Vilna": 466,
+     "VilnaG": 34,
+     "Frank": 441
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1920,
+    "h": 1080
+   },
+   "tiles": [
+    {
+     "i": 0,
+     "of": 2,
+     "path": "shots/sotah/wide/book-0000.jpg",
+     "dh": "3334363636361786"
+    },
+    {
+     "i": 1,
+     "of": 2,
+     "path": "shots/sotah/wide/book-0001.jpg",
+     "dh": "3334363636361786"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "breaker",
+   "vp": "mixed",
+   "mode": "breaker",
+   "probe": {
+    "v": []
+   },
+   "errors": []
+  }
+ ],
+ "print": [
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק ראשון|המקנא לאשתו",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%94%D7%9E%D7%A7%D7%A0%D7%90+%D7%9C%D7%90%D7%A9%D7%AA%D7%95&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%91.&to=%D7%99%D7%92%3A",
+   "state": "done",
+   "t_layout": 7.8,
+   "report": {
+    "warn": [
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: א', ב', ד', ט'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-1-a4lg.pdf",
+   "measure": {
+    "pages": 14,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 13,
+     "right_bottom_mm": 161.2,
+     "left_bottom_mm": 169.1,
+     "diff_mm": 7.9
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 14,
+     "BAAAAA+BAWVilna-Bold": 14,
+     "CAAAAA+PFTFrank-Bold": 14,
+     "DAAAAA+FrankRuehl": 13,
+     "EAAAAA+BAVilna-Regular": 14
+    },
+    "thumbs": [
+     "shots/sotah/print/1-a4lg-p001.jpg",
+     "shots/sotah/print/1-a4lg-p002.jpg",
+     "shots/sotah/print/1-a4lg-p003.jpg",
+     "shots/sotah/print/1-a4lg-p004.jpg",
+     "shots/sotah/print/1-a4lg-p005.jpg",
+     "shots/sotah/print/1-a4lg-p006.jpg",
+     "shots/sotah/print/1-a4lg-p007.jpg",
+     "shots/sotah/print/1-a4lg-p008.jpg",
+     "shots/sotah/print/1-a4lg-p009.jpg",
+     "shots/sotah/print/1-a4lg-p010.jpg",
+     "shots/sotah/print/1-a4lg-p011.jpg",
+     "shots/sotah/print/1-a4lg-p012.jpg",
+     "shots/sotah/print/1-a4lg-p013.jpg",
+     "shots/sotah/print/1-a4lg-p014.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "המקנא לאשתו"
+    ],
+    "hadran_late": [
+     "המקנא לאשתו"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק ראשון|המקנא לאשתו",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%94%D7%9E%D7%A7%D7%A0%D7%90+%D7%9C%D7%90%D7%A9%D7%AA%D7%95&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%91.&to=%D7%99%D7%92%3A",
+   "state": "done",
+   "t_layout": 8.3,
+   "report": {
+    "warn": [
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: א', ב', ד', ט'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-1-b5lg.pdf",
+   "measure": {
+    "pages": 14,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 13,
+     "right_bottom_mm": 135.4,
+     "left_bottom_mm": 141.8,
+     "diff_mm": 6.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 14,
+     "BAAAAA+BAWVilna-Bold": 14,
+     "CAAAAA+PFTFrank-Bold": 14,
+     "DAAAAA+FrankRuehl": 13,
+     "EAAAAA+BAVilna-Regular": 14
+    },
+    "thumbs": [
+     "shots/sotah/print/1-b5lg-p001.jpg",
+     "shots/sotah/print/1-b5lg-p002.jpg",
+     "shots/sotah/print/1-b5lg-p003.jpg",
+     "shots/sotah/print/1-b5lg-p004.jpg",
+     "shots/sotah/print/1-b5lg-p005.jpg",
+     "shots/sotah/print/1-b5lg-p006.jpg",
+     "shots/sotah/print/1-b5lg-p007.jpg",
+     "shots/sotah/print/1-b5lg-p008.jpg",
+     "shots/sotah/print/1-b5lg-p009.jpg",
+     "shots/sotah/print/1-b5lg-p010.jpg",
+     "shots/sotah/print/1-b5lg-p011.jpg",
+     "shots/sotah/print/1-b5lg-p012.jpg",
+     "shots/sotah/print/1-b5lg-p013.jpg",
+     "shots/sotah/print/1-b5lg-p014.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "המקנא לאשתו"
+    ],
+    "hadran_late": [
+     "המקנא לאשתו"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק ראשון|המקנא לאשתו",
+   "profile": "book",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%90%D7%A9%D7%95%D7%9F%7C%D7%94%D7%9E%D7%A7%D7%A0%D7%90+%D7%9C%D7%90%D7%A9%D7%AA%D7%95&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%91.&to=%D7%99%D7%92%3A&lay=book",
+   "state": "done",
+   "t_layout": 7.5,
+   "report": {
+    "warn": [
+     "4 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: א', ב', ד', ט'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-1-book.pdf",
+   "measure": {
+    "pages": 8,
+    "size_mm": [
+     297.0,
+     209.9
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 139.6,
+     "left_bottom_mm": 119.5,
+     "diff_mm": 20.0
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 14,
+     "BAAAAA+BAWVilna-Bold": 14,
+     "CAAAAA+PFTFrank-Bold": 14,
+     "DAAAAA+FrankRuehl": 13,
+     "EAAAAA+BAVilna-Regular": 14
+    },
+    "thumbs": [
+     "shots/sotah/print/1-book-p001.jpg",
+     "shots/sotah/print/1-book-p002.jpg",
+     "shots/sotah/print/1-book-p003.jpg",
+     "shots/sotah/print/1-book-p004.jpg",
+     "shots/sotah/print/1-book-p005.jpg",
+     "shots/sotah/print/1-book-p006.jpg",
+     "shots/sotah/print/1-book-p007.jpg",
+     "shots/sotah/print/1-book-p008.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "המקנא לאשתו"
+    ],
+    "hadran_late": [
+     "המקנא לאשתו"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק שני|היה מביא",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99%7C%D7%94%D7%99%D7%94+%D7%9E%D7%91%D7%99%D7%90&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%99%D7%93.&to=%D7%99%D7%97%3A",
+   "state": "done",
+   "t_layout": 4.8,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ל\"ז"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-2-a4lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 243.6,
+     "left_bottom_mm": 220.1,
+     "diff_mm": 23.5
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+FrankRuehl": 4,
+     "EAAAAA+PFTFrank-Bold": 5
+    },
+    "thumbs": [
+     "shots/sotah/print/2-a4lg-p001.jpg",
+     "shots/sotah/print/2-a4lg-p002.jpg",
+     "shots/sotah/print/2-a4lg-p003.jpg",
+     "shots/sotah/print/2-a4lg-p004.jpg",
+     "shots/sotah/print/2-a4lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "היה מביא"
+    ],
+    "hadran_late": [
+     "היה מביא"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק שני|היה מביא",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%A0%D7%99%7C%D7%94%D7%99%D7%94+%D7%9E%D7%91%D7%99%D7%90&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%99%D7%93.&to=%D7%99%D7%97%3A",
+   "state": "done",
+   "t_layout": 4.0,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ל\"ז"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-2-b5lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 202.2,
+     "left_bottom_mm": 183.1,
+     "diff_mm": 19.1
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+FrankRuehl": 4,
+     "EAAAAA+PFTFrank-Bold": 5
+    },
+    "thumbs": [
+     "shots/sotah/print/2-b5lg-p001.jpg",
+     "shots/sotah/print/2-b5lg-p002.jpg",
+     "shots/sotah/print/2-b5lg-p003.jpg",
+     "shots/sotah/print/2-b5lg-p004.jpg",
+     "shots/sotah/print/2-b5lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "היה מביא"
+    ],
+    "hadran_late": [
+     "היה מביא"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק שלישי|היה נוטל",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%94%D7%99%D7%94+%D7%A0%D7%95%D7%98%D7%9C&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%99%D7%98.&to=%D7%9B%D7%92.",
+   "state": "done",
+   "t_layout": 3.6,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: כ\"ד"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-3-a4lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 193.6,
+     "left_bottom_mm": 207.9,
+     "diff_mm": 14.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+FrankRuehl": 4,
+     "EAAAAA+PFTFrank-Bold": 5
+    },
+    "thumbs": [
+     "shots/sotah/print/3-a4lg-p001.jpg",
+     "shots/sotah/print/3-a4lg-p002.jpg",
+     "shots/sotah/print/3-a4lg-p003.jpg",
+     "shots/sotah/print/3-a4lg-p004.jpg",
+     "shots/sotah/print/3-a4lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "היה נוטל"
+    ],
+    "hadran_late": [
+     "היה נוטל"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק שלישי|היה נוטל",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9C%D7%99%D7%A9%D7%99%7C%D7%94%D7%99%D7%94+%D7%A0%D7%95%D7%98%D7%9C&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%99%D7%98.&to=%D7%9B%D7%92.",
+   "state": "done",
+   "t_layout": 3.6,
+   "report": {
+    "warn": [
+     "1 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: כ\"ד"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-3-b5lg.pdf",
+   "measure": {
+    "pages": 5,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 4,
+     "right_bottom_mm": 161.7,
+     "left_bottom_mm": 173.2,
+     "diff_mm": 11.6
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 5,
+     "BAAAAA+BAWVilna-Bold": 5,
+     "CAAAAA+BAVilna-Regular": 5,
+     "DAAAAA+FrankRuehl": 4,
+     "EAAAAA+PFTFrank-Bold": 5
+    },
+    "thumbs": [
+     "shots/sotah/print/3-b5lg-p001.jpg",
+     "shots/sotah/print/3-b5lg-p002.jpg",
+     "shots/sotah/print/3-b5lg-p003.jpg",
+     "shots/sotah/print/3-b5lg-p004.jpg",
+     "shots/sotah/print/3-b5lg-p005.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "היה נוטל"
+    ],
+    "hadran_late": [
+     "היה נוטל"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק רביעי|ארוסה ושומרת יבם",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%91%D7%99%D7%A2%D7%99%7C%D7%90%D7%A8%D7%95%D7%A1%D7%94+%D7%95%D7%A9%D7%95%D7%9E%D7%A8%D7%AA+%D7%99%D7%91%D7%9D&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9B%D7%92%3A&to=%D7%9B%D7%96.",
+   "state": "done",
+   "t_layout": 3.6,
+   "report": {
+    "warn": [
+     "2 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: כ\"ט, ל'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ySlices",
+     "ppFast",
+     "pooled"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-4-a4lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 151.5,
+     "left_bottom_mm": 164.8,
+     "diff_mm": 13.2
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/sotah/print/4-a4lg-p001.jpg",
+     "shots/sotah/print/4-a4lg-p002.jpg",
+     "shots/sotah/print/4-a4lg-p003.jpg",
+     "shots/sotah/print/4-a4lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ארוסה"
+    ],
+    "hadran_late": [
+     "ארוסה"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק רביעי|ארוסה ושומרת יבם",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A8%D7%91%D7%99%D7%A2%D7%99%7C%D7%90%D7%A8%D7%95%D7%A1%D7%94+%D7%95%D7%A9%D7%95%D7%9E%D7%A8%D7%AA+%D7%99%D7%91%D7%9D&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9B%D7%92%3A&to=%D7%9B%D7%96.",
+   "state": "done",
+   "t_layout": 3.7,
+   "report": {
+    "warn": [
+     "2 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: כ\"ט, ל'"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ySlices",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-4-b5lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 127.6,
+     "left_bottom_mm": 138.3,
+     "diff_mm": 10.7
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+BAVilna-Regular": 4,
+     "DAAAAA+PFTFrank-Bold": 4,
+     "EAAAAA+FrankRuehl": 3
+    },
+    "thumbs": [
+     "shots/sotah/print/4-b5lg-p001.jpg",
+     "shots/sotah/print/4-b5lg-p002.jpg",
+     "shots/sotah/print/4-b5lg-p003.jpg",
+     "shots/sotah/print/4-b5lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "ארוסה"
+    ],
+    "hadran_late": [
+     "ארוסה"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק חמישי|כשם שהמים",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%97%D7%9E%D7%99%D7%A9%D7%99%7C%D7%9B%D7%A9%D7%9D+%D7%A9%D7%94%D7%9E%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9B%D7%96%3A&to=%D7%9C%3A",
+   "state": "done",
+   "t_layout": 2.8,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-5-a4lg.pdf",
+   "measure": {
+    "pages": 3,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 2,
+     "right_bottom_mm": 215.4,
+     "left_bottom_mm": 223.1,
+     "diff_mm": 7.7
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 3,
+     "BAAAAA+BAWVilna-Bold": 3,
+     "CAAAAA+BAVilna-Regular": 3,
+     "DAAAAA+FrankRuehl": 2,
+     "EAAAAA+PFTFrank-Bold": 3
+    },
+    "thumbs": [
+     "shots/sotah/print/5-a4lg-p001.jpg",
+     "shots/sotah/print/5-a4lg-p002.jpg",
+     "shots/sotah/print/5-a4lg-p003.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "כשם שהמים"
+    ],
+    "hadran_late": [
+     "כשם שהמים"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק חמישי|כשם שהמים",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%97%D7%9E%D7%99%D7%A9%D7%99%7C%D7%9B%D7%A9%D7%9D+%D7%A9%D7%94%D7%9E%D7%99%D7%9D&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9B%D7%96%3A&to=%D7%9C%3A",
+   "state": "done",
+   "t_layout": 2.9,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-5-b5lg.pdf",
+   "measure": {
+    "pages": 3,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 2,
+     "right_bottom_mm": 179.3,
+     "left_bottom_mm": 185.5,
+     "diff_mm": 6.2
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 3,
+     "BAAAAA+BAWVilna-Bold": 3,
+     "CAAAAA+BAVilna-Regular": 3,
+     "DAAAAA+FrankRuehl": 2,
+     "EAAAAA+PFTFrank-Bold": 3
+    },
+    "thumbs": [
+     "shots/sotah/print/5-b5lg-p001.jpg",
+     "shots/sotah/print/5-b5lg-p002.jpg",
+     "shots/sotah/print/5-b5lg-p003.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "כשם שהמים"
+    ],
+    "hadran_late": [
+     "כשם שהמים"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק שישי|מי שקינא",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%99%D7%A9%D7%99%7C%D7%9E%D7%99+%D7%A9%D7%A7%D7%99%D7%A0%D7%90&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9C%D7%90.&to=%D7%9C%D7%90%3A",
+   "state": "done",
+   "t_layout": 1.7,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "semicolons",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "balMid"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-6-a4lg.pdf",
+   "measure": {
+    "pages": 2,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 1,
+     "right_bottom_mm": 135.5,
+     "left_bottom_mm": 143.4,
+     "diff_mm": 7.9
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 2,
+     "BAAAAA+BAWVilna-Bold": 2,
+     "CAAAAA+BAVilna-Regular": 2,
+     "DAAAAA+PFTFrank-Bold": 2,
+     "EAAAAA+FrankRuehl": 1
+    },
+    "thumbs": [
+     "shots/sotah/print/6-a4lg-p001.jpg",
+     "shots/sotah/print/6-a4lg-p002.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "מי שקינא"
+    ],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק שישי|מי שקינא",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%99%D7%A9%D7%99%7C%D7%9E%D7%99+%D7%A9%D7%A7%D7%99%D7%A0%D7%90&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9C%D7%90.&to=%D7%9C%D7%90%3A",
+   "state": "done",
+   "t_layout": 1.8,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "hangOff",
+     "hangSq",
+     "psSpace",
+     "semicolons",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-6-b5lg.pdf",
+   "measure": {
+    "pages": 2,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 1,
+     "right_bottom_mm": 114.6,
+     "left_bottom_mm": 121.0,
+     "diff_mm": 6.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 2,
+     "BAAAAA+BAWVilna-Bold": 2,
+     "CAAAAA+BAVilna-Regular": 2,
+     "DAAAAA+PFTFrank-Bold": 2,
+     "EAAAAA+FrankRuehl": 1
+    },
+    "thumbs": [
+     "shots/sotah/print/6-b5lg-p001.jpg",
+     "shots/sotah/print/6-b5lg-p002.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "מי שקינא"
+    ],
+    "hadran_late": []
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק שביעי|אלו נאמרין",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%91%D7%99%D7%A2%D7%99%7C%D7%90%D7%9C%D7%95+%D7%A0%D7%90%D7%9E%D7%A8%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9C%D7%91.&to=%D7%9E%D7%90%3A",
+   "state": "done",
+   "t_layout": 8.2,
+   "report": {
+    "warn": [
+     "עוגן תוספות: ע\"ח (פרק 7, מב.): העוגן שנקבע (\"משוח מלחמה כשמדבר אל העם\") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה",
+     "6 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ג', ד', ה', ו', כ\"ז, ס\"א"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-7-a4lg.pdf",
+   "measure": {
+    "pages": 10,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 9,
+     "right_bottom_mm": 194.8,
+     "left_bottom_mm": 205.1,
+     "diff_mm": 10.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 10,
+     "BAAAAA+BAWVilna-Bold": 10,
+     "CAAAAA+BAVilna-Regular": 10,
+     "DAAAAA+FrankRuehl": 9,
+     "EAAAAA+PFTFrank-Bold": 10
+    },
+    "thumbs": [
+     "shots/sotah/print/7-a4lg-p001.jpg",
+     "shots/sotah/print/7-a4lg-p002.jpg",
+     "shots/sotah/print/7-a4lg-p003.jpg",
+     "shots/sotah/print/7-a4lg-p004.jpg",
+     "shots/sotah/print/7-a4lg-p005.jpg",
+     "shots/sotah/print/7-a4lg-p006.jpg",
+     "shots/sotah/print/7-a4lg-p007.jpg",
+     "shots/sotah/print/7-a4lg-p008.jpg",
+     "shots/sotah/print/7-a4lg-p009.jpg",
+     "shots/sotah/print/7-a4lg-p010.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "אלו נאמרין"
+    ],
+    "hadran_late": [
+     "אלו נאמרין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק שביעי|אלו נאמרין",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%91%D7%99%D7%A2%D7%99%7C%D7%90%D7%9C%D7%95+%D7%A0%D7%90%D7%9E%D7%A8%D7%99%D7%9F&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9C%D7%91.&to=%D7%9E%D7%90%3A",
+   "state": "done",
+   "t_layout": 8.2,
+   "report": {
+    "warn": [
+     "עוגן תוספות: ע\"ח (פרק 7, מב.): העוגן שנקבע (\"משוח מלחמה כשמדבר אל העם\") נמצא בפרק אחר - הוצמדה לסוף השורה הקרובה בפרק שלה",
+     "6 תוספות שטקסט העוגן שלהן אינו נמצא עוד בדף (הטקסט נערך אחרי העיגון), והוצמדו בפרק שלהן: ג', ד', ה', ו', כ\"ז, ס\"א"
+    ],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "markRuns",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "hangOff",
+     "hangSq",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-7-b5lg.pdf",
+   "measure": {
+    "pages": 10,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 9,
+     "right_bottom_mm": 162.6,
+     "left_bottom_mm": 170.9,
+     "diff_mm": 8.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 10,
+     "BAAAAA+BAWVilna-Bold": 10,
+     "CAAAAA+BAVilna-Regular": 10,
+     "DAAAAA+FrankRuehl": 9,
+     "EAAAAA+PFTFrank-Bold": 10
+    },
+    "thumbs": [
+     "shots/sotah/print/7-b5lg-p001.jpg",
+     "shots/sotah/print/7-b5lg-p002.jpg",
+     "shots/sotah/print/7-b5lg-p003.jpg",
+     "shots/sotah/print/7-b5lg-p004.jpg",
+     "shots/sotah/print/7-b5lg-p005.jpg",
+     "shots/sotah/print/7-b5lg-p006.jpg",
+     "shots/sotah/print/7-b5lg-p007.jpg",
+     "shots/sotah/print/7-b5lg-p008.jpg",
+     "shots/sotah/print/7-b5lg-p009.jpg",
+     "shots/sotah/print/7-b5lg-p010.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "אלו נאמרין"
+    ],
+    "hadran_late": [
+     "אלו נאמרין"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק שמיני|משוח מלחמה",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9E%D7%99%D7%A0%D7%99%7C%D7%9E%D7%A9%D7%95%D7%97+%D7%9E%D7%9C%D7%97%D7%9E%D7%94&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9E%D7%91.&to=%D7%9E%D7%93.",
+   "state": "done",
+   "t_layout": 2.0,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast",
+     "poolTight"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-8-a4lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 117.6,
+     "left_bottom_mm": 140.8,
+     "diff_mm": 23.2
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+FrankRuehl": 3,
+     "DAAAAA+BAVilna-Regular": 4,
+     "EAAAAA+PFTFrank-Bold": 4
+    },
+    "thumbs": [
+     "shots/sotah/print/8-a4lg-p001.jpg",
+     "shots/sotah/print/8-a4lg-p002.jpg",
+     "shots/sotah/print/8-a4lg-p003.jpg",
+     "shots/sotah/print/8-a4lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "משוח מלחמה"
+    ],
+    "hadran_late": [
+     "משוח מלחמה"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק שמיני|משוח מלחמה",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%A9%D7%9E%D7%99%D7%A0%D7%99%7C%D7%9E%D7%A9%D7%95%D7%97+%D7%9E%D7%9C%D7%97%D7%9E%D7%94&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9E%D7%91.&to=%D7%9E%D7%93.",
+   "state": "done",
+   "t_layout": 1.7,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "fnStat",
+     "noteSqueeze",
+     "psSkip",
+     "ppFast"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-8-b5lg.pdf",
+   "measure": {
+    "pages": 4,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 3,
+     "right_bottom_mm": 108.5,
+     "left_bottom_mm": 118.9,
+     "diff_mm": 10.3
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 4,
+     "BAAAAA+BAWVilna-Bold": 4,
+     "CAAAAA+FrankRuehl": 3,
+     "DAAAAA+BAVilna-Regular": 4,
+     "EAAAAA+PFTFrank-Bold": 4
+    },
+    "thumbs": [
+     "shots/sotah/print/8-b5lg-p001.jpg",
+     "shots/sotah/print/8-b5lg-p002.jpg",
+     "shots/sotah/print/8-b5lg-p003.jpg",
+     "shots/sotah/print/8-b5lg-p004.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "משוח מלחמה"
+    ],
+    "hadran_late": [
+     "משוח מלחמה"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק תשיעי|עגלה ערופה",
+   "profile": "a4lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%AA%D7%A9%D7%99%D7%A2%D7%99%7C%D7%A2%D7%92%D7%9C%D7%94+%D7%A2%D7%A8%D7%95%D7%A4%D7%94&tos=1&duplex=0&dry=1&profile=a4lg&from=%D7%9E%D7%93%3A&to=%D7%9E%D7%98%3A",
+   "state": "done",
+   "t_layout": 3.8,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "ppFast",
+     "balDbg",
+     "perekBalanced",
+     "perekMoved",
+     "balanced"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-9-a4lg.pdf",
+   "measure": {
+    "pages": 8,
+    "size_mm": [
+     209.9,
+     297.0
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 7,
+     "right_bottom_mm": 94.5,
+     "left_bottom_mm": 109.8,
+     "diff_mm": 15.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 8,
+     "BAAAAA+BAWVilna-Bold": 8,
+     "CAAAAA+FrankRuehl": 7,
+     "DAAAAA+BAVilna-Regular": 8,
+     "EAAAAA+PFTFrank-Bold": 8
+    },
+    "thumbs": [
+     "shots/sotah/print/9-a4lg-p001.jpg",
+     "shots/sotah/print/9-a4lg-p002.jpg",
+     "shots/sotah/print/9-a4lg-p003.jpg",
+     "shots/sotah/print/9-a4lg-p004.jpg",
+     "shots/sotah/print/9-a4lg-p005.jpg",
+     "shots/sotah/print/9-a4lg-p006.jpg",
+     "shots/sotah/print/9-a4lg-p007.jpg",
+     "shots/sotah/print/9-a4lg-p008.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "עגלה ערופה וסליקא לה מסכת סוטה"
+    ],
+    "hadran_late": [
+     "עגלה ערופה וסליקא לה מסכת סוטה"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "perek": "פרק תשיעי|עגלה ערופה",
+   "profile": "b5lg",
+   "url": "https://leokmei.com/sotah.html?print=1&pk=%D7%A4%D7%A8%D7%A7+%D7%AA%D7%A9%D7%99%D7%A2%D7%99%7C%D7%A2%D7%92%D7%9C%D7%94+%D7%A2%D7%A8%D7%95%D7%A4%D7%94&tos=1&duplex=0&dry=1&profile=b5lg&from=%D7%9E%D7%93%3A&to=%D7%9E%D7%98%3A",
+   "state": "done",
+   "t_layout": 4.4,
+   "report": {
+    "warn": [],
+    "keys": [
+     "warn",
+     "pages",
+     "notes",
+     "placed",
+     "moved",
+     "issues",
+     "holes",
+     "t",
+     "tm",
+     "t0",
+     "pkStruct",
+     "pkName",
+     "pg0",
+     "shrink",
+     "keepAbs",
+     "sigN",
+     "sigVar",
+     "sig",
+     "perekHidden",
+     "headSpace",
+     "innerHeadSpace",
+     "tosWarn",
+     "estCh",
+     "estTc",
+     "sq25",
+     "headMulti",
+     "psSpace",
+     "loneExt",
+     "semicolons",
+     "dhJoin",
+     "loneFixed",
+     "glued",
+     "msSqueeze",
+     "chunks",
+     "uniformLines",
+     "fnCache",
+     "ppFast",
+     "balDbg",
+     "perekBalanced",
+     "perekMoved"
+    ],
+    "error": null
+   },
+   "pdf": "print/sotah-9-b5lg.pdf",
+   "measure": {
+    "pages": 8,
+    "size_mm": [
+     176.0,
+     250.1
+    ],
+    "empty_pages": [],
+    "em_dash": 0,
+    "en_dash": 0,
+    "latin": [],
+    "white_gaps": [],
+    "balance_last": {
+     "page": 7,
+     "right_bottom_mm": 81.4,
+     "left_bottom_mm": 93.8,
+     "diff_mm": 12.4
+    },
+    "fonts": {
+     "AAAAAA+BATMVilna-ExtraBold": 8,
+     "BAAAAA+BAWVilna-Bold": 8,
+     "CAAAAA+FrankRuehl": 7,
+     "DAAAAA+BAVilna-Regular": 8,
+     "EAAAAA+PFTFrank-Bold": 8
+    },
+    "thumbs": [
+     "shots/sotah/print/9-b5lg-p001.jpg",
+     "shots/sotah/print/9-b5lg-p002.jpg",
+     "shots/sotah/print/9-b5lg-p003.jpg",
+     "shots/sotah/print/9-b5lg-p004.jpg",
+     "shots/sotah/print/9-b5lg-p005.jpg",
+     "shots/sotah/print/9-b5lg-p006.jpg",
+     "shots/sotah/print/9-b5lg-p007.jpg",
+     "shots/sotah/print/9-b5lg-p008.jpg"
+    ],
+    "fallback": {},
+    "hadran_distinct": [
+     "עגלה ערופה וסליקא לה מסכת סוטה"
+    ],
+    "hadran_late": [
+     "עגלה ערופה וסליקא לה מסכת סוטה"
+    ]
+   },
+   "errors": []
+  }
+ ],
+ "buttons": [
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "לדף הבית",
+   "i": 0,
+   "key": "לדף הבית#1",
+   "shot": "shots/sotah/phone/btn-000.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilnaXB": 5,
+     "LGVilna": 9,
+     "Vilna": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "בחירת מסכת או דף",
+   "i": 1,
+   "key": "בחירת מסכת או דף#1",
+   "shot": "shots/sotah/phone/btn-001.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "3",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       333,
+       14416,
+       10,
+       8
+      ],
+      "daf": "יא.",
+      "sample": "כר\"א",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2
+    },
+    "rows": 526,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "חזרה מהירה",
+   "i": 2,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/sotah/phone/btn-002.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "3",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       315,
+       7471,
+       10,
+       8
+      ],
+      "daf": "יא.",
+      "sample": "כר\"א",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2
+    },
+    "rows": 486,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "חיפוש",
+   "i": 3,
+   "key": "חיפוש#1",
+   "shot": "shots/sotah/phone/btn-003.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "3",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       315,
+       7471,
+       10,
+       8
+      ],
+      "daf": "יא.",
+      "sample": "כר\"א",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2
+    },
+    "rows": 486,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "בית",
+   "i": 4,
+   "key": "בית#1",
+   "shot": "shots/sotah/phone/btn-004.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilnaXB": 5,
+     "LGVilna": 9,
+     "Vilna": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "דף קודם",
+   "i": 5,
+   "key": "דף קודם#1",
+   "shot": "shots/sotah/phone/btn-005.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       71,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "3",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       316,
+       7333,
+       9,
+       7
+      ],
+      "daf": "יא.",
+      "sample": "כר\"א",
+      "px": 6.5
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2
+    },
+    "rows": 486,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0&daf=%D7%91.",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "דף הבא",
+   "i": 6,
+   "key": "דף הבא#1",
+   "shot": "shots/sotah/phone/btn-006.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       -293,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "3",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       315,
+       7074,
+       10,
+       8
+      ],
+      "daf": "יא.",
+      "sample": "כר\"א",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2
+    },
+    "rows": 486,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0&daf=%D7%91%3A",
+    "w": 390,
+    "h": 844
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "גמרא",
+   "i": 7,
+   "key": "גמרא#1",
+   "shot": "shots/sotah/phone/btn-007.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       75,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "3",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       315,
+       7442,
+       10,
+       8
+      ],
+      "daf": "יא.",
+      "sample": "כר\"א",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2
+    },
+    "rows": 486,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "תוס'",
+   "i": 8,
+   "key": "תוס'#1",
+   "shot": "shots/sotah/phone/btn-008.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "3",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה am",
+      "rect": [
+       315,
+       7471,
+       10,
+       8
+      ],
+      "daf": "יא.",
+      "sample": "כר\"א",
+      "px": 7.1
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2
+    },
+    "rows": 486,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "עוד",
+   "i": 10,
+   "key": "עוד#1",
+   "shot": "shots/sotah/phone/btn-010.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "3",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       316,
+       7376,
+       9,
+       7
+      ],
+      "daf": "יא.",
+      "sample": "כר\"א",
+      "px": 6.5
+     }
+    ],
+    "counts": {
+     "G07-tiny-text": 2
+    },
+    "rows": 486,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "phone",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 11,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/sotah/phone/btn-011.jpg",
+   "probe": {
+    "v": [
+     {
+      "rule": "G04-tap-small",
+      "sev": "low",
+      "text": "כפתור קטן מדי למגע (63x20): חזרה לדף המלא",
+      "rect": [
+       85,
+       735,
+       63,
+       20
+      ]
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 7): מחלקה mlabel",
+      "rect": [
+       333,
+       104,
+       25,
+       11
+      ],
+      "daf": "ב.",
+      "unit": "3",
+      "sample": "משנה א",
+      "px": 7.3
+     },
+     {
+      "rule": "G07-tiny-text",
+      "sev": "low",
+      "text": "טקסט קטן מ-8 פיקסלים (בערך 6): מחלקה am",
+      "rect": [
+       316,
+       7376,
+       9,
+       7
+      ],
+      "daf": "יא.",
+      "sample": "כר\"א",
+      "px": 6.5
+     }
+    ],
+    "counts": {
+     "G04-tap-small": 1,
+     "G07-tiny-text": 2
+    },
+    "rows": 486,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 390,
+    "h": 844
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "דף הבית",
+   "i": 0,
+   "key": "דף הבית#1",
+   "shot": "shots/sotah/desktop/btn-000.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 0,
+    "fonts": {
+     "LGVilnaXB": 5,
+     "LGVilna": 9,
+     "Vilna": 4
+    },
+    "url": "https://leokmei.com/index.html",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "נ״ך המפורש",
+   "i": 2,
+   "key": "נ״ך המפורש#1",
+   "shot": "shots/sotah/desktop/btn-002.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מסכת",
+   "i": 3,
+   "key": "מסכת#1",
+   "shot": "shots/sotah/desktop/btn-003.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "דף קודם (Ctrl+חץ ימינה)",
+   "i": 4,
+   "key": "דף קודם (Ctrl+חץ ימינה)#1",
+   "shot": "shots/sotah/desktop/btn-004.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0&daf=%D7%91.",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "דף",
+   "i": 5,
+   "key": "דף#1",
+   "shot": "shots/sotah/desktop/btn-005.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "דף הבא (Ctrl+חץ שמאלה)",
+   "i": 6,
+   "key": "דף הבא (Ctrl+חץ שמאלה)#1",
+   "shot": "shots/sotah/desktop/btn-006.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0&daf=%D7%91%3A",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": true,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "הגמרא בצד הדף (מ)",
+   "i": 7,
+   "key": "הגמרא בצד הדף (מ)#1",
+   "shot": "shots/sotah/desktop/btn-007.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 471,
+     "Frank": 439
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א",
+   "i": 8,
+   "key": "תוס': לחיצה מדליקה (פאנל צד); החץ בוחר א#1",
+   "shot": "shots/sotah/desktop/btn-008.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "תצוגה",
+   "i": 10,
+   "key": "תצוגה#1",
+   "shot": "shots/sotah/desktop/btn-010.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "שיתוף",
+   "i": 11,
+   "key": "שיתוף#1",
+   "shot": "shots/sotah/desktop/btn-011.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 663,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "חזרה מהירה",
+   "i": 12,
+   "key": "חזרה מהירה#1",
+   "shot": "shots/sotah/desktop/btn-012.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 620,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "עוד",
+   "i": 13,
+   "key": "עוד#1",
+   "shot": "shots/sotah/desktop/btn-013.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 620,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 15,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#1",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 16,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#2",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 17,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#3",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 18,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#4",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 19,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#5",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 20,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#6",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 21,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#7",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 22,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#8",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 23,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#9",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 24,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#10",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 25,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#11",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "מקור: הגמרא המנוקדת (מקש מ)",
+   "i": 26,
+   "key": "מקור: הגמרא המנוקדת (מקש מ)#12",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 27,
+   "key": "צורת הדף (Alt+צ)#1",
+   "shot": "shots/sotah/desktop/btn-027.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 620,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 28,
+   "key": "צורת הדף (Alt+צ)#2",
+   "shot": "shots/sotah/desktop/btn-028.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 620,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 29,
+   "key": "צורת הדף (Alt+צ)#3",
+   "shot": "shots/sotah/desktop/btn-029.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 620,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 30,
+   "key": "צורת הדף (Alt+צ)#4",
+   "shot": "shots/sotah/desktop/btn-030.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 620,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 31,
+   "key": "צורת הדף (Alt+צ)#5",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 32,
+   "key": "צורת הדף (Alt+צ)#6",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 33,
+   "key": "צורת הדף (Alt+צ)#7",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 34,
+   "key": "צורת הדף (Alt+צ)#8",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 35,
+   "key": "צורת הדף (Alt+צ)#9",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 36,
+   "key": "צורת הדף (Alt+צ)#10",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 37,
+   "key": "צורת הדף (Alt+צ)#11",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "צורת הדף (Alt+צ)",
+   "i": 38,
+   "key": "צורת הדף (Alt+צ)#12",
+   "skip": "הכפתור אינו קיים במצב ההתחלה"
+  },
+  {
+   "site": "leokmei",
+   "page": "sotah",
+   "vp": "desktop",
+   "btn": "השתקת צליל הלחיצה",
+   "i": 39,
+   "key": "השתקת צליל הלחיצה#1",
+   "shot": "shots/sotah/desktop/btn-039.jpg",
+   "probe": {
+    "v": [],
+    "counts": {},
+    "rows": 620,
+    "fonts": {
+     "Vilna": 461,
+     "Frank": 426
+    },
+    "url": "https://leokmei.com/sotah.html#p=0",
+    "w": 1440,
+    "h": 900
+   },
+   "nav": false,
+   "errors": []
+  }
+ ],
+ "net": {
+  "phone": {
+   "foreign": {
+    "static.cloudflareinsights.com": 11,
+    "leokmei-suggest.m7654301.workers.dev": 46
+   },
+   "bad": {},
+   "requests": 494
+  },
+  "tablet-p": {
+   "foreign": {
+    "static.cloudflareinsights.com": 1,
+    "leokmei-suggest.m7654301.workers.dev": 5
+   },
+   "bad": {},
+   "requests": 64
+  },
+  "tablet-l": {
+   "foreign": {
+    "static.cloudflareinsights.com": 1,
+    "leokmei-suggest.m7654301.workers.dev": 5
+   },
+   "bad": {},
+   "requests": 64
+  },
+  "desktop": {
+   "foreign": {
+    "static.cloudflareinsights.com": 35,
+    "leokmei-suggest.m7654301.workers.dev": 178,
+    "www.clarity.ms": 1,
+    "scripts.clarity.ms": 1,
+    "cloudflareinsights.com": 1,
+    "i.clarity.ms": 2
+   },
+   "bad": {},
+   "requests": 1956
+  },
+  "wide": {
+   "foreign": {
+    "static.cloudflareinsights.com": 1,
+    "leokmei-suggest.m7654301.workers.dev": 5
+   },
+   "bad": {},
+   "requests": 64
+  }
+ },
+ "errors": [],
+ "daf_order": {
+  "sotah": []
+ },
+ "breaker_metrics": {
+  "slow3g": {
+   "first_row_s": 18.4,
+   "kb": 1568
+  },
+  "sitemap_urls": 5124,
+  "contrast_dark": 16.34138284684401,
+  "contrast_hc": 21,
+  "text200_overflow": 0,
+  "nojs_text": 114
+ },
+ "finished": "2026-12-31T09:38:21.618954Z",
+ "args": {
+  "site": "leokmei",
+  "only": "sotah",
+  "out": "",
+  "parts": "flow,buttons,print",
+  "viewports": "",
+  "print_profiles": "a4lg,b5lg,book",
+  "all_booklets": false,
+  "max_tiles": 40,
+  "sample": 24,
+  "max_buttons": 60,
+  "max_pages": 40,
+  "pause": 1.5,
+  "shard": "",
+  "no_breaker": false,
+  "breaker_slug": "bava-batra",
+  "breaker_missing": "כ."
+ }
+}

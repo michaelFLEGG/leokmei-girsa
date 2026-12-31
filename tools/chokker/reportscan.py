@@ -7,6 +7,7 @@
 
   python tools/chokker/reportscan.py <תיקיית הסבב>   -> <תיקיית הסבב>/reportscan.json
 """
+import warnings; warnings.filterwarnings('ignore')   # המוח 31.12.2026: בלי רעש DeprecationWarning ביומנים
 import os, sys, io, json, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -812,6 +813,50 @@ def main():
                     hits.append({'rule': 'R75-breaker-under-five', 'page': 'breaker-log', 'text': 'ברשומה האחרונה ביומן השובר פחות מחמישה רעיונות', 'n': 1, 'sample': _secs[-1][:20].strip()})
         except Exception as _ex:
             hits.append({'rule': 'R66-open-not-seen', 'page': 'findings', 'text': 'בדיקות R71-R75 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
+        # R76-R80 (המוח 31.12.2026)
+        try:
+            _cr8 = os.path.join(ROOT, 'data', 'chokker')
+            _fd8 = json.load(io.open(os.path.join(_cr8, 'findings.json'), encoding='utf-8'))
+            _fd8 = {k: x for k, x in _fd8.items() if isinstance(x, dict)}
+            # R76: ממצא במצב "תוקן" שלא אומת שלושה לילות ומעלה (התיקון לא נבדק מחדש)
+            _un76 = [k for k, x in _fd8.items() if x.get('status') == 'תוקן' and (x.get('nights') or 0) >= 3 and not any(len(h) > 1 and h[1] == 'אומת' for h in x.get('history') or [])]
+            if _un76:
+                hits.append({'rule': 'R76-fixed-unverified', 'page': 'findings', 'text': 'ממצא "תוקן" שאינו מאומת שלושה לילות ומעלה', 'n': len(_un76), 'sample': ', '.join(_un76[:6])})
+            # R77: תאריך כפול ברישום הסבב (שתי ריצות כתבו לאותו יום)
+            _lg = [x.get('date') for x in json.load(io.open(os.path.join(_cr8, 'rotation.json'), encoding='utf-8')).get('log', [])]
+            _dd8 = sorted({d for d in _lg if _lg.count(d) > 1})
+            if _dd8:
+                hits.append({'rule': 'R77-rotation-duplicate-date', 'page': 'rotation', 'text': 'תאריך כפול ברישום הסבב', 'n': len(_dd8), 'sample': ', '.join(_dd8[:6])})
+            # R78/R79: מפתח עריכה כפול בקובץ, או רשומת עריכה ריקה בלי סימון מחיקה
+            _blank, _dupk = [], []
+            _ed8 = os.path.join(ROOT, 'data', 'edits')
+            for _f in sorted(os.listdir(_ed8)):
+                if not _f.endswith('.json'):
+                    continue
+                try:
+                    _es = json.load(io.open(os.path.join(_ed8, _f), encoding='utf-8')).get('edits', [])
+                except Exception:
+                    continue
+                _ks = [e.get('k') for e in _es]
+                _dupk += ['%s:%s' % (_f[:-5], k) for k in sorted({k for k in _ks if k and _ks.count(k) > 1})]
+                _blank += ['%s:%s' % (_f[:-5], e.get('k')) for e in _es if not e.get('op') and not e.get('ctx') and not e.get('tlusha') and 'now' in e and not (e.get('now') or '').strip() and not (e.get('nowH') or '').strip() and not e.get('del') and not e.get('deleted') and not e.get('rm')]
+            if _dupk:
+                hits.append({'rule': 'R78-edit-key-duplicate', 'page': 'edits', 'text': 'מפתח עריכה כפול באותו קובץ', 'n': len(_dupk), 'sample': ', '.join(_dupk[:6])})
+            if _blank:
+                hits.append({'rule': 'R79-edit-blank', 'page': 'edits', 'text': 'רשומת עריכה בלי תוכן ובלי סימון מחיקה', 'n': len(_blank), 'sample': ', '.join(_blank[:6])})
+            # R80: ההודעה היומית עם מקף ארוך או נקודה-פסיק (כלל הפורמט של מיכאל)
+            _rd8 = os.path.join(_cr8, 'runs')
+            _bad = []
+            for _d in sorted(os.listdir(_rd8))[-6:]:
+                _m8 = os.path.join(_rd8, _d, 'message.md')
+                if re.match(r'^\d{4}-\d\d-\d\d$', _d) and os.path.exists(_m8):
+                    _t8 = io.open(_m8, encoding='utf-8').read()
+                    if '\u2014' in _t8 or '\u2013' in _t8 or ';' in _t8:
+                        _bad.append(_d)
+            if _bad:
+                hits.append({'rule': 'R80-message-format', 'page': 'runs', 'text': 'הודעה יומית עם מקף ארוך או נקודה-פסיק', 'n': len(_bad), 'sample': ', '.join(_bad)})
+        except Exception as _ex:
+            hits.append({'rule': 'R66-open-not-seen', 'page': 'findings', 'text': 'בדיקות R76-R80 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
         # R48: זרימת עבודה שדוחפת למאגר בלי pull --rebase לפני (נכשלת כשמשימה אחרת דחפה ביניהם)
         _nr = []
         for _f in sorted(os.listdir(_wf)) if os.path.isdir(_wf) else []:

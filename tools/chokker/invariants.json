@@ -2240,6 +2240,56 @@
    "src": "המוח 30.12.2026",
    "check": "reportscan.py",
    "fix": "בדיקה"
+  },
+  {
+   "id": "R76-fixed-unverified",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "ממצא שסומן \"תוקן\" מאומת בהליכה תוך שלושה לילות",
+   "src": "המוח 31.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R77-rotation-duplicate-date",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "רישום הסבב נושא תאריך אחד לכל ריצה",
+   "src": "המוח 31.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R78-edit-key-duplicate",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "אין מפתח עריכה כפול בקובץ עריכות",
+   "src": "המוח 31.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R79-edit-blank",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "high",
+   "text": "אין רשומת עריכה ריקה בלי סימון מחיקה",
+   "src": "המוח 31.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R80-message-format",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "ההודעה היומית בלי מקף ארוך ובלי נקודה-פסיק",
+   "src": "המוח 31.12.2026",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
   }
  ]
 }

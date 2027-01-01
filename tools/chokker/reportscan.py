@@ -857,6 +857,53 @@ def main():
                 hits.append({'rule': 'R80-message-format', 'page': 'runs', 'text': 'הודעה יומית עם מקף ארוך או נקודה-פסיק', 'n': len(_bad), 'sample': ', '.join(_bad)})
         except Exception as _ex:
             hits.append({'rule': 'R66-open-not-seen', 'page': 'findings', 'text': 'בדיקות R76-R80 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
+        # R81-R85 (המוח 1.1.2027)
+        try:
+            _cr9 = os.path.join(ROOT, 'data', 'chokker')
+            _ed9 = os.path.join(ROOT, 'data', 'edits')
+            _mis, _dash = [], []
+            for _f in sorted(os.listdir(_ed9)):
+                if not _f.endswith('.json'):
+                    continue
+                try:
+                    _j9 = json.load(io.open(os.path.join(_ed9, _f), encoding='utf-8'))
+                except Exception:
+                    continue
+                if _j9.get('slug') and _j9.get('slug') != _f[:-5]:
+                    _mis.append(_f)
+                for _e9 in _j9.get('edits', []):
+                    if _e9.get('op') or _e9.get('tlusha'):
+                        continue
+                    _n9 = (_e9.get('now') or '') + (_e9.get('nowH') or '')
+                    if '\u2014' in _n9 or '\u2013' in _n9:
+                        _dash.append('%s:%s' % (_f[:-5], _e9.get('k')))
+            # R81: שם קובץ העריכות שונה מהמסכת שבתוכו (העריכות ייטענו למסכת הלא נכונה)
+            if _mis:
+                hits.append({'rule': 'R81-edit-file-slug-mismatch', 'page': 'edits', 'text': 'שם קובץ העריכות שונה מהמסכת שבתוכו', 'n': len(_mis), 'sample': ', '.join(_mis[:6])})
+            # R82: עריכת טקסט שמכניסה מקף ארוך או בינוני (הפרת T01/T02 דרך שכבת העריכה)
+            if _dash:
+                hits.append({'rule': 'R82-edit-adds-dash', 'page': 'edits', 'text': 'עריכת טקסט עם מקף ארוך או בינוני', 'n': len(_dash), 'sample': ', '.join(_dash[:6])})
+            # R83: לריצה האחרונה אין רשומה ביומן השובר באותו תאריך
+            _rd9 = os.path.join(_cr9, 'runs')
+            _days9 = [d for d in sorted(os.listdir(_rd9)) if re.fullmatch(r'20\d\d-\d\d-\d\d', d)]
+            _bl9 = io.open(os.path.join(_cr9, 'breaker-log.md'), encoding='utf-8').read()
+            import datetime as _dt9
+            _old9 = [d for d in _days9[-4:-1] if _dt9.date.fromisoformat(d).weekday() != 5 and os.path.exists(os.path.join(_rd9, d, 'brain.md'))
+                     and ('%d.%d.%d' % (int(d[8:]), int(d[5:7]), int(d[:4]))) not in _bl9]
+            if _old9:
+                hits.append({'rule': 'R83-run-no-breaker-entry', 'page': 'breaker-log', 'text': 'ריצת מוח בלי רשומה באותו תאריך ביומן השובר', 'n': len(_old9), 'sample': ', '.join(_old9)})
+            # R84: ההודעה היומית אינה פותחת בכותרת הקבועה
+            _bm9 = [d for d in _days9[-5:] if os.path.exists(os.path.join(_rd9, d, 'message.md'))
+                    and not io.open(os.path.join(_rd9, d, 'message.md'), encoding='utf-8').read().lstrip().startswith('החוקר - ליל')]
+            if _bm9:
+                hits.append({'rule': 'R84-message-header', 'page': 'runs', 'text': 'ההודעה היומית אינה פותחת ב"החוקר - ליל"', 'n': len(_bm9), 'sample': ', '.join(_bm9)})
+            # R85: ממצא במצב "לבעלים" יותר משלושים לילות (הבעלים לא טיפל: לשאול או לסגור)
+            _fd9 = json.load(io.open(os.path.join(_cr9, 'findings.json'), encoding='utf-8'))
+            _own9 = [k for k, x in _fd9.items() if isinstance(x, dict) and x.get('status') == 'לבעלים' and (x.get('nights') or 0) >= 30]
+            if _own9:
+                hits.append({'rule': 'R85-owner-stale', 'page': 'findings', 'text': 'ממצא "לבעלים" שנשאר שלושים לילות ומעלה', 'n': len(_own9), 'sample': ', '.join(_own9[:6])})
+        except Exception as _ex:
+            hits.append({'rule': 'R66-open-not-seen', 'page': 'findings', 'text': 'בדיקות R81-R85 קרסו: %s' % _ex, 'n': 1, 'sample': ''})
         # R48: זרימת עבודה שדוחפת למאגר בלי pull --rebase לפני (נכשלת כשמשימה אחרת דחפה ביניהם)
         _nr = []
         for _f in sorted(os.listdir(_wf)) if os.path.isdir(_wf) else []:

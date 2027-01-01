@@ -2290,6 +2290,56 @@
    "src": "המוח 31.12.2026",
    "check": "reportscan.py",
    "fix": "בדיקה"
+  },
+  {
+   "id": "R81-edit-file-slug-mismatch",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "high",
+   "text": "שם קובץ העריכות זהה למסכת שבתוכו",
+   "src": "המוח 1.1.2027",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R82-edit-adds-dash",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "med",
+   "text": "עריכת טקסט אינה מכניסה מקף ארוך או בינוני",
+   "src": "המוח 1.1.2027",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R83-run-no-breaker-entry",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "לכל ריצת מוח יש רשומה ביומן השובר",
+   "src": "המוח 1.1.2027",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R84-message-header",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "ההודעה היומית פותחת ב-החוקר - ליל",
+   "src": "המוח 1.1.2027",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
+  },
+  {
+   "id": "R85-owner-stale",
+   "site": "leokmei",
+   "layer": "תהליך",
+   "sev": "low",
+   "text": "ממצא לבעלים אינו נשאר שלושים לילות בלי סגירה",
+   "src": "המוח 1.1.2027",
+   "check": "reportscan.py",
+   "fix": "בדיקה"
   }
  ]
 }

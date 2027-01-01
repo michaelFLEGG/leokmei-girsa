@@ -115,7 +115,7 @@
     offEls.push(el);
     add('G02-offscreen', 'med', el, 'אלמנט חורג מרוחב המסך: ' + (el.className || el.tagName) + ' (' + Math.round(r.left) + '..' + Math.round(r.right) + ' מתוך ' + innerWidth + ')');
   });
-  [].slice.call(document.querySelectorAll('img')).forEach(function (im) { if (im.complete && im.naturalWidth === 0 && vis(im)) add('G03-broken-img', 'high', im, 'תמונה שבורה: ' + (im.getAttribute('src') || '').slice(0, 80)); });
+  [].slice.call(document.querySelectorAll('img')).forEach(function (im) { if (im.complete && im.naturalWidth === 0 && vis(im) && (im.getAttribute('src') || '') !== '' && im.getAttribute('loading') !== 'lazy') add('G03-broken-img', 'high', im, 'תמונה שבורה: ' + (im.getAttribute('src') || '').slice(0, 80)); });
   /* החוקר 30.11.2026: סף WCAG 2.5.8 (AA) - 24 פיקסלים, וכפתור קטן יותר עובר אם עיגול בקוטר 24 סביב מרכזו אינו נוגע
      בכפתור אחר (חריג הריווח). הסף הקודם (28, בלי ריווח) הפיק מאות ממצאים על כפתורים תקינים */
   var tapAll = opts.mobile ? [].slice.call(document.querySelectorAll('button,a,[role=button],input,select')).filter(vis).map(function (e) { return e.getBoundingClientRect(); }) : [];

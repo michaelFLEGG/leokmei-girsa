@@ -35,8 +35,11 @@ def _analytics_noise(errs):
 
 def _still_bad(k):
     """N02: בקשה שנכשלה ב-5xx נבדקת שוב; אם עכשיו תקינה זו תקלה חולפת של הרשת (החוקר 17.12.2026)."""
-    m = re.match(r'^(5\d\d) (https?://\S+)', k)
+    m = re.match(r'^(404|5\d\d) (https?://\S+)', k)
     if not m:
+        return True
+    # 1.1.2027: בממלכת הזוהר אסור לגשת לנתיב תוכן מחוץ לדפדפן (הגנת הגירוד חסמה את המשרד בעבר): אין בדיקה חוזרת בקוד, והמוח בודק בדפדפן
+    if 'xn--8dbacdxfna0hp.com' in m.group(2):
         return True
     import urllib.request
     for _ in range(2):

@@ -1,6 +1,6 @@
 # החוקר - סיכום הלילה 2027-01-02
 
-מסכים: 930 · הדפסות: 640 · כפתורים: 1478 · ממצאים ייחודיים: 323 · חדשים: 0 · נסיגות: 0 · נעלמו/אומתו: 0
+מסכים: 930 · הדפסות: 640 · כפתורים: 1478 · ממצאים ייחודיים: 332 · חדשים: 1 · נסיגות: 0 · נעלמו/אומתו: 0
 
 ## לפי כלל (פתוחים הלילה)
 
@@ -15,6 +15,7 @@
 - L13-side-long (1) - כותרת צד עד שתי מילים, שלוש רק בחריג
 - R07-mishna-partial-fix (1) - בודק המשניות החליט fix על חסר חלקי במשנה ואיש לא תיקן (זרימת הבודקים נכשלה ארבעה לילות על זה: תוצאה אמיתית ולא תקלת תשתית)
 - R66-open-not-seen (1) - ממצא פתוח נראה בהליכה בשלושת הימים האחרונים
+- E01-console (1) - אין שגיאות JavaScript
 
 ## דוגמאות (עד 5 לכל כלל)
 
@@ -22,6 +23,7 @@
 - `8f50a875ef21` [פתוח] P04-white-gap eruvin · print/a4lg/פרק חמישי|הדר,print/a4lg/פרק עשירי|המוצא תפילין,print/a4lg/פרק ראשון|מבוי שהוא גבוה · חלל לבן של 80.3 מ"מ בעמוד 1
 - `4c8e599410bf` [פתוח] T01-em-dash * · phone/page https://xn--8dbacdxfna0hp.com/ · מקף ארוך אסור בכל מקום: …ות כרך בתוספות כרך גספר יצירה — נוסח הגר"א…
 - `2594b59d4d5d` [פתוח] T01-em-dash * · desktop/page https://xn--8dbacdxfna0hp.com/,tablet-l/page https://xn--8dbacdxfna0hp.com/,tablet-p/page https://xn--8dbacdxfna0hp.com/ · מקף ארוך אסור בכל מקום: … כרך ב תוספות כרך ג ספר יצירה — נוסח הגר"א…
+- `fc624aa54645` [פתוח] E01-console https://xn--8dbacdxfna0hp.com/%D7%A0%D7%A9%D7%9E%D7%AA-%D7%94%D7%90%D7%95%D7%AA%D7%99%D7%95%D7%AA · tablet-l/page · pageerror: BookletReader is not defined
 - `bb27f5ce263d` [פתוח] L13-side-long zevachim · desktop/flow,wide/flow · כותרת צד ארוכה מ-3 מילים: ת"ש דבעא לוי מרבי
 - `97f8772d676f` [פתוח] P07-engine-warn eruvin · print · מנוע ההדפסה הזהיר על עוגני תוספות שאינם במקומם (מעקב: data/fold/anchor-check.json): 26 אזהרות
 - `ea37b7eba460` [פתוח] R01-report-certain yoma · report · בדוח העוגנים (data/fold/integrity.json): תוספות בדף שגוי בוודאות

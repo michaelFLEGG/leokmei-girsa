@@ -1,13 +1,13 @@
 {
- "date": "2027-01-01",
- "raw": 2482,
- "unique_tonight": 332,
- "new": 5,
+ "date": "2027-01-02",
+ "raw": 2352,
+ "unique_tonight": 323,
+ "new": 0,
  "regressed": 0,
- "gone": 1,
+ "gone": 0,
  "open_by_sev": {
-  "high": 6,
-  "med": 9,
+  "high": 4,
+  "med": 5,
   "medium": 2,
   "low": 2
  },
